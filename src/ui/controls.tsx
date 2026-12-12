@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { M } from './Tex'
 
 /* ---------- Icons: drawn on a 16px grid, 1.5px strokes ---------- */
@@ -114,8 +114,24 @@ export function Slider({ label, tex = true, value, min, max, step = 0.01, digits
 
 /* ---------- Segmented control ---------- */
 export function Seg<T extends string | number>({ value, options, onChange, label }: { value: T; options: { v: T; l: ReactNode }[]; onChange: (v: T) => void; label?: string }) {
+  // A pill slides under the selected option. Measured from the DOM so labels of any width work.
+  const ref = useRef<HTMLDivElement>(null)
+  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const measure = () => {
+      const b = el.querySelector<HTMLElement>('button[aria-pressed="true"]')
+      setPill(b ? { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight } : null)
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [value, options.length])
   return (
-    <div className="seg" role="group" aria-label={label}>
+    <div className="seg" role="group" aria-label={label} ref={ref}>
+      {pill && <span className="seg-pill" aria-hidden="true" style={{ transform: `translate(${pill.x}px, ${pill.y}px)`, width: pill.w, height: pill.h }} />}
       {options.map((o) => (
         <button key={String(o.v)} type="button" aria-pressed={o.v === value} onClick={() => onChange(o.v)}>
           {o.l}

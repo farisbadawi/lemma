@@ -28,7 +28,7 @@ export default function Glossary() {
               {g.tex && <span dangerouslySetInnerHTML={{ __html: tex(g.tex) }} />}
             </dt>
             <dd>
-              {g.def} {g.lesson && <Link to={`/learn/${g.lesson}`}>Learn it in {byId[g.lesson].title} →</Link>}
+              {g.def} {g.lesson && <Link viewTransition to={`/learn/${g.lesson}`}>Learn it in {byId[g.lesson].title} →</Link>}
             </dd>
           </div>
         ))}

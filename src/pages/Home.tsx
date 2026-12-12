@@ -4,6 +4,93 @@ import { useProgress } from '../lib/store'
 import { Icon } from '../ui/controls'
 import { StatusGlyph } from '../ui/Status'
 import { Thumb } from '../ui/thumbs'
+import { useEffect, useMemo, useRef } from 'react'
+import { SURFACES, optimize, type OptKind } from '../math/optim'
+import { contours } from '../ui/contour'
+import { REDUCED, easeOut, useCountUp } from '../ui/motion'
+
+/** Ambient hero: three real optimizers descending the same landscape, redrawn every few seconds. */
+const RUNS: { k: OptKind; lr: number; c: string; l: string }[] = [
+  { k: 'gd', lr: 0.04, c: 'var(--ca)', l: 'Gradient descent' },
+  { k: 'momentum', lr: 0.02, c: 'var(--cb)', l: 'Momentum' },
+  { k: 'adam', lr: 0.06, c: 'var(--ce)', l: 'Adam' },
+]
+function HeroField() {
+  const S = SURFACES.find((x) => x.id === 'twomin')!
+  const W = 560
+  const H = 400
+  const dom = [-2.4, 2.4, -1.7, 1.7]
+  const X = (x: number) => ((x - dom[0]) / (dom[1] - dom[0])) * W
+  const Y = (y: number) => (1 - (y - dom[2]) / (dom[3] - dom[2])) * H
+  const { iso, runs } = useMemo(() => {
+    const levels = Array.from({ length: 16 }, (_, i) => -0.25 + 0.06 * 1.32 ** i)
+    const iso = contours((x, y) => S.f([x, y]), dom as [number, number, number, number], levels, 90)
+    const runs = RUNS.map((r) => {
+      const pts = optimize(S, [1.85, 1.45], { kind: r.k, lr: r.lr }, 260).map(([x, y]) => [X(x), Y(y)])
+      const cum = [0]
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
+      return { ...r, pts, cum, d: pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('') }
+    })
+    return { iso, runs }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const trail = useRef<(SVGPathElement | null)[]>([])
+  const head = useRef<(SVGCircleElement | null)[]>([])
+  useEffect(() => {
+    if (REDUCED) return
+    let raf = 0
+    const t0 = performance.now()
+    const loop = (t: number) => {
+      runs.forEach((r, i) => {
+        const T = ((t - t0) / 1000 - i * 0.35 + 100) % 7.5
+        const p = T < 5.2 ? easeOut(T / 5.2) : 1
+        const fade = T < 6.4 ? 1 : Math.max(0, 1 - (T - 6.4) / 0.9)
+        const L = r.cum[r.cum.length - 1] * p
+        let j = r.cum.findIndex((c) => c >= L)
+        if (j < 1) j = 1
+        const f = (L - r.cum[j - 1]) / Math.max(1e-9, r.cum[j] - r.cum[j - 1])
+        const hx = r.pts[j - 1][0] + (r.pts[j][0] - r.pts[j - 1][0]) * f
+        const hy = r.pts[j - 1][1] + (r.pts[j][1] - r.pts[j - 1][1]) * f
+        const tr = trail.current[i]
+        const hd = head.current[i]
+        if (tr) (tr.style.strokeDashoffset = String(1 - p), (tr.style.opacity = String(fade)))
+        if (hd) (hd.setAttribute('cx', hx.toFixed(1)), hd.setAttribute('cy', hy.toFixed(1)), (hd.style.opacity = String(fade)))
+      })
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [runs])
+  return (
+    <figure className="hero-fig" aria-label="Three optimizers descending a loss landscape">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Contour map with optimizer trajectories">
+        {iso.map((c, i) => (
+          <path key={i} d={c.segs.map(([a, b, cc, d]) => `M${X(a).toFixed(1)} ${Y(b).toFixed(1)}L${X(cc).toFixed(1)} ${Y(d).toFixed(1)}`).join('')} fill="none" stroke="var(--ink-3)" strokeOpacity={0.12 + i * 0.012} />
+        ))}
+        {runs.map((r, i) => (
+          <g key={r.k}>
+            <path ref={(el) => { trail.current[i] = el }} d={r.d} pathLength={1} fill="none" stroke={r.c} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: 1, strokeDashoffset: REDUCED ? 0 : 1 }} />
+            <circle ref={(el) => { head.current[i] = el }} r={5} cx={r.pts[REDUCED ? r.pts.length - 1 : 0][0]} cy={r.pts[REDUCED ? r.pts.length - 1 : 0][1]} fill={r.c} stroke="var(--sheet)" strokeWidth={2} />
+          </g>
+        ))}
+        <circle cx={X(1.85)} cy={Y(1.45)} r={4} fill="var(--ink)" />
+        <text x={X(1.85) - 10} y={Y(1.45) - 10} textAnchor="end" style={{ font: '500 11px var(--sans)', fill: 'var(--ink-2)' }}>start</text>
+        <text x={X(-1.03)} y={Y(-0.95)} textAnchor="middle" style={{ font: 'italic 13px var(--serif)', fill: 'var(--ink-3)' }}>deeper valley</text>
+        <text x={X(0.96)} y={Y(-0.95)} textAnchor="middle" style={{ font: 'italic 13px var(--serif)', fill: 'var(--ink-3)' }}>shallower valley</text>
+      </svg>
+      <figcaption className="cap">
+        {RUNS.map((r) => (
+          <span key={r.k}>
+            <i className="swatch" style={{ background: r.c }} />
+            {r.l}
+          </span>
+        ))}
+        <Link viewTransition to="/lab/gradient-descent" style={{ marginLeft: 'auto', color: 'var(--ink-2)' }}>
+          Open in the Lab →
+        </Link>
+      </figcaption>
+    </figure>
+  )
+}
 
 export default function Home() {
   const last = useProgress((p) => p.last)
@@ -12,57 +99,69 @@ export default function Home() {
   const solved = useProgress((p) => Object.values(p.passed).reduce((s, a) => s + a.length, 0))
   const bookmarks = useProgress((p) => p.bookmarks)
   const nextCore = CORE_PATH.find((id) => !done[id]) ?? 'pca'
+  const cDone = useCountUp(nDone)
+  const cSolved = useCountUp(solved)
+  const cTopics = useCountUp(TOPICS.length)
   const resume = last && byId[last]?.ready && !done[last] ? last : nextCore
   return (
     <main className="page">
       <section className="intro">
-        <div>
+        <div className="stagger">
           <span className="eyebrow">The mathematics of machine learning</span>
           <h1>
-            Learn the maths behind models by <em>moving</em> it.
+            {'Learn the maths behind models by'.split(' ').map((w, i) => (
+              <span key={i} className="word" style={{ animationDelay: `${80 + i * 55}ms` }}>
+                {w}&nbsp;
+              </span>
+            ))}
+            <span className="word" style={{ animationDelay: '480ms' }}>
+              <em>moving</em>&nbsp;
+            </span>
+            <span className="word" style={{ animationDelay: '535ms' }}>
+              it.
+            </span>
           </h1>
-        </div>
-        <div>
-          <p>
+          <p style={{ marginTop: 22 }}>
             Each lesson starts from a question, lets you manipulate the idea directly, then writes down the equation that describes what you just saw. Everything runs in your browser,
             computed live. Assumes arithmetic; rebuilds the rest.
           </p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <Link className="btn primary lg" to={`/learn/${resume}`}>
+            <Link viewTransition className="btn primary lg" to={`/learn/${resume}`}>
               {last ? 'Continue' : 'Start'}: {byId[resume].title}
               <Icon name="arrow" size={14} />
             </Link>
-            <Link className="btn lg" to="/map">
+            <Link viewTransition className="btn lg" to="/map">
               View the map
             </Link>
           </div>
           <div className="stats" aria-label="Your progress">
             <div>
               <b className="num">
-                {nDone}
+                {cDone}
                 <span className="muted">/{READY.length}</span>
               </b>
               <span className="eyebrow">Lessons complete</span>
             </div>
             <div>
-              <b className="num">{solved}</b>
+              <b className="num">{cSolved}</b>
               <span className="eyebrow">Checks solved</span>
             </div>
             <div>
-              <b className="num">{TOPICS.length}</b>
+              <b className="num">{cTopics}</b>
               <span className="eyebrow">Topics mapped</span>
             </div>
           </div>
         </div>
+        <HeroField />
       </section>
 
       <div className="section-head">
         <h2>The core path</h2>
         <p>Six lessons that take you from a vector to a trained neural network.</p>
       </div>
-      <nav className="route" aria-label="Core learning path">
+      <nav className="route stagger" aria-label="Core learning path">
         {CORE_PATH.map((id, i) => (
-          <Link key={id} to={`/learn/${id}`}>
+          <Link viewTransition key={id} to={`/learn/${id}`}>
             <span className="step">
               <StatusGlyph id={id} />
               {String(i + 1).padStart(2, '0')}
@@ -84,7 +183,7 @@ export default function Home() {
           <ul className="rows" style={{ maxWidth: 560 }}>
             {bookmarks.filter((b) => byId[b]).map((b) => (
               <li key={b}>
-                <Link to={`/learn/${b}`}>
+                <Link viewTransition to={`/learn/${b}`}>
                   <Icon name="bookmarkFill" size={14} />
                   <span className="ttl">{byId[b].title}</span>
                   <span className="tagline">{TRACKS.find((t) => t.id === byId[b].track)!.title}</span>
@@ -100,7 +199,7 @@ export default function Home() {
         <p>
           {READY.length} full lessons, {TOPICS.length - READY.length} more mapped with prerequisites.
         </p>
-        <Link className="btn ghost right" to="/map">
+        <Link viewTransition className="btn ghost right" to="/map">
           Prerequisite map <Icon name="arrow" size={14} />
         </Link>
       </div>
@@ -120,7 +219,7 @@ export default function Home() {
               <ul className="rows">
                 {items.map((t) => (
                   <li key={t.id}>
-                    <Link to={`/learn/${t.id}`} className={t.ready ? '' : 'planned'}>
+                    <Link viewTransition to={`/learn/${t.id}`} className={t.ready ? '' : 'planned'}>
                       <StatusGlyph id={t.id} />
                       <span className="ttl">
                         {t.title}

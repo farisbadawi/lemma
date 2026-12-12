@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState, type ComponentType } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CORE_PATH, READY_ORDER, TOPICS, TRACKS, byId, unlocks } from '../content/curriculum'
 import { LESSONS } from '../lessons'
@@ -13,7 +13,7 @@ const lessonComp = (id: string) => (cache[id] ??= lazy(LESSONS[id]))
 export default function LessonPage() {
   const { id = 'vectors' } = useParams()
   const t = byId[id]
-  if (!t) return <main className="page"><div className="empty-state" style={{ marginTop: 64 }}>No lesson called “{id}”. <Link to="/">Back to the curriculum</Link>.</div></main>
+  if (!t) return <main className="page"><div className="empty-state" style={{ marginTop: 64 }}>No lesson called “{id}”. <Link viewTransition to="/">Back to the curriculum</Link>.</div></main>
   return <LessonView key={id} id={id} />
 }
 
@@ -38,7 +38,11 @@ function LessonView({ id }: { id: string }) {
     setToc(secs.map((s) => ({ id: s.id, title: s.dataset.toc! })))
     setTotal(registry[id]?.size ?? 0)
     const y = progress.scrollOf(id)
-    requestAnimationFrame(() => window.scrollTo(0, y))
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }))
+    // Blocks rise in as they enter the viewport.
+    const blocks = [...document.querySelectorAll<HTMLElement>('.lesson .question, .lesson h2, .lesson .figure, .lesson .predict, .lesson .check, .lesson .worked, .lesson details.deeper, .lesson .callout, .lesson .deriv, .lesson .inml, .lesson .mistakes, .lesson .mb')]
+    const rv = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), rv.unobserve(e.target))), { rootMargin: '0px 0px -6% 0px' })
+    blocks.forEach((b) => (b.classList.add('rv'), rv.observe(b)))
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-30% 0px -60% 0px' })
     secs.forEach((s) => io.observe(s))
     let raf = 0
@@ -48,6 +52,7 @@ function LessonView({ id }: { id: string }) {
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
+      rv.disconnect()
       io.disconnect()
       window.removeEventListener('scroll', onScroll)
     }
@@ -55,6 +60,27 @@ function LessonView({ id }: { id: string }) {
   useEffect(() => {
     if (!ready) window.scrollTo(0, 0)
   }, [ready])
+
+  // Sliding indicator under the active table-of-contents entry.
+  const tocRef = useRef<HTMLUListElement>(null)
+  const [ind, setInd] = useState<{ y: number; h: number } | null>(null)
+  useLayoutEffect(() => {
+    const a = tocRef.current?.querySelector<HTMLElement>('a.active')
+    setInd(a ? { y: a.offsetTop, h: a.offsetHeight } : null)
+  }, [active, toc])
+  // Completion moment when the last check is solved.
+  const wasDone = useRef(done)
+  const [toast, setToast] = useState<'in' | 'out' | null>(null)
+  useEffect(() => {
+    if (done && !wasDone.current) {
+      setToast('in')
+      const a = setTimeout(() => setToast('out'), 4200)
+      const b = setTimeout(() => setToast(null), 4600)
+      wasDone.current = done
+      return () => (clearTimeout(a), clearTimeout(b))
+    }
+    wasDone.current = done
+  }, [done])
 
   const order = READY_ORDER
   const i = order.indexOf(id)
@@ -69,7 +95,7 @@ function LessonView({ id }: { id: string }) {
         <ul className="rail-list">
           {CORE_PATH.map((c) => (
             <li key={c}>
-              <Link to={`/learn/${c}`} className={c === id ? 'active' : ''}>
+              <Link viewTransition to={`/learn/${c}`} className={c === id ? 'active' : ''}>
                 <StatusGlyph id={c} />
                 {byId[c].title}
               </Link>
@@ -80,7 +106,7 @@ function LessonView({ id }: { id: string }) {
         <ul className="rail-list">
           {siblings.map((c) => (
             <li key={c.id}>
-              <Link to={`/learn/${c.id}`} className={(c.id === id ? 'active ' : '') + (c.ready ? '' : 'planned')}>
+              <Link viewTransition to={`/learn/${c.id}`} className={(c.id === id ? 'active ' : '') + (c.ready ? '' : 'planned')}>
                 <StatusGlyph id={c.id} />
                 {c.title}
               </Link>
@@ -104,7 +130,7 @@ function LessonView({ id }: { id: string }) {
               ? t.prereqs.map((p, k) => (
                   <span key={p}>
                     {k > 0 && ', '}
-                    <Link to={`/learn/${p}`}>{byId[p].title}</Link>
+                    <Link viewTransition to={`/learn/${p}`}>{byId[p].title}</Link>
                   </span>
                 ))
               : 'nothing beyond arithmetic'}
@@ -130,7 +156,7 @@ function LessonView({ id }: { id: string }) {
 
         <div className="next">
           {prev ? (
-            <Link to={`/learn/${prev.id}`}>
+            <Link viewTransition to={`/learn/${prev.id}`}>
               <span className="eyebrow">Previous</span>
               <span className="t">{prev.title}</span>
             </Link>
@@ -138,7 +164,7 @@ function LessonView({ id }: { id: string }) {
             <span />
           )}
           {next && (
-            <Link to={`/learn/${next.id}`} className="right">
+            <Link viewTransition to={`/learn/${next.id}`} className="right">
               <span className="eyebrow">Next</span>
               <span className="t">{next.title}</span>
             </Link>
@@ -160,7 +186,8 @@ function LessonView({ id }: { id: string }) {
               <i style={{ width: `${total ? (Math.min(passed, total) / total) * 100 : 0}%` }} />
             </div>
             <h4 className="eyebrow">On this page</h4>
-            <ul className="toc">
+            <ul className="toc" ref={tocRef}>
+              {ind && <span className="toc-ind" aria-hidden="true" style={{ top: 0, transform: `translateY(${ind.y}px)`, height: ind.h }} />}
               {toc.map((s) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`} className={active === s.id ? 'active' : ''} onClick={(e) => (e.preventDefault(), document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' }))}>
@@ -177,6 +204,18 @@ function LessonView({ id }: { id: string }) {
           </>
         )}
       </aside>
+      {toast && (
+        <div className={'toast' + (toast === 'out' ? ' out' : '')} role="status">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <circle cx="17" cy="17" r="15" stroke="var(--cd)" strokeWidth="2.5" pathLength={1} />
+            <path d="M10.5 17.5l4.5 4.5 8.5-9.5" stroke="var(--cd)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
+          </svg>
+          <div>
+            <b>Lesson complete</b>
+            <span>{next ? <>Up next: <Link viewTransition to={`/learn/${next.id}`}>{next.title}</Link></> : 'Every check solved.'}</span>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -204,7 +243,7 @@ function Planned({ id }: { id: string }) {
           {readyPre.map((p, k) => (
             <span key={p}>
               {k > 0 && ', '}
-              <Link to={`/learn/${p}`}>{byId[p].title}</Link>
+              <Link viewTransition to={`/learn/${p}`}>{byId[p].title}</Link>
             </span>
           ))}
           .
@@ -216,7 +255,7 @@ function Planned({ id }: { id: string }) {
           {after.map((a, k) => (
             <span key={a.id}>
               {k > 0 && ', '}
-              <Link to={`/learn/${a.id}`}>{a.title}</Link>
+              <Link viewTransition to={`/learn/${a.id}`}>{a.title}</Link>
             </span>
           ))}
           .

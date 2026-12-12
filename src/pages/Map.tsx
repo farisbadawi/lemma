@@ -72,6 +72,8 @@ export default function MapPage() {
               return (
                 <path
                   key={p + t.id}
+                  className={on ? 'hot' : undefined}
+                  pathLength={1}
                   d={`M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`}
                   fill="none"
                   stroke={on ? 'var(--ca)' : 'var(--rule)'}
@@ -97,8 +99,8 @@ export default function MapPage() {
                 onMouseLeave={() => setHot(null)}
                 onFocus={() => setHot(t.id)}
                 onBlur={() => setHot(null)}
-                onClick={() => nav(`/learn/${t.id}`)}
-                onKeyDown={(e) => e.key === 'Enter' && nav(`/learn/${t.id}`)}
+                onClick={() => nav(`/learn/${t.id}`, { viewTransition: true })}
+                onKeyDown={(e) => e.key === 'Enter' && nav(`/learn/${t.id}`, { viewTransition: true })}
                 opacity={dim ? 0.3 : 1}
                 style={{ transition: 'opacity 160ms' }}
               >

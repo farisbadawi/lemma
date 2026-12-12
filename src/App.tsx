@@ -42,17 +42,17 @@ export default function App() {
   return (
     <>
       <header className="topbar">
-        <Link to="/" className="brand" aria-label="Lemma home">
+        <Link viewTransition to="/" className="brand" aria-label="Lemma home">
           <Mark />
           <span className="brand-name">Lemma</span>
         </Link>
         <nav className="nav" aria-label="Primary">
-          <NavLink to="/" end>
+          <NavLink viewTransition to="/" end>
             Curriculum
           </NavLink>
-          <NavLink to="/map">Map</NavLink>
-          <NavLink to="/lab">Lab</NavLink>
-          <NavLink to="/glossary">Glossary</NavLink>
+          <NavLink viewTransition to="/map">Map</NavLink>
+          <NavLink viewTransition to="/lab">Lab</NavLink>
+          <NavLink viewTransition to="/glossary">Glossary</NavLink>
         </nav>
         <div className="spacer" />
         <button className="searchbtn" onClick={() => setSearch(true)} aria-label="Search lessons and terms">
@@ -109,7 +109,7 @@ function Search({ onClose }: { onClose: () => void }) {
     return all.filter((h) => h.score >= 0).sort((a, b) => b.score - a.score).slice(0, 12)
   }, [q])
   const go = (h: Hit) => {
-    nav(h.to)
+    nav(h.to, { viewTransition: true })
     onClose()
   }
   return (

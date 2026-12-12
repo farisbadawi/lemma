@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type PointerEvent as RPE } from 'react'
 import { cssRGB, useTheme } from '../lib/theme'
+import { useGlide } from './motion'
 
 export type Dom = [number, number, number, number]
 export type Scale = { x: (v: number) => number; y: (v: number) => number; ix: (p: number) => number; iy: (p: number) => number; w: number; h: number; dom: Dom; pad: typeof PAD }
@@ -177,6 +178,7 @@ const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] -
 type HandleProps = { s: Scale; x: number; y: number; onMove: (x: number, y: number) => void; color?: string; r?: number; label: string; onEnd?: () => void; shape?: 'circle' | 'square' | 'diamond' }
 export function Handle({ s, x, y, onMove, color = 'var(--ca)', r = 7, label, onEnd, shape = 'circle' }: HandleProps) {
   const drag = useRef(false)
+  const [active, setActive] = useState(false)
   const toData = (e: RPE<SVGGElement>) => {
     const svg = (e.currentTarget as SVGGElement).ownerSVGElement!
     const rc = svg.getBoundingClientRect()
@@ -187,11 +189,11 @@ export function Handle({ s, x, y, onMove, color = 'var(--ca)', r = 7, label, onE
   }
   const stepX = (s.dom[1] - s.dom[0]) / 100
   const stepY = (s.dom[3] - s.dom[2]) / 100
-  const px = s.x(x)
-  const py = s.y(y)
+  // Glide in pixel space when the position jumps (presets, steps); follow exactly while dragging.
+  const [px, py] = useGlide([s.x(x), s.y(y)], 22)
   return (
     <g
-      className="handle"
+      className={'handle' + (active ? ' dragging' : '')}
       tabIndex={0}
       role="slider"
       aria-label={label}
@@ -200,6 +202,7 @@ export function Handle({ s, x, y, onMove, color = 'var(--ca)', r = 7, label, onE
       onPointerDown={(e) => {
         e.stopPropagation()
         drag.current = true
+        setActive(true)
         ;(e.currentTarget as Element).setPointerCapture(e.pointerId)
       }}
       onPointerMove={(e) => {
@@ -209,6 +212,7 @@ export function Handle({ s, x, y, onMove, color = 'var(--ca)', r = 7, label, onE
       }}
       onPointerUp={() => {
         drag.current = false
+        setActive(false)
         onEnd?.()
       }}
       onKeyDown={(e) => {
@@ -230,10 +234,7 @@ export function Handle({ s, x, y, onMove, color = 'var(--ca)', r = 7, label, onE
 
 /** Arrow from (x0,y0) to (x1,y1) in data coordinates. */
 export function Arrow({ s, from, to, color = 'var(--ink)', width = 2.2, dash, head = 9 }: { s: Scale; from: number[]; to: number[]; color?: string; width?: number; dash?: string; head?: number }) {
-  const ax = s.x(from[0])
-  const ay = s.y(from[1])
-  const bx = s.x(to[0])
-  const by = s.y(to[1])
+  const [ax, ay, bx, by] = useGlide([s.x(from[0]), s.y(from[1]), s.x(to[0]), s.y(to[1])], 22)
   const len = Math.hypot(bx - ax, by - ay)
   if (len < 0.5) return null
   const ux = (bx - ax) / len

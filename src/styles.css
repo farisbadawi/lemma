@@ -1755,7 +1755,7 @@ details.deeper > .body {
 .live .katex-display > .katex { text-align: left; }
 .matrix-grid { display: grid; gap: 2px; font: 500 11.5px/1 var(--mono); }
 .matrix-grid span { display: grid; place-items: center; height: 30px; border-radius: 3px; font-variant-numeric: tabular-nums; }
-.intro { align-items: start; padding-top: 72px; }
+.intro { align-items: center; padding-top: 64px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
 .intro h1 { font-size: 60px; }
 @media (max-width: 640px) { .intro h1 { font-size: 38px; } }
 .fig-head .eyebrow { white-space: nowrap; }
@@ -1765,4 +1765,92 @@ details.deeper > .body {
   .nav a { padding: 6px 7px; font-size: 13px; }
   .searchbtn { width: 34px; padding: 0; justify-content: center; }
   .fig-head { flex-wrap: wrap; }
+}
+
+/* ================= Motion ================= */
+:root { --spring: cubic-bezier(0.34, 1.36, 0.5, 1); --out: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Page transitions (View Transitions API); the top bar stays put. */
+.topbar { view-transition-name: topbar; }
+::view-transition-old(root) { animation: 180ms var(--out) both vt-out; }
+::view-transition-new(root) { animation: 420ms var(--out) both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* Content rises in as it enters the viewport. */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--out), transform 900ms var(--out); }
+.rv.in { opacity: 1; transform: none; }
+
+/* Segmented control: a pill slides to the selection. */
+.seg { position: relative; isolation: isolate; }
+.seg-pill { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 5px; background: var(--sheet); box-shadow: 0 0 0 1px var(--rule), 0 1px 3px rgb(0 0 0 / 0.1); transition: transform 380ms var(--spring), width 380ms var(--spring), height 380ms var(--spring); }
+.seg button[aria-pressed='true'] { background: none; box-shadow: none; }
+
+/* Handles: lift while dragging. */
+.handle .core { transform-box: fill-box; transform-origin: center; transition: transform 220ms var(--spring); }
+.handle:hover .core { transform: scale(1.12); }
+.handle.dragging .core { transform: scale(1.22); }
+.handle.dragging .ring { stroke: color-mix(in oklab, currentColor 22%, transparent); stroke-width: 14; }
+
+/* Buttons and controls feel physical. */
+.btn { transition: background var(--t) var(--ease), border-color var(--t) var(--ease), transform 160ms var(--spring), box-shadow 200ms var(--ease); }
+.btn:active { transform: scale(0.97); }
+.btn.primary:hover { box-shadow: 0 6px 18px -8px color-mix(in oklab, var(--ink) 60%, transparent); }
+input[type='range']:active::-webkit-slider-thumb { transform: scale(1.3); box-shadow: 0 0 0 6px color-mix(in oklab, var(--c) 16%, transparent); }
+.toggle input::after { transition: transform 300ms var(--spring); }
+
+/* Check feedback. */
+@keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+@keyframes pop-in { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes ring-out { from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--pos) 45%, transparent); } to { box-shadow: 0 0 0 14px transparent; } }
+.choice.wrong { animation: shake 420ms var(--ease); }
+.choice.right .key { animation: pop-in 460ms var(--spring); }
+.check.correct { animation: ring-out 900ms var(--out); }
+.check .badge.ok { animation: pop-in 520ms var(--spring); }
+.check .feedback.no { animation: enter 220ms var(--ease) both, shake 380ms var(--ease) 60ms; }
+
+/* Sliding table-of-contents indicator. */
+.toc { position: relative; }
+.toc a.active { border-left-color: transparent; }
+.toc-ind { position: absolute; left: -1px; width: 2px; border-radius: 2px; background: var(--ca); transition: transform 420ms var(--spring), height 420ms var(--spring); }
+
+/* Lesson-complete moment. */
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 90; display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 14px; border-radius: 14px; background: var(--ink); color: var(--paper); box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.5); animation: toast-in 600ms var(--spring) both; transform: translateX(-50%); }
+.toast.out { animation: toast-out 380ms var(--ease) both; }
+.toast b { display: block; font: 600 15px/1.2 var(--sans); }
+.toast span { font-size: 13px; opacity: 0.75; }
+.toast a { color: inherit; }
+.toast circle { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 700ms var(--out) 120ms forwards; }
+.toast path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 420ms var(--out) 620ms forwards; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 24px) scale(0.96); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes toast-out { to { opacity: 0; transform: translate(-50%, 16px); } }
+@keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+
+/* Line drawings redraw themselves on hover. */
+.route a:hover .thumb svg *, .lab-grid a:hover .thumb svg * { animation: draw 1100ms var(--out) both; }
+.route a, .lab-grid a { transition: background var(--t) var(--ease), transform 320ms var(--spring); }
+.route a:hover { transform: translateY(-2px); }
+
+/* Staggered entrance for index pages. */
+.stagger > * { animation: rise 760ms var(--out) both; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; } .stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; } .stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; } .stagger > *:nth-child(n + 7) { animation-delay: 340ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* Map: traced edges draw along their length. */
+.map-wrap path.hot { stroke-dasharray: 1; animation: draw 520ms var(--out) both; }
+
+/* Home hero instrument. */
+.hero-fig { position: relative; border: 1px solid var(--rule); border-radius: 14px; background: var(--sheet); box-shadow: var(--shadow); overflow: hidden; animation: rise 1000ms var(--out) 120ms both; }
+.hero-fig svg { display: block; width: 100%; height: auto; }
+.hero-fig .cap { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding: 10px 14px; border-top: 1px solid var(--rule-2); font-size: 12px; color: var(--ink-3); }
+.hero-trail { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trail 7s var(--out) infinite; }
+@keyframes trail { 0% { stroke-dashoffset: 1; opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 92% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 1; opacity: 0; } }
+.intro h1 .word { display: inline-block; animation: rise 900ms var(--out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; }
+  .hero-trail { animation: none; stroke-dashoffset: 0; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }

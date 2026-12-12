@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { META } from '../lessons'
 // Line-drawing glyphs for each lesson. They echo the actual figure inside, so the index previews the lesson.
-const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+const S = { pathLength: 1, fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 const dots = (pts: number[][], r = 2.2) => pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={r} fill="currentColor" stroke="none" />)
 
 const T: Record<string, ReactElement> = {
