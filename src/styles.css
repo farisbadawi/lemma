@@ -1854,3 +1854,11 @@ input[type='range']:active::-webkit-slider-thumb { transform: scale(1.3); box-sh
   .hero-trail { animation: none; stroke-dashoffset: 0; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* Theme switch: the new theme spreads as a wave from the toggle. Page-transition animations are suspended meanwhile. */
+html.theme-vt .topbar { view-transition-name: none; }
+html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-vt::view-transition-old(root) { z-index: 1; }
+html.theme-vt::view-transition-new(root) { z-index: 2; }
+.theme-icon { display: grid; place-items: center; animation: icon-spin 700ms var(--spring) both; }
+@keyframes icon-spin { from { opacity: 0; transform: rotate(-120deg) scale(0.5); } to { opacity: 1; transform: none; } }

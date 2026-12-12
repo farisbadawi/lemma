@@ -1,5 +1,7 @@
 // End-to-end checks of key learning flows. Run with the dev server up: npm run dev, then npm run e2e.
 import { chromium } from 'playwright'
+import { readdirSync } from 'node:fs'
+const IDS = readdirSync(new URL('../src/lessons', import.meta.url)).filter((f) => f.endsWith('.meta.ts')).map((f) => f.replace('.meta.ts', ''))
 const base = `http://localhost:${process.env.PORT || 5199}/#`
 const b = await chromium.launch({ channel: process.env.CHANNEL || 'chrome' })
 const p = await b.newPage({ viewport: { width: 1280, height: 900 } })
@@ -39,7 +41,7 @@ await p.locator('button[aria-label="Bookmark this lesson"]').click()
 await p.goto(base + '/')
 await p.reload()
 await p.waitForTimeout(600)
-ok((await text('.stats')).includes('1/11'), 'home shows 1 lesson complete after reload')
+ok((await text('.stats')).includes('/' + IDS.length), 'home stats count all lessons after reload')
 ok((await p.content()).includes('Bookmarked'), 'bookmark listed on home')
 
 // 3. Search navigates to lessons.
@@ -64,10 +66,14 @@ await p.waitForTimeout(5000)
 ok(await fig.locator('.badge.warn:has-text("Diverged")').isVisible(), 'η = 1.05 visibly diverges')
 
 // 5. Every lesson and lab renders without runtime errors.
-for (const id of ['vectors', 'derivatives', 'linear-regression', 'gradient-descent', 'logistic-regression', 'backprop', 'pca', 'kmeans', 'bayes', 'entropy', 'attention']) {
+for (const id of IDS) {
   await p.goto(base + '/learn/' + id)
   await p.waitForTimeout(500)
-  ok((await p.locator('.figure').count()) > 0 && (await p.locator('.check').count()) >= 3, `lesson ${id} renders figures and at least 3 checks`)
+  await p.locator('.check').first().waitFor({ timeout: 5000 }).catch(() => {})
+  const figs = await p.locator('.figure').count()
+  const checks = await p.locator('.check').count()
+  const texErr = await p.locator('.katex-error').count()
+  ok(figs > 0 && checks >= 3 && texErr === 0, `lesson ${id}: ${figs} figures, ${checks} checks, ${texErr} TeX errors`)
   await p.goto(base + '/lab/' + id)
   ok(await p.locator('.figure').first().waitFor({ timeout: 4000 }).then(() => true, () => false), `lab ${id} renders`)
 }

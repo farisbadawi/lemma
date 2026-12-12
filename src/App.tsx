@@ -60,8 +60,15 @@ export default function App() {
           <span>Search concepts</span>
           <kbd>⌘K</kbd>
         </button>
-        <button className="iconbtn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
-          <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+        <button
+          className="iconbtn theme-btn"
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect()
+            setTheme(theme === 'dark' ? 'light' : 'dark', { x: r.left + r.width / 2, y: r.top + r.height / 2 })
+          }} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+          <span key={theme} className="theme-icon">
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+          </span>
         </button>
       </header>
       <Routes>

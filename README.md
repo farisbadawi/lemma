@@ -40,33 +40,31 @@ Every instrument is also available full width in the **Lab**, with settings save
 
 <p align="center"><img src="docs/map.png" alt="Prerequisite map" width="100%" /></p>
 
-81 topics across 12 tracks, connected by explicit prerequisites and laid out as a map you can hover to trace what each idea depends on and unlocks. Essential lessons are distinguished from optional depth.
+**All 81 lessons are complete**, across 12 tracks connected by explicit prerequisites and laid out as a map you can hover to trace what each idea depends on and unlocks. Essential lessons are distinguished from optional depth, and the first six form the **core path**: from a vector to a trained neural network.
 
-**Full lessons today (11):**
+| # | Track | Lessons |
+|---|---|---|
+| 01 | **Foundations** | Notation, indices, sums and products, Variables, equations and functions, Graphs, slope and transformations, Exponents and logarithms |
+| 02 | **Linear algebra** | Vectors, norms and the dot product, Matrices as transformations, Span, basis, rank and null space, Linear systems, inverses and determinants, Eigenvectors and PSD matrices, Singular value decomposition |
+| 03 | **Calculus** | Derivatives and gradients, The chain rule in many dimensions, Jacobians and Hessians, Taylor approximations and curvature, Integrals and probability, Computational graphs and autodiff |
+| 04 | **Probability and statistics** | Conditional probability and Bayes' theorem, Random variables and distributions, Joint, marginal and conditional distributions, Expectation, variance and covariance, Sampling and the central limit theorem, Likelihood, MLE and MAP, Markov chains and MCMC, Uncertainty, correlation and causation |
+| 05 | **Optimization** | Gradient descent, Batch, stochastic and mini-batch, Convexity, saddles and conditioning, Feature scaling, Constraints and Lagrange multipliers, Regularization and early stopping |
+| 06 | **Information theory** | Entropy, cross-entropy and KL divergence, Mutual information |
+| 07 | **Core machine learning** | Linear regression and loss, Least squares and the normal equation, Logistic regression and softmax, k-nearest neighbours, k-means clustering, Principal component analysis, Naive Bayes, Bagging and random forests, Gradient boosting, Train, validation, test and cross-validation, Gaussian processes, Gaussian mixtures and EM, Support vector machines, Decision trees and information gain, Bias, variance and generalization, L1 and L2 regularization, Metrics, thresholds, ROC and calibration |
+| 08 | **Deep learning** | Neural networks and backpropagation, Activation functions, Tensor shapes in networks, Initialization and vanishing gradients, Normalization, dropout and residuals, Convolution, padding, stride and pooling, Embeddings and position, Scaled dot-product attention, The transformer block |
+| 09 | **Network architectures** | Convolutional networks, Residual networks, Recurrent networks, LSTMs and GRUs, Sequence-to-sequence models, Autoencoders, Graph neural networks, Mixture of experts, Contrastive and self-supervised learning |
+| 10 | **Generative models** | Variational autoencoders, Generative adversarial networks, Normalizing flows, Diffusion models, Autoregressive language models |
+| 11 | **Reinforcement learning** | Markov decision processes, Value and policy iteration, Q-learning and deep Q-networks, Policy gradients and actor-critic |
+| 12 | **Numerical foundations** | Floating-point numbers, Stability and the log-sum-exp trick, Conditioning and sensitivity, Broadcasting and tensor dimensions, Finite-difference gradient checking |
 
-| Track | Lesson |
-|---|---|
-| Linear algebra | Vectors, norms and the dot product |
-| Calculus | Derivatives and gradients |
-| Core ML | Linear regression and loss |
-| Optimization | Gradient descent (with momentum, RMSProp, Adam) |
-| Core ML | Logistic regression and softmax |
-| Deep learning | Neural networks and backpropagation |
-| Core ML | Principal component analysis |
-| Core ML | k-means clustering |
-| Probability | Conditional probability and Bayes’ theorem |
-| Information theory | Entropy, cross-entropy and KL divergence |
-| Deep learning | Scaled dot-product attention |
-
-The first six form the **core path**: from a vector to a trained neural network.
-
-**Mapped and planned (70):** the rest of foundations, linear algebra (matrices, eigenvectors, SVD), calculus (chain rule, Jacobians, Taylor, autodiff), probability (distributions, MLE and MAP, CLT, MCMC), optimization (SGD, convexity, Lagrange multipliers, regularization), core ML (normal equation, kNN, naive Bayes, trees, ensembles, boosting, SVMs, GMMs, Gaussian processes, metrics), deep learning (activations, initialization, normalization, convolution, embeddings, transformers), network architectures (CNNs, ResNets, RNNs, LSTMs, autoencoders, GNNs, mixture of experts, contrastive learning), generative models (VAEs, GANs, flows, diffusion, language models), reinforcement learning (MDPs, value iteration, Q-learning, policy gradients) and numerical foundations. Planned topics are shown honestly as planned; nothing is marked complete before it exists.
+Every lesson has its own maths module with unit tests (574 tests in total), at least two interactive instruments, step-by-step derivations, a worked example and graded checks.
 
 ## Also included
 
 - **Search** across lessons, planned topics and notation (<kbd>⌘K</kbd> or <kbd>/</kbd>).
-- **Glossary** of 55 terms with notation, linked from dotted-underlined terms in every lesson.
+- **Glossary** of 54 terms with notation, linked from dotted-underlined terms in every lesson.
 - **Progress tracking** that only counts solved checks, plus bookmarks and saved reading position.
+- **Motion with purpose**: values glide to new states, controls slide, content rises in as you read, answers pop or shake, and switching between light and dark spreads as a wave from the toggle.
 - **Light and dark themes**, keyboard-draggable handles, visible focus states and reduced-motion support.
 - **Responsive** from phone to ultrawide.
 
@@ -86,10 +84,10 @@ npm run dev        # open the printed URL (http://localhost:5173)
 Other commands:
 
 ```bash
-npm test           # unit tests for every mathematical routine (Vitest)
+npm test           # 574 unit tests for every mathematical routine (Vitest)
 npm run build      # type-check and build static files into dist/
 npm run preview    # serve the production build
-npm run e2e        # end-to-end learning-flow checks (needs npm run dev on port 5199 and Chrome)
+npm run e2e        # end-to-end checks: learning flows plus every lesson and lab rendering without errors (needs npm run dev on port 5199 and Chrome)
 npm run shots      # regenerate the README screenshots into docs/
 ```
 
