@@ -1,0 +1,169 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { NavLink, Route, Routes, useLocation, useNavigate, Link } from 'react-router-dom'
+import { Icon } from './ui/controls'
+import { setTheme, useTheme } from './lib/theme'
+import { TOPICS, TRACKS } from './content/curriculum'
+import { GLOSSARY } from './content/glossary'
+import Home from './pages/Home'
+import LessonPage from './pages/LessonPage'
+import Glossary from './pages/Glossary'
+import { Lab, LabIndex } from './pages/Lab'
+import MapPage from './pages/Map'
+
+export function Mark({ size = 24 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="7" fill="var(--ink)" />
+      <path d="M6 24 C 12 24, 14 8, 26 8" stroke="var(--paper)" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      <path d="M5 19 L 21 9" stroke="var(--ca)" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="13" cy="14" r="2.4" fill="var(--ca)" />
+    </svg>
+  )
+}
+
+export default function App() {
+  const [search, setSearch] = useState(false)
+  const theme = useTheme()
+  const loc = useLocation()
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => {
+      const typing = /INPUT|TEXTAREA/.test((e.target as HTMLElement).tagName)
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+        e.preventDefault()
+        setSearch(true)
+      }
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [])
+  useEffect(() => {
+    if (!loc.pathname.startsWith('/learn/')) window.scrollTo(0, 0)
+  }, [loc.pathname])
+  return (
+    <>
+      <header className="topbar">
+        <Link to="/" className="brand" aria-label="Lemma home">
+          <Mark />
+          <span className="brand-name">Lemma</span>
+        </Link>
+        <nav className="nav" aria-label="Primary">
+          <NavLink to="/" end>
+            Curriculum
+          </NavLink>
+          <NavLink to="/map">Map</NavLink>
+          <NavLink to="/lab">Lab</NavLink>
+          <NavLink to="/glossary">Glossary</NavLink>
+        </nav>
+        <div className="spacer" />
+        <button className="searchbtn" onClick={() => setSearch(true)} aria-label="Search lessons and terms">
+          <Icon name="search" size={15} />
+          <span>Search concepts</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button className="iconbtn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+        </button>
+      </header>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/learn/:id" element={<LessonPage />} />
+        <Route path="/glossary" element={<Glossary />} />
+        <Route path="/lab" element={<LabIndex />} />
+        <Route path="/lab/:id" element={<Lab />} />
+        <Route path="/map" element={<MapPage />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+      {search && <Search onClose={() => setSearch(false)} />}
+    </>
+  )
+}
+
+type Hit = { kind: string; title: string; sub: string; to: string; score: number }
+
+function Search({ onClose }: { onClose: () => void }) {
+  const [q, setQ] = useState('')
+  const [sel, setSel] = useState(0)
+  const nav = useNavigate()
+  const input = useRef<HTMLInputElement>(null)
+  useEffect(() => input.current?.focus(), [])
+  const hits = useMemo<Hit[]>(() => {
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean)
+    const score = (title: string, hay: string) => {
+      if (!words.length) return 0
+      const t = title.toLowerCase()
+      const h = (title + ' ' + hay).toLowerCase()
+      if (!words.every((w) => h.includes(w))) return -1
+      return words.reduce((s, w) => s + (t.startsWith(w) ? 6 : t.includes(w) ? 3 : 1), 0)
+    }
+    const all: Hit[] = [
+      ...TOPICS.map((t) => ({
+        kind: t.ready ? 'Lesson' : 'Planned',
+        title: t.title,
+        sub: `${TRACKS.find((x) => x.id === t.track)!.title} · ${t.summary}`,
+        to: `/learn/${t.id}`,
+        score: score(t.title, `${t.summary} ${t.keywords ?? ''} ${t.track}`) + (t.ready ? 4 : 0),
+      })),
+      ...GLOSSARY.map((g) => ({ kind: 'Term', title: g.term, sub: g.def, to: `/glossary#${g.id}`, score: score(g.term, g.def) })),
+    ]
+    if (!words.length) return all.filter((h) => h.kind === 'Lesson').slice(0, 8)
+    return all.filter((h) => h.score >= 0).sort((a, b) => b.score - a.score).slice(0, 12)
+  }, [q])
+  const go = (h: Hit) => {
+    nav(h.to)
+    onClose()
+  }
+  return (
+    <div className="scrim" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="palette" role="dialog" aria-modal="true" aria-label="Search">
+        <input
+          ref={input}
+          value={q}
+          placeholder="Search lessons, concepts and notation…"
+          onChange={(e) => {
+            setQ(e.target.value)
+            setSel(0)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') onClose()
+            if (e.key === 'ArrowDown') (e.preventDefault(), setSel((s) => Math.min(hits.length - 1, s + 1)))
+            if (e.key === 'ArrowUp') (e.preventDefault(), setSel((s) => Math.max(0, s - 1)))
+            if (e.key === 'Enter' && hits[sel]) go(hits[sel])
+          }}
+          aria-label="Search query"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="search-results"
+        />
+        {hits.length ? (
+          <ul id="search-results" role="listbox">
+            {hits.map((h, i) => (
+              <li key={h.kind + h.title}>
+                <button role="option" aria-selected={i === sel} onMouseEnter={() => setSel(i)} onClick={() => go(h)}>
+                  <span className="kind">{h.kind}</span>
+                  <span>
+                    {h.title}
+                    <span className="sub">{h.sub}</span>
+                  </span>
+                  {i === sel && <Icon name="arrow" size={14} />}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="empty">No lessons or terms match “{q}”. Try a symbol name like “gradient” or “softmax”.</div>
+        )}
+        <div className="foot">
+          <span>
+            <kbd>↑</kbd> <kbd>↓</kbd> to move
+          </span>
+          <span>
+            <kbd>↵</kbd> to open
+          </span>
+          <span>
+            <kbd>esc</kbd> to close
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,214 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { M } from './Tex'
+
+/* ---------- Icons: drawn on a 16px grid, 1.5px strokes ---------- */
+const P: Record<string, ReactNode> = {
+  play: <path d="M5 3.5v9l7-4.5z" fill="currentColor" stroke="none" />,
+  pause: <path d="M5.5 3.5v9M10.5 3.5v9" strokeWidth="2" />,
+  step: (
+    <>
+      <path d="M3.5 3.5v9l6-4.5z" fill="currentColor" stroke="none" />
+      <path d="M12 3.5v9" strokeWidth="1.8" />
+    </>
+  ),
+  reset: (
+    <>
+      <path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" />
+      <path d="M3 2.5v3h3" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="7" cy="7" r="4.3" />
+      <path d="M10.2 10.2L13.5 13.5" />
+    </>
+  ),
+  sun: (
+    <>
+      <circle cx="8" cy="8" r="2.8" />
+      <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" />
+    </>
+  ),
+  moon: <path d="M13 9.6A5.5 5.5 0 0 1 6.4 3a5.5 5.5 0 1 0 6.6 6.6z" />,
+  bookmark: <path d="M4.5 2.5h7v11l-3.5-2.6-3.5 2.6z" />,
+  bookmarkFill: <path d="M4.5 2.5h7v11l-3.5-2.6-3.5 2.6z" fill="currentColor" />,
+  check: <path d="M3.5 8.5l3 3 6-7" />,
+  chev: <path d="M6 3.5l4.5 4.5L6 12.5" />,
+  arrow: <path d="M2.5 8h11M9 3.5L13.5 8 9 12.5" />,
+  back: <path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5" />,
+  shuffle: <path d="M2 4.5h2.5c3.5 0 3.5 7 7 7H14M2 11.5h2.5c1.4 0 2.2-1.1 2.8-2.4M9.2 6.9c.6-1.3 1.4-2.4 2.8-2.4H14M12 2.5l2 2-2 2M12 9.5l2 2-2 2" />,
+  plus: <path d="M8 3v10M3 8h10" />,
+  trash: <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9" />,
+  expand: <path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" />,
+  target: (
+    <>
+      <circle cx="8" cy="8" r="5" />
+      <circle cx="8" cy="8" r="1.5" fill="currentColor" />
+    </>
+  ),
+}
+export function Icon({ name, size = 16 }: { name: keyof typeof P | string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {P[name]}
+    </svg>
+  )
+}
+
+/* ---------- Slider with a synced numeric field ---------- */
+type SliderProps = {
+  label: ReactNode
+  tex?: boolean
+  value: number
+  min: number
+  max: number
+  step?: number
+  digits?: number
+  color?: string
+  onChange: (v: number) => void
+  log?: boolean // logarithmic scale for learning rates and similar
+}
+export function Slider({ label, tex = true, value, min, max, step = 0.01, digits = 2, color, onChange, log }: SliderProps) {
+  const toPos = (v: number) => (log ? (Math.log(v) - Math.log(min)) / (Math.log(max) - Math.log(min)) : (v - min) / (max - min))
+  const fromPos = (p: number) => (log ? Math.exp(Math.log(min) + p * (Math.log(max) - Math.log(min))) : min + p * (max - min))
+  const pos = Math.max(0, Math.min(1, toPos(value)))
+  const [draft, setDraft] = useState<string | null>(null)
+  const commit = () => {
+    if (draft === null) return
+    const v = parseFloat(draft.replace('−', '-'))
+    if (isFinite(v)) onChange(Math.max(min, Math.min(max, v)))
+    setDraft(null)
+  }
+  const id = useRef('s' + Math.random().toString(36).slice(2, 8)).current
+  return (
+    <div className="ctl">
+      <div className="ctl-head">
+        <label htmlFor={id}>{typeof label === 'string' && tex ? <M>{label}</M> : label}</label>
+        <input
+          className="numin"
+          aria-label={typeof label === 'string' ? `${label} value` : 'value'}
+          value={draft ?? value.toFixed(digits)}
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={commit}
+          onKeyDown={(e) => e.key === 'Enter' && commit()}
+          inputMode="decimal"
+        />
+      </div>
+      <input
+        id={id}
+        type="range"
+        min={0}
+        max={1000}
+        step={log ? 1 : Math.max(1, Math.round((step / (max - min)) * 1000))}
+        value={Math.round(pos * 1000)}
+        style={{ ['--fill' as string]: `${pos * 100}%`, ['--c' as string]: color ?? 'var(--ink)' }}
+        onChange={(e) => {
+          let v = fromPos(+e.target.value / 1000)
+          if (!log) v = Math.round(v / step) * step
+          onChange(+v.toFixed(6))
+        }}
+      />
+    </div>
+  )
+}
+
+/* ---------- Segmented control ---------- */
+export function Seg<T extends string | number>({ value, options, onChange, label }: { value: T; options: { v: T; l: ReactNode }[]; onChange: (v: T) => void; label?: string }) {
+  return (
+    <div className="seg" role="group" aria-label={label}>
+      {options.map((o) => (
+        <button key={String(o.v)} type="button" aria-pressed={o.v === value} onClick={() => onChange(o.v)}>
+          {o.l}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function Toggle({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
+  return (
+    <label className="toggle">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      {children}
+    </label>
+  )
+}
+
+/* ---------- Playback ---------- */
+
+/** Calls `tick` `rate` times per second while `playing`, using requestAnimationFrame. */
+export function useLoop(tick: () => void, playing: boolean, rate: number) {
+  const ref = useRef(tick)
+  ref.current = tick
+  useEffect(() => {
+    if (!playing) return
+    let raf = 0
+    let last = performance.now()
+    let acc = 0
+    const loop = (t: number) => {
+      acc += ((t - last) / 1000) * rate
+      last = t
+      let n = Math.min(Math.floor(acc), 50)
+      acc -= Math.floor(acc)
+      while (n-- > 0) ref.current()
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [playing, rate])
+}
+
+type PlayBarProps = {
+  playing: boolean
+  onPlay: (v: boolean) => void
+  onStep?: () => void
+  onReset: () => void
+  speed?: number
+  onSpeed?: (v: number) => void
+  counter?: ReactNode
+  stepLabel?: string
+  disabled?: boolean
+}
+export function PlayBar({ playing, onPlay, onStep, onReset, speed, onSpeed, counter, stepLabel = 'Step', disabled }: PlayBarProps) {
+  return (
+    <div className="playbar">
+      <button className="btn primary" onClick={() => onPlay(!playing)} disabled={disabled} aria-label={playing ? 'Pause' : 'Play'}>
+        <Icon name={playing ? 'pause' : 'play'} size={14} />
+        {playing ? 'Pause' : 'Play'}
+      </button>
+      {onStep && (
+        <button className="btn" onClick={onStep} disabled={playing || disabled}>
+          <Icon name="step" size={14} />
+          {stepLabel}
+        </button>
+      )}
+      <button className="btn ghost" onClick={onReset} aria-label="Reset">
+        <Icon name="reset" size={14} />
+        Reset
+      </button>
+      {onSpeed && speed !== undefined && (
+        <label className="speed">
+          Speed
+          <input type="range" min={1} max={60} value={speed} style={{ ['--fill' as string]: `${((speed - 1) / 59) * 100}%` }} onChange={(e) => onSpeed(+e.target.value)} aria-label="Playback speed" />
+        </label>
+      )}
+      {counter !== undefined && <span className="counter">{counter}</span>}
+    </div>
+  )
+}
+
+/** Key/value table for live numbers. */
+export function Readout({ rows }: { rows: [ReactNode, ReactNode][] }) {
+  return (
+    <table className="readout">
+      <tbody>
+        {rows.map(([k, v], i) => (
+          <tr key={i}>
+            <td>{k}</td>
+            <td>{v}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}

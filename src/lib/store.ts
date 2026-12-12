@@ -1,0 +1,101 @@
+// Local-first persistence. One small external store for learning progress, plus a hook for experiment settings.
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
+
+type Progress = {
+  passed: Record<string, string[]> // lessonId → check ids answered correctly
+  done: Record<string, number> // lessonId → completion timestamp
+  bookmarks: string[]
+  last?: string
+  scroll: Record<string, number>
+}
+
+const KEY = 'lemma:progress:v1'
+const empty: Progress = { passed: {}, done: {}, bookmarks: [], scroll: {} }
+
+function load(): Progress {
+  try {
+    return { ...empty, ...JSON.parse(localStorage.getItem(KEY) || '{}') }
+  } catch {
+    return empty
+  }
+}
+
+let state = typeof localStorage === 'undefined' ? empty : load()
+const subs = new Set<() => void>()
+function set(next: Partial<Progress>) {
+  state = { ...state, ...next }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state))
+  } catch {
+    /* storage full or disabled: progress stays in memory for this session */
+  }
+  subs.forEach((f) => f())
+}
+
+export function useProgress<T>(sel: (p: Progress) => T): T {
+  return useSyncExternalStore(
+    (f) => (subs.add(f), () => subs.delete(f)),
+    () => sel(state),
+  )
+}
+
+/** Every check rendered by a lesson registers here, so completion means "all checks correct". */
+export const registry: Record<string, Set<string>> = {}
+export function registerCheck(lesson: string, id: string) {
+  ;(registry[lesson] ??= new Set()).add(id)
+}
+
+export const progress = {
+  pass(lesson: string, id: string) {
+    const prev = state.passed[lesson] ?? []
+    const passed = prev.includes(id) ? prev : [...prev, id]
+    const all = registry[lesson]
+    const complete = all && [...all].every((c) => passed.includes(c))
+    set({ passed: { ...state.passed, [lesson]: passed }, done: complete && !state.done[lesson] ? { ...state.done, [lesson]: Date.now() } : state.done })
+  },
+  toggleBookmark(id: string) {
+    set({ bookmarks: state.bookmarks.includes(id) ? state.bookmarks.filter((b) => b !== id) : [...state.bookmarks, id] })
+  },
+  visit(id: string) {
+    set({ last: id })
+  },
+  saveScroll(id: string, y: number) {
+    state = { ...state, scroll: { ...state.scroll, [id]: y } }
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state))
+    } catch {
+      /* ignore */
+    }
+  },
+  scrollOf: (id: string) => state.scroll[id] ?? 0,
+  resetLesson(id: string) {
+    const passed = { ...state.passed }
+    const done = { ...state.done }
+    delete passed[id]
+    delete done[id]
+    set({ passed, done })
+  },
+  resetAll: () => set({ ...empty }),
+}
+
+/** useState that survives reloads. Used for experiment settings in visualizers. */
+export function usePersistent<T>(key: string, initial: T): [T, (v: T | ((p: T) => T)) => void, () => void] {
+  const k = 'lemma:x:' + key
+  const [v, setV] = useState<T>(() => {
+    try {
+      const s = localStorage.getItem(k)
+      return s ? { ...(initial as object), ...JSON.parse(s) } : initial
+    } catch {
+      return initial
+    }
+  })
+  useEffect(() => {
+    try {
+      localStorage.setItem(k, JSON.stringify(v))
+    } catch {
+      /* ignore */
+    }
+  }, [k, v])
+  const reset = useCallback(() => setV(initial), []) // eslint-disable-line react-hooks/exhaustive-deps
+  return [v, setV, reset]
+}

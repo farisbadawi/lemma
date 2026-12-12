@@ -1,0 +1,227 @@
+import { Suspense, lazy, useEffect, useMemo, useState, type ComponentType } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { CORE_PATH, READY_ORDER, TOPICS, TRACKS, byId, unlocks } from '../content/curriculum'
+import { LESSONS } from '../lessons'
+import { progress, registry, useProgress } from '../lib/store'
+import { Icon } from '../ui/controls'
+import { LessonCtx, useVisit } from '../ui/lesson'
+import { StatusGlyph } from '../ui/Status'
+
+const cache: Record<string, ComponentType> = {}
+const lessonComp = (id: string) => (cache[id] ??= lazy(LESSONS[id]))
+
+export default function LessonPage() {
+  const { id = 'vectors' } = useParams()
+  const t = byId[id]
+  if (!t) return <main className="page"><div className="empty-state" style={{ marginTop: 64 }}>No lesson called “{id}”. <Link to="/">Back to the curriculum</Link>.</div></main>
+  return <LessonView key={id} id={id} />
+}
+
+function LessonView({ id }: { id: string }) {
+  const t = byId[id]
+  const track = TRACKS.find((x) => x.id === t.track)!
+  const ready = !!t.ready && !!LESSONS[id]
+  const Comp = ready ? lessonComp(id) : null
+  const bookmarked = useProgress((p) => p.bookmarks.includes(id))
+  const passed = useProgress((p) => p.passed[id]?.length ?? 0)
+  const done = useProgress((p) => !!p.done[id])
+  const [total, setTotal] = useState(0)
+  const [toc, setToc] = useState<{ id: string; title: string }[]>([])
+  const [active, setActive] = useState('')
+  const [loaded, setLoaded] = useState(false)
+  if (ready) useVisit(id) // eslint-disable-line react-hooks/rules-of-hooks
+
+  // After the lazy lesson mounts: read its sections and registered checks, restore scroll, start scroll-spy.
+  useEffect(() => {
+    if (!loaded) return
+    const secs = [...document.querySelectorAll<HTMLElement>('section[data-toc]')]
+    setToc(secs.map((s) => ({ id: s.id, title: s.dataset.toc! })))
+    setTotal(registry[id]?.size ?? 0)
+    const y = progress.scrollOf(id)
+    requestAnimationFrame(() => window.scrollTo(0, y))
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-30% 0px -60% 0px' })
+    secs.forEach((s) => io.observe(s))
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => progress.saveScroll(id, window.scrollY))
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      io.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [loaded, id])
+  useEffect(() => {
+    if (!ready) window.scrollTo(0, 0)
+  }, [ready])
+
+  const order = READY_ORDER
+  const i = order.indexOf(id)
+  const prev = i > 0 ? byId[order[i - 1]] : null
+  const next = i >= 0 && i < order.length - 1 ? byId[order[i + 1]] : null
+  const siblings = useMemo(() => TOPICS.filter((x) => x.track === t.track), [t.track])
+
+  return (
+    <div className="lesson-wrap">
+      <aside className="rail" aria-label="Lessons">
+        <h4 className="eyebrow">Core path</h4>
+        <ul className="rail-list">
+          {CORE_PATH.map((c) => (
+            <li key={c}>
+              <Link to={`/learn/${c}`} className={c === id ? 'active' : ''}>
+                <StatusGlyph id={c} />
+                {byId[c].title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <h4 className="eyebrow">{track.title}</h4>
+        <ul className="rail-list">
+          {siblings.map((c) => (
+            <li key={c.id}>
+              <Link to={`/learn/${c.id}`} className={(c.id === id ? 'active ' : '') + (c.ready ? '' : 'planned')}>
+                <StatusGlyph id={c.id} />
+                {c.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </aside>
+
+      <main className="lesson">
+        <div className="eyebrow" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+          <span style={{ color: 'var(--ca)' }}>{track.no}</span> {track.title}
+          {!t.essential && <span className="badge">Optional</span>}
+        </div>
+        <h1>{t.title}</h1>
+        <p className="dek">{t.summary}</p>
+        <div className="meta">
+          {t.minutes && <span>{t.minutes} min</span>}
+          <span>
+            Builds on:{' '}
+            {t.prereqs.length
+              ? t.prereqs.map((p, k) => (
+                  <span key={p}>
+                    {k > 0 && ', '}
+                    <Link to={`/learn/${p}`}>{byId[p].title}</Link>
+                  </span>
+                ))
+              : 'nothing beyond arithmetic'}
+          </span>
+          <span style={{ marginLeft: 'auto', display: 'flex', gap: 4 }}>
+            <button className="iconbtn" aria-pressed={bookmarked} onClick={() => progress.toggleBookmark(id)} aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark this lesson'} title="Bookmark">
+              <Icon name={bookmarked ? 'bookmarkFill' : 'bookmark'} />
+            </button>
+          </span>
+        </div>
+
+        {Comp ? (
+          <LessonCtx.Provider value={{ id }}>
+            <Suspense fallback={<div className="empty-state" style={{ marginTop: 40 }}>Loading lesson…</div>}>
+              <Loaded onReady={() => setLoaded(true)}>
+                <Comp />
+              </Loaded>
+            </Suspense>
+          </LessonCtx.Provider>
+        ) : (
+          <Planned id={id} />
+        )}
+
+        <div className="next">
+          {prev ? (
+            <Link to={`/learn/${prev.id}`}>
+              <span className="eyebrow">Previous</span>
+              <span className="t">{prev.title}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link to={`/learn/${next.id}`} className="right">
+              <span className="eyebrow">Next</span>
+              <span className="t">{next.title}</span>
+            </Link>
+          )}
+        </div>
+      </main>
+
+      <aside className="rail toc-col" aria-label="On this page">
+        {ready && (
+          <>
+            <h4 className="eyebrow">Progress</h4>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: 'var(--ink-2)', marginBottom: 8 }}>
+              <span>{done ? 'Complete' : 'Checks solved'}</span>
+              <span className="num">
+                {Math.min(passed, total)}/{total}
+              </span>
+            </div>
+            <div className="meter" style={{ marginBottom: 28 }}>
+              <i style={{ width: `${total ? (Math.min(passed, total) / total) * 100 : 0}%` }} />
+            </div>
+            <h4 className="eyebrow">On this page</h4>
+            <ul className="toc">
+              {toc.map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`} className={active === s.id ? 'active' : ''} onClick={(e) => (e.preventDefault(), document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' }))}>
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {passed > 0 && (
+              <button className="btn ghost" style={{ marginTop: 20 }} onClick={() => progress.resetLesson(id)}>
+                <Icon name="reset" size={13} /> Reset lesson progress
+              </button>
+            )}
+          </>
+        )}
+      </aside>
+    </div>
+  )
+}
+
+function Loaded({ onReady, children }: { onReady: () => void; children: React.ReactNode }) {
+  useEffect(() => onReady(), []) // eslint-disable-line react-hooks/exhaustive-deps
+  return <>{children}</>
+}
+
+function Planned({ id }: { id: string }) {
+  const t = byId[id]
+  const after = unlocks(id)
+  const readyPre = t.prereqs.filter((p) => byId[p].ready)
+  return (
+    <div style={{ fontFamily: 'var(--sans)', marginTop: 28 }}>
+      <div className="empty-state" style={{ textAlign: 'left', padding: 28 }}>
+        <span className="eyebrow">Planned lesson</span>
+        <p style={{ margin: '10px 0 0', fontSize: 15, color: 'var(--ink-2)' }}>
+          This topic is mapped in the curriculum but its lesson is not written yet, so it is not marked as available. Its place in the prerequisite graph is shown below.
+        </p>
+      </div>
+      {readyPre.length > 0 && (
+        <p style={{ marginTop: 24, fontSize: 15 }}>
+          Ready now and directly relevant:{' '}
+          {readyPre.map((p, k) => (
+            <span key={p}>
+              {k > 0 && ', '}
+              <Link to={`/learn/${p}`}>{byId[p].title}</Link>
+            </span>
+          ))}
+          .
+        </p>
+      )}
+      {after.length > 0 && (
+        <p style={{ fontSize: 15, color: 'var(--ink-2)' }}>
+          Leads to:{' '}
+          {after.map((a, k) => (
+            <span key={a.id}>
+              {k > 0 && ', '}
+              <Link to={`/learn/${a.id}`}>{a.title}</Link>
+            </span>
+          ))}
+          .
+        </p>
+      )}
+    </div>
+  )
+}
