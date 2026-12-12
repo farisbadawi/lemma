@@ -1,0 +1,1 @@
+export default { minutes: 30, keywords: "pca principal components covariance eigenvector dimensionality reduction variance projection", lab: { title: "Principal components", desc: "Shape a 2D cloud and read its covariance, eigenvectors and reconstruction error." } }

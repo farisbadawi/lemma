@@ -207,7 +207,7 @@ export default function GradientDescent() {
         </p>
       </Section>
       <Predict prompt={<>On the parabola, choose the Diverge preset (<M>{'\\eta = 1.05'}</M>) and press Play. Where do the iterates go?</>} options={['To the minimum, slowly', 'They bounce side to side forever at the same height', 'They bounce side to side, climbing higher']} reveal="Compare all three presets. The derivation below predicts the exact thresholds: 0.5 for oscillation, 1 for divergence." />
-      <GD1Figure no="4.1" />
+      <GD1Figure no="1" />
 
       <Section id="math" no="§2" title="The update rule">
         <MB>{'\\ca{\\theta_{t+1}} = \\ca{\\theta_t} - \\ce{\\eta}\\,\\cc{\\nabla L(\\theta_t)}'}</MB>
@@ -241,7 +241,7 @@ export default function GradientDescent() {
           10 times larger across the valley than along it. The learning rate must be small enough for the steep direction (<M>{'\\eta < 2/10'}</M>), which makes progress along the shallow
           direction painfully slow, and the path zig-zags. This is <em>ill-conditioning</em>, and it is the main reason better optimizers exist.
         </p>
-        <GD2Figure no="4.2" />
+        <GD2Figure no="2" />
         <h3>Momentum, RMSProp and Adam</h3>
         <MB>{'\\begin{aligned} &\\textbf{Momentum:} && \\mathbf v_{t} = \\beta\\mathbf v_{t-1} + \\mathbf g_t, && \\theta_{t+1} = \\theta_t - \\eta\\,\\mathbf v_t \\\\ &\\textbf{RMSProp:} && \\mathbf s_{t} = \\beta_2\\mathbf s_{t-1} + (1-\\beta_2)\\mathbf g_t^2, && \\theta_{t+1} = \\theta_t - \\eta\\,\\mathbf g_t / (\\sqrt{\\mathbf s_t} + \\epsilon) \\\\ &\\textbf{Adam:} && \\text{both, with bias correction} && \\theta_{t+1} = \\theta_t - \\eta\\,\\hat{\\mathbf m}_t / (\\sqrt{\\hat{\\mathbf s}_t} + \\epsilon) \\end{aligned}'}</MB>
         <p>

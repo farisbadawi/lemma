@@ -1,6 +1,7 @@
 import { Suspense, lazy, type ComponentType } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { LABS, LESSONS } from '../lessons'
+import { LESSONS } from '../lessons'
+import { LABS } from '../content/curriculum'
 import { Icon } from '../ui/controls'
 import { LessonCtx } from '../ui/lesson'
 import { Thumb } from '../ui/thumbs'

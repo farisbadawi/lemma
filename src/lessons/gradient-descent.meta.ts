@@ -1,0 +1,1 @@
+export default { minutes: 30, keywords: "learning rate convergence divergence momentum adam rmsprop optimizer step trajectory", lab: { title: "Optimizer playground", desc: "Five landscapes, four optimizers, any learning rate. Step, play and compare." } }

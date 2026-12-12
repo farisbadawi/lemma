@@ -190,7 +190,7 @@ export default function Backprop() {
         </p>
       </Section>
       <Predict prompt="On XOR with 4 tanh hidden units, press Play. Will the network reach 100% accuracy?" options={['Yes, within a few hundred epochs', 'No, XOR is not linearly separable', 'Only with ReLU']} reveal="Then switch to 2 hidden units and try several initializations: sometimes it gets stuck, which is a real phenomenon (bad local minima and dead units are more common in tiny networks)." />
-      <NetFigure no="6.1" />
+      <NetFigure no="1" />
 
       <Section id="forward" no="§2" title="The forward pass">
         <p>

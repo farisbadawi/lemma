@@ -1,0 +1,1 @@
+export default { minutes: 30, keywords: "least squares mse residual loss fit slope intercept normal equation", lab: { title: "Least squares", desc: "Drag data and the line. Residual squares make the loss literal." } }

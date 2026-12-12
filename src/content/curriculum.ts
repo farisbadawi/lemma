@@ -1,4 +1,6 @@
 // The curriculum graph. Lessons marked `ready` have full content; the rest are planned and shown honestly as such.
+import { LESSONS, META } from '../lessons'
+
 export type TrackId = 'found' | 'linalg' | 'calc' | 'prob' | 'opt' | 'info' | 'ml' | 'dl' | 'arch' | 'gen' | 'rl' | 'num'
 export type Topic = { id: string; title: string; track: TrackId; summary: string; prereqs: string[]; essential: boolean; ready?: boolean; minutes?: number; keywords?: string }
 
@@ -25,21 +27,21 @@ export const TOPICS: Topic[] = [
   T('graphs', 'Graphs, slope and transformations', 'found', 'Seeing functions as curves; shifting, stretching and reflecting them.', ['functions']),
   T('explog', 'Exponents and logarithms', 'found', 'Growth, decay, and why logs turn products into sums.', ['functions']),
 
-  T('vectors', 'Vectors, norms and the dot product', 'linalg', 'Length, distance, angle and similarity, from one operation.', ['notation', 'graphs'], true, { ready: true, minutes: 25, keywords: 'dot product cosine similarity norm projection orthogonal embedding' }),
+  T('vectors', 'Vectors, norms and the dot product', 'linalg', 'Length, distance, angle and similarity, from one operation.', ['notation', 'graphs']),
   T('matrices', 'Matrices as transformations', 'linalg', 'Matrix multiplication is composition of linear maps.', ['vectors']),
   T('span', 'Span, basis, rank and null space', 'linalg', 'Which outputs a matrix can reach, and which inputs it erases.', ['matrices'], false),
   T('systems', 'Linear systems, inverses and determinants', 'linalg', 'Solving Ax = b, and when no unique solution exists.', ['matrices']),
   T('eigen', 'Eigenvectors and PSD matrices', 'linalg', 'Directions a matrix only stretches; the geometry of covariance.', ['systems']),
   T('svd', 'Singular value decomposition', 'linalg', 'Every matrix as rotate, scale, rotate.', ['eigen'], false),
 
-  T('derivatives', 'Derivatives and gradients', 'calc', 'Rates of change in one dimension, then the gradient in many.', ['graphs', 'vectors'], true, { ready: true, minutes: 30, keywords: 'derivative slope tangent limit gradient partial directional steepest ascent' }),
+  T('derivatives', 'Derivatives and gradients', 'calc', 'Rates of change in one dimension, then the gradient in many.', ['graphs', 'vectors']),
   T('chain', 'The chain rule in many dimensions', 'calc', 'How sensitivities multiply through a composition.', ['derivatives']),
   T('jacobian', 'Jacobians and Hessians', 'calc', 'All first and second derivatives of a vector function, as matrices.', ['chain', 'matrices'], false),
   T('taylor', 'Taylor approximations and curvature', 'calc', 'Local polynomial models of a function, and what curvature means for steps.', ['derivatives'], false),
   T('integrals', 'Integrals and probability', 'calc', 'Area under a curve as accumulated probability.', ['derivatives'], false),
   T('autodiff', 'Computational graphs and autodiff', 'calc', 'How frameworks compute exact gradients mechanically.', ['chain']),
 
-  T('bayes', 'Conditional probability and Bayes’ theorem', 'prob', 'Updating beliefs with evidence, and why base rates dominate.', ['notation'], true, { ready: true, minutes: 20, keywords: 'probability conditional prior posterior likelihood base rate false positive' }),
+  T('bayes', 'Conditional probability and Bayes’ theorem', 'prob', 'Updating beliefs with evidence, and why base rates dominate.', ['notation']),
   T('randvars', 'Random variables and distributions', 'prob', 'Bernoulli, categorical, Gaussian and friends.', ['bayes']),
   T('joint', 'Joint, marginal and conditional distributions', 'prob', 'Independence and conditional independence.', ['randvars']),
   T('expectation', 'Expectation, variance and covariance', 'prob', 'Averages, spread and how two quantities move together.', ['randvars']),
@@ -48,22 +50,22 @@ export const TOPICS: Topic[] = [
   T('markov', 'Markov chains and MCMC', 'prob', 'Stationary distributions and sampling by random walks.', ['joint'], false),
   T('causation', 'Uncertainty, correlation and causation', 'prob', 'What data can and cannot tell you.', ['expectation'], false),
 
-  T('gradient-descent', 'Gradient descent', 'opt', 'Learning rates, convergence, oscillation, divergence, and momentum and Adam.', ['derivatives', 'linear-regression'], true, { ready: true, minutes: 30, keywords: 'learning rate convergence divergence momentum adam rmsprop optimizer step trajectory' }),
+  T('gradient-descent', 'Gradient descent', 'opt', 'Learning rates, convergence, oscillation, divergence, and momentum and Adam.', ['derivatives', 'linear-regression']),
   T('sgd', 'Batch, stochastic and mini-batch', 'opt', 'Trading gradient accuracy for speed.', ['gradient-descent']),
   T('convexity', 'Convexity, saddles and conditioning', 'opt', 'The shapes that make optimization easy or hard.', ['gradient-descent', 'eigen'], false),
   T('scaling', 'Feature scaling', 'opt', 'Why standardizing inputs speeds up training.', ['gradient-descent']),
   T('lagrange', 'Constraints and Lagrange multipliers', 'opt', 'Optimizing on a surface; the maths behind SVMs.', ['derivatives'], false),
   T('regularization', 'Regularization and early stopping', 'opt', 'Penalizing complexity to generalize better.', ['gradient-descent']),
 
-  T('entropy', 'Entropy, cross-entropy and KL divergence', 'info', 'Measuring surprise, and why classifiers minimize cross-entropy.', ['bayes', 'explog'], true, { ready: true, minutes: 25, keywords: 'entropy cross-entropy kl divergence bits surprise information' }),
+  T('entropy', 'Entropy, cross-entropy and KL divergence', 'info', 'Measuring surprise, and why classifiers minimize cross-entropy.', ['bayes', 'explog']),
   T('mutual-info', 'Mutual information', 'info', 'How much knowing one variable tells you about another.', ['entropy', 'joint'], false),
 
-  T('linear-regression', 'Linear regression and loss', 'ml', 'Fitting a line by minimizing squared error; the loss as a surface.', ['vectors', 'derivatives'], true, { ready: true, minutes: 30, keywords: 'least squares mse residual loss fit slope intercept normal equation' }),
+  T('linear-regression', 'Linear regression and loss', 'ml', 'Fitting a line by minimizing squared error; the loss as a surface.', ['vectors', 'derivatives']),
   T('normal-eq', 'Least squares and the normal equation', 'ml', 'The closed-form solution and its geometry.', ['linear-regression', 'systems']),
-  T('logistic-regression', 'Logistic regression and softmax', 'ml', 'Logits, sigmoid, decision boundaries, cross-entropy, softmax and temperature.', ['linear-regression', 'gradient-descent'], true, { ready: true, minutes: 35, keywords: 'sigmoid logit odds decision boundary classification softmax temperature cross-entropy' }),
+  T('logistic-regression', 'Logistic regression and softmax', 'ml', 'Logits, sigmoid, decision boundaries, cross-entropy, softmax and temperature.', ['linear-regression', 'gradient-descent']),
   T('knn', 'k-nearest neighbours', 'ml', 'Classification by proximity, and the choice of distance.', ['vectors']),
-  T('kmeans', 'k-means clustering', 'ml', 'Alternating assignment and update steps; sensitivity to initialization.', ['vectors'], true, { ready: true, minutes: 20, keywords: 'clustering centroid inertia unsupervised assignment' }),
-  T('pca', 'Principal component analysis', 'ml', 'Covariance, principal directions, explained variance and reconstruction.', ['vectors'], true, { ready: true, minutes: 30, keywords: 'pca principal components covariance eigenvector dimensionality reduction variance projection' }),
+  T('kmeans', 'k-means clustering', 'ml', 'Alternating assignment and update steps; sensitivity to initialization.', ['vectors']),
+  T('pca', 'Principal component analysis', 'ml', 'Covariance, principal directions, explained variance and reconstruction.', ['vectors']),
   T('naive-bayes', 'Naive Bayes', 'ml', 'Classification with Bayes’ theorem and an independence assumption.', ['bayes']),
   T('ensembles', 'Bagging and random forests', 'ml', 'Averaging many high-variance models.', ['trees', 'bias-variance'], false),
   T('boosting', 'Gradient boosting', 'ml', 'Fitting each new model to the previous models’ errors.', ['trees', 'gradient-descent'], false),
@@ -76,14 +78,14 @@ export const TOPICS: Topic[] = [
   T('l1l2', 'L1 and L2 regularization', 'ml', 'Shrinkage, sparsity and their geometry.', ['regularization']),
   T('metrics', 'Metrics, thresholds, ROC and calibration', 'ml', 'Evaluating classifiers beyond accuracy.', ['logistic-regression']),
 
-  T('backprop', 'Neural networks and backpropagation', 'dl', 'A small network you can inspect: forward values, backward gradients, training.', ['logistic-regression', 'derivatives'], true, { ready: true, minutes: 40, keywords: 'neural network mlp perceptron layer activation forward backward chain rule weights bias hidden' }),
+  T('backprop', 'Neural networks and backpropagation', 'dl', 'A small network you can inspect: forward values, backward gradients, training.', ['logistic-regression', 'derivatives']),
   T('activations', 'Activation functions', 'dl', 'ReLU, tanh, sigmoid, GELU and their derivatives.', ['backprop']),
   T('shapes', 'Tensor shapes in networks', 'dl', 'Tracking dimensions through layers and batches.', ['backprop', 'matrices']),
   T('init', 'Initialization and vanishing gradients', 'dl', 'Keeping signal variance stable through depth.', ['backprop']),
   T('norm-dropout', 'Normalization, dropout and residuals', 'dl', 'Tools that make deep networks trainable.', ['init']),
   T('conv', 'Convolution, padding, stride and pooling', 'dl', 'Weight sharing over space.', ['shapes']),
   T('embeddings', 'Embeddings and position', 'dl', 'Learned vectors for discrete tokens.', ['vectors']),
-  T('attention', 'Scaled dot-product attention', 'dl', 'Queries, keys, values, the score matrix, scaling and masking.', ['vectors', 'logistic-regression'], true, { ready: true, minutes: 35, keywords: 'attention transformer query key value softmax mask causal scaled dot product self-attention' }),
+  T('attention', 'Scaled dot-product attention', 'dl', 'Queries, keys, values, the score matrix, scaling and masking.', ['vectors', 'logistic-regression']),
   T('transformer', 'The transformer block', 'dl', 'Attention, MLP, residuals and normalization together.', ['attention', 'norm-dropout']),
 
   T('cnn', 'Convolutional networks', 'arch', 'Stacking convolutions into feature hierarchies; receptive fields.', ['conv']),
@@ -115,12 +117,24 @@ export const TOPICS: Topic[] = [
 ]
 
 export const byId = Object.fromEntries(TOPICS.map((t) => [t.id, t])) as Record<string, Topic>
+// A topic is ready exactly when its lesson file and meta file exist (see src/lessons).
+for (const t of TOPICS) {
+  const m = META[t.id]
+  if (m && LESSONS[t.id]) Object.assign(t, { ready: true, minutes: m.minutes, keywords: m.keywords })
+}
 export const READY = TOPICS.filter((t) => t.ready)
 
 /** The recommended first path, in teaching order. */
 export const CORE_PATH = ['vectors', 'derivatives', 'linear-regression', 'gradient-descent', 'logistic-regression', 'backprop']
-/** Suggested order for everything that has a full lesson. */
-export const READY_ORDER = [...CORE_PATH, 'pca', 'kmeans', 'bayes', 'entropy', 'attention']
+
+/** Longest prerequisite chain below a topic; used to order lessons so prerequisites come first. */
+const depthMemo: Record<string, number> = {}
+export const depth = (id: string): number => (depthMemo[id] ??= byId[id].prereqs.length ? 1 + Math.max(...byId[id].prereqs.map(depth)) : 0)
+const trackIx = (id: string) => TRACKS.findIndex((x) => x.id === byId[id].track)
+
+/** Suggested order for every full lesson: the core path, then the rest with prerequisites first. */
+export const READY_ORDER = [...CORE_PATH, ...READY.map((t) => t.id).filter((id) => !CORE_PATH.includes(id)).sort((a, b) => depth(a) - depth(b) || trackIx(a) - trackIx(b))]
+export const LABS = READY_ORDER.map((id) => ({ id, ...META[id].lab }))
 
 /** Lessons that list `id` as a prerequisite. */
 export const unlocks = (id: string) => TOPICS.filter((t) => t.prereqs.includes(id))

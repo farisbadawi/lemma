@@ -127,7 +127,7 @@ export default function Vectors() {
         options={['Large and positive', 'Exactly zero', 'Negative']}
         reveal="Try the Perpendicular preset, then nudge v either side of it and watch the sign flip."
       />
-      <DotFigure no="1.1" />
+      <DotFigure no="1" />
 
       <Section id="math" no="§2" title="The mathematics">
         <p>

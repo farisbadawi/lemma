@@ -246,7 +246,7 @@ export default function KMeans() {
       </Section>
 
       <Predict prompt={<>Press Play in Figure 8.1 and watch the inertia chart (the total squared distance from points to their centroids). Will it ever go up?</>} options={['Yes, when a centroid jumps far', 'Yes, but only on assign steps', 'Never']} reveal="Try every preset, both inits and several values of k. Section 3 proves what you see. (Dragging or adding points starts a fresh chart, because that is you moving things, not the algorithm.)" />
-      <KMeansFigure no="8.1" />
+      <KMeansFigure no="1" />
 
       <Section id="objective" no="§2" title="The objective">
         <p>k-means defines a good clustering as one where every point sits close to its own centroid. It adds up the squared distances:</p>
@@ -355,7 +355,7 @@ export default function KMeans() {
             The best achievable <M>J</M> can only fall as <M>k</M> grows: put one extra centroid exactly on any point and keep the rest, and that point's term drops to 0 while no other term
             rises. At <M>k = n</M>, <M>J = 0</M>. So “lowest <M>J</M>” always picks the largest <M>k</M>. Look instead for the <em>elbow</em>, where an extra centroid stops buying much:
           </p>
-          <ElbowFigure no="8.2" />
+          <ElbowFigure no="2" />
           <p>
             The drops are large up to <M>k = 4</M> and small after it, matching the four blobs. Real data often has no sharp elbow; silhouette scores, or the likelihood of a Gaussian
             mixture on held-out data, are common alternatives.

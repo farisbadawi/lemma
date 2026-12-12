@@ -1,0 +1,1 @@
+export default { minutes: 30, keywords: "derivative slope tangent limit gradient partial directional steepest ascent", lab: { title: "Gradient field", desc: "Move a point on a surface and see the gradient, level sets and directional derivatives." } }

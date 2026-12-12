@@ -190,7 +190,7 @@ export default function Logistic() {
         </p>
       </Section>
       <Predict prompt="Press Play to train. Afterwards, double w₁, w₂ and b by hand. What happens to the boundary line?" options={['It moves', 'It stays put but the shading sharpens', 'It rotates']} reveal="Scaling every parameter by the same factor leaves the set z = 0 unchanged but makes probabilities more extreme. That is why unregularized logistic regression on separable data drives weights to infinity." />
-      <LogisticFigure no="5.1" />
+      <LogisticFigure no="1" />
 
       <Section id="math" no="§2" title="The mathematics">
         <MB>{'z = \\ca{\\vw}\\cdot\\cb{\\vx} + \\ca{b}, \\qquad \\sigma(z) = \\frac{1}{1+e^{-z}}, \\qquad p = P(y=1\\mid\\vx) = \\sigma(z)'}</MB>
@@ -235,7 +235,7 @@ export default function Logistic() {
           and <M>{'e^c'}</M> cancels. The <Term t="temperature">temperature</Term> <M>T</M> divides the logits first: small <M>T</M> exaggerates differences (approaching a hard argmax), large{' '}
           <M>T</M> flattens toward uniform. With two classes, softmax reduces exactly to the sigmoid of <M>{'z_1 - z_2'}</M>.
         </p>
-        <SoftmaxFigure no="5.2" />
+        <SoftmaxFigure no="2" />
         <Deeper title="Computing softmax without overflow (the log-sum-exp trick)">
           <p>
             <M>{'e^{1000}'}</M> overflows a 64-bit float to infinity, and <M>{'\\infty/\\infty'}</M> is undefined. Because softmax is unchanged by subtracting a constant, implementations subtract{' '}

@@ -1,0 +1,1 @@
+export default { minutes: 25, keywords: "entropy cross-entropy kl divergence bits surprise information", lab: { title: "Entropy and divergence", desc: "Shape two distributions and read entropy, cross-entropy and KL in bits." } }

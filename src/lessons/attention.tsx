@@ -384,7 +384,7 @@ export default function Attention() {
         options={['Four equal weights of 0.25', 'A single 1 on “the” itself', 'All zeros']}
         reveal="“the” may only look at positions up to its own, which is just itself. Softmax over a single finite score returns 1, whatever the score is."
       />
-      <AttentionFigure no="11.1" />
+      <AttentionFigure no="1" />
 
       <Section id="math" no="§2" title="The mathematics">
         <p>
@@ -452,7 +452,7 @@ export default function Attention() {
           <M>{'\\partial a_i/\\partial s_j = a_i(\\delta_{ij} - a_j)'}</M> (quotient rule on <M>{'e^{s_i}/\\sum_m e^{s_m}'}</M>; <M>{'\\delta_{ij}'}</M> is 1 when <M>{'i = j'}</M>, else 0), is then
           near zero for every pair, because each term has a factor near 0. Learning stalls. Dividing by <M>{'\\sqrt{d_k}'}</M> keeps scores at unit spread whatever the width.
         </p>
-        <ScaleFigure no="11.2" />
+        <ScaleFigure no="2" />
       </Section>
 
       <Section id="mask" no="§5" title="Causal masking">

@@ -1,0 +1,1 @@
+export default { minutes: 40, keywords: "neural network mlp perceptron layer activation forward backward chain rule weights bias hidden", lab: { title: "Network inspector", desc: "A 2-layer network on XOR, circles or moons, with every forward value and gradient visible." } }

@@ -150,7 +150,7 @@ export default function Derivatives() {
         </p>
       </Section>
       <Predict prompt="On the Cubic, put x at 1.5 and press Play to shrink h. Will the secant slope settle on a value, or keep changing?" options={['Settles on a value', 'Keeps changing']} reveal="Notice the gap column: it shrinks steadily as h shrinks. The value it settles on is f′(x)." />
-      <SecantFigure no="2.1" />
+      <SecantFigure no="1" />
 
       <Section id="math" no="§2" title="The mathematics">
         <MB>{"\\cc{f'(x)} = \\lim_{h\\to 0}\\cb{\\frac{f(x+h)-f(x)}{h}}"}</MB>
@@ -191,7 +191,7 @@ export default function Derivatives() {
           How fast does <M>f</M> change if you walk in some unit direction <M>{'\\mathbf u'}</M>? To first order, the change is a weighted sum of the partials, which is a dot product:
           the <Term t="directional">directional derivative</Term> <M>{'D_{\\mathbf u}f = \\nabla f\\cdot\\mathbf u'}</M>.
         </p>
-        <GradientFigure no="2.2" />
+        <GradientFigure no="2" />
         <p>Why does the gradient point in the direction of steepest ascent? The dot product lesson gives the answer in three lines:</p>
         <Steps
           rows={[

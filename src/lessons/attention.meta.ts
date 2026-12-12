@@ -1,0 +1,1 @@
+export default { minutes: 35, keywords: "attention transformer query key value softmax mask causal scaled dot product self-attention", lab: { title: "Attention head", desc: "Four tokens, editable projections, and the full Q, K, V, score and weight matrices." } }

@@ -1,0 +1,1 @@
+export default { minutes: 25, keywords: "dot product cosine similarity norm projection orthogonal embedding", lab: { title: "Dot product and projection", desc: "Drag two vectors. Watch the dot product, angle, cosine similarity and projection update." } }

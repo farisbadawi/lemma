@@ -220,7 +220,7 @@ export default function Bayes() {
         options={['About 95%', 'About 50%', 'Under 5%']}
         reveal="True positives cover 0.099% of the square, false positives 4.995%. So P(D | +) = 0.099 / (0.099 + 4.995) ≈ 1.9%. The red sliver is tiny next to the blue strip."
       />
-      <TestFigure no="9.1" />
+      <TestFigure no="1" />
 
       <Section id="language" no="§2" title="The language of probability">
         <p>
@@ -288,7 +288,7 @@ export default function Bayes() {
           After one positive, this patient’s probability is 0.092. A second test should start from there: the posterior becomes the new prior. With the default numbers, two positives give
           50.3% and three give 91.0%. Flip a result to negative and watch the probability fall.
         </p>
-        <SeqFigure no="9.2" />
+        <SeqFigure no="2" />
         <Deeper title="The odds form, and why updates add up in log-odds">
           <p>
             The <Term t="odds">odds</Term> of an event are <M>{'O = p/(1-p)'}</M>. Write Bayes’ theorem once for <M>D</M> and once for <M>{'\\neg D'}</M>, then divide:

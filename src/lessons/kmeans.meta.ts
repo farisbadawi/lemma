@@ -1,0 +1,1 @@
+export default { minutes: 20, keywords: "clustering centroid inertia unsupervised assignment", lab: { title: "k-means stepper", desc: "Place centroids, then alternate assignment and update steps by hand." } }

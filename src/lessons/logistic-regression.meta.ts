@@ -1,0 +1,1 @@
+export default { minutes: 35, keywords: "sigmoid logit odds decision boundary classification softmax temperature cross-entropy", lab: { title: "Logistic classifier", desc: "Weights, logits and probabilities on a 2D dataset you can edit and train." } }

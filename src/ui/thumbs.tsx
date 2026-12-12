@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+import { META } from '../lessons'
 // Line-drawing glyphs for each lesson. They echo the actual figure inside, so the index previews the lesson.
 const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 const dots = (pts: number[][], r = 2.2) => pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={r} fill="currentColor" stroke="none" />)
@@ -88,7 +89,7 @@ const T: Record<string, ReactElement> = {
 export function Thumb({ id }: { id: string }) {
   return (
     <svg viewBox="0 0 120 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      {T[id] ?? <path {...S} d="M10 50 L110 14" opacity="0.4" />}
+      {T[id] ?? <path {...S} d={META[id]?.thumb ?? 'M10 50 L110 14'} />}
     </svg>
   )
 }

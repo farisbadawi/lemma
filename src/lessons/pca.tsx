@@ -192,7 +192,7 @@ export default function PCA() {
         options={['It is at its largest', 'It is at its smallest', 'No particular relation']}
         reveal="Watch the last violet readout row: variance plus error never changes, so when one is smallest the other is largest. Snap to PC1 lands on that angle."
       />
-      <PCAFigure no="7.1" />
+      <PCAFigure no="1" />
 
       <Section id="covariance" no="§2" title="Centering and the covariance matrix">
         <p>

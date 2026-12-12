@@ -272,7 +272,7 @@ export default function Entropy() {
         <p>
           For a coin with <M>{'P(\\text{heads}) = p'}</M>, the entropy is <M>{'H(p) = -p\\log_2 p - (1-p)\\log_2(1-p)'}</M>. Drag the green point along the curve.
         </p>
-        <CoinFigure no="10.1" />
+        <CoinFigure no="1" />
         <p>
           The peak is at <M>{'p = \\tfrac12'}</M>, where <M>H = 1</M> bit. In general, with <M>K</M> outcomes, <M>{'H(p) \\le \\log_2 K'}</M>, with equality exactly when <M>p</M> is uniform: the
           most uncertain distribution spreads its mass evenly. §4 proves this in one line.
@@ -308,7 +308,7 @@ export default function Entropy() {
           options={['Both become infinite', 'Only D(p‖q) is infinite', 'Only D(q‖p) is infinite']}
           reveal="D(p‖q) weights each log-ratio by p, so snow contributes 0.1 · log(0.1/0) = ∞. D(q‖p) weights by q, which is 0 on snow, so that term is 0 · log 0 = 0 by the convention of §2."
         />
-        <KLFigure no="10.2" />
+        <KLFigure no="2" />
         <Worked>
           <p style={{ margin: 0 }}>
             Take <M>{'\\cb p = (0.5, 0.25, 0.25)'}</M> and <M>{'\\ca q = (0.25, 0.5, 0.25)'}</M>. Entropy:{' '}

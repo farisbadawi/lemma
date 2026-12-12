@@ -1,0 +1,1 @@
+export default { minutes: 20, keywords: "probability conditional prior posterior likelihood base rate false positive", lab: { title: "Diagnostic test", desc: "Prevalence, sensitivity and specificity as areas. The posterior is a ratio of rectangles." } }
