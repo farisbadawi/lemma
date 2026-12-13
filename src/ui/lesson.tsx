@@ -29,6 +29,7 @@ export const Question = ({ children }: { children: ReactNode }) => (
 export function Figure({ no, title, children, side, foot, actions }: { no?: string; title: string; children: ReactNode; side?: ReactNode; foot?: ReactNode; actions?: ReactNode }) {
   return (
     <figure className="figure" aria-label={title}>
+      <div className="fig-core">
       <div className="fig-head">
         {no && <span className="eyebrow">Fig. {no}</span>}
         <span className="title">{title}</span>
@@ -39,6 +40,7 @@ export function Figure({ no, title, children, side, foot, actions }: { no?: stri
         {side && <div className="fig-side">{side}</div>}
       </div>
       {foot && <div className="fig-foot">{foot}</div>}
+      </div>
     </figure>
   )
 }
@@ -133,7 +135,19 @@ export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; ch
   const right = choices.findIndex((c) => c.ok)
   const solved = picked === right || (passed && picked === null)
   return (
-    <div className={'check' + (solved ? ' correct' : '')}>
+    <div
+      className={'check' + (solved ? ' correct' : '')}
+      onKeyDown={(e) => {
+        // Answer with the keyboard: A, B, C, D (or 1 to 4) while focus is inside the check.
+        const k = e.key.toLowerCase()
+        const i = 'abcdefgh'.includes(k) && k.length === 1 ? 'abcdefgh'.indexOf(k) : '12345678'.indexOf(k)
+        if (i >= 0 && i < choices.length && picked !== right) {
+          e.preventDefault()
+          setPicked(i)
+          if (choices[i].ok) pass()
+        }
+      }}
+    >
       <div className="check-head">
         <span className="eyebrow">Check</span>
         {passed && (
@@ -151,7 +165,7 @@ export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; ch
               key={i}
               role="radio"
               aria-checked={picked === i}
-              className={'choice ' + state}
+              className={'choice spot ' + state}
               disabled={picked === right}
               onClick={() => {
                 setPicked(i)
@@ -164,6 +178,7 @@ export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; ch
           )
         })}
       </div>
+      {picked === null && !passed && <div className="check-keys">Keyboard: Tab into the answers, then press a letter.</div>}
       {picked !== null && (
         <div className={'feedback ' + (choices[picked].ok ? 'ok' : 'no')} role="status">
           <b>{choices[picked].ok ? 'Correct. ' : 'Not quite. '}</b>

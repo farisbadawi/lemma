@@ -15,6 +15,43 @@ const RUNS: { k: OptKind; lr: number; c: string; l: string }[] = [
   { k: 'momentum', lr: 0.02, c: 'var(--cb)', l: 'Momentum' },
   { k: 'adam', lr: 0.06, c: 'var(--ce)', l: 'Adam' },
 ]
+function Cascade() {
+  const ref = useRef<HTMLDivElement>(null)
+  return (
+    <div
+      ref={ref}
+      className="cascade"
+      onPointerMove={(e) => {
+        if (REDUCED || !ref.current) return
+        const r = ref.current.getBoundingClientRect()
+        ref.current.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3))
+        ref.current.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3))
+      }}
+      onPointerLeave={() => (ref.current?.style.setProperty('--mx', '0'), ref.current?.style.setProperty('--my', '0'))}
+    >
+      <HeroField />
+      <Link viewTransition to="/learn/backprop" className="float-card a">
+        <div>
+          <span className="thumb">
+            <Thumb id="backprop" />
+          </span>
+          <b>Backpropagation</b>
+          <span>Every gradient, edge by edge</span>
+        </div>
+      </Link>
+      <Link viewTransition to="/learn/attention" className="float-card b">
+        <div>
+          <span className="thumb">
+            <Thumb id="attention" />
+          </span>
+          <b>Attention</b>
+          <span>Q, K, V and the weights</span>
+        </div>
+      </Link>
+    </div>
+  )
+}
+
 function HeroField() {
   const S = SURFACES.find((x) => x.id === 'twomin')!
   const W = 560
@@ -62,6 +99,7 @@ function HeroField() {
   }, [runs])
   return (
     <figure className="hero-fig" aria-label="Three optimizers descending a loss landscape">
+      <div className="hero-core">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Contour map with optimizer trajectories">
         {iso.map((c, i) => (
           <path key={i} d={c.segs.map(([a, b, cc, d]) => `M${X(a).toFixed(1)} ${Y(b).toFixed(1)}L${X(cc).toFixed(1)} ${Y(d).toFixed(1)}`).join('')} fill="none" stroke="var(--ink-3)" strokeOpacity={0.12 + i * 0.012} />
@@ -88,6 +126,7 @@ function HeroField() {
           Open in the Lab →
         </Link>
       </figcaption>
+      </div>
     </figure>
   )
 }
@@ -107,7 +146,10 @@ export default function Home() {
     <main className="page">
       <section className="intro">
         <div className="stagger">
-          <span className="eyebrow">The mathematics of machine learning</span>
+          <span className="pill-tag">
+            <i />
+            {READY.length} interactive lessons · runs in your browser
+          </span>
           <h1>
             {'Learn the maths behind models by'.split(' ').map((w, i) => (
               <span key={i} className="word" style={{ animationDelay: `${80 + i * 55}ms` }}>
@@ -115,10 +157,10 @@ export default function Home() {
               </span>
             ))}
             <span className="word" style={{ animationDelay: '480ms' }}>
-              <em>moving</em>&nbsp;
+              <em className="grad">moving</em>&nbsp;
             </span>
             <span className="word" style={{ animationDelay: '535ms' }}>
-              it.
+              <span className="grad">it.</span>
             </span>
           </h1>
           <p style={{ marginTop: 22 }}>
@@ -128,7 +170,9 @@ export default function Home() {
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <Link viewTransition className="btn primary lg" to={`/learn/${resume}`}>
               {last ? 'Continue' : 'Start'}: {byId[resume].title}
-              <Icon name="arrow" size={14} />
+              <span className="ico">
+                <Icon name="arrow" size={14} />
+              </span>
             </Link>
             <Link viewTransition className="btn lg" to="/map">
               View the map
@@ -152,7 +196,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <HeroField />
+        <Cascade />
       </section>
 
       <div className="section-head">
@@ -161,7 +205,7 @@ export default function Home() {
       </div>
       <nav className="route stagger" aria-label="Core learning path">
         {CORE_PATH.map((id, i) => (
-          <Link viewTransition key={id} to={`/learn/${id}`}>
+          <Link viewTransition key={id} to={`/learn/${id}`} className="spot">
             <span className="step">
               <StatusGlyph id={id} />
               {String(i + 1).padStart(2, '0')}
@@ -208,6 +252,7 @@ export default function Home() {
           const items = TOPICS.filter((t) => t.track === tr.id)
           return (
             <section className="track" key={tr.id} aria-labelledby={'tr-' + tr.id}>
+              <div className="inner">
               <div className="track-head">
                 <span className="no">{tr.no}</span>
                 <h3 id={'tr-' + tr.id}>{tr.title}</h3>
@@ -216,6 +261,9 @@ export default function Home() {
                 </span>
               </div>
               <p className="blurb">{tr.blurb}</p>
+              <div className="meter" title="Lessons completed in this track">
+                <i style={{ width: `${(items.filter((t) => done[t.id]).length / items.length) * 100}%` }} />
+              </div>
               <ul className="rows">
                 {items.map((t) => (
                   <li key={t.id}>
@@ -230,6 +278,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              </div>
             </section>
           )
         })}

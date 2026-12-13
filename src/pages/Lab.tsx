@@ -18,7 +18,7 @@ export function LabIndex() {
       </div>
       <div className="lab-grid">
         {LABS.map((l) => (
-          <Link viewTransition key={l.id} to={`/lab/${l.id}`}>
+          <Link viewTransition key={l.id} to={`/lab/${l.id}`} className="spot">
             <span className="thumb">
               <Thumb id={l.id} />
             </span>

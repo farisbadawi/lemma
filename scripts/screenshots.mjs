@@ -6,7 +6,7 @@ async function shot(name, route, { w = 1440, h = 900, theme = 'light', sel, act,
   const p = await b.newPage({ viewport: { width: w, height: sel && !mobile ? Math.max(h, 1700) : h }, deviceScaleFactor: 2, isMobile: !!mobile })
   await p.addInitScript((t) => localStorage.setItem('lemma:theme', JSON.stringify(t)), theme)
   await p.goto(base + route)
-  await p.waitForTimeout(900)
+  await p.waitForTimeout(2600)
   if (sel) {
     await p.evaluate((s) => document.querySelector(s)?.scrollIntoView({ block: 'start' }), sel)
     await p.evaluate(() => window.scrollBy(0, -72))

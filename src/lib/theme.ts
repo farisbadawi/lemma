@@ -2,15 +2,14 @@ import { useSyncExternalStore } from 'react'
 
 type Theme = 'light' | 'dark'
 const subs = new Set<() => void>()
-const mq = typeof matchMedia !== 'undefined' ? matchMedia('(prefers-color-scheme: dark)') : null
 
 function current(): Theme {
   const t = document.documentElement.dataset.theme
-  return t === 'dark' || t === 'light' ? t : mq?.matches ? 'dark' : 'light'
+  return t === 'dark' ? 'dark' : 'light' // light by default; dark when chosen
 }
 function apply(t: Theme) {
   document.documentElement.dataset.theme = t
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#121417' : '#f5f3ed')
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#08090b' : '#fafafb')
 }
 if (typeof document !== 'undefined') apply(current())
 

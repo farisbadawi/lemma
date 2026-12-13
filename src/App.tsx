@@ -10,13 +10,19 @@ import Glossary from './pages/Glossary'
 import { Lab, LabIndex } from './pages/Lab'
 import MapPage from './pages/Map'
 
-export function Mark({ size = 24 }: { size?: number }) {
+export function Mark({ size = 26 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="7" fill="var(--ink)" />
-      <path d="M6 24 C 12 24, 14 8, 26 8" stroke="var(--paper)" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-      <path d="M5 19 L 21 9" stroke="var(--ca)" strokeWidth="2.4" strokeLinecap="round" />
-      <circle cx="13" cy="14" r="2.4" fill="var(--ca)" />
+      <defs>
+        <linearGradient id="mark-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--brand)" />
+          <stop offset="1" stopColor="var(--brand-2)" />
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="9" fill="url(#mark-g)" />
+      <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="none" stroke="rgba(255,255,255,0.35)" />
+      <path d="M7 23 C 13 23, 15 9, 25 9" stroke="#fff" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <circle cx="14.2" cy="16" r="2.6" fill="#fff" />
     </svg>
   )
 }
@@ -35,6 +41,18 @@ export default function App() {
     }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
+  }, [])
+  // Cursor-following light on any .spot surface (one listener for the whole app).
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      const el = (e.target as Element | null)?.closest?.('.spot') as HTMLElement | null
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--sx', `${e.clientX - r.left}px`)
+      el.style.setProperty('--sy', `${e.clientY - r.top}px`)
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    return () => window.removeEventListener('pointermove', move)
   }, [])
   useEffect(() => {
     if (!loc.pathname.startsWith('/learn/')) window.scrollTo(0, 0)
