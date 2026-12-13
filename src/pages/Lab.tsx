@@ -7,7 +7,7 @@ import { LessonCtx } from '../ui/lesson'
 import { Thumb } from '../ui/thumbs'
 
 const cache: Record<string, ComponentType> = {}
-const labComp = (id: string) => (cache[id] ??= lazy(() => LESSONS[id]().then((m) => ({ default: m.Lab }))))
+export const labComp = (id: string) => (cache[id] ??= lazy(() => LESSONS[id]().then((m) => ({ default: m.Lab }))))
 
 export function LabIndex() {
   return (

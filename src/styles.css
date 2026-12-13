@@ -2599,3 +2599,34 @@ details.deeper > .body { border-top: 0; padding: 0 26px 14px; }
 .float-card.a { left: -44px; bottom: -150px; }
 @media (max-width: 1080px) { .intro { grid-template-columns: 1fr; } .intro h1 { font-size: 60px; } }
 @media (max-width: 767px) { .intro h1 { font-size: 44px; } }
+
+/* ================= Liquid figures =================
+   Every mark inside a figure eases to its new state instead of snapping. Suspended while dragging
+   (html.interacting) so direct manipulation stays exact. Handles keep their own spring. */
+.fig-stage { display: flex; flex-direction: column; justify-content: center; }
+.figure svg :is(rect, circle, ellipse, path, polygon, polyline, text, g) {
+  transition: x 0.36s var(--out), y 0.36s var(--out), width 0.36s var(--out), height 0.36s var(--out), cx 0.36s var(--out), cy 0.36s var(--out), r 0.36s var(--out), d 0.36s var(--out), transform 0.36s var(--out),
+    fill 0.3s var(--ease), stroke 0.3s var(--ease), opacity 0.3s var(--ease), fill-opacity 0.3s var(--ease), stroke-opacity 0.3s var(--ease), stroke-width 0.3s var(--ease);
+}
+.figure :is(div, span, i, b, li, td)[style]:not(.seg-pill):not(.katex *) {
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), opacity 0.3s var(--ease), box-shadow 0.3s var(--ease), width 0.4s var(--out), height 0.4s var(--out), transform 0.4s var(--out), left 0.4s var(--out), top 0.4s var(--out);
+}
+html.interacting .figure *, html.interacting .figure *::before, html.interacting .figure *::after { transition-duration: 0s !important; }
+.figure svg :is([role='button'], [tabindex]):not(.handle) { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .figure svg *, .figure [style] { transition: none !important; } }
+
+/* ================= Habit loop: streak ring, play feed ================= */
+.daily { --ring: var(--ca); display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px 0 5px; border-radius: 999px; background: var(--paper-3); color: var(--ca); font-size: 14px; }
+.daily b { font-weight: 600; color: var(--ink); min-width: 1ch; }
+.daily circle { transition: stroke-dashoffset 900ms var(--out), stroke 400ms var(--ease); }
+.daily.full { --ring: #34c759; color: #34c759; }
+.iconbtn[aria-pressed='true'] { color: var(--ink-2); }
+html.feed-mode { scroll-snap-type: y proximity; }
+.feed { max-width: 1240px; margin: 0 auto; padding: 0 28px 120px; }
+.feed-card { min-height: calc(100dvh - 40px); padding: 104px 0 40px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 20px; justify-content: center; }
+.feed-card header h2 { margin: 10px 0 8px; font: 600 48px/1.02 var(--sans); letter-spacing: -0.05em; }
+.feed-card header p { margin: 0; max-width: 640px; font-size: 19px; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink-2); }
+.feed-stage .figure { margin: 8px 0; }
+.feed-card footer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.feed-card footer .muted { margin-left: auto; font-size: 14px; }
+@media (max-width: 767px) { .feed { padding: 0 14px 80px; } .feed-card { padding-top: 84px; } .feed-card header h2 { font-size: 32px; } .feed-card header p { font-size: 16.5px; } .daily { padding: 0 9px 0 4px; } .daily svg:first-child { display: none; } .nav a { padding: 7px 7px; } }

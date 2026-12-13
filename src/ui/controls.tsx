@@ -1,5 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { M } from './Tex'
+import { useRollingText } from './motion'
+
+function Roll({ text }: { text: string }) {
+  return <>{useRollingText(text)}</>
+}
 
 /* ---------- Icons: drawn on a 16px grid, 1.5px strokes ---------- */
 const P: Record<string, ReactNode> = {
@@ -40,6 +45,9 @@ const P: Record<string, ReactNode> = {
   plus: <path d="M8 3v10M3 8h10" />,
   trash: <path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9" />,
   expand: <path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" />,
+  sound: <path d="M3 6.5h2.2L8.5 4v8L5.2 9.5H3z M10.8 6a3 3 0 0 1 0 4 M12.4 4.4a5.2 5.2 0 0 1 0 7.2" />,
+  mute: <path d="M3 6.5h2.2L8.5 4v8L5.2 9.5H3z M11 6.5l3 3 M14 6.5l-3 3" />,
+  flame: <path d="M8 1.8c.4 2.2 3.2 3.4 3.2 6.6a3.2 3.2 0 0 1-6.4 0c0-1.3.6-2.2 1.3-2.9.2 1 .7 1.5 1.2 1.6C7 5.4 7.2 3.4 8 1.8z" />,
   target: (
     <>
       <circle cx="8" cy="8" r="5" />
@@ -221,7 +229,7 @@ export function Readout({ rows }: { rows: [ReactNode, ReactNode][] }) {
         {rows.map(([k, v], i) => (
           <tr key={i}>
             <td>{k}</td>
-            <td>{v}</td>
+            <td>{typeof v === 'string' ? <Roll text={v} /> : v}</td>
           </tr>
         ))}
       </tbody>

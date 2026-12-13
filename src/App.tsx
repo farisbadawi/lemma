@@ -9,6 +9,32 @@ import LessonPage from './pages/LessonPage'
 import Glossary from './pages/Glossary'
 import { Lab, LabIndex } from './pages/Lab'
 import MapPage from './pages/Map'
+import Play from './pages/Play'
+import { DAILY_GOAL, dayKey, streakOf, useProgress } from './lib/store'
+import { celebrate, chime, soundOn } from './ui/motion'
+
+/** Streak and daily ring: solve DAILY_GOAL checks to close the ring; consecutive days build the streak. */
+function Daily() {
+  const days = useProgress((p) => p.days)
+  const today = days[dayKey()] ?? 0
+  const streak = streakOf(days)
+  const prev = useRef(today)
+  useEffect(() => {
+    if (prev.current < DAILY_GOAL && today >= DAILY_GOAL) (celebrate(), chime('done'))
+    prev.current = today
+  }, [today])
+  const f = Math.min(1, today / DAILY_GOAL)
+  return (
+    <div className={'daily' + (f >= 1 ? ' full' : '')} title={`${streak} day streak. ${Math.min(today, DAILY_GOAL)} of ${DAILY_GOAL} checks solved today.`} aria-label={`${streak} day streak, ${today} of ${DAILY_GOAL} checks today`}>
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <circle cx="13" cy="13" r="10" fill="none" stroke="var(--paper-3)" strokeWidth="3.4" />
+        <circle cx="13" cy="13" r="10" fill="none" stroke="var(--ring)" strokeWidth="3.4" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - f} transform="rotate(-90 13 13)" />
+      </svg>
+      <Icon name="flame" size={15} />
+      <b>{streak}</b>
+    </div>
+  )
+}
 
 export function Mark({ size = 26 }: { size?: number }) {
   return (
@@ -29,6 +55,7 @@ export function Mark({ size = 26 }: { size?: number }) {
 
 export default function App() {
   const [search, setSearch] = useState(false)
+  const [sound, setSound] = useState(soundOn)
   const theme = useTheme()
   const loc = useLocation()
   useEffect(() => {
@@ -51,8 +78,19 @@ export default function App() {
       el.style.setProperty('--sx', `${e.clientX - r.left}px`)
       el.style.setProperty('--sy', `${e.clientY - r.top}px`)
     }
+    // While the learner drags inside a figure, glide transitions are suspended so marks track the pointer exactly.
+    const down = (e: PointerEvent) => (e.target as Element | null)?.closest?.('.figure') && document.documentElement.classList.add('interacting')
+    const up = () => document.documentElement.classList.remove('interacting')
     window.addEventListener('pointermove', move, { passive: true })
-    return () => window.removeEventListener('pointermove', move)
+    window.addEventListener('pointerdown', down, true)
+    window.addEventListener('pointerup', up, true)
+    window.addEventListener('pointercancel', up, true)
+    return () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerdown', down, true)
+      window.removeEventListener('pointerup', up, true)
+      window.removeEventListener('pointercancel', up, true)
+    }
   }, [])
   useEffect(() => {
     if (!loc.pathname.startsWith('/learn/')) window.scrollTo(0, 0)
@@ -69,6 +107,7 @@ export default function App() {
             Curriculum
           </NavLink>
           <NavLink viewTransition to="/map">Map</NavLink>
+          <NavLink viewTransition to="/play">Play</NavLink>
           <NavLink viewTransition to="/lab">Lab</NavLink>
           <NavLink viewTransition to="/glossary">Glossary</NavLink>
         </nav>
@@ -77,6 +116,10 @@ export default function App() {
           <Icon name="search" size={15} />
           <span>Search concepts</span>
           <kbd>⌘K</kbd>
+        </button>
+        <Daily />
+        <button className="iconbtn" aria-pressed={sound} aria-label={sound ? 'Mute sounds' : 'Turn sounds on'} onClick={() => (localStorage.setItem('lemma:sound', sound ? 'off' : 'on'), setSound(!sound))}>
+          <Icon name={sound ? 'sound' : 'mute'} />
         </button>
         <button
           className="iconbtn theme-btn"
@@ -96,6 +139,7 @@ export default function App() {
         <Route path="/lab" element={<LabIndex />} />
         <Route path="/lab/:id" element={<Lab />} />
         <Route path="/map" element={<MapPage />} />
+        <Route path="/play" element={<Play />} />
         <Route path="*" element={<Home />} />
       </Routes>
       {search && <Search onClose={() => setSearch(false)} />}

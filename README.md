@@ -65,6 +65,8 @@ Every lesson has its own maths module with unit tests (574 tests in total), at l
 - **Search** across lessons, planned topics and notation (<kbd>⌘K</kbd> or <kbd>/</kbd>).
 - **Glossary** of 54 terms with notation, linked from dotted-underlined terms in every lesson.
 - **Progress tracking** that only counts solved checks, plus bookmarks and saved reading position.
+- **A habit loop that serves learning**: a daily ring (solve 5 checks to close it), a streak counter, a soft chime and confetti for real progress, and **Play**, a vertical one-per-screen feed of every instrument, shuffled fresh each visit.
+- **Liquid figures**: every mark eases to its new state, curves draw themselves in, and readout numbers roll.
 - **Motion with purpose**: values glide to new states, controls slide, content rises in as you read, answers pop or shake, and switching between light and dark spreads as a wave from the toggle.
 - **Light and dark themes**, keyboard-draggable handles, visible focus states and reduced-motion support.
 - **Responsive** from phone to ultrawide.

@@ -7,10 +7,25 @@ type Progress = {
   bookmarks: string[]
   last?: string
   scroll: Record<string, number>
+  days: Record<string, number> // local date → checks solved that day (drives the streak and daily ring)
 }
 
 const KEY = 'lemma:progress:v1'
-const empty: Progress = { passed: {}, done: {}, bookmarks: [], scroll: {} }
+const empty: Progress = { passed: {}, done: {}, bookmarks: [], scroll: {}, days: {} }
+
+export const DAILY_GOAL = 5
+export const dayKey = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+/** Consecutive active days ending today (or yesterday, so a streak survives until midnight). */
+export function streakOf(days: Record<string, number>) {
+  const d = new Date()
+  if (!days[dayKey(d)]) d.setDate(d.getDate() - 1)
+  let n = 0
+  while (days[dayKey(d)]) {
+    n++
+    d.setDate(d.getDate() - 1)
+  }
+  return n
+}
 
 function load(): Progress {
   try {
@@ -49,9 +64,11 @@ export const progress = {
   pass(lesson: string, id: string) {
     const prev = state.passed[lesson] ?? []
     const passed = prev.includes(id) ? prev : [...prev, id]
+    const k = dayKey()
+    const days = prev.includes(id) ? state.days : { ...state.days, [k]: (state.days[k] ?? 0) + 1 }
     const all = registry[lesson]
     const complete = all && [...all].every((c) => passed.includes(c))
-    set({ passed: { ...state.passed, [lesson]: passed }, done: complete && !state.done[lesson] ? { ...state.done, [lesson]: Date.now() } : state.done })
+    set({ days, passed: { ...state.passed, [lesson]: passed }, done: complete && !state.done[lesson] ? { ...state.done, [lesson]: Date.now() } : state.done })
   },
   toggleBookmark(id: string) {
     set({ bookmarks: state.bookmarks.includes(id) ? state.bookmarks.filter((b) => b !== id) : [...state.bookmarks, id] })

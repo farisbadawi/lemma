@@ -3,6 +3,7 @@ import { progress, registerCheck, useProgress } from '../lib/store'
 import { GLOSSARY } from '../content/glossary'
 import { Icon } from './controls'
 import { M, tex } from './Tex'
+import { chime } from './motion'
 
 export const LessonCtx = createContext<{ id: string }>({ id: 'lab' })
 
@@ -125,7 +126,7 @@ function useCheck(id: string) {
   const { id: lesson } = useContext(LessonCtx)
   registerCheck(lesson, id)
   const passed = useProgress((p) => (p.passed[lesson] ?? []).includes(id))
-  return { passed, pass: () => progress.pass(lesson, id) }
+  return { passed, pass: () => (!passed && chime('ok'), progress.pass(lesson, id)) }
 }
 
 type Choice = { t: ReactNode; ok?: boolean; why: ReactNode }

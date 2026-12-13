@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CORE_PATH, READY, TOPICS, TRACKS, byId } from '../content/curriculum'
-import { useProgress } from '../lib/store'
+import { streakOf, useProgress } from '../lib/store'
 import { Icon } from '../ui/controls'
 import { StatusGlyph } from '../ui/Status'
 import { Thumb } from '../ui/thumbs'
@@ -140,7 +140,7 @@ export default function Home() {
   const nextCore = CORE_PATH.find((id) => !done[id]) ?? 'pca'
   const cDone = useCountUp(nDone)
   const cSolved = useCountUp(solved)
-  const cTopics = useCountUp(TOPICS.length)
+  const cStreak = useCountUp(useProgress((p) => streakOf(p.days)))
   const resume = last && byId[last]?.ready && !done[last] ? last : nextCore
   return (
     <main className="page">
@@ -191,8 +191,8 @@ export default function Home() {
               <span className="eyebrow">Checks solved</span>
             </div>
             <div>
-              <b className="num">{cTopics}</b>
-              <span className="eyebrow">Topics mapped</span>
+              <b className="num">{cStreak}</b>
+              <span className="eyebrow">Day streak</span>
             </div>
           </div>
         </div>

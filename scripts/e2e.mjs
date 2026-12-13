@@ -57,6 +57,7 @@ await p.waitForTimeout(800)
 const fig = p.locator('.figure').first()
 await fig.locator('button:has-text("Converge")').click()
 for (let i = 0; i < 3; i++) await fig.locator('button:has-text("Step")').click()
+await p.waitForTimeout(700) // readout numbers roll to their new value
 ok((await fig.locator('.readout').first().textContent()).includes('1.2800'), 'three GD steps from 2.5 with η=0.1 give 1.28 (= 2.5·0.8³)')
 await fig.locator('button[aria-label="Reset"]').click()
 ok((await fig.locator('.counter').textContent()).includes('step 0'), 'reset returns to step 0')

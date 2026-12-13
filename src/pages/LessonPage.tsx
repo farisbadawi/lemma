@@ -5,6 +5,7 @@ import { LESSONS } from '../lessons'
 import { progress, registry, useProgress } from '../lib/store'
 import { Icon } from '../ui/controls'
 import { LessonCtx, useVisit } from '../ui/lesson'
+import { celebrate, chime, drawIn } from '../ui/motion'
 import { StatusGlyph } from '../ui/Status'
 
 const cache: Record<string, ComponentType> = {}
@@ -41,7 +42,7 @@ function LessonView({ id }: { id: string }) {
     requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }))
     // Blocks rise in as they enter the viewport.
     const blocks = [...document.querySelectorAll<HTMLElement>('.lesson .question, .lesson h2, .lesson .figure, .lesson .predict, .lesson .check, .lesson .worked, .lesson details.deeper, .lesson .callout, .lesson .deriv, .lesson .inml, .lesson .mistakes, .lesson .mb')]
-    const rv = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), rv.unobserve(e.target))), { rootMargin: '0px 0px -6% 0px' })
+    const rv = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), e.target.classList.contains('figure') && drawIn(e.target), rv.unobserve(e.target))), { rootMargin: '0px 0px -6% 0px' })
     blocks.forEach((b) => (b.classList.add('rv'), rv.observe(b)))
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-30% 0px -60% 0px' })
     secs.forEach((s) => io.observe(s))
@@ -74,6 +75,8 @@ function LessonView({ id }: { id: string }) {
   useEffect(() => {
     if (done && !wasDone.current) {
       setToast('in')
+      celebrate()
+      chime('done')
       const a = setTimeout(() => setToast('out'), 4200)
       const b = setTimeout(() => setToast(null), 4600)
       wasDone.current = done
