@@ -77,6 +77,8 @@ export default function App() {
       const r = el.getBoundingClientRect()
       el.style.setProperty('--sx', `${e.clientX - r.left}px`)
       el.style.setProperty('--sy', `${e.clientY - r.top}px`)
+      el.style.setProperty('--rx', `${(((e.clientY - r.top) / r.height - 0.5) * -7).toFixed(2)}deg`)
+      el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2)}deg`)
     }
     // While the learner drags inside a figure, glide transitions are suspended so marks track the pointer exactly.
     const down = (e: PointerEvent) => (e.target as Element | null)?.closest?.('.figure') && document.documentElement.classList.add('interacting')

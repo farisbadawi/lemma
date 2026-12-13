@@ -2673,3 +2673,11 @@ html.feed-mode { scroll-snap-type: y proximity; }
 .readbar i { display: block; height: 100%; background: var(--ca); transform-origin: left; transform: scaleX(0); transition: transform 120ms linear; }
 .lesson h1 { font-size: 68px; line-height: 1; }
 @media (max-width: 767px) { .lesson h1 { font-size: 40px; } .fig-stage { margin: 0 6px; padding: 10px; } }
+
+/* ================= 3D: surfaces and tilting cards ================= */
+.plot-3d { position: absolute; top: 10px; right: 10px; z-index: 3; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #fff; font: 600 12.5px/1 var(--sans); letter-spacing: 0.02em; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background 240ms var(--ease), transform 300ms var(--spring); }
+.plot-3d:hover { background: rgba(255, 255, 255, 0.22); transform: scale(1.06); }
+.plot-3d[aria-pressed='true'] { background: #fff; color: #0a0a0c; }
+.plot-3d-hint { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.45); pointer-events: none; }
+.route a:hover, .lab-grid a:hover { transform: perspective(900px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.route a, .lab-grid a { transform-style: preserve-3d; will-change: transform; }

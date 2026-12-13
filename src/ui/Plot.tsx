@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type PointerEvent as RPE } from 'react'
 import { cssRGB, useTheme } from '../lib/theme'
 import { useGlide } from './motion'
+import { Surface3D, type Overlay } from './Surface3D'
 
 export type Dom = [number, number, number, number]
 export type Scale = { x: (v: number) => number; y: (v: number) => number; ix: (p: number) => number; iy: (p: number) => number; w: number; h: number; dom: Dom; pad: typeof PAD }
@@ -17,7 +18,7 @@ export function ticks(a: number, b: number, n = 6) {
 }
 const tickLabel = (v: number) => (Math.abs(v) < 1e-9 ? '0' : Math.abs(v) >= 1000 ? v.toExponential(0) : String(+v.toPrecision(3))).replace('-', '−')
 
-type HeatSpec = { key: string; f: (x: number, y: number) => number; colors?: [string, string, string?]; alpha?: number }
+type HeatSpec = Overlay & { key: string; f: (x: number, y: number) => number; colors?: [string, string, string?]; alpha?: number }
 
 type PlotProps = {
   dom: Dom
@@ -65,13 +66,21 @@ export function Plot({ dom, aspect = 1.6, equal, maxH = 520, xlabel, ylabel, axe
     pad,
   }
   const svg = useRef<SVGSVGElement>(null)
+  const [three, setThree] = useState(false) // any scalar field can be flipped into a rotatable 3D surface
   const clip = 'c' + useId().replace(/:/g, '')
   const xt = ticks(x0, x1, Math.max(3, Math.round(w / 80)))
   const yt = ticks(y0, y1, Math.max(3, Math.round(h / 60)))
   return (
     <div ref={wrap} style={{ position: 'relative', width: '100%', display: 'flex', justifyContent: 'center' }}>
       <div style={{ position: 'relative', width: Wd, height: H }}>
-        {heat && <Heat spec={heat} s={s} W={Wd} H={H} />}
+        {heat && !three && <Heat spec={heat} s={s} W={Wd} H={H} />}
+        {heat && three && <Surface3D f={heat.f} fkey={heat.key} dom={dom} colors={heat.colors} paths={heat.paths} points={heat.points} width={Wd} height={H} />}
+        {heat && (
+          <button className="plot-3d" aria-pressed={three} onClick={() => setThree(!three)} title={three ? 'Back to the flat map' : 'View as a 3D surface'}>
+            {three ? '2D' : '3D'}
+          </button>
+        )}
+        {heat && three && <span className="plot-3d-hint">Drag to rotate</span>}
         <svg
           ref={svg}
           className="plot"
@@ -80,7 +89,7 @@ export function Plot({ dom, aspect = 1.6, equal, maxH = 520, xlabel, ylabel, axe
           viewBox={`0 0 ${Wd} ${H}`}
           role="img"
           aria-label={label}
-          style={{ position: 'relative' }}
+          style={{ position: 'relative', display: three && heat ? 'none' : undefined }}
           onPointerDown={(e) => {
             if (!onBackground || e.target !== e.currentTarget && !(e.target as Element).classList.contains('bg')) return
             const r = svg.current!.getBoundingClientRect()

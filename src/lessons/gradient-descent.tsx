@@ -161,7 +161,7 @@ export function GD2Figure({ no }: { no?: string }) {
       }
       foot={<PlayBar playing={playing} onPlay={setPlaying} onStep={step} onReset={() => (reset(), restart(SURFACES.find((s) => s.id === 'ravine')!.start))} speed={speed} onSpeed={setSpeed} counter={bad ? <span className="badge warn">Diverged</span> : `step ${main.path.length - 1}`} />}
     >
-      <Plot dom={S.dom} equal maxH={500} label="Contour map with optimizer trajectories" xlabel="x" ylabel="y" heat={{ key: S.id, f: (x, y) => Math.log1p(S.f([x, y]) - lo) / Math.log1p(hi - lo), colors: ['--paper', '--cb'], alpha: 0.26 }}>
+      <Plot dom={S.dom} equal maxH={500} label="Contour map with optimizer trajectories" xlabel="x" ylabel="y" heat={{ key: S.id, f: (x, y) => Math.log1p(S.f([x, y]) - lo) / Math.log1p(hi - lo), colors: ['--paper', '--cb'], alpha: 0.26, paths: active.map((k) => ({ pts: runs[k].path, color: OPTS.find((o) => o.k === k)!.c })) }}>
         {(s) => (
           <>
             {iso.map((c, i) => (

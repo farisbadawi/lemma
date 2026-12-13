@@ -112,7 +112,7 @@ export function GradientFigure({ no }: { no?: string }) {
         </>
       }
     >
-      <Plot dom={S.dom} equal maxH={480} label="Contour plot with gradient arrow" xlabel="x" ylabel="y" heat={{ key: S.id, f: (x, y) => Math.log1p(S.f([x, y]) - lo) / Math.log1p(hi - lo), colors: ['--paper', '--cc'], alpha: 0.5 }}>
+      <Plot dom={S.dom} equal maxH={480} label="Contour plot with gradient arrow" xlabel="x" ylabel="y" heat={{ key: S.id, f: (x, y) => Math.log1p(S.f([x, y]) - lo) / Math.log1p(hi - lo), colors: ['--paper', '--cc'], alpha: 0.5, points: [{ p: st.p, color: '--ca' }] }}>
         {(s) => (
           <>
             {iso.map((c, i) => (
