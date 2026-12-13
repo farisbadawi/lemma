@@ -49,7 +49,14 @@ export const useTheme = () =>
 export function cssRGB(name: string): [number, number, number] {
   const el = document.createElement('i')
   el.style.color = `var(${name})`
-  document.body.appendChild(el)
+  let host = document.querySelector<HTMLElement>('.fig-tokens')
+  if (!host) {
+    host = document.createElement('div')
+    host.className = 'fig-tokens'
+    host.style.display = 'none'
+    document.body.appendChild(host)
+  }
+  host.appendChild(el)
   const m = getComputedStyle(el).color.match(/[\d.]+/g)!.map(Number)
   el.remove()
   return [m[0], m[1], m[2]]

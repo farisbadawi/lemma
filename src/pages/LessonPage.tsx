@@ -49,7 +49,11 @@ function LessonView({ id }: { id: string }) {
     let raf = 0
     const onScroll = () => {
       cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => progress.saveScroll(id, window.scrollY))
+      raf = requestAnimationFrame(() => {
+        progress.saveScroll(id, window.scrollY)
+        const max = document.documentElement.scrollHeight - innerHeight
+        if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`
+      })
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
@@ -63,6 +67,7 @@ function LessonView({ id }: { id: string }) {
   }, [ready])
 
   // Sliding indicator under the active table-of-contents entry.
+  const bar = useRef<HTMLElement>(null)
   const tocRef = useRef<HTMLUListElement>(null)
   const [ind, setInd] = useState<{ y: number; h: number } | null>(null)
   useLayoutEffect(() => {
@@ -93,6 +98,9 @@ function LessonView({ id }: { id: string }) {
 
   return (
     <div className="lesson-wrap">
+      <div className="readbar" aria-hidden="true">
+        <i ref={bar} />
+      </div>
       <aside className="rail" aria-label="Lessons">
         <h4 className="eyebrow">Core path</h4>
         <ul className="rail-list">

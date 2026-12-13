@@ -6,14 +6,13 @@ import { StatusGlyph } from '../ui/Status'
 import { Thumb } from '../ui/thumbs'
 import { useEffect, useMemo, useRef } from 'react'
 import { SURFACES, optimize, type OptKind } from '../math/optim'
-import { contours } from '../ui/contour'
 import { REDUCED, easeOut, useCountUp } from '../ui/motion'
 
 /** Ambient hero: three real optimizers descending the same landscape, redrawn every few seconds. */
-const RUNS: { k: OptKind; lr: number; c: string; l: string }[] = [
-  { k: 'gd', lr: 0.04, c: 'var(--ca)', l: 'Gradient descent' },
-  { k: 'momentum', lr: 0.02, c: 'var(--cb)', l: 'Momentum' },
-  { k: 'adam', lr: 0.06, c: 'var(--ce)', l: 'Adam' },
+const RUNS: { k: OptKind; lr: number; h: string; l: string }[] = [
+  { k: 'gd', lr: 0.04, h: '#ff6b4f', l: 'Gradient descent' },
+  { k: 'momentum', lr: 0.02, h: '#f3b94d', l: 'Momentum' },
+  { k: 'adam', lr: 0.06, h: '#f5f5f7', l: 'Adam' },
 ]
 function Cascade() {
   const ref = useRef<HTMLDivElement>(null)
@@ -54,78 +53,140 @@ function Cascade() {
 
 function HeroField() {
   const S = SURFACES.find((x) => x.id === 'twomin')!
-  const W = 560
-  const H = 400
-  const dom = [-2.4, 2.4, -1.7, 1.7]
-  const X = (x: number) => ((x - dom[0]) / (dom[1] - dom[0])) * W
-  const Y = (y: number) => (1 - (y - dom[2]) / (dom[3] - dom[2])) * H
-  const { iso, runs } = useMemo(() => {
-    const levels = Array.from({ length: 16 }, (_, i) => -0.25 + 0.06 * 1.32 ** i)
-    const iso = contours((x, y) => S.f([x, y]), dom as [number, number, number, number], levels, 90)
+  const ref = useRef<HTMLCanvasElement>(null)
+  const geo = useMemo(() => {
+    const N = 46
+    const h = (f: number) => Math.min(1.5, 0.62 * Math.log1p((f + 0.35) * 1.6))
+    const V: number[][] = []
+    for (let j = 0; j <= N; j++)
+      for (let i = 0; i <= N; i++) {
+        const x = -2.25 + (4.5 * i) / N
+        const y = -1.9 + (3.8 * j) / N
+        V.push([x, y, h(S.f([x, y]))])
+      }
     const runs = RUNS.map((r) => {
-      const pts = optimize(S, [1.85, 1.45], { kind: r.k, lr: r.lr }, 260).map(([x, y]) => [X(x), Y(y)])
+      const pts = optimize(S, [1.85, 1.45], { kind: r.k, lr: r.lr }, 260).map(([x, y]) => [x, y, h(S.f([x, y])) + 0.03])
       const cum = [0]
-      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
-      return { ...r, pts, cum, d: pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('') }
+      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]))
+      return { ...r, pts, cum }
     })
-    return { iso, runs }
+    return { N, V, runs }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  const trail = useRef<(SVGPathElement | null)[]>([])
-  const head = useRef<(SVGCircleElement | null)[]>([])
   useEffect(() => {
-    if (REDUCED) return
+    const c = ref.current!
+    const ctx = c.getContext('2d')!
+    const { N, V, runs } = geo
+    const mouse = { x: 0, tx: 0 }
+    const onMove = (e: PointerEvent) => {
+      const r = c.getBoundingClientRect()
+      mouse.tx = ((e.clientX - r.left) / r.width) * 2 - 1
+    }
+    const onLeave = () => (mouse.tx = 0)
+    c.addEventListener('pointermove', onMove)
+    c.addEventListener('pointerleave', onLeave)
+    const ramp = (t: number) => {
+      const A = t < 0.5 ? [58, 215, 154] : [92, 157, 255]
+      const B = t < 0.5 ? [92, 157, 255] : [169, 139, 255]
+      const k = t < 0.5 ? t * 2 : (t - 0.5) * 2
+      return A.map((v, i) => Math.round(v + (B[i] - v) * k))
+    }
+    const quads = Array.from({ length: N * N }, (_, q) => q)
     let raf = 0
     const t0 = performance.now()
-    const loop = (t: number) => {
+    const frame = (now: number) => {
+      const dpr = Math.min(2, devicePixelRatio || 1)
+      const W = c.clientWidth
+      const H = c.clientHeight
+      if (c.width !== Math.round(W * dpr)) (c.width = Math.round(W * dpr)), (c.height = Math.round(H * dpr))
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, W, H)
+      const t = now - t0
+      mouse.x += (mouse.tx - mouse.x) * 0.06
+      const yaw = 0.62 + (REDUCED ? 0 : 0.2 * Math.sin(t * 0.00028)) + mouse.x * 0.32
+      const ca = Math.cos(yaw)
+      const sa = Math.sin(yaw)
+      const sc = W / 5.5
+      const P = (p: number[]) => {
+        const xr = p[0] * ca - p[1] * sa
+        const yr = p[0] * sa + p[1] * ca
+        return [W / 2 + sc * xr, H * 0.68 + sc * (yr * 0.5 - p[2] * 1.05), yr]
+      }
+      const S2 = V.map(P)
+      const depth = (q: number) => S2[Math.floor(q / N) * (N + 1) + (q % N)][2]
+      quads.sort((a, b) => depth(a) - depth(b))
+      ctx.lineWidth = 1
+      for (const q of quads) {
+        const i = q % N
+        const j = Math.floor(q / N)
+        const a = j * (N + 1) + i
+        const idx = [a, a + 1, a + N + 2, a + N + 1]
+        const z = (V[idx[0]][2] + V[idx[2]][2]) / 3
+        const tt = Math.min(1, z)
+        const [r, g, b] = ramp(tt)
+        const near = 0.45 + 0.55 * Math.min(1, Math.max(0, (S2[a][2] + 2.6) / 5.2))
+        ctx.beginPath()
+        idx.forEach((v, k) => (k ? ctx.lineTo(S2[v][0], S2[v][1]) : ctx.moveTo(S2[v][0], S2[v][1])))
+        ctx.closePath()
+        ctx.fillStyle = `rgb(${10 + r * 0.07 * near},${10 + g * 0.07 * near},${14 + b * 0.09 * near})`
+        ctx.fill()
+        ctx.strokeStyle = `rgba(${r},${g},${b},${(0.3 + 0.5 * (1 - tt)) * near})`
+        ctx.stroke()
+      }
       runs.forEach((r, i) => {
-        const T = ((t - t0) / 1000 - i * 0.35 + 100) % 7.5
+        const T = REDUCED ? 5.2 : (t / 1000 - i * 0.35 + 100) % 8
         const p = T < 5.2 ? easeOut(T / 5.2) : 1
-        const fade = T < 6.4 ? 1 : Math.max(0, 1 - (T - 6.4) / 0.9)
+        const fade = T < 6.8 ? 1 : Math.max(0, 1 - (T - 6.8) / 1)
         const L = r.cum[r.cum.length - 1] * p
-        let j = r.cum.findIndex((c) => c >= L)
+        let j = r.cum.findIndex((v) => v >= L)
         if (j < 1) j = 1
         const f = (L - r.cum[j - 1]) / Math.max(1e-9, r.cum[j] - r.cum[j - 1])
-        const hx = r.pts[j - 1][0] + (r.pts[j][0] - r.pts[j - 1][0]) * f
-        const hy = r.pts[j - 1][1] + (r.pts[j][1] - r.pts[j - 1][1]) * f
-        const tr = trail.current[i]
-        const hd = head.current[i]
-        if (tr) (tr.style.strokeDashoffset = String(1 - p), (tr.style.opacity = String(fade)))
-        if (hd) (hd.setAttribute('cx', hx.toFixed(1)), hd.setAttribute('cy', hy.toFixed(1)), (hd.style.opacity = String(fade)))
+        const head = P(r.pts[j - 1].map((v, k) => v + (r.pts[j][k] - v) * f))
+        ctx.globalAlpha = fade
+        ctx.shadowColor = r.h
+        ctx.shadowBlur = 16
+        ctx.strokeStyle = r.h
+        ctx.lineWidth = 2.6
+        ctx.lineJoin = ctx.lineCap = 'round'
+        ctx.beginPath()
+        for (let k = 0; k < j; k++) {
+          const q = P(r.pts[k])
+          k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])
+        }
+        ctx.lineTo(head[0], head[1])
+        ctx.stroke()
+        ctx.fillStyle = '#fff'
+        ctx.beginPath()
+        ctx.arc(head[0], head[1], 4.6, 0, 7)
+        ctx.fill()
+        ctx.shadowBlur = 0
+        ctx.globalAlpha = 1
       })
-      raf = requestAnimationFrame(loop)
+      if (!REDUCED && !document.hidden) raf = requestAnimationFrame(frame)
+      else if (!REDUCED) raf = window.setTimeout(() => requestAnimationFrame(frame), 400)
     }
-    raf = requestAnimationFrame(loop)
-    return () => cancelAnimationFrame(raf)
-  }, [runs])
+    raf = requestAnimationFrame(frame)
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimeout(raf)
+      c.removeEventListener('pointermove', onMove)
+      c.removeEventListener('pointerleave', onLeave)
+    }
+  }, [geo])
   return (
-    <figure className="hero-fig" aria-label="Three optimizers descending a loss landscape">
+    <figure className="hero-fig hero-dark" aria-label="Three optimizers descending a three-dimensional loss landscape">
       <div className="hero-core">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Contour map with optimizer trajectories">
-        {iso.map((c, i) => (
-          <path key={i} d={c.segs.map(([a, b, cc, d]) => `M${X(a).toFixed(1)} ${Y(b).toFixed(1)}L${X(cc).toFixed(1)} ${Y(d).toFixed(1)}`).join('')} fill="none" stroke="var(--ink-3)" strokeOpacity={0.12 + i * 0.012} />
-        ))}
-        {runs.map((r, i) => (
-          <g key={r.k}>
-            <path ref={(el) => { trail.current[i] = el }} d={r.d} pathLength={1} fill="none" stroke={r.c} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: 1, strokeDashoffset: REDUCED ? 0 : 1 }} />
-            <circle ref={(el) => { head.current[i] = el }} r={5} cx={r.pts[REDUCED ? r.pts.length - 1 : 0][0]} cy={r.pts[REDUCED ? r.pts.length - 1 : 0][1]} fill={r.c} stroke="var(--sheet)" strokeWidth={2} />
-          </g>
-        ))}
-        <circle cx={X(1.85)} cy={Y(1.45)} r={4} fill="var(--ink)" />
-        <text x={X(1.85) - 10} y={Y(1.45) - 10} textAnchor="end" style={{ font: '500 11px var(--sans)', fill: 'var(--ink-2)' }}>start</text>
-        <text x={X(-1.03)} y={Y(-0.95)} textAnchor="middle" style={{ font: 'italic 13px var(--serif)', fill: 'var(--ink-3)' }}>deeper valley</text>
-        <text x={X(0.96)} y={Y(-0.95)} textAnchor="middle" style={{ font: 'italic 13px var(--serif)', fill: 'var(--ink-3)' }}>shallower valley</text>
-      </svg>
-      <figcaption className="cap">
-        {RUNS.map((r) => (
-          <span key={r.k}>
-            <i className="swatch" style={{ background: r.c }} />
-            {r.l}
-          </span>
-        ))}
-        <Link viewTransition to="/lab/gradient-descent" style={{ marginLeft: 'auto', color: 'var(--ink-2)' }}>
-          Open in the Lab →
-        </Link>
-      </figcaption>
+        <canvas ref={ref} role="img" aria-label="Rotating loss surface with glowing optimizer paths" />
+        <figcaption className="cap">
+          {RUNS.map((r) => (
+            <span key={r.k}>
+              <i className="swatch" style={{ background: r.h }} />
+              {r.l}
+            </span>
+          ))}
+          <Link viewTransition to="/lab/gradient-descent" style={{ marginLeft: 'auto', color: 'var(--ink-2)' }}>
+            Open in the Lab →
+          </Link>
+        </figcaption>
       </div>
     </figure>
   )
