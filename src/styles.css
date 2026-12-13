@@ -2630,3 +2630,24 @@ html.feed-mode { scroll-snap-type: y proximity; }
 .feed-card footer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .feed-card footer .muted { margin-left: auto; font-size: 14px; }
 @media (max-width: 767px) { .feed { padding: 0 14px 80px; } .feed-card { padding-top: 84px; } .feed-card header h2 { font-size: 32px; } .feed-card header p { font-size: 16.5px; } .daily { padding: 0 9px 0 4px; } .daily svg:first-child { display: none; } .nav a { padding: 7px 7px; } }
+
+/* ================= Colour, with restraint: one accent, and the five maths colours as identity ================= */
+.grad { color: var(--ca); }
+.stats div:nth-child(3) b { color: var(--ca); }
+:is(.route a, .track, .lab-grid a):nth-child(5n + 1) { --tint: var(--ca); }
+:is(.route a, .track, .lab-grid a):nth-child(5n + 2) { --tint: var(--cb); }
+:is(.route a, .track, .lab-grid a):nth-child(5n + 3) { --tint: var(--cd); }
+:is(.route a, .track, .lab-grid a):nth-child(5n + 4) { --tint: var(--cc); }
+:is(.route a, .track, .lab-grid a):nth-child(5n + 5) { --tint: var(--ce); }
+.route a { background: radial-gradient(130% 90% at 100% 100%, color-mix(in oklab, var(--tint) 13%, transparent), transparent 62%), var(--paper-2); }
+.route .thumb, .route a:hover .thumb { color: var(--tint); }
+.route .step { color: var(--tint); }
+.track > .inner { background: radial-gradient(90% 70% at 100% 0%, color-mix(in oklab, var(--tint) 9%, transparent), transparent 60%), var(--sheet); }
+.track-head .no { color: var(--tint); font-weight: 600; }
+.track .meter i { background: var(--tint); }
+.lab-grid .thumb { color: var(--tint); background: color-mix(in oklab, var(--tint) 9%, var(--paper)); }
+.lab-grid a:hover .thumb { color: var(--tint); }
+.hero-core { background: radial-gradient(70% 60% at 8% 0%, color-mix(in oklab, var(--cb) 9%, transparent), transparent 70%), radial-gradient(70% 60% at 100% 100%, color-mix(in oklab, var(--ca) 9%, transparent), transparent 70%), var(--sheet); }
+.float-card.a .thumb { color: var(--ca); }
+.float-card.b .thumb { color: var(--cb); }
+.feed-card header .eyebrow { color: var(--ca); }
