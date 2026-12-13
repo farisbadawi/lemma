@@ -5,6 +5,7 @@
 <h1 align="center">Lemma</h1>
 <p align="center"><b>The mathematics of machine learning, built to be touched.</b><br/>
 Drag the vector. Shrink the step. Watch the gradient. Then read the equation that describes what you just saw.</p>
+<p align="center"><a href="https://farisbadawi.github.io/lemma/"><b>Open Lemma live →</b></a></p>
 
 ---
 
@@ -71,6 +72,8 @@ Every lesson has its own maths module with unit tests (574 tests in total), at l
 <p align="center"><img src="docs/lesson-dark.png" alt="Dark theme" width="70%" /> <img src="docs/mobile.png" alt="Mobile" width="24%" /></p>
 
 ## Run it
+
+The fastest way is the live site: **https://farisbadawi.github.io/lemma/** (every push to `main` redeploys it automatically). To run it locally:
 
 Requires Node 20 or newer. Everything runs locally; there are no accounts, APIs or paid services.
 
