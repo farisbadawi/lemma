@@ -2681,3 +2681,15 @@ html.feed-mode { scroll-snap-type: y proximity; }
 .plot-3d-hint { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: rgba(255, 255, 255, 0.45); pointer-events: none; }
 .route a:hover, .lab-grid a:hover { transform: perspective(900px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .route a, .lab-grid a { transform-style: preserve-3d; will-change: transform; }
+
+/* Segmented controls never wrap: they share the row, or scroll sideways if truly too long */
+.seg { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { flex: 0 0 auto; white-space: nowrap; }
+.fig-side .seg { display: flex; width: 100%; }
+.fig-side .seg button { flex: 1 1 auto; padding: 0 6px; }
+.fig-head { flex-wrap: wrap; row-gap: 10px; }
+.fig-head .actions { max-width: 100%; min-width: 0; }
+/* Hero: legend sits right, clear of the floating card */
+.hero-dark .cap { justify-content: flex-end; }
+.hero-dark .cap a { margin-left: 10px !important; }

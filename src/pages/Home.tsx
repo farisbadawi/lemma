@@ -56,16 +56,16 @@ function HeroField() {
   const ref = useRef<HTMLCanvasElement>(null)
   const geo = useMemo(() => {
     const N = 46
-    const h = (f: number) => Math.min(1.5, 0.62 * Math.log1p((f + 0.35) * 1.6))
+    const h = (f: number) => 0.5 * Math.log1p((f + 0.35) * 1.2) // smooth compression, no clipped ledges
     const V: number[][] = []
     for (let j = 0; j <= N; j++)
       for (let i = 0; i <= N; i++) {
-        const x = -2.25 + (4.5 * i) / N
+        const x = -1.9 + (3.8 * i) / N
         const y = -1.9 + (3.8 * j) / N
         V.push([x, y, h(S.f([x, y]))])
       }
     const runs = RUNS.map((r) => {
-      const pts = optimize(S, [1.85, 1.45], { kind: r.k, lr: r.lr }, 260).map(([x, y]) => [x, y, h(S.f([x, y])) + 0.03])
+      const pts = optimize(S, [1.7, 1.45], { kind: r.k, lr: r.lr }, 260).map(([x, y]) => [x, y, h(S.f([x, y])) + 0.03])
       const cum = [0]
       for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]))
       return { ...r, pts, cum }
@@ -102,14 +102,14 @@ function HeroField() {
       ctx.clearRect(0, 0, W, H)
       const t = now - t0
       mouse.x += (mouse.tx - mouse.x) * 0.06
-      const yaw = 0.62 + (REDUCED ? 0 : 0.2 * Math.sin(t * 0.00028)) + mouse.x * 0.32
+      const yaw = 0.3 + (REDUCED ? 0 : 0.14 * Math.sin(t * 0.00028)) + mouse.x * 0.28 // valleys read left to right
       const ca = Math.cos(yaw)
       const sa = Math.sin(yaw)
-      const sc = W / 5.5
+      const sc = W / 5.35
       const P = (p: number[]) => {
         const xr = p[0] * ca - p[1] * sa
         const yr = p[0] * sa + p[1] * ca
-        return [W / 2 + sc * xr, H * 0.68 + sc * (yr * 0.5 - p[2] * 1.05), yr]
+        return [W / 2 + sc * xr, H * 0.62 + sc * (yr * 0.5 - p[2] * 0.8), yr]
       }
       const S2 = V.map(P)
       const depth = (q: number) => S2[Math.floor(q / N) * (N + 1) + (q % N)][2]
