@@ -9,7 +9,7 @@ function current(): Theme {
 }
 function apply(t: Theme) {
   document.documentElement.dataset.theme = t
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#08090b' : '#fafafb')
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#000000' : '#f5f5f7')
 }
 if (typeof document !== 'undefined') apply(current())
 

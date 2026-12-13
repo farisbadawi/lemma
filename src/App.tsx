@@ -20,9 +20,9 @@ export function Mark({ size = 26 }: { size?: number }) {
         </linearGradient>
       </defs>
       <rect width="32" height="32" rx="9" fill="url(#mark-g)" />
-      <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="none" stroke="rgba(255,255,255,0.35)" />
-      <path d="M7 23 C 13 23, 15 9, 25 9" stroke="#fff" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-      <circle cx="14.2" cy="16" r="2.6" fill="#fff" />
+      <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="none" stroke="none" />
+      <path d="M7 23 C 13 23, 15 9, 25 9" stroke="var(--paper-2)" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      <circle cx="14.2" cy="16" r="2.6" fill="var(--paper-2)" />
     </svg>
   )
 }
