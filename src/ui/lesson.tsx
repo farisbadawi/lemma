@@ -207,7 +207,7 @@ export function NumQ({ id, prompt, answer, tol = 0.01, hint, solution, unit }: {
     if (ok) pass()
   }
   return (
-    <div className={'check' + (res === 'ok' ? ' correct' : '')}>
+    <div className={'check' + (res === 'ok' || passed ? ' correct' : '')}>
       <div className="check-head">
         <span className="eyebrow">Calculate</span>
         {passed && (

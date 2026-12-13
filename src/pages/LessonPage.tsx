@@ -165,6 +165,43 @@ function LessonView({ id }: { id: string }) {
           <Planned id={id} />
         )}
 
+        {ready && (
+          <div className={'finish' + (done ? ' done' : '')}>
+            {done ? (
+              <>
+                <svg width="44" height="44" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                  <circle cx="17" cy="17" r="15" fill="var(--pos)" />
+                  <path d="M10.5 17.5l4.5 4.5 8.5-9.5" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <div>
+                  <b>Lesson complete</b>
+                  <span>It now shows as done on the map and the home page.</span>
+                </div>
+                <Link viewTransition className="btn primary lg" to={next ? `/learn/${next.id}` : '/'}>
+                  {next ? `Next: ${next.title}` : 'Back to the curriculum'}
+                  <span className="ico">
+                    <Icon name="arrow" size={14} />
+                  </span>
+                </Link>
+              </>
+            ) : (
+              <>
+                <div>
+                  <b>Finish this lesson</b>
+                  <span>
+                    {Math.max(0, total - passed)} of {total} checks left. Solve them to complete it.
+                  </span>
+                </div>
+                <button className="btn primary lg" onClick={() => document.querySelector('.lesson .check:not(.correct)')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
+                  Go to the next check
+                </button>
+                <button className="btn ghost" onClick={() => progress.complete(id)}>
+                  I already know this: mark complete
+                </button>
+              </>
+            )}
+          </div>
+        )}
         <div className="next">
           {prev ? (
             <Link viewTransition to={`/learn/${prev.id}`}>

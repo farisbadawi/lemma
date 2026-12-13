@@ -70,6 +70,10 @@ export const progress = {
     const complete = all && [...all].every((c) => passed.includes(c))
     set({ days, passed: { ...state.passed, [lesson]: passed }, done: complete && !state.done[lesson] ? { ...state.done, [lesson]: Date.now() } : state.done })
   },
+  /** Mark a lesson done without solving its checks (for topics the learner already knows). */
+  complete(id: string) {
+    if (!state.done[id]) set({ done: { ...state.done, [id]: Date.now() } })
+  },
   toggleBookmark(id: string) {
     set({ bookmarks: state.bookmarks.includes(id) ? state.bookmarks.filter((b) => b !== id) : [...state.bookmarks, id] })
   },

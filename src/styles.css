@@ -2693,3 +2693,11 @@ html.feed-mode { scroll-snap-type: y proximity; }
 /* Hero: legend sits right, clear of the floating card */
 .hero-dark .cap { justify-content: flex-end; }
 .hero-dark .cap a { margin-left: 10px !important; }
+
+/* End-of-lesson finish card */
+.finish { margin-top: 96px; display: flex; align-items: center; gap: 16px 20px; flex-wrap: wrap; padding: 30px 32px; border-radius: 28px; background: var(--paper-2); box-shadow: var(--shadow); font-family: var(--sans); }
+.finish > div { flex: 1 1 240px; display: grid; gap: 4px; }
+.finish b { font: 600 24px/1.15 var(--sans); letter-spacing: -0.035em; color: var(--ink); }
+.finish span { font-size: 16px; color: var(--ink-2); }
+.finish.done { box-shadow: var(--shadow), 0 0 0 2px var(--pos); }
+.finish + .next { margin-top: 16px; }
