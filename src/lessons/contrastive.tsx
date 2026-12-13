@@ -25,7 +25,7 @@ type Run = { A: Mat; B: Mat; t: number; hist: number[] }
 function LossCurve({ hist }: { hist: number[] }) {
   const hi = Math.max(0.5, ...hist)
   return (
-    <Plot dom={[0, Math.max(10, hist.length - 1), 0, hi * 1.08]} aspect={2.3} maxH={120} label="InfoNCE loss during training" xlabel="step" ylabel="L">
+    <Plot dom={[0, Math.max(10, hist.length - 1), 0, hi * 1.08]} aspect={2.3} maxH={120} label="InfoNCE loss during training" xlabel="step" ylabel="loss">
       {(s) => <path d={pathOf(s, hist.map((v, i) => [i, v]))} fill="none" stroke="var(--cd)" strokeWidth={1.6} />}
     </Plot>
   )
@@ -179,7 +179,7 @@ export function TemperatureFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="\tau" value={st.tau} min={0.05} max={1.5} log digits={2} color="var(--ca)" onChange={(tau) => set((q) => ({ ...q, tau }))} />
+          <Slider label="\tau\ \text{(temperature)}" value={st.tau} min={0.05} max={1.5} log digits={2} color="var(--ca)" onChange={(tau) => set((q) => ({ ...q, tau }))} />
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned}\\ell &= -\\log\\frac{e^{${fmt(st.s[0], 1)}/${fmt(st.tau, 2)}}}{${terms}}\\\\ &= -\\log ${fmt(a.p[0], 3)} = \\mathbf{${fmt(a.loss, 3)}}\\end{aligned}`, true) }} />
           <Readout
             rows={[

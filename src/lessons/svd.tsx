@@ -88,9 +88,9 @@ export function SvdFigure({ no }: { no?: string }) {
           </div>
           <Readout
             rows={[
-              [<Key c="ce">{'\\sigma_1'}</Key>, fmt(P.sigma[0], 3)],
-              [<Key c="ce">{'\\sigma_2'}</Key>, fmt(P.sigma[1], 3)],
-              [<M>{'\\det A = \\pm\\sigma_1\\sigma_2'}</M>, fmt(P.s1 * P.s2, 3)],
+              [<Key c="ce" name="Largest stretch">{'\\sigma_1'}</Key>, fmt(P.sigma[0], 3)],
+              [<Key c="ce" name="Smallest stretch">{'\\sigma_2'}</Key>, fmt(P.sigma[1], 3)],
+              [<>Determinant <M>{'\\det A = \\pm\\sigma_1\\sigma_2'}</M></>, fmt(P.s1 * P.s2, 3)],
             ]}
           />
           {P.s2 < -1e-9 && <div className="hint">det A is negative, so A includes a mirror. Here the mirror is played as a negative second stretch: watch the circle flatten and flip.</div>}
@@ -110,7 +110,7 @@ export function SvdFigure({ no }: { no?: string }) {
             counter={t >= 3 ? 'A applied' : `stage ${stage + 1}: ${STAGES[stage]}`}
           />
           <div style={{ width: 190 }}>
-            <Slider label="t" value={st.t} min={0} max={3} step={0.01} onChange={(v) => (setPlaying(false), set((s) => ({ ...s, t: v })))} />
+            <Slider label="t\ \text{(progress)}" value={st.t} min={0} max={3} step={0.01} onChange={(v) => (setPlaying(false), set((s) => ({ ...s, t: v })))} />
           </div>
           <Seg value="" label="Matrix presets" options={Object.keys(PRE).map((k) => ({ v: k, l: k }))} onChange={(k) => set((s) => ({ ...s, A: PRE[k] }))} />
         </>
@@ -235,7 +235,7 @@ export function ImageFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\|A - A_{${k}}\\|_F = \\sqrt{\\textstyle\\sum_{i>${k}}\\ce{\\sigma_i}^2} = ${fmt(tail, 3)}`, true) }} />
           <Readout
             rows={[
-              [<Key c="ce">{`\\sigma_{${k}}`}</Key>, fmt(d.S[k - 1], 3)],
+              [<Key c="ce" name={`Strength of layer ${k}`}>{`\\sigma_{${k}}`}</Key>, fmt(d.S[k - 1], 3)],
               ['Error measured directly', fmt(err, 3)],
               ['Relative error', `${fmt(total > 0 ? (100 * err) / total : 0, 1)}%`],
               ['Energy kept (Σσ² share)', `${fmt(100 * kept, 1)}%`],

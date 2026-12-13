@@ -89,7 +89,7 @@ export function CLTFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\text{SE} = \\frac{\\cb{\\sigma}}{\\sqrt{\\ca{n}}} = \\frac{\\cb{${fmt(pop.sd, 3)}}}{\\sqrt{\\ca{${n}}}} = \\cd{${fmt(se, 3)}}`, true) }} />
           <Readout
             rows={[
-              [<Key c="cb">{'\\mu'}</Key>, fmt(pop.mean, 3)],
+              [<Key c="cb" name="True mean">{'\\mu'}</Key>, fmt(pop.mean, 3)],
               ['Samples drawn', means.length],
               ['Mean of the means', isNaN(meanOf(means)) ? 'none yet' : fmt(meanOf(means), 3)],
               [<Key c="cd">{'\\text{sd of the means}'}</Key>, isNaN(sdM) ? 'none yet' : fmt(sdM, 3)],
@@ -146,7 +146,7 @@ export function CLTFigure({ no }: { no?: string }) {
       <div style={{ ...CAP, marginTop: 10 }}>
         Histogram of <span className="c-d">sample means</span>, one per sample
       </div>
-      <Plot dom={[lo, hi, 0, top2]} aspect={2.6} maxH={240} label="Histogram of sample means" xlabel="x̄" ylabel="density">
+      <Plot dom={[lo, hi, 0, top2]} aspect={2.6} maxH={240} label="Histogram of sample means" xlabel="sample mean x̄" ylabel="density">
         {(s) => (
           <>
             {dens.map((d, j) =>
@@ -220,7 +220,7 @@ export function SpreadFigure({ no }: { no?: string }) {
         <>
           <Seg value={st.pop} label="Population" options={POP_OPTS} onChange={(p) => set((s) => ({ ...s, pop: p }))} />
           <Seg value={st.what} label="Track" options={[{ v: 'mean', l: 'Average' }, { v: 'sum', l: 'Sum' }]} onChange={(w) => set((s) => ({ ...s, what: w }))} />
-          <Slider label="n" value={st.n} min={1} max={25} step={1} digits={0} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, n: Math.max(1, Math.round(v)) }))} />
+          <Slider label="\text{sample size } n" value={st.n} min={1} max={25} step={1} digits={0} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, n: Math.max(1, Math.round(v)) }))} />
           <div
             className="live"
             dangerouslySetInnerHTML={{
@@ -242,7 +242,7 @@ export function SpreadFigure({ no }: { no?: string }) {
         </>
       }
     >
-      <Plot dom={[0, 102, 0, top]} aspect={1.7} maxH={380} label="Spread of the sample average or sum against n" xlabel="n" ylabel={isMean ? 'sd of the average' : 'sd of the sum'}>
+      <Plot dom={[0, 102, 0, top]} aspect={1.7} maxH={380} label="Spread of the sample average or sum against n" xlabel="sample size n" ylabel={isMean ? 'sd of the average' : 'sd of the sum'}>
         {(s) => (
           <>
             <path d={fnPath(s, (n) => (n < 0.6 ? NaN : theory(n)), 300)} fill="none" stroke="var(--ce)" strokeWidth={1.8} />

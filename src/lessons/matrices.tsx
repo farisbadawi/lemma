@@ -92,15 +92,15 @@ export function MapFigure({ no }: { no?: string }) {
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`A = ${bm(A, ['ca', 'cb'])}`, true) }} />
           <div className="hint">Column 1: where <span className="c-a">e₁</span> lands</div>
-          <Slider label="a_{11}" value={A[0][0]} min={-3} max={3} step={0.1} color="var(--ca)" onChange={(v) => setA(0, 0, v)} />
-          <Slider label="a_{21}" value={A[1][0]} min={-3} max={3} step={0.1} color="var(--ca)" onChange={(v) => setA(1, 0, v)} />
+          <Slider label="a_{11}\ \text{(its x-coordinate)}" value={A[0][0]} min={-3} max={3} step={0.1} color="var(--ca)" onChange={(v) => setA(0, 0, v)} />
+          <Slider label="a_{21}\ \text{(its y-coordinate)}" value={A[1][0]} min={-3} max={3} step={0.1} color="var(--ca)" onChange={(v) => setA(1, 0, v)} />
           <div className="hint">Column 2: where <span className="c-b">e₂</span> lands</div>
-          <Slider label="a_{12}" value={A[0][1]} min={-3} max={3} step={0.1} color="var(--cb)" onChange={(v) => setA(0, 1, v)} />
-          <Slider label="a_{22}" value={A[1][1]} min={-3} max={3} step={0.1} color="var(--cb)" onChange={(v) => setA(1, 1, v)} />
+          <Slider label="a_{12}\ \text{(its x-coordinate)}" value={A[0][1]} min={-3} max={3} step={0.1} color="var(--cb)" onChange={(v) => setA(0, 1, v)} />
+          <Slider label="a_{22}\ \text{(its y-coordinate)}" value={A[1][1]} min={-3} max={3} step={0.1} color="var(--cb)" onChange={(v) => setA(1, 1, v)} />
           <Readout
             rows={[
-              [<Key c="ca">{'A\\mathbf e_1'}</Key>, pt([A[0][0], A[1][0]])],
-              [<Key c="cb">{'A\\mathbf e_2'}</Key>, pt([A[0][1], A[1][1]])],
+              [<Key c="ca" name="Where e₁ lands">{'A\\mathbf e_1'}</Key>, pt([A[0][0], A[1][0]])],
+              [<Key c="cb" name="Where e₂ lands">{'A\\mathbf e_2'}</Key>, pt([A[0][1], A[1][1]])],
               [<Key c={d < 0 ? 'ce' : 'cc'}>{'\\text{square area}'}</Key>, fmtPlain(Math.abs(d), 2)],
             ]}
           />

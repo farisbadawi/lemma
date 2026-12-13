@@ -151,7 +151,7 @@ function InsideFigure({ no }: { no?: string }) {
       side={
         <>
           <Slider label="x_* \text{ (where to predict)}" value={st.xs} min={-4} max={4} step={0.05} digits={2} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, xs: x }))} />
-          <Slider label="\ell" value={st.ell} min={0.2} max={3} log digits={2} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, ell: x }))} />
+          <Slider label="\ell \text{ (length-scale)}" value={st.ell} min={0.2} max={3} log digits={2} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, ell: x }))} />
           <MatrixView A={K} color="var(--cb)" digits={3} cell={50} rows={obs.map((_, i) => 'x' + SUB[i])} cols={obs.map((_, i) => 'x' + SUB[i])} label={<M>{'K + \\sigma_n^2 I'}</M>} />
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
             <MatrixView A={[ks]} color="var(--ca)" digits={3} cell={50} label={<M>{'\\mathbf k_*^{\\top}\\text{ (similarity)}'}</M>} />

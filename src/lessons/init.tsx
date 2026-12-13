@@ -100,7 +100,7 @@ export function DeepFigure({ no }: { no?: string }) {
         <>
           <Seg value={act} label="Activation" options={[{ v: 'tanh', l: 'tanh' }, { v: 'relu', l: 'ReLU' }]} onChange={(a) => set((q) => ({ ...q, act: a }))} />
           <Slider label="\text{depth } L" value={D} min={2} max={MAXD} step={1} digits={0} color="var(--cb)" onChange={(depth) => (setPhase(null), set((q) => ({ ...q, depth })))} />
-          <Slider label="\ca{g}\ \ (\sigma_w = g/\sqrt{n})" value={st.gain} min={0.3} max={3} log digits={2} color="var(--ca)" onChange={(gain) => set((q) => ({ ...q, gain }))} />
+          <Slider label="\ca{g}\ \text{(gain: } \sigma_w = g/\sqrt{n})" value={st.gain} min={0.3} max={3} log digits={2} color="var(--ca)" onChange={(gain) => set((q) => ({ ...q, gain }))} />
           <div className="live" style={{ display: 'grid', gap: 4 }}>
             <div dangerouslySetInnerHTML={{ __html: tex(`\\sigma_w = \\frac{\\ca{${fmt(st.gain)}}}{\\sqrt{${WIDTH}}} = ${fmt(st.gain / Math.sqrt(WIDTH), 3)}`, true) }} />
             <div dangerouslySetInnerHTML={{ __html: tex(`\\text{per layer: } ${act === 'relu' ? '\\tfrac12' : ''}\\ca{g}^2 = \\cd{${fmt(fac, 3)}}`, true) }} />
@@ -232,8 +232,8 @@ export function VarFigure({ no }: { no?: string }) {
       side={
         <>
           <Slider label="\cb{n}\ \text{(inputs)}" value={n} min={1} max={256} log digits={0} color="var(--cb)" onChange={(v) => set((q) => ({ ...q, n: Math.round(v) }))} />
-          <Slider label="\ca{\sigma_w}" value={st.sw} min={0.02} max={1.5} log digits={3} color="var(--ca)" onChange={(sw) => set((q) => ({ ...q, sw }))} />
-          <Slider label="\cb{\sigma_x}" value={st.sx} min={0.25} max={2} step={0.05} color="var(--cb)" onChange={(sx) => set((q) => ({ ...q, sx }))} />
+          <Slider label="\ca{\sigma_w}\ \text{(weight spread)}" value={st.sw} min={0.02} max={1.5} log digits={3} color="var(--ca)" onChange={(sw) => set((q) => ({ ...q, sw }))} />
+          <Slider label="\cb{\sigma_x}\ \text{(input spread)}" value={st.sx} min={0.25} max={2} step={0.05} color="var(--cb)" onChange={(sx) => set((q) => ({ ...q, sx }))} />
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\text{Var}(z) = \\cb{${n}}\\cdot\\ca{${fmt(st.sw, 3)}}^2\\cdot\\cb{${fmt(st.sx)}}^2 = \\cd{${fmt(pred, 3)}}`, true) }} />
           <Readout
             rows={[
@@ -249,7 +249,7 @@ export function VarFigure({ no }: { no?: string }) {
         </>
       }
     >
-      <Plot dom={[-6, 6, 0, top]} aspect={1.9} maxH={330} label="Histogram of z with the predicted Gaussian" xlabel="z">
+      <Plot dom={[-6, 6, 0, top]} aspect={1.9} maxH={330} label="Histogram of z with the predicted Gaussian" xlabel="weighted sum z">
         {(s) => (
           <>
             {dens.map((d, i) => (

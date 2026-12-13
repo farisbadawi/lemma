@@ -59,11 +59,11 @@ export function ChordFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`f(\\ca{x_t}) = ${fmt(fx)} \\;${ok ? '\\le' : '>'}\\; (1-t)f(\\ca a) + t\\,f(\\ca b) = ${fmt(chord)}`, true) }} />
-          <Slider label="t" value={st.t} min={0} max={1} digits={2} color="var(--ca)" onChange={(t) => set((s) => ({ ...s, t }))} />
+          <Slider label="t\ \text{(along the chord)}" value={st.t} min={0} max={1} digits={2} color="var(--ca)" onChange={(t) => set((s) => ({ ...s, t }))} />
           <Readout
             rows={[
-              [<M>{'\\ca a,\\ \\ca b'}</M>, `${fmt(st.a)}, ${fmt(st.b)}`],
-              [<M>{'\\ca{x_t} = (1-t)a + tb'}</M>, fmt(xt)],
+              [<>Chord endpoints <M>{'\\ca a,\\ \\ca b'}</M></>, `${fmt(st.a)}, ${fmt(st.b)}`],
+              [<>Point between them <M>{'\\ca{x_t} = (1-t)a + tb'}</M></>, fmt(xt)],
               [<>Graph height at <M>{'x_t'}</M></>, fmt(fx, 3)],
               [<>Chord height at <M>{'x_t'}</M></>, fmt(chord, 3)],
             ]}
@@ -315,18 +315,18 @@ export function ConditionFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`f = \\tfrac12\\big(x^2 + \\ca{${fmt(st.kappa, 1)}}\\,y^2\\big),\\quad \\kappa = \\frac{\\lambda_{\\max}}{\\lambda_{\\min}} = \\ca{${fmt(st.kappa, 1)}}`, true) }} />
-          <Slider label="\kappa" value={st.kappa} min={1} max={100} log digits={1} color="var(--ca)" onChange={(kappa) => change({ kappa })} />
+          <Slider label="\kappa\ \text{(condition number)}" hint="How many times steeper the bowl is in its steepest direction than in its flattest." value={st.kappa} min={1} max={100} log digits={1} color="var(--ca)" onChange={(kappa) => change({ kappa })} />
           <Seg value={st.rule} label="Learning rate" options={[{ v: 'best', l: 'Best fixed η' }, { v: 'safe', l: 'η = 1/λmax' }]} onChange={(rule) => change({ rule })} />
           <Readout
             rows={[
-              [<M>\eta</M>, fmt(eta, 4)],
+              [<>Learning rate <M>\eta</M></>, fmt(eta, 4)],
               ['Shrink per step (slowest direction)', fmt(rho, 3)],
               ['Steps to get 100× closer', String(total)],
             ]}
           />
           <div>
             <div className="eyebrow" style={{ marginBottom: 4 }}>Steps needed against κ</div>
-            <Plot dom={[0, 100, 0, ymax]} aspect={1.5} maxH={170} label="Steps to converge against condition number" xlabel="κ" ylabel="steps">
+            <Plot dom={[0, 100, 0, ymax]} aspect={1.5} maxH={170} label="Steps to converge against condition number" xlabel="condition number κ" ylabel="steps">
               {(s) => (
                 <>
                   <path d={pathOf(s, curves.gd)} fill="none" stroke="var(--ca)" strokeWidth={1.6} />

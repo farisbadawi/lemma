@@ -87,14 +87,14 @@ export function TaylorFigure({ no }: { no?: string }) {
           <Waterfall t={all} n={N} frac={gn - N} fx={fx} />
           <Readout
             rows={[
-              [<Key c="cd">{`P_{${st.n}}(x)`}</Key>, fmt(px, 4)],
-              [<M>{'f(x)'}</M>, fmt(fx, 4)],
+              [<Key c="cd" name="Polynomial value">{`P_{${st.n}}(x)`}</Key>, fmt(px, 4)],
+              [<>True value <M>{'f(x)'}</M></>, fmt(fx, 4)],
               [<Key c="ce">{'\\text{error}'}</Key>, fmt(fx - px, 4)],
             ]}
           />
           <Slider label="\text{order } n" value={st.n} min={0} max={6} step={1} digits={0} color="var(--cd)" onChange={(n) => set((q) => ({ ...q, n: Math.round(n) }))} />
-          <Slider label="a" value={st.a} min={F.aRange[0]} max={F.aRange[1]} color="var(--ca)" onChange={(a) => set((q) => ({ ...q, a }))} />
-          <Slider label="x" value={st.x} min={Math.max(x0, -0.95)} max={x1} color="var(--cb)" onChange={(x) => set((q) => ({ ...q, x }))} />
+          <Slider label="a\ \text{(point we copy at)}" value={st.a} min={F.aRange[0]} max={F.aRange[1]} color="var(--ca)" onChange={(a) => set((q) => ({ ...q, a }))} />
+          <Slider label="x\ \text{(where we test it)}" value={st.x} min={Math.max(x0, -0.95)} max={x1} color="var(--cb)" onChange={(x) => set((q) => ({ ...q, x }))} />
           <div className="hint">{F.note}</div>
         </>
       }
@@ -187,7 +187,7 @@ export function NewtonFigure({ no }: { no?: string }) {
               ),
             }}
           />
-          <Slider label="\eta" value={st.lr} min={0.01} max={0.3} log digits={3} color="var(--cc)" onChange={(lr) => (set((o) => ({ ...o, lr })), restart(st.p))} />
+          <Slider label="\eta\ \text{(gradient step size)}" value={st.lr} min={0.01} max={0.3} log digits={3} color="var(--cc)" onChange={(lr) => (set((o) => ({ ...o, lr })), restart(st.p))} />
           <Readout
             rows={[
               [<Key c="ce">{'f\\text{ (Newton)}'}</Key>, fmt(S.f(ntP), 4)],

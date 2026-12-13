@@ -59,7 +59,7 @@ export function GameFigure({ no, store, init, title }: { no?: string; store: str
             rows={[
               ['Round', String(game.t)],
               [<Key c="cb">{'\\overline{D(x_{\\text{real}})}'}</Key>, fmt(meanD(real.slice(0, 300)), 3)],
-              [<Key c="ca">{'\\overline{D(G(z))}'}</Key>, fmt(meanD(fake.slice(0, 300)), 3)],
+              [<Key c="ca" name="Average score given to fakes">{'\\overline{D(G(z))}'}</Key>, fmt(meanD(fake.slice(0, 300)), 3)],
               [<Key c="ce">{'D\\text{ loss}'}</Key>, last ? fmt(last.d, 3) : '–'],
               [<Key c="ca">{'G\\text{ loss}'}</Key>, last ? fmt(last.g, 3) : '–'],
               ['Fakes with x < 0', `${Math.round(left * 100)}%`],
@@ -180,8 +180,8 @@ export function OptimalFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="m" value={st.m} min={-4.5} max={4.5} step={0.05} color="var(--ca)" onChange={(m) => set((q) => ({ ...q, m }))} />
-          <Slider label="s" value={st.s} min={0.25} max={2} step={0.05} color="var(--ca)" onChange={(s) => set((q) => ({ ...q, s }))} />
+          <Slider label="m\ \text{(generator mean)}" value={st.m} min={-4.5} max={4.5} step={0.05} color="var(--ca)" onChange={(m) => set((q) => ({ ...q, m }))} />
+          <Slider label="s\ \text{(generator spread)}" value={st.s} min={0.25} max={2} step={0.05} color="var(--ca)" onChange={(s) => set((q) => ({ ...q, s }))} />
           <div
             className="live"
             dangerouslySetInnerHTML={{
@@ -190,8 +190,8 @@ export function OptimalFigure({ no }: { no?: string }) {
           />
           <Readout
             rows={[
-              [<M>{'V(D^*, G)'}</M>, fmt(V.V, 3)],
-              [<M>{'-\\log 4'}</M>, fmt(-Math.log(4), 3)],
+              [<>Value of the game <M>{'V(D^*, G)'}</M></>, fmt(V.V, 3)],
+              [<>Its lowest possible value <M>{'-\\log 4'}</M></>, fmt(-Math.log(4), 3)],
               [<Key c="cd">{'\\mathrm{JSD}(p_{\\text{data}}\\|p_g)'}</Key>, fmt(Math.max(0, V.jsd), 3)],
             ]}
           />

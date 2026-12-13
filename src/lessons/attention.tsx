@@ -290,11 +290,11 @@ export function ScaleFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="d" value={st.d} min={2} max={512} log digits={0} color="var(--ce)" onChange={(d) => set({ d: Math.round(d) })} />
+          <Slider label="d\ \text{(vector dimension)}" value={st.d} min={2} max={512} log digits={0} color="var(--ce)" onChange={(d) => set({ d: Math.round(d) })} />
           <Readout
             rows={[
               [<M>{'\\text{std of }\\mathbf q\\cdot\\mathbf k'}</M>, fmt(cur.sd)],
-              [<M>{'\\sqrt d'}</M>, fmt(Math.sqrt(st.d))],
+              [<>Scale factor <M>{'\\sqrt d'}</M></>, fmt(Math.sqrt(st.d))],
               [<M>{'\\text{std of }\\mathbf q\\cdot\\mathbf k/\\sqrt d'}</M>, fmt(cur.sd / Math.sqrt(st.d))],
               [<Key c="ca">{'H\\text{ unscaled}'}</Key>, `${fmt(cur.hr)} bits`],
               [<Key c="cd">{'H\\text{ scaled}'}</Key>, `${fmt(cur.hs)} bits`],

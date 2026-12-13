@@ -118,8 +118,8 @@ export function RFFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               ['Layer widths', n.join(' → ')],
-              [<M>{'r_0, r_1, r_2, r_3'}</M>, r.join(', ')],
-              [<M>{'J_0, J_1, J_2, J_3'}</M>, J.join(', ')],
+              [<>Receptive field after each layer <M>{'r_0, r_1, r_2, r_3'}</M></>, r.join(', ')],
+              [<>Stride product after each layer <M>{'J_0, J_1, J_2, J_3'}</M></>, J.join(', ')],
               ['Pixels actually wired in', sel ? `${connected} of ${span}` : '–'],
             ]}
           />
@@ -243,7 +243,7 @@ export function ParamFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="H" value={st.h} min={8} max={512} log digits={0} color="var(--cb)" onChange={(h) => set((s) => ({ ...s, h: Math.round(h) }))} />
+          <Slider label="H\ \text{(image side, pixels)}" value={st.h} min={8} max={512} log digits={0} color="var(--cb)" onChange={(h) => set((s) => ({ ...s, h: Math.round(h) }))} />
           <div className="ctl">
             <span>
               Kernel <M>{'\\ca{k}'}</M>

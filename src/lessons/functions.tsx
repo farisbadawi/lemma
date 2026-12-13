@@ -336,9 +336,9 @@ function IneqFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="a" value={a} min={-3} max={3} step={0.5} digits={1} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, a: v }))} />
-          <Slider label="b" value={b} min={-5} max={5} step={1} digits={0} onChange={(v) => set((s) => ({ ...s, b: v }))} />
-          <Slider label="c" value={c} min={-5} max={5} step={1} digits={0} onChange={(v) => set((s) => ({ ...s, c: v }))} />
+          <Slider label="a\ \text{(multiplies } x)" value={a} min={-3} max={3} step={0.5} digits={1} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, a: v }))} />
+          <Slider label="b\ \text{(added on)}" value={b} min={-5} max={5} step={1} digits={0} onChange={(v) => set((s) => ({ ...s, b: v }))} />
+          <Slider label="c\ \text{(right-hand side)}" value={c} min={-5} max={5} step={1} digits={0} onChange={(v) => set((s) => ({ ...s, c: v }))} />
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(lines, true) }} />
           <div className="hint">{sol.kind === 'bound' && sol.flipped ? 'a is negative, so dividing by it reverses the inequality: the shaded side jumps across the boundary.' : 'Drag a below zero and watch the shaded side flip. Drag the test point to check any x.'}</div>
         </>
@@ -441,7 +441,7 @@ function ComposeFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label={'\\ca{x}'} value={st.x} min={-3} max={3} step={0.1} digits={1} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, x: v }))} />
+          <Slider label={'\\ca{x}\\text{ (input)}'} value={st.x} min={-3} max={3} step={0.1} digits={1} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, x: v }))} />
           <div
             className="live"
             dangerouslySetInnerHTML={{

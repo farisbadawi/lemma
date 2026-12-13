@@ -58,9 +58,9 @@ export function GD1Figure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(diverged ? '\\text{diverged: } |x_t| \\to \\infty' : `x_{t+1} = \\ca{${fmt(x, 3)}} - \\ce{${fmt(st.lr, 3)}}\\cdot\\cc{(${fmt(g, 3)})} = ${fmt(x - st.lr * g, 3)}`, true) }} />
-          <Slider label="\eta" value={st.lr} min={0.01} max={1.2} log digits={3} color="var(--ce)" onChange={(lr) => (set((s) => ({ ...s, lr })), restart())} />
+          <Slider label="\eta\ \text{(learning rate)}" value={st.lr} min={0.01} max={1.2} log digits={3} color="var(--ce)" onChange={(lr) => (set((s) => ({ ...s, lr })), restart())} />
           <Seg value="" label="Learning-rate presets" options={PRESETS_1D.map((p) => ({ v: p.l, l: p.l }))} onChange={(l) => (set((s) => ({ ...s, fn: 'bowl', lr: PRESETS_1D.find((p) => p.l === l)!.lr })), restart())} />
-          <Readout rows={[[<M>t</M>, path.length - 1], [<M>{'x_t'}</M>, diverged ? '∞' : fmt(x, 4)], [<M>{'f(x_t)'}</M>, diverged ? '∞' : fmt(F.f(x), 4)]]} />
+          <Readout rows={[[<>Step <M>t</M></>, path.length - 1], [<>Position <M>{'x_t'}</M></>, diverged ? '∞' : fmt(x, 4)], [<>Loss there <M>{'f(x_t)'}</M></>, diverged ? '∞' : fmt(F.f(x), 4)]]} />
           <History vals={[path.map(F.f)]} colors={['var(--ca)']} label="Loss per step" />
         </>
       }
@@ -141,11 +141,11 @@ export function GD2Figure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`f = ${S.tex}`, true) }} />
           <div className="hint">{S.note}</div>
           <Seg value={st.opt} label="Optimizer" options={OPTS.map((o) => ({ v: o.k, l: o.l.replace('Gradient descent', 'GD') }))} onChange={(opt) => (set((q) => ({ ...q, opt })), restart())} />
-          <Slider label="\eta" value={st.lr} min={0.001} max={1.5} log digits={3} color="var(--ce)" onChange={(lr) => (set((q) => ({ ...q, lr })), restart())} />
+          <Slider label="\eta\ \text{(learning rate)}" value={st.lr} min={0.001} max={1.5} log digits={3} color="var(--ce)" onChange={(lr) => (set((q) => ({ ...q, lr })), restart())} />
           <Toggle checked={st.race} onChange={(race) => (set((q) => ({ ...q, race })), restart())}>
             Race all four optimizers
           </Toggle>
-          <Readout rows={[[<M>{'\\mathbf x_t'}</M>, bad ? '∞' : `(${fmt(cur[0])}, ${fmt(cur[1])})`], [<M>{'f(\\mathbf x_t)'}</M>, bad ? '∞' : fmt(S.f(cur), 4)], [<M>{'\\|\\nabla f\\|'}</M>, bad ? '∞' : fmt(Math.hypot(...S.grad(cur)), 4)]]} />
+          <Readout rows={[[<>Position <M>{'\\mathbf x_t'}</M></>, bad ? '∞' : `(${fmt(cur[0])}, ${fmt(cur[1])})`], [<>Loss there <M>{'f(\\mathbf x_t)'}</M></>, bad ? '∞' : fmt(S.f(cur), 4)], [<>Steepness <M>{'\\|\\nabla f\\|'}</M></>, bad ? '∞' : fmt(Math.hypot(...S.grad(cur)), 4)]]} />
           <History vals={active.map((k) => runs[k].path.map((p) => S.f(p)))} colors={active.map((k) => OPTS.find((o) => o.k === k)!.c)} label="Loss per step" />
           {st.race && (
             <div className="hint" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>

@@ -41,7 +41,7 @@ export function BalanceFigure({ no }: { no?: string }) {
             <div className="hint" style={{ marginBottom: 4 }}>Probabilities (drag a bar; the rest rescale to keep the total 1)</div>
             <BarChart values={st.ps} labels={st.xs.map((x) => fmt(x, 1))} max={1} height={120} ariaLabel="Probability of each mass" onChange={(i, p) => set((s) => ({ ...s, ps: setProb(s.ps, i, p) }))} />
           </div>
-          <Readout rows={[[<Key c="cd">{'\\mathrm{Var}(X)'}</Key>, fmt(v, 3)], [<Key c="cd">{'\\sigma = \\sqrt{\\mathrm{Var}}'}</Key>, fmt(Math.sqrt(v), 3)]]} />
+          <Readout rows={[[<Key c="cd" name="Variance">{'\\mathrm{Var}(X)'}</Key>, fmt(v, 3)], [<Key c="cd" name="Standard deviation">{'\\sigma = \\sqrt{\\mathrm{Var}}'}</Key>, fmt(Math.sqrt(v), 3)]]} />
           <span className={'badge ' + (balanced ? 'ok' : 'warn')}>{balanced ? 'Balanced: the fulcrum is at E[X]' : `Tips ${mu > st.f ? 'right' : 'left'}: net pull ${fmt(mu - st.f)}`}</span>
         </>
       }
@@ -131,13 +131,13 @@ export function DiceFigure({ no }: { no?: string }) {
               )}
             </svg>
           </div>
-          <Readout rows={[[<Key c="ce">{'\\mathrm{Cov}(X,Y)'}</Key>, fmt(r.cov, 3)], [<Key c="cd">{'\\text{sd of } X+Y'}</Key>, fmt(Math.sqrt(r.variance), 3)]]} />
+          <Readout rows={[[<Key c="ce" name="Covariance">{'\\mathrm{Cov}(X,Y)'}</Key>, fmt(r.cov, 3)], [<Key c="cd" name="Standard deviation of">{'X+Y'}</Key>, fmt(Math.sqrt(r.variance), 3)]]} />
           <div className="hint">Means add no matter how X and Y are linked. Variances add only when the covariance is 0.</div>
         </>
       }
       foot={<Seg value={st.c} label="How the dice are linked" options={COUPLINGS} onChange={(c) => set({ c })} />}
     >
-      <Plot dom={[1.2, 12.8, -0.06, 0.42]} aspect={2} maxH={320} label="Distribution of the sum of two dice" xlabel="x + y" ylabel="P(X + Y)">
+      <Plot dom={[1.2, 12.8, -0.06, 0.42]} aspect={2} maxH={320} label="Distribution of the sum of two dice" xlabel="sum of the two dice" ylabel="P(X + Y)">
         {(s) => (
           <>
             {bars.map((p, k) => (
@@ -187,7 +187,7 @@ export function CovFigure({ no }: { no?: string }) {
           <MatrixView A={c.matrix} rows={['x', 'y']} cols={['x', 'y']} color="var(--cd)" cell={60} label={<M>{'\\Sigma = \\begin{pmatrix}\\mathrm{Var}(X) & \\mathrm{Cov}\\\\ \\mathrm{Cov} & \\mathrm{Var}(Y)\\end{pmatrix}'}</M>} />
           <Readout
             rows={[
-              [<M>{'\\rho = \\frac{\\mathrm{Cov}}{\\sigma_X\\sigma_Y}'}</M>, isNaN(c.corr) ? 'undefined' : fmt(c.corr, 3)],
+              [<>Correlation <M>{'\\rho = \\frac{\\mathrm{Cov}}{\\sigma_X\\sigma_Y}'}</M></>, isNaN(c.corr) ? 'undefined' : fmt(c.corr, 3)],
               [<Key c="cb">{'n \\text{ points}'}</Key>, String(st.P.length)],
             ]}
           />

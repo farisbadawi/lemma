@@ -42,7 +42,7 @@ export function Conv1DFigure({ no }: { no?: string }) {
       side={
         <>
           {[0, 1, 2].map((j) => (
-            <Slider key={j} label={`k_${j + 1}`} value={st.k[j]} min={-2} max={2} digits={2} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, k: s.k.map((q, m) => (m === j ? v : q)) }))} />
+            <Slider key={j} label={`k_${j + 1}\\ \\text{(kernel weight)}`} value={st.k[j]} min={-2} max={2} digits={2} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, k: s.k.map((q, m) => (m === j ? v : q)) }))} />
           ))}
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned}\\cd{y_{${st.i + 1}}} &= ${terms.replace(/ \+ /g, ' \\\\ &\\quad + ')} \\\\ &= \\cd{${t1(y[st.i])}}\\end{aligned}`, true) }} />
           <div className="hint">The difference kernel fires at the start of a step (+) and at its end (−), and is 0 where the signal is flat.</div>

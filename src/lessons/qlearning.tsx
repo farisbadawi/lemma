@@ -115,14 +115,14 @@ export function QFigure({ q, no }: { q: QL; no?: string }) {
           ) : (
             <div className="hint">Press Step. The side panel will show the update for each move the agent makes.</div>
           )}
-          <Slider label="\alpha" value={st.alpha} min={0.01} max={1} step={0.01} color="var(--ce)" onChange={(alpha) => set((s) => ({ ...s, alpha }))} />
-          <Slider label="\varepsilon" value={st.eps} min={0} max={1} step={0.01} color="var(--ce)" onChange={(eps) => set((s) => ({ ...s, eps }))} />
-          <Slider label="\gamma" value={st.gamma} min={0.5} max={0.99} step={0.01} color="var(--ce)" onChange={(gamma) => set((s) => ({ ...s, gamma }))} />
+          <Slider label="\alpha\ \text{(learning rate)}" value={st.alpha} min={0.01} max={1} step={0.01} color="var(--ce)" onChange={(alpha) => set((s) => ({ ...s, alpha }))} />
+          <Slider label="\varepsilon\ \text{(exploration rate)}" hint="The chance the agent tries a random move." value={st.eps} min={0} max={1} step={0.01} color="var(--ce)" onChange={(eps) => set((s) => ({ ...s, eps }))} />
+          <Slider label="\gamma\ \text{(discount factor)}" hint="How much a reward one step later is worth, compared with one now." value={st.gamma} min={0.5} max={0.99} step={0.01} color="var(--ce)" onChange={(gamma) => set((s) => ({ ...s, gamma }))} />
           <Readout
             rows={[
               ['Episodes', A.episode],
               ['Moves', A.steps],
-              [<Key c="cd">{'G'}</Key>, rets.length ? `${fmt(rets[rets.length - 1], 3)} (last episode)` : '–'],
+              [<Key c="cd" name="Discounted return">{'G'}</Key>, rets.length ? `${fmt(rets[rets.length - 1], 3)} (last episode)` : '–'],
               ['Arrows matching the optimal policy', `${match} of ${active}`],
             ]}
           />

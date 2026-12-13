@@ -80,7 +80,7 @@ function updateStep(s: S): S {
 function History({ hist }: { hist: Half[] }) {
   const hi = Math.max(1, ...hist.map((h) => h.j))
   return (
-    <Plot dom={[1, Math.max(2, hist.length), 0, hi * 1.1]} aspect={2.2} maxH={140} label="Inertia after each half-step" xlabel="half-step" ylabel="J">
+    <Plot dom={[1, Math.max(2, hist.length), 0, hi * 1.1]} aspect={2.2} maxH={140} label="Inertia after each half-step" xlabel="half-step" ylabel="inertia J">
       {(s) => (
         <>
           <path d={pathOf(s, hist.map((h, i) => [i + 1, h.j]))} fill="none" stroke="var(--ink-2)" strokeWidth={1.6} />
@@ -208,7 +208,7 @@ function ElbowFigure({ no }: { no?: string }) {
   }, [])
   return (
     <Figure no={no} title="Best inertia found for each k on the 4-blob data">
-      <Plot dom={[0.5, 6.5, 0, J[0] * 1.12]} aspect={2} maxH={260} label="Elbow plot of inertia against k" xlabel="k" ylabel="J">
+      <Plot dom={[0.5, 6.5, 0, J[0] * 1.12]} aspect={2} maxH={260} label="Elbow plot of inertia against k" xlabel="clusters k" ylabel="inertia J">
         {(s) => (
           <>
             <path d={pathOf(s, J.map((j, i) => [i + 1, j]))} fill="none" stroke="var(--ink-2)" strokeWidth={1.8} />

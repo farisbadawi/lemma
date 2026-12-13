@@ -44,14 +44,14 @@ export function RegressionFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\hat y = \\ca{${fmt(st.w)}}\\,x + \\ca{${fmt(st.b)}}`, true) }} />
-          <Slider label="w" value={st.w} min={-1} max={2.5} color="var(--ca)" onChange={(w) => set((s) => ({ ...s, w }))} />
-          <Slider label="b" value={st.b} min={-3} max={8} color="var(--ca)" onChange={(b) => set((s) => ({ ...s, b }))} />
+          <Slider label="w\ \text{(slope)}" value={st.w} min={-1} max={2.5} color="var(--ca)" onChange={(w) => set((s) => ({ ...s, w }))} />
+          <Slider label="b\ \text{(intercept)}" value={st.b} min={-3} max={8} color="var(--ca)" onChange={(b) => set((s) => ({ ...s, b }))} />
           <Readout
             rows={[
               [<Key c="ca">{'L(w,b)\\text{ (MSE)}'}</Key>, fmt(L, 3)],
               [<Key c="cd">{'L^\\star\\text{ (best line)}'}</Key>, fmt(Lbest, 3)],
-              [<M>{'\\partial L/\\partial w'}</M>, fmt(g.gw, 3)],
-              [<M>{'\\partial L/\\partial b'}</M>, fmt(g.gb, 3)],
+              [<>Loss slope for w <M>{'\\partial L/\\partial w'}</M></>, fmt(g.gw, 3)],
+              [<>Loss slope for b <M>{'\\partial L/\\partial b'}</M></>, fmt(g.gb, 3)],
             ]}
           />
           <button className="btn" disabled={!best} onClick={() => best && set((s) => ({ ...s, w: +best.w.toFixed(3), b: +best.b.toFixed(3) }))}>
@@ -59,7 +59,7 @@ export function RegressionFigure({ no }: { no?: string }) {
           </button>
           <div>
             <div className="eyebrow" style={{ marginBottom: 6 }}>Loss surface over (w, b)</div>
-            <Plot dom={lossDom} aspect={1.15} maxH={230} label="Contours of the loss as a function of w and b" xlabel="w" ylabel="b">
+            <Plot dom={lossDom} aspect={1.15} maxH={230} label="Contours of the loss as a function of w and b" xlabel="slope w" ylabel="intercept b">
               {(s) => (
                 <>
                   {iso.map((c, i) => (

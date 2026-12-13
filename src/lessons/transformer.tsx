@@ -411,7 +411,7 @@ export function ParamFigure({ no }: { no?: string }) {
               ['Token + position tables', big(m.emb)],
               ['Final layer norm', big(m.finalNorm)],
               [<b>Total</b>, <b>{big(m.total + 0)}</b>],
-              [<M>{'d_k = d/h'}</M>, st.d % st.h === 0 ? String(st.d / st.h) : <span className="badge warn">not whole</span>],
+              [<>Size of each head <M>{'d_k = d/h'}</M></>, st.d % st.h === 0 ? String(st.d / st.h) : <span className="badge warn">not whole</span>],
               ['Attention weights per layer (not parameters)', `${st.h} × 1024 × 1024`],
             ]}
           />

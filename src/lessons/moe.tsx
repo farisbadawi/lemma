@@ -178,7 +178,7 @@ export function RouterFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned}${live}\\end{aligned}`, true) }} />
           <Readout
             rows={[
-              [<M>{'C = \\lceil c_f\\,k\\,n/E\\rceil'}</M>, <M>{`\\lceil ${fmt(st.cf, 2)}\\cdot${st.k}\\cdot16/4\\rceil = ${C}`}</M>],
+              [<>Capacity per expert <M>{'C = \\lceil c_f\\,k\\,n/E\\rceil'}</M></>, <M>{`\\lceil ${fmt(st.cf, 2)}\\cdot${st.k}\\cdot16/4\\rceil = ${C}`}</M>],
               ['Assignments dropped', <b style={{ color: d.dropped ? 'var(--neg)' : 'var(--pos)' }}>{d.dropped}</b>],
               ['Slots used / reserved', `${used} / ${slots}`],
             ]}

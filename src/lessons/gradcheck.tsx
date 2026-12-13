@@ -109,7 +109,7 @@ export function GradCheckFigure({ no }: { no?: string }) {
               ))}
             </div>
           </div>
-          <Slider label="\log_{10} h" value={st.lh} min={-12} max={0} step={0.05} digits={2} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, lh: x }))} />
+          <Slider label="\log_{10} h" hint="Sets the step h to 10 raised to this power. Further left means a smaller step." value={st.lh} min={-12} max={0} step={0.05} digits={2} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, lh: x }))} />
           <div
             className="live"
             dangerouslySetInnerHTML={{
@@ -130,7 +130,7 @@ export function GradCheckFigure({ no }: { no?: string }) {
       }
       foot={<PlayBar playing={playing} onPlay={(p) => (p && st.lh <= -11.9 && set((s) => ({ ...s, lh: 0 })), setPlaying(p))} onReset={() => (setPlaying(false), set((s) => ({ ...s, lh: 0 })))} counter={`h = ${h.toExponential(1)}`} />}
     >
-      <Plot dom={[-1.5, 2.5, -0.06, 0.56]} aspect={2.6} maxH={200} label="The loss L(w) with the analytic tangent and the numerical secant" xlabel="w" ylabel="L(w)">
+      <Plot dom={[-1.5, 2.5, -0.06, 0.56]} aspect={2.6} maxH={200} label="The loss L(w) with the analytic tangent and the numerical secant" xlabel="weight w" ylabel="loss L(w)">
         {(s) => {
           const y0 = f64(st.w)
           const ends = [-1.5, 2.5]

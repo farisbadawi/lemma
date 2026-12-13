@@ -164,10 +164,10 @@ export function GeometryFigure({ no }: { no?: string }) {
           <Slider label="\theta_1\ \text{(slope)}" value={st.th[1]} min={-1.5} max={2.5} step={0.01} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, th: [s.th[0], v] }))} />
           <Readout
             rows={[
-              [<M>{'\\cb{\\mathbf 1}\\cdot\\ce{\\mathbf r}'}</M>, fmt(dot(C1, r), 3)],
-              [<M>{'\\cb{\\mathbf x}\\cdot\\ce{\\mathbf r}'}</M>, fmt(dot(C2, r), 3)],
-              [<M>{'\\|\\ce{\\mathbf r}\\|^2'}</M>, fmt(dot(r, r), 3)],
-              [<Key c="cd">{'\\|\\mathbf y - X\\hat\\theta\\|^2'}</Key>, fmt(dot(rh, rh), 3)],
+              [<>Residuals added up <M>{'\\cb{\\mathbf 1}\\cdot\\ce{\\mathbf r}'}</M></>, fmt(dot(C1, r), 3)],
+              [<>Residuals weighted by x <M>{'\\cb{\\mathbf x}\\cdot\\ce{\\mathbf r}'}</M></>, fmt(dot(C2, r), 3)],
+              [<>Squared error <M>{'\\|\\ce{\\mathbf r}\\|^2'}</M></>, fmt(dot(r, r), 3)],
+              [<Key c="cd" name="Smallest possible error">{'\\|\\mathbf y - X\\hat\\theta\\|^2'}</Key>, fmt(dot(rh, rh), 3)],
             ]}
           />
           <button className="btn" onClick={() => set((s) => ({ ...s, th: best.map((v) => +v.toFixed(4)) }))}>
@@ -345,10 +345,10 @@ export function GDFigure({ no }: { no?: string }) {
           <Slider label="\eta\ \text{(learning rate)}" value={st.lr} min={0.005} max={1.2} log digits={3} color="var(--ca)" onChange={(lr) => (set((s) => ({ ...s, lr })), restart())} />
           <Readout
             rows={[
-              [<Key c="cc">{'\\theta_k'}</Key>, bad ? '∞' : `(${fmt(cur[0], 3)}, ${fmt(cur[1], 3)})`],
+              [<Key c="cc" name="Current parameters">{'\\theta_k'}</Key>, bad ? '∞' : `(${fmt(cur[0], 3)}, ${fmt(cur[1], 3)})`],
               [<Key c="cd">{'\\hat\\theta\\ \\text{(normal eq.)}'}</Key>, `(${fmt(best[0], 3)}, ${fmt(best[1], 3)})`],
-              [<M>{'\\|\\theta_k - \\hat\\theta\\|'}</M>, bad ? '∞' : fmt(dist, 4)],
-              [<M>{'\\kappa(X^{\\top}X)'}</M>, fmt(condXtX(X), 1)],
+              [<>Distance to the answer <M>{'\\|\\theta_k - \\hat\\theta\\|'}</M></>, bad ? '∞' : fmt(dist, 4)],
+              [<>Condition number <M>{'\\kappa(X^{\\top}X)'}</M></>, fmt(condXtX(X), 1)],
               ['Largest stable η', fmt(lrMax, 3)],
             ]}
           />

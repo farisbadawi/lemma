@@ -129,8 +129,8 @@ export function ConveyorFigure({ no }: { no?: string }) {
           <Slider label="\text{forget bias } b_f" value={st.bf} min={-2} max={6} step={0.1} digits={1} color="var(--ca)" onChange={(bf) => set((q) => ({ ...q, bf }))} />
           <Readout
             rows={[
-              [<Key c="cd">{`c_{${NS}}`}</Key>, sv(S[NS - 1].c)],
-              [<M>{'f_2 f_3 \\cdots f_6'}</M>, fmt(kept, 3)],
+              [<Key c="cd" name="Memory at the last step">{`c_{${NS}}`}</Key>, sv(S[NS - 1].c)],
+              [<>Share of step 1 still kept <M>{'f_2 f_3 \\cdots f_6'}</M></>, fmt(kept, 3)],
               [<span>Quiet-step forget gate <M>{'\\sigma(b_f)'}</M></span>, fmt(1 / (1 + Math.exp(-st.bf)), 3)],
             ]}
           />
@@ -300,7 +300,7 @@ export function FlowFigure({ no }: { no?: string }) {
             rows={[
               ['Typical forget gate', fmt(fq, 3)],
               ['Steps back', 'RNN / LSTM'],
-              ...[10, 20, 30].map((n): [string, string] => [`${n}`, `${sv(rnn[N - n])} / ${sv(ls.full[N - n])}`]),
+              ...[10, 20, 30].map((n): [string, string] => [`${n} steps back`, `${sv(rnn[N - n])} / ${sv(ls.full[N - n])}`]),
             ]}
           />
           <div className="hint">Both networks read the same 30 steps of small filler input. Bars show how much of a change at step t still reaches step 30.</div>

@@ -65,11 +65,11 @@ export function SensitivityFigure({ no }: { no?: string }) {
           <Slider label="\varepsilon\ \text{(how far from parallel)}" value={st.eps} min={0.002} max={1} log digits={3} color="var(--ca)" onChange={(eps) => set((s) => ({ ...s, eps }))} />
           <Readout
             rows={[
-              [<M>{'\\kappa(A) = \\sigma_{\\max}/\\sigma_{\\min}'}</M>, fmt(p.kappa, 1)],
-              [<Key c="ca">{'\\|\\delta\\mathbf b\\|/\\|\\mathbf b\\|'}</Key>, pct(p.relB)],
-              [<Key c="cd">{'\\|\\delta\\mathbf x\\|/\\|\\mathbf x\\|'}</Key>, pct(p.relX)],
+              [<>Condition number <M>{'\\kappa(A) = \\sigma_{\\max}/\\sigma_{\\min}'}</M></>, fmt(p.kappa, 1)],
+              [<Key c="ca" name="Relative change in b">{'\\|\\delta\\mathbf b\\|/\\|\\mathbf b\\|'}</Key>, pct(p.relB)],
+              [<Key c="cd" name="Relative change in x">{'\\|\\delta\\mathbf x\\|/\\|\\mathbf x\\|'}</Key>, pct(p.relX)],
               ['Amplification', `× ${fmt(p.amp, 1)}`],
-              [<M>{'\\|A(\\mathbf x + \\delta\\mathbf x) - \\mathbf b\\|'}</M>, fmt(r, 4)],
+              [<>Leftover error <M>{'\\|A(\\mathbf x + \\delta\\mathbf x) - \\mathbf b\\|'}</M></>, fmt(r, 4)],
             ]}
           />
           <div className="hint">
@@ -172,10 +172,10 @@ export function ShapeFigure({ no }: { no?: string }) {
         <>
           <Readout
             rows={[
-              [<Key c="ce">{'\\sigma_{\\max}'}</Key>, fmt(s1, 3)],
-              [<Key c="ce">{'\\sigma_{\\min}'}</Key>, fmt(s2, 3)],
-              [<M>{'\\kappa = \\sigma_{\\max}/\\sigma_{\\min}'}</M>, isFinite(k) ? fmt(k, 1) : '∞'],
-              [<M>{'\\det A'}</M>, fmt(det, 3)],
+              [<Key c="ce" name="Largest stretch">{'\\sigma_{\\max}'}</Key>, fmt(s1, 3)],
+              [<Key c="ce" name="Smallest stretch">{'\\sigma_{\\min}'}</Key>, fmt(s2, 3)],
+              [<>Condition number <M>{'\\kappa = \\sigma_{\\max}/\\sigma_{\\min}'}</M></>, isFinite(k) ? fmt(k, 1) : '∞'],
+              [<>Determinant <M>{'\\det A'}</M></>, fmt(det, 3)],
             ]}
           />
           <div className="hint">
@@ -256,8 +256,8 @@ export function LossFigure({ no }: { no?: string }) {
           </button>
           <Readout
             rows={[
-              [<M>{'\\lambda_{\\max}, \\lambda_{\\min}\\ \\text{of } H'}</M>, `${fmt(l1, 2)}, ${fmt(l2, 3)}`],
-              [<M>{'\\kappa(H)'}</M>, fmt(kap, 1)],
+              [<>Largest and smallest curvature <M>{'\\lambda_{\\max}, \\lambda_{\\min}\\ \\text{of } H'}</M></>, `${fmt(l1, 2)}, ${fmt(l2, 3)}`],
+              [<>Condition number <M>{'\\kappa(H)'}</M></>, fmt(kap, 1)],
               [<M>{'\\text{shrink per step } \\tfrac{\\kappa-1}{\\kappa+1}'}</M>, fmt((kap - 1) / (kap + 1), 3)],
               [<Key c="cc">{'\\text{steps to reach } \\mathbf w^\\star'}</Key>, path.length - 1 >= 4000 ? '4000+' : String(path.length - 1)],
             ]}

@@ -135,7 +135,7 @@ export function RaceFigure({ no }: { no?: string }) {
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\ca{\\theta} \\leftarrow \\ca{\\theta} - \\eta\\,\\frac{1}{\\cb{${st.B}}}\\sum_{i\\in\\text{batch}}\\cc{\\nabla \\ell_i}`, true) }} />
           <Slider label="\text{batch size } B" value={st.B} min={1} max={60} step={1} digits={0} color="var(--ca)" onChange={(B) => (set((s) => ({ ...s, B: Math.round(B) })), restart())} />
-          <Slider label="\eta" value={st.lr} min={0.01} max={0.3} log digits={3} onChange={(lr) => (set((s) => ({ ...s, lr })), restart())} />
+          <Slider label="\eta\ \text{(learning rate)}" value={st.lr} min={0.01} max={0.3} log digits={3} onChange={(lr) => (set((s) => ({ ...s, lr })), restart())} />
           <Toggle checked={st.decay} onChange={(decay) => (set((s) => ({ ...s, decay })), restart())}>
             Shrink <M>\eta</M> each epoch
           </Toggle>
@@ -160,7 +160,7 @@ export function RaceFigure({ no }: { no?: string }) {
           </table>
           <div>
             <Seg value={st.axis} label="Chart x-axis" options={[{ v: 'epoch', l: 'Loss per epoch' }, { v: 'update', l: 'Loss per update' }]} onChange={(axis) => set((s) => ({ ...s, axis }))} />
-            <Plot dom={[0, xMax, LSTAR - 0.04 * (L0 - LSTAR), L0 * 1.03]} aspect={1.5} maxH={170} label="Loss against epochs or updates for the three methods" xlabel={st.axis === 'epoch' ? 'epochs' : 'updates'} ylabel="L">
+            <Plot dom={[0, xMax, LSTAR - 0.04 * (L0 - LSTAR), L0 * 1.03]} aspect={1.5} maxH={170} label="Loss against epochs or updates for the three methods" xlabel={st.axis === 'epoch' ? 'epochs' : 'updates'} ylabel="loss">
               {(s) => (
                 <>
                   <line x1={s.x(0)} x2={s.x(xMax)} y1={s.y(LSTAR)} y2={s.y(LSTAR)} stroke="var(--cd)" strokeDasharray="3 4" />
@@ -187,7 +187,7 @@ export function RaceFigure({ no }: { no?: string }) {
         />
       }
     >
-      <Plot dom={DOM} equal maxH={440} label="Loss contours over slope w and intercept b with the three training paths" xlabel="w" ylabel="b" heat={{ key: 'sgd-big', f: (x, y) => Math.log1p(BIG.f(x, y) - BIG.lo) / Math.log1p(BIG.hi - BIG.lo), colors: ['--paper', '--cb'], alpha: 0.2 }}>
+      <Plot dom={DOM} equal maxH={440} label="Loss contours over slope w and intercept b with the three training paths" xlabel="slope w" ylabel="intercept b" heat={{ key: 'sgd-big', f: (x, y) => Math.log1p(BIG.f(x, y) - BIG.lo) / Math.log1p(BIG.hi - BIG.lo), colors: ['--paper', '--cb'], alpha: 0.2 }}>
         {(s) => (
           <>
             <Contours s={s} iso={BIG.iso} />
@@ -271,7 +271,7 @@ export function FanFigure({ no }: { no?: string }) {
           {!tiny && (
             <div>
               <div className="eyebrow" style={{ marginBottom: 4 }}>Scatter against batch size</div>
-              <Plot dom={[0, N, 0, curve[0][1] * 1.08]} aspect={1.6} maxH={150} label="Predicted scatter of the batch gradient as batch size grows" xlabel="B" ylabel="scatter">
+              <Plot dom={[0, N, 0, curve[0][1] * 1.08]} aspect={1.6} maxH={150} label="Predicted scatter of the batch gradient as batch size grows" xlabel="batch size B" ylabel="scatter">
                 {(s) => (
                   <>
                     <path d={pathOf(s, curve)} fill="none" stroke="var(--ce)" strokeWidth={1.5} />
@@ -312,7 +312,7 @@ export function FanFigure({ no }: { no?: string }) {
         </>
       }
     >
-      <Plot dom={dom} equal maxH={440} label="Loss contours with the full gradient step and one step per batch" xlabel="w" ylabel="b" heat={{ key: 'sgd-fan-' + st.data, f: (x, y) => Math.log1p(L.f(x, y) - L.lo) / Math.log1p(L.hi - L.lo), colors: ['--paper', '--cb'], alpha: 0.18 }}>
+      <Plot dom={dom} equal maxH={440} label="Loss contours with the full gradient step and one step per batch" xlabel="slope w" ylabel="intercept b" heat={{ key: 'sgd-fan-' + st.data, f: (x, y) => Math.log1p(L.f(x, y) - L.lo) / Math.log1p(L.hi - L.lo), colors: ['--paper', '--cb'], alpha: 0.18 }}>
         {(s) => {
           const c = tip(g)
           return (

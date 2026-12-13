@@ -86,7 +86,7 @@ export function SoftmaxFigure({ no }: { no?: string }) {
       side={
         <>
           {z.map((v, i) => (
-            <Slider key={i} label={`z_${i + 1}`} value={v} min={-1000} max={1000} step={0.5} digits={1} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, z: s.z.map((q, j) => (j === i ? x : q)) }))} />
+            <Slider key={i} label={`z_${i + 1}\\ \\text{(raw score)}`} value={v} min={-1000} max={1000} step={0.5} digits={1} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, z: s.z.map((q, j) => (j === i ? x : q)) }))} />
           ))}
           <Seg value={st.prec} label="Precision" options={[{ v: 64 as Prec, l: 'float64' }, { v: 32 as Prec, l: 'float32 (GPU)' }]} onChange={(prec) => set((s) => ({ ...s, prec }))} />
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
@@ -107,12 +107,12 @@ export function SoftmaxFigure({ no }: { no?: string }) {
         <div>
           {head('Naive: exponentiate, then divide', ok(nv.p))}
           {panel(z, nv.e, nv.p, ['z_i', 'e^{z_i}'])}
-          <Readout rows={[[<M>{'\\textstyle\\sum_j e^{z_j}'}</M>, num(nv.S)], [<>Cross-entropy <M>{'-\\log p_y'}</M></>, num(ceN)]]} />
+          <Readout rows={[[<>Naive sum <M>{'\\textstyle\\sum_j e^{z_j}'}</M></>, num(nv.S)], [<>Cross-entropy <M>{'-\\log p_y'}</M></>, num(ceN)]]} />
         </div>
         <div>
           {head(`Stable: subtract the max first (m = ${+sb.m.toFixed(1)})`, ok(sb.p))}
           {panel(sb.d, sb.e, sb.p, ['z_i - \\ce{m}', 'e^{z_i - \\ce{m}}'])}
-          <Readout rows={[[<M>{'\\textstyle\\sum_j e^{z_j - m}'}</M>, num(sb.S)], [<>Cross-entropy <M>{'\\operatorname{LSE} - z_y'}</M></>, num(ceS)]]} />
+          <Readout rows={[[<>Sum after subtracting the max <M>{'\\textstyle\\sum_j e^{z_j - m}'}</M></>, num(sb.S)], [<>Cross-entropy <M>{'\\operatorname{LSE} - z_y'}</M></>, num(ceS)]]} />
         </div>
       </div>
     </Figure>
@@ -161,8 +161,8 @@ function ShiftFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               [<>Largest exponent <M>{'z_{\\max} - c'}</M></>, num(m - c, 1)],
-              [<M>{'e^{z_{\\max} - c}'}</M>, num(Math.exp(m - c))],
-              [<M>{'\\textstyle\\sum_j e^{z_j - c}'}</M>, num(nv.S)],
+              [<>Largest term after the shift <M>{'e^{z_{\\max} - c}'}</M></>, num(Math.exp(m - c))],
+              [<>Sum after the shift <M>{'\\textstyle\\sum_j e^{z_j - c}'}</M></>, num(nv.S)],
               ['Naive softmax', good ? <span className="c-d">correct</span> : <b style={{ color: 'var(--neg)' }}>{nv.S === Infinity ? '∞ / ∞ = NaN' : '0 / 0 = NaN'}</b>],
             ]}
           />

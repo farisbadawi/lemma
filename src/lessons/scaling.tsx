@@ -101,8 +101,8 @@ export function MorphFigure({ no }: { no?: string }) {
           <Slider label="\text{center: subtract } c\,\mu,\ c" value={st.ce} min={0} max={1} digits={2} color="var(--ca)" onChange={(v) => change({ ce: v })} />
           <Readout
             rows={[
-              [<M>{'\\kappa = \\lambda_{\\max}/\\lambda_{\\min}'}</M>, big(P.kappa)],
-              [<M>{'\\eta = 1/\\lambda_{\\max}'}</M>, fmt(eta, eta < 0.01 ? 6 : 3)],
+              [<>Condition number <M>{'\\kappa = \\lambda_{\\max}/\\lambda_{\\min}'}</M></>, big(P.kappa)],
+              [<>Largest safe learning rate <M>{'\\eta = 1/\\lambda_{\\max}'}</M></>, fmt(eta, eta < 0.01 ? 6 : 3)],
               ['Steps to within 0.1% of the best loss', big(steps)],
             ]}
           />
@@ -241,8 +241,8 @@ export function TableFigure({ no }: { no?: string }) {
           </div>
           <Readout
             rows={[
-              [<M>{'\\mu_1,\\ \\sigma_1'}</M>, `${fmt(s1.mu, 2)}, ${fmt(s1.sigma, 2)}`],
-              [<M>{'\\mu_2,\\ \\sigma_2'}</M>, `${fmt(s2.mu, 3)}, ${fmt(s2.sigma, 3)}`],
+              [<>Feature 1 mean and spread <M>{'\\mu_1,\\ \\sigma_1'}</M></>, `${fmt(s1.mu, 2)}, ${fmt(s1.sigma, 2)}`],
+              [<>Feature 2 mean and spread <M>{'\\mu_2,\\ \\sigma_2'}</M></>, `${fmt(s2.mu, 3)}, ${fmt(s2.sigma, 3)}`],
             ]}
           />
           <div className="hint">Click a row to see its arithmetic. Drag its size to 600 m² to see what one mansion does to everyone else's z.</div>

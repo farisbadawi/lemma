@@ -127,7 +127,7 @@ export function BudgetFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               [<Key c="ca">{'\\hat{\\vw}\\ \\text{(least squares)}'}</Key>, `(${fmt(c[0])}, ${fmt(c[1])})`],
-              [<M>{'|\\hat w_1| + |\\hat w_2|'}</M>, fmt(Math.abs(c[0]) + Math.abs(c[1]))],
+              [<>Total absolute weight <M>{'|\\hat w_1| + |\\hat w_2|'}</M></>, fmt(Math.abs(c[0]) + Math.abs(c[1]))],
               ['Loss at L1 / L2 answer', `${fmt(q1)} / ${fmt(q2)}`],
             ]}
           />
@@ -213,8 +213,8 @@ export function ShrinkFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned} \\text{L1: } & S(\\ca{${fmt(st.w)}}, ${fmt(st.lam)}) = \\cd{${fmt(L)}} \\\\ \\text{L2: } & \\tfrac{\\ca{${fmt(st.w)}}}{1 + ${fmt(st.lam)}} = \\cd{${fmt(R)}} \\end{aligned}`, true) }} />
-          <Slider label="\ca{\hat w}" value={st.w} min={-3} max={3} color="var(--ca)" onChange={(v) => set((q) => ({ ...q, w: v }))} />
-          <Slider label="\lambda" value={st.lam} min={0} max={2} onChange={(v) => set((q) => ({ ...q, lam: v }))} />
+          <Slider label="\ca{\hat w}\ \text{(starting weight)}" hint="The weight the data would choose with no penalty." value={st.w} min={-3} max={3} color="var(--ca)" onChange={(v) => set((q) => ({ ...q, w: v }))} />
+          <Slider label="\lambda\ \text{(penalty strength)}" value={st.lam} min={0} max={2} onChange={(v) => set((q) => ({ ...q, lam: v }))} />
           <div className="hint">
             {L === 0 ? (
               <><span className="badge ok">Dead zone</span> <M>{'|\\hat w| \\le \\lambda'}</M>, so L1 returns exactly 0. L2 still returns {fmt(R)}.</>
@@ -319,14 +319,14 @@ export function PathFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="\log_{10}\ca{\lambda}" value={st.logLam} min={-3} max={2} step={0.05} color="var(--ca)" onChange={(v) => set({ logLam: v })} />
+          <Slider label="\log_{10}\ca{\lambda}" hint="Penalty strength λ as a power of 10. Further right means a heavier penalty." value={st.logLam} min={-3} max={2} step={0.05} color="var(--ca)" onChange={(v) => set({ logLam: v })} />
           <CoefBars r={r} l={l} />
           <Readout
             rows={[
-              [<Key c="ca">{'\\lambda'}</Key>, fmt(lam, 3)],
+              [<Key c="ca" name="Penalty strength">{'\\lambda'}</Key>, fmt(lam, 3)],
               ['Lasso weights exactly 0', `${l.filter((v) => v === 0).length} of 5`],
               ['Ridge weights exactly 0', `${r.filter((v) => v === 0).length} of 5`],
-              [<M>{'\\lambda_{\\max}'}</M>, fmt(lmax)],
+              [<>Penalty that zeroes every weight <M>{'\\lambda_{\\max}'}</M></>, fmt(lmax)],
             ]}
           />
           <div className="hint">Outlined bars are ridge, filled bars lasso; the thin dark tick is the true weight used to generate the data.</div>

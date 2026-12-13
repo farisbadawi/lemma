@@ -93,13 +93,13 @@ export function SpanFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(eq, true) }} />
-          <Slider label="c_1" value={c[0]} min={-9} max={9} step={0.05} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, c: [v, s.c[1]] }))} />
-          <Slider label="c_2" value={c[1]} min={-9} max={9} step={0.05} color="var(--cb)" onChange={(v) => set((s) => ({ ...s, c: [s.c[0], v] }))} />
+          <Slider label="c_1\ \text{(amount of } \vv_1)" value={c[0]} min={-9} max={9} step={0.05} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, c: [v, s.c[1]] }))} />
+          <Slider label="c_2\ \text{(amount of } \vv_2)" value={c[1]} min={-9} max={9} step={0.05} color="var(--cb)" onChange={(v) => set((s) => ({ ...s, c: [s.c[0], v] }))} />
           <div>{status}</div>
           <Readout
             rows={[
               [<Key c="ce">{'\\text{target}'}</Key>, pt(target)],
-              [<Key c="cd">{'c_1\\vv_1 + c_2\\vv_2'}</Key>, pt(out)],
+              [<Key c="cd" name="Point reached">{'c_1\\vv_1 + c_2\\vv_2'}</Key>, pt(out)],
               ['Distance to target', fmtPlain(gap, 2)],
             ]}
           />
@@ -286,7 +286,7 @@ export function NullFigure({ no }: { no?: string }) {
           <Slider label="\text{collapse } t" value={m.t} min={0} max={1} step={0.01} color="var(--ink-2)" onChange={m.drag} />
           <Readout
             rows={[
-              [<M>{'\\det A'}</M>, fmtPlain(d, 3)],
+              [<>Determinant <M>{'\\det A'}</M></>, fmtPlain(d, 3)],
               [<Key c="cd">{'\\text{rank (output dimension)}'}</Key>, String(rk)],
               [<Key c="ce">{'\\text{nullity (erased dimension)}'}</Key>, String(2 - rk)],
               [<M>{'\\text{rank} + \\text{nullity}'}</M>, '2'],

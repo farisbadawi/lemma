@@ -174,7 +174,7 @@ export function ChainFigure({ no }: { no?: string }) {
           <MatrixView A={P} rows={ABBR} cols={ABBR} cell={46} color="var(--ce)" highlight={(i) => i === row} label={<M>{'P \\text{ (rows sum to 1)}'}</M>} />
           <Readout
             rows={[
-              [<Key c="cd">{'\\pi'}</Key>, pi ? pi.map((v) => fmt(v, 3)).join(', ') : 'none'],
+              [<Key c="cd" name="Long-run share of time">{'\\pi'}</Key>, pi ? pi.map((v) => fmt(v, 3)).join(', ') : 'none'],
               ['Distance to π', isNaN(d) ? 'n/a' : d < 1e-4 ? '< 0.0001' : fmt(d, 4)],
             ]}
           />
@@ -209,7 +209,7 @@ export function ChainFigure({ no }: { no?: string }) {
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)', gap: 12, alignItems: 'end' }}>
         <Bars p={gp} pi={pi} />
-        <Plot dom={[0, T, 0, 1]} aspect={1.7} maxH={190} label="Each state's probability over time" xlabel="step t" ylabel="p_t">
+        <Plot dom={[0, T, 0, 1]} aspect={1.7} maxH={190} label="Each state's probability over time" xlabel="step t" ylabel="probability">
           {(s) => (
             <>
               {pi?.map((v, i) => (

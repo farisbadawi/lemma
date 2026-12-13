@@ -98,7 +98,7 @@ export function LinesFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(mat, true) }} />
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(detEq, true) }} />
           <div>{badge}</div>
-          <Readout rows={[[<Key c="cd">{'(x, y)'}</Key>, sol ? `(${fmtPlain(sol[0], 2)}, ${fmtPlain(sol[1], 2)})${offChart ? ', off the chart' : ''}` : out.kind === 'none' ? 'none' : 'every point on the line']]} />
+          <Readout rows={[[<Key c="cd" name="Solution">{'(x, y)'}</Key>, sol ? `(${fmtPlain(sol[0], 2)}, ${fmtPlain(sol[1], 2)})${offChart ? ', off the chart' : ''}` : out.kind === 'none' ? 'none' : 'every point on the line']]} />
           <div className="hint">{hint}</div>
         </>
       }
@@ -314,16 +314,16 @@ export function AreaFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(detEq, true) }} />
-          <Slider label="a_{11}" value={A[0][0]} min={-3} max={3} step={0.1} color="var(--ca)" onChange={(v) => setA(0, 0, v)} />
-          <Slider label="a_{21}" value={A[1][0]} min={-3} max={3} step={0.1} color="var(--ca)" onChange={(v) => setA(1, 0, v)} />
-          <Slider label="a_{12}" value={A[0][1]} min={-3} max={3} step={0.1} color="var(--cb)" onChange={(v) => setA(0, 1, v)} />
-          <Slider label="a_{22}" value={A[1][1]} min={-3} max={3} step={0.1} color="var(--cb)" onChange={(v) => setA(1, 1, v)} />
+          <Slider label="a_{11}\ \text{(row 1, column 1)}" value={A[0][0]} min={-3} max={3} step={0.1} color="var(--ca)" onChange={(v) => setA(0, 0, v)} />
+          <Slider label="a_{21}\ \text{(row 2, column 1)}" value={A[1][0]} min={-3} max={3} step={0.1} color="var(--ca)" onChange={(v) => setA(1, 0, v)} />
+          <Slider label="a_{12}\ \text{(row 1, column 2)}" value={A[0][1]} min={-3} max={3} step={0.1} color="var(--cb)" onChange={(v) => setA(0, 1, v)} />
+          <Slider label="a_{22}\ \text{(row 2, column 2)}" value={A[1][1]} min={-3} max={3} step={0.1} color="var(--cb)" onChange={(v) => setA(1, 1, v)} />
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(invEq, true) }} />
           <Readout
             rows={[
               ['Area scale |det A|', fmtPlain(Math.abs(d), 3)],
               ['Orientation', Math.abs(d) < 1e-9 ? 'flattened' : d < 0 ? 'flipped' : 'kept'],
-              [<M>{'\\det A^{-1} = 1/\\det A'}</M>, inv ? fmtPlain(1 / d, 3) : 'undefined'],
+              [<>Determinant of the inverse <M>{'\\det A^{-1} = 1/\\det A'}</M></>, inv ? fmtPlain(1 / d, 3) : 'undefined'],
             ]}
           />
           <Seg

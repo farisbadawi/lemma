@@ -79,13 +79,13 @@ export function FenceFigure({ no }: { no?: string }) {
             rows={[
               ['Angle between them', `${fmt(L.angle, 1)}°`],
               [<span className="c-a">Slope of f along the curve</span>, fmt(L.along, 3)],
-              [<M>{'\\lambda = \\frac{\\nabla f\\cdot\\nabla g}{\\|\\nabla g\\|^2}'}</M>, fmt(L.lambda, 3)],
+              [<>Multiplier <M>{'\\lambda = \\frac{\\nabla f\\cdot\\nabla g}{\\|\\nabla g\\|^2}'}</M></>, fmt(L.lambda, 3)],
             ]}
           />
           <div>{where ? <span className="badge ok">∇f ∥ ∇g: constrained {where}</span> : <span className="badge">Not parallel: f still changes along the curve</span>}</div>
           <div>
             <div className="eyebrow" style={{ marginBottom: 4 }}>f along the curve</div>
-            <Plot dom={[lo, hi, pmin - 0.08 * (pmax - pmin), pmax + 0.08 * (pmax - pmin)]} aspect={1.9} maxH={140} label="Value of f as the point moves along the constraint" xlabel="position on curve" ylabel="f">
+            <Plot dom={[lo, hi, pmin - 0.08 * (pmax - pmin), pmax + 0.08 * (pmax - pmin)]} aspect={1.9} maxH={140} label="Value of f as the point moves along the constraint" xlabel="position on curve" ylabel="value of f">
               {(s) => (
                 <>
                   <path d={pathOf(s, profile)} fill="none" stroke="var(--ink)" strokeWidth={1.5} />
@@ -99,7 +99,7 @@ export function FenceFigure({ no }: { no?: string }) {
           <Slider label={`\\text{constraint level } c`} value={st.c} min={P.cRange[0]} max={P.cRange[1]} digits={2} color="var(--ce)" onChange={(c) => set((q) => ({ ...q, c }))} />
           <Readout
             rows={[
-              [<Key c="cd">{'f^\\star(c)'}</Key>, fmt(best.min.f, 3)],
+              [<Key c="cd" name="Best value allowed">{'f^\\star(c)'}</Key>, fmt(best.min.f, 3)],
               [<M>{'\\lambda\\text{ at the minimum}'}</M>, fmt(best.min.lambda, 3)],
               [<M>{'\\Delta f^\\star/\\Delta c\\text{ (measured)}'}</M>, fmt(sens, 3)],
             ]}
@@ -186,7 +186,7 @@ export function BallFigure({ no }: { no?: string }) {
           <Slider label="\text{budget } r" value={st.r} min={0.1} max={3.2} digits={2} color="var(--ce)" onChange={(r) => set((q) => ({ ...q, r }))} />
           <Readout
             rows={[
-              [<Key c="cd">{'\\mathbf w^\\star'}</Key>, `(${fmt(w[0], 3)}, ${fmt(w[1], 3)})`],
+              [<Key c="cd" name="Best weights">{'\\mathbf w^\\star'}</Key>, `(${fmt(w[0], 3)}, ${fmt(w[1], 3)})`],
               ['Extra loss paid', fmt(Lw, 3)],
               [<M>{'\\mu\\ \\text{(the multiplier)}'}</M>, fmt(sol.mu, 3)],
             ]}

@@ -2701,3 +2701,13 @@ html.feed-mode { scroll-snap-type: y proximity; }
 .finish span { font-size: 16px; color: var(--ink-2); }
 .finish.done { box-shadow: var(--shadow), 0 0 0 2px var(--pos); }
 .finish + .next { margin-top: 16px; }
+
+/* ---------- Clarity: every control says what it is in plain words ---------- */
+.ctl-head .katex .text { font-family: var(--sans); letter-spacing: -0.005em; }
+.ctl-hint { font-size: 12.5px; line-height: 1.45; color: var(--ink-3); text-wrap: pretty; }
+.seg-wrap { display: inline-flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
+.seg-wrap > .seg { min-width: 0; }
+.seg-label { flex: none; font-size: 12.5px; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
+.fig-side .seg-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.seg[data-more] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+.readout td:last-child { white-space: nowrap; }

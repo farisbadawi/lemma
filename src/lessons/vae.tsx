@@ -113,10 +113,10 @@ export function LatentFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="\mu_1" value={q.mu[0]} min={-3} max={3} step={0.05} color="var(--ca)" onChange={(v) => setQ((e) => ({ ...e, mu: [v, e.mu[1]] }))} />
-          <Slider label="\mu_2" value={q.mu[1]} min={-3} max={3} step={0.05} color="var(--ca)" onChange={(v) => setQ((e) => ({ ...e, mu: [e.mu[0], v] }))} />
-          <Slider label="\sigma_1" value={q.sigma[0]} min={0.05} max={2} step={0.05} color="var(--ca)" onChange={(v) => setQ((e) => ({ ...e, sigma: [v, e.sigma[1]] }))} />
-          <Slider label="\sigma_2" value={q.sigma[1]} min={0.05} max={2} step={0.05} color="var(--ca)" onChange={(v) => setQ((e) => ({ ...e, sigma: [e.sigma[0], v] }))} />
+          <Slider label="\mu_1\ \text{(centre, horizontal)}" value={q.mu[0]} min={-3} max={3} step={0.05} color="var(--ca)" onChange={(v) => setQ((e) => ({ ...e, mu: [v, e.mu[1]] }))} />
+          <Slider label="\mu_2\ \text{(centre, vertical)}" value={q.mu[1]} min={-3} max={3} step={0.05} color="var(--ca)" onChange={(v) => setQ((e) => ({ ...e, mu: [e.mu[0], v] }))} />
+          <Slider label="\sigma_1\ \text{(width)}" value={q.sigma[0]} min={0.05} max={2} step={0.05} color="var(--ca)" onChange={(v) => setQ((e) => ({ ...e, sigma: [v, e.sigma[1]] }))} />
+          <Slider label="\sigma_2\ \text{(height)}" value={q.sigma[1]} min={0.05} max={2} step={0.05} color="var(--ca)" onChange={(v) => setQ((e) => ({ ...e, sigma: [e.sigma[0], v] }))} />
           <div
             className="live"
             dangerouslySetInnerHTML={{
@@ -137,7 +137,7 @@ export function LatentFigure({ no }: { no?: string }) {
             <Icon name="shuffle" size={13} /> Resample ε
           </button>
           <div style={{ width: 170 }}>
-            <Slider label="\beta" value={st.beta} min={0} max={6} step={0.05} color="var(--ce)" onChange={(beta) => set((s) => ({ ...s, beta }))} />
+            <Slider label="\beta\ \text{(KL weight)}" hint="How hard every cloud is pulled toward the standard bell at the centre." value={st.beta} min={0} max={6} step={0.05} color="var(--ce)" onChange={(beta) => set((s) => ({ ...s, beta }))} />
           </div>
           <PlayBar playing={playing} onPlay={setPlaying} onStep={step} onReset={() => (setPlaying(false), setSteps(0), set((s) => ({ ...s, enc: DEFAULT_ENC })))} counter={`fit step ${steps}`} stepLabel="Fit step" />
           <Toggle checked={st.fan} onChange={(fan) => set((s) => ({ ...s, fan }))}>
@@ -331,11 +331,11 @@ export function ReparamFigure({ no }: { no?: string }) {
         <>
           <Readout
             rows={[
-              [<Key c="ca">{'\\mu'}</Key>, fmt(run.mu, 3)],
-              [<Key c="ca">{'\\sigma'}</Key>, fmt(run.sigma, 3)],
-              [<M>{'\\varepsilon'}</M>, fmt(eps, 2)],
-              [<M>{'z = \\mu + \\sigma\\varepsilon'}</M>, fmt(z, 3)],
-              [<Key c="cc">{'\\partial \\ell/\\partial z'}</Key>, fmt(g, 3)],
+              [<Key c="ca" name="Mean">{'\\mu'}</Key>, fmt(run.mu, 3)],
+              [<Key c="ca" name="Spread">{'\\sigma'}</Key>, fmt(run.sigma, 3)],
+              [<>Random noise <M>{'\\varepsilon'}</M></>, fmt(eps, 2)],
+              [<>Sample <M>{'z = \\mu + \\sigma\\varepsilon'}</M></>, fmt(z, 3)],
+              [<Key c="cc" name="Gradient arriving at z">{'\\partial \\ell/\\partial z'}</Key>, fmt(g, 3)],
             ]}
           />
           <div
@@ -367,7 +367,7 @@ export function ReparamFigure({ no }: { no?: string }) {
         </>
       }
     >
-      <Plot dom={[-3, 3, -0.4, 6.2]} aspect={2.3} maxH={270} label="Reconstruction loss along the latent axis with the encoder distribution" xlabel="z" grid={false}>
+      <Plot dom={[-3, 3, -0.4, 6.2]} aspect={2.3} maxH={270} label="Reconstruction loss along the latent axis with the encoder distribution" xlabel="latent value z" grid={false}>
         {(s) => {
           const qs: number[][] = [[-3, 0]]
           for (let i = 0; i <= 200; i++) {

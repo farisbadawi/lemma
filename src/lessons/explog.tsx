@@ -185,8 +185,8 @@ export function RulesFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label={'\\ca{a}'} value={a} min={0} max={6} step={1} digits={0} color="var(--ca)" onChange={(v) => upd({ a: v })} />
-          <Slider label={'\\cb{c}'} value={c} min={0} max={6} step={1} digits={0} color="var(--cb)" onChange={(v) => upd({ c: v })} />
+          <Slider label={'\\ca{a}\\text{ (first exponent)}'} value={a} min={0} max={6} step={1} digits={0} color="var(--ca)" onChange={(v) => upd({ a: v })} />
+          <Slider label={'\\cb{c}\\text{ (second exponent)}'} value={c} min={0} max={6} step={1} digits={0} color="var(--cb)" onChange={(v) => upd({ c: v })} />
           <div style={{ fontSize: 12.5, color: 'var(--ink-3)' }}>Base b</div>
           <Seg value={b} label="Base" options={[2, 3, 10].map((v) => ({ v, l: String(v) }))} onChange={(v) => upd({ b: v })} />
           <div className="hint">{hint}</div>
@@ -244,7 +244,7 @@ export function MirrorFigure({ no }: { no?: string }) {
                 rows={[
                   [<span className="c-b">exponential</span>, `${n2(st.x)} → ${n2(y)}`],
                   [<span className="c-d">logarithm</span>, `${n2(y)} → ${n2(st.x)}`],
-                  [<M>{`\\ln ${n2(y)} \\,/\\, \\ln ${n2(st.b)}`}</M>, n2(Math.log(y) / Math.log(st.b))],
+                  [<>Same answer from natural logs <M>{`\\ln ${n2(y)} \\,/\\, \\ln ${n2(st.b)}`}</M></>, n2(Math.log(y) / Math.log(st.b))],
                 ]}
               />
               <div className="hint">

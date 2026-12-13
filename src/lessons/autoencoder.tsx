@@ -117,7 +117,7 @@ export function AEFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               ['Parameters', String(paramCount(st.kind, H))],
-              [<Key c="ce">{'z'}</Key>, `${fmt(z, 2)} → (${fmt(pz[0])}, ${fmt(pz[1])})`],
+              [<Key c="ce" name="Code">{'z'}</Key>, `${fmt(z, 2)} → (${fmt(pz[0])}, ${fmt(pz[1])})`],
             ]}
           />
         </>
@@ -234,8 +234,8 @@ export function UsesFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\|\\cd{\\hat{\\mathbf x}} - \\cb{\\mathbf x}\\|^2 = (${fmt(pr[0] - st.probe[0])})^2 + (${fmt(pr[1] - st.probe[1])})^2 = ${fmt(err, 3)}`, true) }} />
           <Readout
             rows={[
-              [<Key c="cb">{'\\mathbf x'}</Key>, `(${fmt(st.probe[0])}, ${fmt(st.probe[1])})`],
-              [<Key c="cd">{'\\hat{\\mathbf x}'}</Key>, `(${fmt(pr[0])}, ${fmt(pr[1])})`],
+              [<Key c="cb" name="Input">{'\\mathbf x'}</Key>, `(${fmt(st.probe[0])}, ${fmt(st.probe[1])})`],
+              [<Key c="cd" name="Reconstruction">{'\\hat{\\mathbf x}'}</Key>, `(${fmt(pr[0])}, ${fmt(pr[1])})`],
             ]}
           />
           <span className={'badge ' + (odd ? 'warn' : 'ok')} style={{ alignSelf: 'flex-start' }}>

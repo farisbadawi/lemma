@@ -366,7 +366,7 @@ export function CIFigure({ no }: { no?: string }) {
           />
           <Readout
             rows={[
-              [<M>{`${sym}\\ (\\text{${st.useT ? `df = ${st.n - 1}` : 'normal'}})`}</M>, fmt(crit, 3)],
+              [<>Critical value <M>{`${sym}\\ (\\text{${st.useT ? `df = ${st.n - 1}` : 'normal'}})`}</M></>, fmt(crit, 3)],
               [<Key c="cd">{'\\text{this batch covers } \\mu'}</Key>, `${covered} of ${BATCH}`],
               ['All batches', `${pct(tot.cov / tot.all, 1)} of ${tot.all}`],
               ['Target', pct(st.level)],

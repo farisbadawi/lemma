@@ -131,8 +131,8 @@ export function CoinFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               [<Key c="cb">{'k \\text{ heads}, \\; n \\text{ flips}'}</Key>, `${k} of ${n}`],
-              [<Key c="cd">{'\\hat\\theta = k/n'}</Key>, n ? fmt(mle, 3) : 'no data'],
-              [<Key c="cc">{'d\\ell/d\\theta'}</Key>, fmt(score, 2)],
+              [<Key c="cd" name="Best estimate">{'\\hat\\theta = k/n'}</Key>, n ? fmt(mle, 3) : 'no data'],
+              [<Key c="cc" name="Slope of the log-likelihood">{'d\\ell/d\\theta'}</Key>, fmt(score, 2)],
             ]}
           />
           <button className="btn" disabled={!n} onClick={() => setTheta(mle)}>
@@ -152,7 +152,7 @@ export function CoinFigure({ no }: { no?: string }) {
       <div style={{ fontSize: 12, color: 'var(--ink-3)', margin: '2px 0 6px' }}>
         Each bar is the probability that flip gets: <span className="c-a">θ</span> for heads, <span className="c-a">1 − θ</span> for tails. The likelihood is all bars multiplied.
       </div>
-      <Plot dom={[0, 1, 0, Lmax * 1.22]} aspect={3.2} maxH={175} label="Likelihood as a function of theta" xlabel="θ" ylabel="L(θ)">
+      <Plot dom={[0, 1, 0, Lmax * 1.22]} aspect={3.2} maxH={175} label="Likelihood as a function of theta" xlabel="heads probability θ" ylabel="likelihood L(θ)">
         {(s) => (
           <>
             <path d={pathOf(s, [[0, 0], ...Array.from({ length: 201 }, (_, i) => [i / 200, bernLik(k, n, i / 200)]), [1, 0]])} fill="color-mix(in oklab, var(--ink) 6%, transparent)" stroke="var(--ink-2)" strokeWidth={1.6} />
@@ -170,7 +170,7 @@ export function CoinFigure({ no }: { no?: string }) {
           </>
         )}
       </Plot>
-      <Plot dom={[0, 1, lmax - 14, lmax + 2]} aspect={3.2} maxH={175} label="Log-likelihood as a function of theta" xlabel="θ" ylabel="ℓ(θ) = ln L(θ)">
+      <Plot dom={[0, 1, lmax - 14, lmax + 2]} aspect={3.2} maxH={175} label="Log-likelihood as a function of theta" xlabel="heads probability θ" ylabel="ℓ(θ) = ln L(θ)">
         {(s) => (
           <>
             <path d={fnPath(s, (t) => (t <= 0 || t >= 1 ? NaN : bernLogLik(k, n, t)), 300)} fill="none" stroke="var(--ink-2)" strokeWidth={1.6} />
@@ -266,7 +266,7 @@ export function PriorFigure({ no }: { no?: string }) {
       }
       foot={<Seg value="" label="Presets" options={Object.keys(PRIOR_PRESETS).map((v) => ({ v, l: v }))} onChange={(v) => set(PRIOR_PRESETS[v])} />}
     >
-      <Plot dom={[0, 1, 0, top]} aspect={2.2} maxH={300} label="Prior, likelihood and posterior densities over theta" xlabel="θ" ylabel="density">
+      <Plot dom={[0, 1, 0, top]} aspect={2.2} maxH={300} label="Prior, likelihood and posterior densities over theta" xlabel="heads probability θ" ylabel="density">
         {(s) => (
           <>
             <path d={pathOf(s, [[0, 0], ...grid.map((x) => [x, Math.min(curves[2].f(x), top * 2)]), [1, 0]])} fill="color-mix(in oklab, var(--cd) 12%, transparent)" stroke="none" />
@@ -350,8 +350,8 @@ export function GaussFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="\mu" value={mu} min={XD[0] + 0.2} max={XD[1] - 0.2} step={0.01} color="var(--ca)" onChange={setMu} />
-          <Slider label="\sigma" value={sigma} min={0.4} max={3} step={0.01} color="var(--ca)" onChange={(v) => set((q) => ({ ...q, sigma: v }))} />
+          <Slider label="\mu\ \text{(guessed mean)}" value={mu} min={XD[0] + 0.2} max={XD[1] - 0.2} step={0.01} color="var(--ca)" onChange={setMu} />
+          <Slider label="\sigma\ \text{(guessed spread)}" value={sigma} min={0.4} max={3} step={0.01} color="var(--ca)" onChange={(v) => set((q) => ({ ...q, sigma: v }))} />
           <div
             className="live"
             dangerouslySetInnerHTML={{
@@ -363,9 +363,9 @@ export function GaussFigure({ no }: { no?: string }) {
           />
           <Readout
             rows={[
-              [<Key c="cd">{'\\bar x'}</Key>, fmt(fit.mu, 3)],
-              [<M>{'\\textstyle\\sum(x_i-\\mu)^2'}</M>, fmt(E, 3)],
-              [<M>{'L = e^{\\ell}'}</M>, <M>{sci(Math.exp(ll))}</M>],
+              [<Key c="cd" name="Sample mean">{'\\bar x'}</Key>, fmt(fit.mu, 3)],
+              [<>Sum of squared gaps <M>{'\\textstyle\\sum(x_i-\\mu)^2'}</M></>, fmt(E, 3)],
+              [<>Likelihood <M>{'L = e^{\\ell}'}</M></>, <M>{sci(Math.exp(ll))}</M>],
               [<M>{'\\text{best } \\sigma \\text{ for this } \\mu'}</M>, fmt(sigHat, 3)],
             ]}
           />
@@ -414,7 +414,7 @@ export function GaussFigure({ no }: { no?: string }) {
           </>
         )}
       </Plot>
-      <Plot dom={[XD[0], XD[1], llTop - 16, llTop + 2.5]} aspect={4.2} maxH={150} label="Log-likelihood as a function of mu" xlabel="μ" ylabel="ℓ(μ)  log-likelihood">
+      <Plot dom={[XD[0], XD[1], llTop - 16, llTop + 2.5]} aspect={4.2} maxH={150} label="Log-likelihood as a function of mu" xlabel="guessed mean μ" ylabel="ℓ(μ)  log-likelihood">
         {(s) => (
           <>
             <path d={fnPath(s, (m) => gaussLogLik(xs, m, gsig), 300)} fill="none" stroke="var(--ink-2)" strokeWidth={1.6} />
@@ -424,7 +424,7 @@ export function GaussFigure({ no }: { no?: string }) {
           </>
         )}
       </Plot>
-      <Plot dom={[XD[0], XD[1], 0, sTop]} aspect={4.2} maxH={150} label="Sum of squared errors as a function of mu" xlabel="μ" ylabel="Σ(xᵢ − μ)²  squared error">
+      <Plot dom={[XD[0], XD[1], 0, sTop]} aspect={4.2} maxH={150} label="Sum of squared errors as a function of mu" xlabel="guessed mean μ" ylabel="Σ(xᵢ − μ)²  squared error">
         {(s) => (
           <>
             <path d={fnPath(s, (m) => sse(xs, m), 300)} fill="none" stroke="var(--ink-2)" strokeWidth={1.6} />

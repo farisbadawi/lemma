@@ -45,10 +45,10 @@ export function DotFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\ca{\\vu}\\cdot\\cb{\\vv} = (\\ca{${fmt(u[0], 1)}})(\\cb{${fmt(v[0], 1)}}) + (\\ca{${fmt(u[1], 1)}})(\\cb{${fmt(v[1], 1)}}) = \\mathbf{${fmt(d)}}`, true) }} />
           <Readout
             rows={[
-              [<Key c="ca">{'\\|\\vu\\|'}</Key>, fmt(norm(u))],
-              [<Key c="cb">{'\\|\\vv\\|'}</Key>, fmt(norm(v))],
-              [<M>{'\\cos\\theta = \\frac{\\vu\\cdot\\vv}{\\|\\vu\\|\\|\\vv\\|}'}</M>, isNaN(c) ? 'undefined' : fmt(c, 3)],
-              [<M>\theta</M>, isNaN(th) ? 'undefined' : fmt(th, 1) + '°'],
+              [<Key c="ca" name="Length of u">{'\\|\\vu\\|'}</Key>, fmt(norm(u))],
+              [<Key c="cb" name="Length of v">{'\\|\\vv\\|'}</Key>, fmt(norm(v))],
+              [<>Cosine of the angle <M>{'\\cos\\theta = \\frac{\\vu\\cdot\\vv}{\\|\\vu\\|\\|\\vv\\|}'}</M></>, isNaN(c) ? 'undefined' : fmt(c, 3)],
+              [<>Angle between them <M>\theta</M></>, isNaN(th) ? 'undefined' : fmt(th, 1) + '°'],
               [<Key c="cd">{'\\text{proj}_{\\vv}\\vu'}</Key>, `(${fmt(p[0])}, ${fmt(p[1])})`],
             ]}
           />

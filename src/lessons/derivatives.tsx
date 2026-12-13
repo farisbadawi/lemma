@@ -29,12 +29,12 @@ export function SecantFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`f(x) = ${F.tex}`, true) }} />
-          <Slider label="x" value={st.x} min={x0 + 0.2} max={x1 - 0.2} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, x }))} />
-          <Slider label="h" value={st.h} min={0.001} max={2} log digits={3} color="var(--cb)" onChange={(h) => set((s) => ({ ...s, h }))} />
+          <Slider label="x\ \text{(point on the curve)}" value={st.x} min={x0 + 0.2} max={x1 - 0.2} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, x }))} />
+          <Slider label="h\ \text{(gap to second point)}" value={st.h} min={0.001} max={2} log digits={3} color="var(--cb)" onChange={(h) => set((s) => ({ ...s, h }))} />
           <Readout
             rows={[
-              [<Key c="cb">{'\\frac{f(x+h)-f(x)}{h}'}</Key>, fmt(sec, 4)],
-              [<Key c="cc">{"f'(x)"}</Key>, fmt(tan, 4)],
+              [<Key c="cb" name="Secant slope">{'\\frac{f(x+h)-f(x)}{h}'}</Key>, fmt(sec, 4)],
+              [<Key c="cc" name="Tangent slope">{"f'(x)"}</Key>, fmt(tan, 4)],
               ['Gap', fmt(Math.abs(sec - tan), 4)],
             ]}
           />
@@ -98,10 +98,10 @@ export function GradientFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`f(x,y) = ${S.tex}`, true) }} />
           <Readout
             rows={[
-              [<M>{'\\partial f/\\partial x'}</M>, fmt(g[0], 3)],
-              [<M>{'\\partial f/\\partial y'}</M>, fmt(g[1], 3)],
-              [<Key c="cc">{'\\|\\nabla f\\|'}</Key>, fmt(gn, 3)],
-              [<Key c="ce">{'D_{\\mathbf u} f = \\nabla f\\cdot\\mathbf u'}</Key>, fmt(Du, 3)],
+              [<>Slope along x <M>{'\\partial f/\\partial x'}</M></>, fmt(g[0], 3)],
+              [<>Slope along y <M>{'\\partial f/\\partial y'}</M></>, fmt(g[1], 3)],
+              [<Key c="cc" name="Steepest slope">{'\\|\\nabla f\\|'}</Key>, fmt(gn, 3)],
+              [<Key c="ce" name="Slope along u">{'D_{\\mathbf u} f = \\nabla f\\cdot\\mathbf u'}</Key>, fmt(Du, 3)],
             ]}
           />
           <Slider label="\text{direction of }\mathbf u\text{ (rad)}" value={st.dir} min={-Math.PI} max={Math.PI} color="var(--ce)" onChange={(dir) => set((q) => ({ ...q, dir }))} />

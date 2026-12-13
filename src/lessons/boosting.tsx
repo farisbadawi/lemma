@@ -177,7 +177,7 @@ export function LossFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="\eta" value={st.lr} min={0.02} max={1} log digits={2} color="var(--ca)" onChange={(lr) => set((s) => ({ ...s, lr }))} />
+          <Slider label="\eta\text{ (learning rate)}" value={st.lr} min={0.02} max={1} log digits={2} color="var(--ca)" onChange={(lr) => set((s) => ({ ...s, lr }))} />
           <Slider label="\text{rounds}" value={st.M} min={20} max={400} step={10} digits={0} onChange={(M) => set((s) => ({ ...s, M: Math.round(M) }))} />
           <Readout
             rows={[

@@ -70,7 +70,7 @@ function LLChart({ hist }: { hist: number[] }) {
   const hi = Math.max(...hist)
   const pad = Math.max(1, (hi - lo) * 0.08)
   return (
-    <Plot dom={[0, Math.max(4, hist.length - 1), lo - pad, hi + pad]} aspect={2.1} maxH={140} label="Log-likelihood after each iteration" xlabel="iteration" ylabel="ℓ">
+    <Plot dom={[0, Math.max(4, hist.length - 1), lo - pad, hi + pad]} aspect={2.1} maxH={140} label="Log-likelihood after each iteration" xlabel="iteration" ylabel="log-likelihood">
       {(s) => (
         <>
           <path d={pathOf(s, hist.map((h, i) => [i, h]))} fill="none" stroke="var(--ink-2)" strokeWidth={1.6} />

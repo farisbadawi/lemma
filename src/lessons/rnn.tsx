@@ -85,13 +85,13 @@ export function UnrolledFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="w" value={st.w} min={-2} max={2} color="var(--ca)" onChange={(w) => set((s) => ({ ...s, w }))} />
-          <Slider label="u" value={st.u} min={-2} max={2} color="var(--ca)" onChange={(u) => set((s) => ({ ...s, u }))} />
-          <Slider label="b" value={st.b} min={-1} max={1} color="var(--ca)" onChange={(b) => set((s) => ({ ...s, b }))} />
+          <Slider label="w\ \text{(weight on memory)}" value={st.w} min={-2} max={2} color="var(--ca)" onChange={(w) => set((s) => ({ ...s, w }))} />
+          <Slider label="u\ \text{(weight on input)}" value={st.u} min={-2} max={2} color="var(--ca)" onChange={(u) => set((s) => ({ ...s, u }))} />
+          <Slider label="b\ \text{(bias)}" value={st.b} min={-1} max={1} color="var(--ca)" onChange={(b) => set((s) => ({ ...s, b }))} />
           <Readout
             rows={[
-              [<Key c="cd">{`h_{${T}}`}</Key>, sv(r.h[T])],
-              [<Key c="cc">{`\\partial h_{${T}}/\\partial h_1`}</Key>, sv(r.g[1])],
+              [<Key c="cd" name="Memory at the last step">{`h_{${T}}`}</Key>, sv(r.h[T])],
+              [<Key c="cc" name="Gradient reaching step 1">{`\\partial h_{${T}}/\\partial h_1`}</Key>, sv(r.g[1])],
               ['Typical factor per step', fmt(geo, 3)],
             ]}
           />
@@ -247,12 +247,12 @@ export function HorizonFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="w" value={st.w} min={0} max={2} color="var(--ca)" onChange={(w) => set((s) => ({ ...s, w }))} />
+          <Slider label="w\ \text{(weight on memory)}" value={st.w} min={0} max={2} color="var(--ca)" onChange={(w) => set((s) => ({ ...s, w }))} />
           <Slider label="\text{input size }\sigma" value={st.sigma} min={0} max={2} color="var(--cb)" onChange={(sigma) => set((s) => ({ ...s, sigma }))} />
           <Readout
             rows={[
               ['Steps back', <span>with tanh / bound</span>],
-              ...[10, 20, 30].map((n): [string, string] => [`${n}`, `${sv(r.g[N - n])} / ${sv(Math.abs(st.w) ** n)}`]),
+              ...[10, 20, 30].map((n): [string, string] => [`${n} steps back`, `${sv(r.g[N - n])} / ${sv(Math.abs(st.w) ** n)}`]),
               ['Below 0.001 after', below < 0 ? 'never (in 30)' : `${below} steps`],
             ]}
           />

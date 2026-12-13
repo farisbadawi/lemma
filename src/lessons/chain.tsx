@@ -137,10 +137,10 @@ export function ChainFigure({ no }: { no?: string }) {
         <>
           <Seg value={st.c} label="Composition" options={CHAINS.map((c) => ({ v: c.id, l: c.label }))} onChange={(c) => set((s) => ({ ...s, c, x: CHAINS.find((k) => k.id === c)!.x0 }))} />
           <div style={{ width: 200 }}>
-            <Slider label="x" value={st.x} min={C.xdom[0] + 0.1} max={C.xdom[1] - 1} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, x }))} />
+            <Slider label="x\ \text{(input)}" value={st.x} min={C.xdom[0] + 0.1} max={C.xdom[1] - 1} color="var(--ca)" onChange={(x) => set((s) => ({ ...s, x }))} />
           </div>
           <div style={{ width: 200 }}>
-            <Slider label="\Delta x" value={st.dx} min={0.01} max={1} log color="var(--ca)" onChange={(dx) => set((s) => ({ ...s, dx: +dx.toFixed(3) }))} />
+            <Slider label="\Delta x\ \text{(size of the nudge)}" value={st.dx} min={0.01} max={1} log color="var(--ca)" onChange={(dx) => set((s) => ({ ...s, dx: +dx.toFixed(3) }))} />
           </div>
         </>
       }
@@ -169,9 +169,9 @@ export function ChainFigure({ no }: { no?: string }) {
         <div>
           <Readout
             rows={[
-              [<Key c="ca">x</Key>, fmt(st.x, 2)],
-              [<Key c="cb">{'u = g(x)'}</Key>, fmt(n.u, 3)],
-              [<Key c="cd">{'y = f(u)'}</Key>, fmt(n.y, 3)],
+              [<Key c="ca" name="Input">x</Key>, fmt(st.x, 2)],
+              [<Key c="cb" name="Middle value">{'u = g(x)'}</Key>, fmt(n.u, 3)],
+              [<Key c="cd" name="Output">{'y = f(u)'}</Key>, fmt(n.y, 3)],
               ['Ratio minus true slope', fmt(n.rT - n.exact, 4)],
             ]}
           />
@@ -212,7 +212,7 @@ export function PathFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`f = ${SURF.tex},\\quad x(t) = ${P.tex[0]},\\; y(t) = ${P.tex[1]}`, true) }} />
-          <Slider label="t" value={st.t} min={P.t[0]} max={P.t[1]} color="var(--ca)" onChange={(t) => set((s) => ({ ...s, t }))} />
+          <Slider label="t\ \text{(along the path)}" value={st.t} min={P.t[0]} max={P.t[1]} color="var(--ca)" onChange={(t) => set((s) => ({ ...s, t }))} />
           <div
             className="live"
             dangerouslySetInnerHTML={{
@@ -221,10 +221,10 @@ export function PathFigure({ no }: { no?: string }) {
           />
           <Readout
             rows={[
-              [<Key c="ca">{'(x, y)'}</Key>, `(${fmt(r.p[0])}, ${fmt(r.p[1])})`],
-              [<Key c="cc">{'\\nabla f = (2x, 4y)'}</Key>, `(${fmt(r.g[0])}, ${fmt(r.g[1])})`],
-              [<Key c="ce">{`\\mathbf v = (${P.vtex[0]}, ${P.vtex[1]})`}</Key>, `(${fmt(r.v[0])}, ${fmt(r.v[1])})`],
-              [<Key c="cd">{'f(t)'}</Key>, fmt(r.f, 3)],
+              [<Key c="ca" name="Position">{'(x, y)'}</Key>, `(${fmt(r.p[0])}, ${fmt(r.p[1])})`],
+              [<Key c="cc" name="Gradient there">{'\\nabla f = (2x, 4y)'}</Key>, `(${fmt(r.g[0])}, ${fmt(r.g[1])})`],
+              [<Key c="ce" name="Velocity">{`\\mathbf v = (${P.vtex[0]}, ${P.vtex[1]})`}</Key>, `(${fmt(r.v[0])}, ${fmt(r.v[1])})`],
+              [<Key c="cd" name="Height on the path">{'f(t)'}</Key>, fmt(r.f, 3)],
             ]}
           />
           <div className="hint">
@@ -249,7 +249,7 @@ export function PathFigure({ no }: { no?: string }) {
         )}
       </Plot>
       <div style={{ marginTop: 8 }}>
-        <Plot dom={[P.t[0], P.t[1], -0.6, fmax * 1.1 + 0.5]} aspect={3} maxH={180} label="f along the path as a function of t" xlabel="t" ylabel="f(x(t), y(t))">
+        <Plot dom={[P.t[0], P.t[1], -0.6, fmax * 1.1 + 0.5]} aspect={3} maxH={180} label="f along the path as a function of t" xlabel="t (along the path)" ylabel="f(x(t), y(t))">
           {(s) => (
             <>
               <path d={pathOf(s, track.map((k) => [k.t, SURF.f(k.p)]))} fill="none" stroke="var(--cd)" strokeWidth={2} />
@@ -278,8 +278,8 @@ export function LayerFigure({ no }: { no?: string }) {
       actions={<ResetBtn onClick={reset} />}
       side={
         <>
-          <Slider label="x_1" value={st.x[0]} min={-2.5} max={2.5} color="var(--ca)" onChange={(a) => set({ x: [a, st.x[1]] })} />
-          <Slider label="x_2" value={st.x[1]} min={-2.5} max={2.5} color="var(--ca)" onChange={(b) => set({ x: [st.x[0], b] })} />
+          <Slider label="x_1\ \text{(first input)}" value={st.x[0]} min={-2.5} max={2.5} color="var(--ca)" onChange={(a) => set({ x: [a, st.x[1]] })} />
+          <Slider label="x_2\ \text{(second input)}" value={st.x[1]} min={-2.5} max={2.5} color="var(--ca)" onChange={(b) => set({ x: [st.x[0], b] })} />
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\cb{\\mathbf u} = W\\ca{\\vx} = ${vec(L.u)},\\quad \\cd{\\mathbf y} = \\tanh(\\cb{\\mathbf u}) = ${vec(L.y)}`, true) }} />
           <Readout rows={[['Largest gap to numerical check', fmt(err, 6)]]} />
           <div className="hint">Push either input far from zero. Some entry of u gets large, tanh flattens out, its diagonal entry drops towards 0 and the whole product shrinks. That is a vanishing gradient in miniature.</div>

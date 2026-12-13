@@ -65,6 +65,8 @@ export function Icon({ name, size = 16 }: { name: keyof typeof P | string; size?
 
 /* ---------- Slider with a synced numeric field ---------- */
 type SliderProps = {
+  /** One plain sentence under the slider saying what it controls. */
+  hint?: ReactNode
   label: ReactNode
   tex?: boolean
   value: number
@@ -76,7 +78,7 @@ type SliderProps = {
   onChange: (v: number) => void
   log?: boolean // logarithmic scale for learning rates and similar
 }
-export function Slider({ label, tex = true, value, min, max, step = 0.01, digits = 2, color, onChange, log }: SliderProps) {
+export function Slider({ label, tex = true, value, min, max, step = 0.01, digits = 2, color, onChange, log, hint }: SliderProps) {
   const toPos = (v: number) => (log ? (Math.log(v) - Math.log(min)) / (Math.log(max) - Math.log(min)) : (v - min) / (max - min))
   const fromPos = (p: number) => (log ? Math.exp(Math.log(min) + p * (Math.log(max) - Math.log(min))) : min + p * (max - min))
   const pos = Math.max(0, Math.min(1, toPos(value)))
@@ -116,12 +118,13 @@ export function Slider({ label, tex = true, value, min, max, step = 0.01, digits
           onChange(+v.toFixed(6))
         }}
       />
+      {hint && <div className="ctl-hint">{hint}</div>}
     </div>
   )
 }
 
 /* ---------- Segmented control ---------- */
-export function Seg<T extends string | number>({ value, options, onChange, label }: { value: T; options: { v: T; l: ReactNode }[]; onChange: (v: T) => void; label?: string }) {
+export function Seg<T extends string | number>({ value, options, onChange, label, bare }: { value: T; options: { v: T; l: ReactNode }[]; onChange: (v: T) => void; label?: string; bare?: boolean }) {
   // A pill slides under the selected option. Measured from the DOM so labels of any width work.
   const ref = useRef<HTMLDivElement>(null)
   const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null)
@@ -131,13 +134,20 @@ export function Seg<T extends string | number>({ value, options, onChange, label
     const measure = () => {
       const b = el.querySelector<HTMLElement>('button[aria-pressed="true"]')
       setPill(b ? { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight } : null)
+      // Keep the chosen option on screen when the row scrolls sideways.
+      if (b && b.offsetLeft < el.scrollLeft) el.scrollLeft = b.offsetLeft - 8
+      else if (b && b.offsetLeft + b.offsetWidth > el.scrollLeft + el.clientWidth) el.scrollLeft = b.offsetLeft + b.offsetWidth - el.clientWidth + 8
+      more()
     }
+    // Fade the right edge while options are hidden past it, so nobody misses them.
+    const more = () => el.toggleAttribute('data-more', el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
     measure()
     const ro = new ResizeObserver(measure)
     ro.observe(el)
-    return () => ro.disconnect()
+    el.addEventListener('scroll', more, { passive: true })
+    return () => (ro.disconnect(), el.removeEventListener('scroll', more))
   }, [value, options.length])
-  return (
+  const seg = (
     <div className="seg" role="group" aria-label={label} ref={ref}>
       {pill && <span className="seg-pill" aria-hidden="true" style={{ transform: `translate(${pill.x}px, ${pill.y}px)`, width: pill.w, height: pill.h }} />}
       {options.map((o) => (
@@ -145,6 +155,16 @@ export function Seg<T extends string | number>({ value, options, onChange, label
           {o.l}
         </button>
       ))}
+    </div>
+  )
+  // The label is shown, not just announced: a row of options must say what it chooses.
+  if (!label || bare) return seg
+  return (
+    <div className="seg-wrap">
+      <span className="seg-label" aria-hidden="true">
+        {label}
+      </span>
+      {seg}
     </div>
   )
 }

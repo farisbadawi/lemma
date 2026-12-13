@@ -72,7 +72,7 @@ export function PolicyFigure({ m, no }: { m: Mdp; no?: string }) {
           ) : (
             <div className="hint">Hover or click a cell to see its Bellman equation.</div>
           )}
-          <Slider label="\gamma" value={st.gamma} min={0} max={0.99} step={0.01} color="var(--ce)" onChange={(gamma) => set((q) => ({ ...q, gamma }))} />
+          <Slider label="\gamma\ \text{(discount factor)}" hint="How much a reward one step later is worth, compared with one now." value={st.gamma} min={0} max={0.99} step={0.01} color="var(--ce)" onChange={(gamma) => set((q) => ({ ...q, gamma }))} />
           <Slider label="\text{slip}" value={st.slip} min={0} max={0.6} step={0.05} color="var(--cb)" onChange={(slip) => set((q) => ({ ...q, slip }))} />
           <Readout
             rows={[
@@ -182,7 +182,7 @@ export function ReturnFigure({ m, no }: { m: Mdp; no?: string }) {
               ['Moves taken', `${rs.length}${run.done ? '' : ' (cut off)'}`],
               ['Slips', run.steps.filter((x) => x.slip).length],
               ['Ended in', run.done ? endCell : 'no end'],
-              [<Key c="cd">{'G'}</Key>, fmt(G, 3)],
+              [<Key c="cd" name="Discounted return">{'G'}</Key>, fmt(G, 3)],
               [<Key c="cd">{'V_\\pi(\\text{start})'}</Key>, fmt(V[W.start], 3)],
             ]}
           />

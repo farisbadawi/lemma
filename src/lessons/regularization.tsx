@@ -129,13 +129,13 @@ export function RidgeFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`J = \\underbrace{${sci(rss, 3)}}_{\\text{misfit}} + \\ca{${sci(lam)}}\\cdot\\underbrace{${sci(pen)}}_{\\sum \\theta_k^2} = ${sci(rss + lam * pen, 3)}`, true) }} />
-          <Slider label="\log_{10}\ca{\lambda}" value={st.logLam} min={-8} max={2} step={0.1} digits={1} color="var(--ca)" onChange={(v) => set((q) => ({ ...q, logLam: v }))} />
+          <Slider label="\log_{10}\ca{\lambda}" hint="Penalty strength λ as a power of 10. Further right means a heavier penalty." value={st.logLam} min={-8} max={2} step={0.1} digits={1} color="var(--ca)" onChange={(v) => set((q) => ({ ...q, logLam: v }))} />
           <Readout
             rows={[
-              [<Key c="ca">{'\\lambda'}</Key>, <span dangerouslySetInnerHTML={{ __html: tex(sci(lam)) }} />],
+              [<Key c="ca" name="Penalty strength">{'\\lambda'}</Key>, <span dangerouslySetInnerHTML={{ __html: tex(sci(lam)) }} />],
               [<Key c="cb">{'\\text{train MSE}'}</Key>, fmt(trE, 3)],
               [<Key c="ce">{'\\text{validation MSE}'}</Key>, fmt(vaE, 3)],
-              [<M>{'\\max_k |\\theta_k|'}</M>, fmt(Math.max(...th.slice(1).map(Math.abs)), 1)],
+              [<>Largest coefficient <M>{'\\max_k |\\theta_k|'}</M></>, fmt(Math.max(...th.slice(1).map(Math.abs)), 1)],
             ]}
           />
           <div className="hint">

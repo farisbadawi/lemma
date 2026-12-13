@@ -180,11 +180,11 @@ export function JointFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\cd{I(X;Y)} = \\cb{${fmt(m.Hx, 2)}} + \\ce{${fmt(m.Hy, 2)}} - ${fmt(m.Hxy, 2)} = \\cd{${fmt(m.I, 3)}}\\text{ bits}`, true) }} />
           <Readout
             rows={[
-              [<Key c="cb">{'H(X)'}</Key>, fmt(m.Hx, 3)],
-              [<Key c="ce">{'H(Y)'}</Key>, fmt(m.Hy, 3)],
-              [<M key="j">{'H(X,Y)'}</M>, fmt(m.Hxy, 3)],
-              [<M key="c">{'H(X\\mid Y)'}</M>, fmt(m.HxGy, 3)],
-              [<Key c="cd">{'I(X;Y)'}</Key>, fmt(m.I, 3)],
+              [<Key c="cb" name="Entropy of X">{'H(X)'}</Key>, fmt(m.Hx, 3)],
+              [<Key c="ce" name="Entropy of Y">{'H(Y)'}</Key>, fmt(m.Hy, 3)],
+              [<>Joint entropy <M>{'H(X,Y)'}</M></>, fmt(m.Hxy, 3)],
+              [<>Entropy of X once Y is known <M>{'H(X\\mid Y)'}</M></>, fmt(m.HxGy, 3)],
+              [<Key c="cd" name="Mutual information">{'I(X;Y)'}</Key>, fmt(m.I, 3)],
             ]}
           />
           <div className="hint">
@@ -235,8 +235,8 @@ export function KLFigure({ no }: { no?: string }) {
           <Slider label="P(X = A)" value={st.pA} min={0.05} max={0.85} step={0.01} color="var(--cb)" onChange={(pA) => set((s) => ({ ...s, pA }))} />
           <Readout
             rows={[
-              [<Key c="cd">{'I(X;Y)'}</Key>, fmt(m.I, 3)],
-              [<M key="h">{'H(X)'}</M>, fmt(Hx, 3)],
+              [<Key c="cd" name="Mutual information">{'I(X;Y)'}</Key>, fmt(m.I, 3)],
+              [<>Entropy of X <M>{'H(X)'}</M></>, fmt(Hx, 3)],
               ['Most informative pair', (() => {
                 let b = [0, 0]
                 C.forEach((r, i) => r.forEach((v, j) => v > C[b[0]][b[1]] && (b = [i, j])))

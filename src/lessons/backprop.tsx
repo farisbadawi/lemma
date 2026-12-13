@@ -134,7 +134,7 @@ export function NetFigure({ no }: { no?: string }) {
           <Seg value={st.act} label="Activation" options={(['tanh', 'relu', 'sigmoid'] as Act[]).map((a) => ({ v: a, l: a === 'relu' ? 'ReLU' : a }))} onChange={(act) => (set((s) => ({ ...s, act })), restart(st.H, act))} />
           <Seg value={st.H} label="Hidden units" options={[2, 3, 4, 6].map((h) => ({ v: h, l: `${h} hidden` }))} onChange={(H) => (set((s) => ({ ...s, H })), restart(H))} />
           <div style={{ width: 180 }}>
-            <Slider label="\eta" value={st.lr} min={0.01} max={3} log digits={3} color="var(--ce)" onChange={(lr) => set((s) => ({ ...s, lr }))} />
+            <Slider label="\eta\ \text{(learning rate)}" value={st.lr} min={0.01} max={3} log digits={3} color="var(--ce)" onChange={(lr) => set((s) => ({ ...s, lr }))} />
           </div>
           <button className="btn ghost" onClick={() => (set((s) => ({ ...s, seed: s.seed + 1 })), restart(st.H, st.act, st.seed + 1))}>
             New initialization

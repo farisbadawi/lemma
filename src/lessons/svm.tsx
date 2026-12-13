@@ -73,14 +73,14 @@ export function MarginFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`f(\\vx) = \\cd{${fmt(fit.w[0])}}\\,x_1 ${sign(fit.w[1])} \\cd{${fmt(Math.abs(fit.w[1]))}}\\,x_2 ${sign(fit.b)} \\cd{${fmt(Math.abs(fit.b))}}`, true) }} />
-          <Slider label="C" value={st.C} min={0.01} max={100} log digits={2} color="var(--ca)" onChange={(C) => set((s) => ({ ...s, C }))} />
+          <Slider label="C\ \text{(cost of a violation)}" value={st.C} min={0.01} max={100} log digits={2} color="var(--ca)" onChange={(C) => set((s) => ({ ...s, C }))} />
           <Readout
             rows={[
               [<Key c="ce">{'2/\\|\\vw\\|\\text{ (margin)}'}</Key>, fmt(fit.margin, 3)],
               ['Support vectors (ringed)', String(fit.sv.length)],
               [<M>{'\\sum_i \\cc{\\xi_i}\\text{ (total slack)}'}</M>, fmt(slack, 3)],
               ['Training errors', String(fit.errors)],
-              [<M>{'\\tfrac12\\|\\vw\\|^2 + C\\sum_i\\xi_i'}</M>, fmt(fit.objective, 3)],
+              [<>Total cost <M>{'\\tfrac12\\|\\vw\\|^2 + C\\sum_i\\xi_i'}</M></>, fmt(fit.objective, 3)],
             ]}
           />
           <div className="hint">
@@ -215,7 +215,7 @@ export function KernelFigure({ no }: { no?: string }) {
         </>
       }
     >
-      <Plot dom={[-3.3, 3.3, -1.3, 9.8]} aspect={1.5} maxH={440} label="One-dimensional points lifted onto a parabola and separated by a line" xlabel="x" ylabel="t·x²">
+      <Plot dom={[-3.3, 3.3, -1.3, 9.8]} aspect={1.5} maxH={440} label="One-dimensional points lifted onto a parabola and separated by a line" xlabel="x" ylabel="lifted height t·x²">
         {(s) => (
           <>
             {t > 0.01 && <path d={fnPath(s, (x) => t * x * x)} stroke="var(--ink-4)" strokeWidth={1} fill="none" />}

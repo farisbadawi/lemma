@@ -87,7 +87,7 @@ export function TableFigure({ no }: { no?: string }) {
             rows={[
               [<Key c="ce">{'P(\\text{umbrella})'}</Key>, fmt(col[1], 3)],
               [<Key c="cd">{`P(\\text{umbrella}\\mid\\text{${name}})`}</Key>, fmt(c[1], 3)],
-              [<M>{'\\max |P(x,y) - P(x)P(y)|'}</M>, fmt(gap, 3)],
+              [<>Largest gap from independence <M>{'\\max |P(x,y) - P(x)P(y)|'}</M></>, fmt(gap, 3)],
               ['Days in the table', String(days)],
             ]}
           />
@@ -241,9 +241,9 @@ export function GaussFigure({ no }: { no?: string }) {
           <Slider label="x_0 \text{ (where we slice)}" value={st.x0} min={-2.5} max={2.5} step={0.05} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, x0: v }))} />
           <Readout
             rows={[
-              [<Key c="cd">{'\\E[Y\\mid X=x_0]'}</Key>, fmt(cg.mean, 2)],
+              [<Key c="cd" name="Average of Y on the slice">{'\\E[Y\\mid X=x_0]'}</Key>, fmt(cg.mean, 2)],
               [<Key c="cb">{'\\text{avg } y \\text{ of nearby points}'}</Key>, near.length ? `${fmt(nearMean, 2)} (${near.length} pts)` : '–'],
-              [<Key c="cd">{'\\text{sd of } Y\\mid X'}</Key>, fmt(cg.sd, 2)],
+              ['Spread of Y on the slice', fmt(cg.sd, 2)],
               [<Key c="ce">{'\\text{sd of } Y \\text{ alone}'}</Key>, '1.00'],
             ]}
           />
@@ -305,7 +305,7 @@ export function SeasonFigure({ no }: { no?: string }) {
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned}P(\\text{burn}\\mid \\text{ice}${scopeTxt}) &= \\cd{${fmt(b1, 3)}}\\\\ P(\\text{burn}\\mid \\text{no ice}${scopeTxt}) &= \\cd{${fmt(b0, 3)}}\\end{aligned}`, true) }} />
           <Slider label="\text{how strongly the season drives both}" value={st.k} min={0} max={1} color="var(--ca)" onChange={(k) => set((s) => ({ ...s, k }))} />
-          <Readout rows={[[<Key c="ce">{'P(\\text{burn})'}</Key>, fmt(pB, 3)], [<M>{'\\max|P(a,b)-P(a)P(b)|'}</M>, fmt(independenceGap(T), 4)]]} />
+          <Readout rows={[[<Key c="ce">{'P(\\text{burn})'}</Key>, fmt(pB, 3)], [<>Largest gap from independence <M>{'\\max|P(a,b)-P(a)P(b)|'}</M></>, fmt(independenceGap(T), 4)]]} />
           <span className={'badge ' + (indep ? 'ok' : 'warn')}>{indep ? 'Independent in this view' : 'Dependent in this view'}</span>
           <div className="hint">Within one season, eating ice cream does not change the sunburn odds: the splits line up. Pool the seasons and ice cream becomes a clue about summer, and so about sunburn.</div>
         </>

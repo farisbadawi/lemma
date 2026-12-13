@@ -185,9 +185,9 @@ export function BlockFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="\cb{x}" value={st.x} min={-2} max={2} color="var(--cb)" onChange={(x) => set((s) => ({ ...s, x }))} />
-          <Slider label="\ca{w_1}" value={st.w1} min={-3} max={3} color="var(--ca)" onChange={(w1) => set((s) => ({ ...s, w1 }))} />
-          <Slider label="\ca{w_2}" value={st.w2} min={-2} max={2} color="var(--ca)" onChange={(w2) => set((s) => ({ ...s, w2 }))} />
+          <Slider label="\cb{x}\ \text{(input)}" value={st.x} min={-2} max={2} color="var(--cb)" onChange={(x) => set((s) => ({ ...s, x }))} />
+          <Slider label="\ca{w_1}\ \text{(first weight)}" value={st.w1} min={-3} max={3} color="var(--ca)" onChange={(w1) => set((s) => ({ ...s, w1 }))} />
+          <Slider label="\ca{w_2}\ \text{(second weight)}" value={st.w2} min={-2} max={2} color="var(--ca)" onChange={(w2) => set((s) => ({ ...s, w2 }))} />
           <div
             className="live"
             dangerouslySetInnerHTML={{

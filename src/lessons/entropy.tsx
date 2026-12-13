@@ -30,19 +30,19 @@ export function CoinFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`H = \\cb{${fmt(p)}}\\cdot\\cc{${fmt(sH)}} + \\cb{${fmt(1 - p)}}\\cdot\\cc{${fmt(sT)}} = \\cd{${fmt(H, 3)}}`, true) }} />
-          <Slider label="p" value={p} min={0.01} max={0.99} color="var(--cb)" onChange={setP} />
+          <Slider label="p\ \text{(chance of heads)}" value={p} min={0.01} max={0.99} color="var(--cb)" onChange={setP} />
           <Readout
             rows={[
               [<Key c="cc">{'-\\log_2 p\\ \\text{(heads)}'}</Key>, `${fmt(sH, 3)} bits`],
               [<Key c="cc">{'-\\log_2 (1-p)\\ \\text{(tails)}'}</Key>, `${fmt(sT, 3)} bits`],
-              [<Key c="cd">{'H(p)'}</Key>, `${fmt(H, 3)} bits`],
+              [<Key c="cd" name="Entropy">{'H(p)'}</Key>, `${fmt(H, 3)} bits`],
             ]}
           />
           <div className="hint">The green point is a probability-weighted average of the two ochre points, so it always sits between them. It peaks at p = 0.5, where the flip is least predictable.</div>
         </>
       }
     >
-      <Plot dom={[0, 1, 0, 3.5]} maxH={400} label="Surprise of heads and tails, and their average, the binary entropy" xlabel="p" ylabel="bits">
+      <Plot dom={[0, 1, 0, 3.5]} maxH={400} label="Surprise of heads and tails, and their average, the binary entropy" xlabel="chance of heads p" ylabel="bits">
         {(s) => (
           <>
             <path d={fnPath(s, (x) => -Math.log2(x))} fill="none" stroke="var(--cc)" strokeWidth={1.6} />
@@ -159,10 +159,10 @@ export function KLFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`H(\\cb p,\\ca q) = \\cd{${fmt(Hp, 3)}} + \\ce{${fmt(K, 3)}} = ${fmt(Hpq, 3)}`, true) }} />
           <Readout
             rows={[
-              [<Key c="cd">{'H(p)'}</Key>, val(Hp)],
-              [<M>{'H(p,q)'}</M>, val(Hpq)],
-              [<Key c="ce">{'D_{KL}(p\\|q)'}</Key>, val(K)],
-              [<M>{'D_{KL}(q\\|p)'}</M>, val(K2)],
+              [<Key c="cd" name="Entropy">{'H(p)'}</Key>, val(Hp)],
+              [<>Cross-entropy <M>{'H(p,q)'}</M></>, val(Hpq)],
+              [<Key c="ce" name="KL divergence">{'D_{KL}(p\\|q)'}</Key>, val(K)],
+              [<>KL divergence, reversed <M>{'D_{KL}(q\\|p)'}</M></>, val(K2)],
             ]}
           />
           <Seg value={st.unit} label="Units" options={[{ v: 'bits', l: 'bits (log₂)' }, { v: 'nats', l: 'nats (ln)' }]} onChange={(unit) => set((s) => ({ ...s, unit }))} />

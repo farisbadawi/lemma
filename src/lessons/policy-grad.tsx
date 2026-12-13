@@ -137,13 +137,13 @@ export function BanditFigure({ no }: { no?: string }) {
           <Toggle checked={st.baseline} onChange={(baseline) => (set((q) => ({ ...q, baseline })), restart())}>
             Subtract a baseline <M>b</M> (average reward so far)
           </Toggle>
-          <Slider label="\alpha" value={st.alpha} min={0.01} max={0.5} step={0.01} color="var(--ce)" onChange={(alpha) => set((q) => ({ ...q, alpha }))} />
+          <Slider label="\alpha\ \text{(learning rate)}" value={st.alpha} min={0.01} max={0.5} step={0.01} color="var(--ce)" onChange={(alpha) => set((q) => ({ ...q, alpha }))} />
           <Slider label="\text{add to every reward}" value={st.offset} min={0} max={8} step={0.5} digits={1} color="var(--cb)" onChange={(offset) => (set((q) => ({ ...q, offset })), restart())} />
           <Readout
             rows={[
               ['Pulls', sim.n],
               [<>Baseline <M>b</M></>, st.baseline ? fmt(sim.mean, 2) : '0 (off)'],
-              [<Key c="cd">{'\\pi(B)'}</Key>, `${fmt(pB * 100, 1)}%`],
+              [<Key c="cd" name="Chance of choosing B">{'\\pi(B)'}</Key>, `${fmt(pB * 100, 1)}%`],
             ]}
           />
           {sim.hist.length > 1 && (
@@ -392,12 +392,12 @@ export function CorridorFigure({ no }: { no?: string }) {
               </g>
             ))}
           </svg>
-          <Slider label="\alpha" value={st.alpha} min={0.0002} max={0.01} log digits={4} color="var(--ce)" onChange={(alpha) => set((q) => ({ ...q, alpha }))} />
+          <Slider label="\alpha\ \text{(learning rate)}" value={st.alpha} min={0.0002} max={0.01} log digits={4} color="var(--ce)" onChange={(alpha) => set((q) => ({ ...q, alpha }))} />
           <Readout
             rows={[
               ['Episodes', sim.ep],
               [<Key c="ca">{'p = \\pi(\\text{right})'}</Key>, fmt(p, 3)],
-              [<Key c="cd">{'J(p)'}</Key>, fmt(corridorJ(p), 1)],
+              [<Key c="cd" name="Expected return">{'J(p)'}</Key>, fmt(corridorJ(p), 1)],
               ['Last episode return', sim.Gs.length ? sim.Gs[sim.Gs.length - 1] : '–'],
               ['Last change in p', sim.ep ? `${fmt(sim.pPrev, 3)} → ${fmt(p, 3)}` : '–'],
             ]}
@@ -418,7 +418,7 @@ export function CorridorFigure({ no }: { no?: string }) {
       }
     >
       <Corridor last={sim.last} w={sim.w} p={p} method={st.method} />
-      <Plot dom={[0, 1, -100, 0]} aspect={2} maxH={300} label="Expected return J against the probability of going right" xlabel="p = π(right)" ylabel="J(p)">
+      <Plot dom={[0, 1, -100, 0]} aspect={2} maxH={300} label="Expected return J against the probability of going right" xlabel="p = π(right)" ylabel="expected return J(p)">
         {(s) => (
           <>
             <path d={fnPath(s, (x) => (x > 0.005 && x < 0.995 ? corridorJ(x) : NaN))} fill="none" stroke="var(--cd)" strokeWidth={2} />

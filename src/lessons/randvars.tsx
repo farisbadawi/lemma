@@ -114,28 +114,28 @@ export function ExplorerFigure({ no }: { no?: string }) {
         <>
           <Seg value={st.id} label="Distribution" options={DISTS} onChange={(id) => set((s) => ({ ...s, id, q: id === 'bernoulli' ? 1 : id === 'exponential' ? 1 : s.q }))} />
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned}${formula(st.id, st)}\\\\ \\E[X] &= ${MOMENTS[st.id][0]} = \\cd{${fmt(d.mean, 3)}}\\\\ \\mathrm{Var}(X) &= ${MOMENTS[st.id][1]} = \\cd{${fmt(d.variance, 3)}}\\end{aligned}`, true) }} />
-          {(st.id === 'bernoulli' || st.id === 'binomial') && <Slider label="p" value={st.p} min={0} max={1} color="var(--ca)" onChange={(x) => set1('p', x)} />}
-          {st.id === 'binomial' && <Slider label="n" value={st.n} min={1} max={30} step={1} digits={0} color="var(--ca)" onChange={(x) => set1('n', x)} />}
-          {st.id === 'poisson' && <Slider label="\lambda" value={st.lam} min={0.2} max={12} step={0.1} digits={1} color="var(--ca)" onChange={(x) => set1('lam', x)} />}
+          {(st.id === 'bernoulli' || st.id === 'binomial') && <Slider label="p\ \text{(chance of success)}" value={st.p} min={0} max={1} color="var(--ca)" onChange={(x) => set1('p', x)} />}
+          {st.id === 'binomial' && <Slider label="n\ \text{(number of trials)}" value={st.n} min={1} max={30} step={1} digits={0} color="var(--ca)" onChange={(x) => set1('n', x)} />}
+          {st.id === 'poisson' && <Slider label="\lambda\ \text{(average count)}" value={st.lam} min={0.2} max={12} step={0.1} digits={1} color="var(--ca)" onChange={(x) => set1('lam', x)} />}
           {st.id === 'uniform' && (
             <>
-              <Slider label="a" value={st.a} min={-3.5} max={3} step={0.1} digits={1} color="var(--ca)" onChange={(x) => set1('a', Math.min(x, +(st.b - 0.5).toFixed(1)))} />
-              <Slider label="b" value={st.b} min={-3} max={3.5} step={0.1} digits={1} color="var(--ca)" onChange={(x) => set1('b', Math.max(x, +(st.a + 0.5).toFixed(1)))} />
+              <Slider label="a\ \text{(lowest value)}" value={st.a} min={-3.5} max={3} step={0.1} digits={1} color="var(--ca)" onChange={(x) => set1('a', Math.min(x, +(st.b - 0.5).toFixed(1)))} />
+              <Slider label="b\ \text{(highest value)}" value={st.b} min={-3} max={3.5} step={0.1} digits={1} color="var(--ca)" onChange={(x) => set1('b', Math.max(x, +(st.a + 0.5).toFixed(1)))} />
             </>
           )}
           {st.id === 'gaussian' && (
             <>
-              <Slider label="\mu" value={st.mu} min={-3} max={3} step={0.05} color="var(--ca)" onChange={(x) => set1('mu', x)} />
-              <Slider label="\sigma" value={st.sigma} min={0.3} max={2.5} step={0.05} color="var(--ca)" onChange={(x) => set1('sigma', x)} />
+              <Slider label="\mu\ \text{(mean, the centre)}" value={st.mu} min={-3} max={3} step={0.05} color="var(--ca)" onChange={(x) => set1('mu', x)} />
+              <Slider label="\sigma\ \text{(spread)}" value={st.sigma} min={0.3} max={2.5} step={0.05} color="var(--ca)" onChange={(x) => set1('sigma', x)} />
             </>
           )}
-          {st.id === 'exponential' && <Slider label="\lambda" value={st.rate} min={0.4} max={3} step={0.05} color="var(--ca)" onChange={(x) => set1('rate', x)} />}
+          {st.id === 'exponential' && <Slider label="\lambda\ \text{(rate)}" value={st.rate} min={0.4} max={3} step={0.05} color="var(--ca)" onChange={(x) => set1('rate', x)} />}
           <Readout
             rows={[
-              [<Key c="cd">{'\\E[X]\\ \\text{vs}\\ \\bar x'}</Key>, <><span className="c-d">{fmt(d.mean, 3)}</span> vs <span className="c-b">{N ? fmt(stats.mean, 3) : '–'}</span></>],
-              [<Key c="cd">{'\\mathrm{Var}(X)\\ \\text{vs}\\ s^2'}</Key>, <><span className="c-d">{fmt(d.variance, 3)}</span> vs <span className="c-b">{N ? fmt(stats.variance, 3) : '–'}</span></>],
-              [<Key c="ce">{d.discrete ? `P(X=${q})` : `f(${fmt(q, 2)})`}</Key>, fmt(d.f(q), 4)],
-              [<Key c="ce">{`F(${d.discrete ? q : fmt(q, 2)}) = P(X\\le ${d.discrete ? q : fmt(q, 2)})`}</Key>, fmt(d.F(q), 4)],
+              [<>Mean: <span className="c-d">theory</span> vs <span className="c-b">samples</span></>, <><span className="c-d">{fmt(d.mean, 3)}</span> vs <span className="c-b">{N ? fmt(stats.mean, 3) : '–'}</span></>],
+              [<>Variance: <span className="c-d">theory</span> vs <span className="c-b">samples</span></>, <><span className="c-d">{fmt(d.variance, 3)}</span> vs <span className="c-b">{N ? fmt(stats.variance, 3) : '–'}</span></>],
+              [<Key c="ce" name={d.discrete ? 'Chance of exactly this value' : 'Density at this value'}>{d.discrete ? `P(X=${q})` : `f(${fmt(q, 2)})`}</Key>, fmt(d.f(q), 4)],
+              [<Key c="ce" name="Chance of this value or less">{`F(${d.discrete ? q : fmt(q, 2)}) = P(X\\le ${d.discrete ? q : fmt(q, 2)})`}</Key>, fmt(d.F(q), 4)],
             ]}
           />
           <div className="hint">
@@ -238,9 +238,9 @@ export function AreaFigure({ no }: { no?: string }) {
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned}${eq}\\end{aligned}`, true) }} />
           {st.cont ? (
-            <Slider label="\sigma" value={st.sigma} min={0.2} max={2} step={0.05} color="var(--ca)" onChange={(sigma) => set((s) => ({ ...s, sigma }))} />
+            <Slider label="\sigma\ \text{(spread)}" value={st.sigma} min={0.2} max={2} step={0.05} color="var(--ca)" onChange={(sigma) => set((s) => ({ ...s, sigma }))} />
           ) : (
-            <Slider label="p" value={st.p} min={0.05} max={0.95} color="var(--ca)" onChange={(p) => set((s) => ({ ...s, p }))} />
+            <Slider label="p\ \text{(chance of success)}" value={st.p} min={0.05} max={0.95} color="var(--ca)" onChange={(p) => set((s) => ({ ...s, p }))} />
           )}
           <Readout
             rows={

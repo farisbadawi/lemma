@@ -232,8 +232,8 @@ export function PowerFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\ca{\\vx_{${k + 1}}} = \\frac{A\\ca{\\vx_{${k}}}}{\\|A\\ca{\\vx_{${k}}}\\|} = \\frac{1}{${fmt(norm(Ax))}}${col(Ax, 'cd')}`, true) }} />
           <Readout
             rows={[
-              [<Key c="ca">{'\\vx_k'}</Key>, `(${fmt(x[0], 3)}, ${fmt(x[1], 3)})`],
-              [<M>{'\\hat\\lambda = \\vx_k^{\\top}A\\vx_k'}</M>, fmt(rayleigh(A, x), 4)],
+              [<Key c="ca" name="Current vector">{'\\vx_k'}</Key>, `(${fmt(x[0], 3)}, ${fmt(x[1], 3)})`],
+              [<>Eigenvalue estimate <M>{'\\hat\\lambda = \\vx_k^{\\top}A\\vx_k'}</M></>, fmt(rayleigh(A, x), 4)],
               [<Key c="ce">{'\\lambda_1\\ \\text{(true)}'}</Key>, fmt(P.l1, 4)],
               ['Angle to v₁', `${fmt(lineAngle(x, V1), 3)}°`],
             ]}
@@ -337,10 +337,10 @@ export function QuadFigure({ no }: { no?: string }) {
             <span className={'badge ' + (ok ? 'ok' : 'warn')}>{cls}</span> The surface is {SHAPE[cls]}.{' '}
             {ok ? 'No direction goes downhill from the origin.' : 'Along an eigenvector with a negative eigenvalue the surface falls away.'}
           </div>
-          <Slider label="a" value={st.q[0]} min={-2} max={3} step={0.05} color="var(--ca)" onChange={(v) => setQ(0, v)} />
+          <Slider label="a\ \text{(top-left entry)}" value={st.q[0]} min={-2} max={3} step={0.05} color="var(--ca)" onChange={(v) => setQ(0, v)} />
           <Slider label="b\ \text{(both off-diagonal entries)}" value={st.q[1]} min={-2} max={2} step={0.05} color="var(--ca)" onChange={(v) => setQ(1, v)} />
-          <Slider label="d" value={st.q[2]} min={-2} max={3} step={0.05} color="var(--ca)" onChange={(v) => setQ(2, v)} />
-          <Plot dom={[-2.5, 2.5, -6, 6]} aspect={1.7} maxH={160} label="Cross-sections along the two eigenvectors" xlabel="t">
+          <Slider label="d\ \text{(bottom-right entry)}" value={st.q[2]} min={-2} max={3} step={0.05} color="var(--ca)" onChange={(v) => setQ(2, v)} />
+          <Plot dom={[-2.5, 2.5, -6, 6]} aspect={1.7} maxH={160} label="Cross-sections along the two eigenvectors" xlabel="distance along the eigenvector">
             {(s) => (
               <>
                 <path d={fnPath(s, (q) => l1 * q * q)} fill="none" stroke="var(--ce)" strokeWidth={1.8} />

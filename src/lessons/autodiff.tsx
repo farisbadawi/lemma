@@ -192,15 +192,15 @@ export function AutodiffFigure({ no }: { no?: string }) {
       actions={<Seg value={k < 5 ? 'f' : 'b'} label="Pass" options={[{ v: 'f', l: 'Forward pass' }, { v: 'b', l: 'Backward pass' }]} onChange={(p) => (setPlaying(false), setK(p === 'f' ? 0 : 5))} />}
       side={
         <>
-          <Slider label="x" value={st.x} min={-3} max={3} color="var(--ca)" onChange={(a) => set((q) => ({ ...q, x: a }))} />
-          <Slider label="y" value={st.y} min={-3} max={3} color="var(--ca)" onChange={(b) => set((q) => ({ ...q, y: b }))} />
+          <Slider label="x\ \text{(first input)}" value={st.x} min={-3} max={3} color="var(--ca)" onChange={(a) => set((q) => ({ ...q, x: a }))} />
+          <Slider label="y\ \text{(second input)}" value={st.y} min={-3} max={3} color="var(--ca)" onChange={(b) => set((q) => ({ ...q, y: b }))} />
           <div className="hint">{caption}</div>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(liveTex, true) }} />
           <Readout
             rows={[
-              [<Key c="cc">{'\\bar x = \\partial f/\\partial x'}</Key>, k === 9 ? fmt(adj![0], 4) : '…'],
+              [<Key c="cc" name="Sensitivity to x">{'\\bar x = \\partial f/\\partial x'}</Key>, k === 9 ? fmt(adj![0], 4) : '…'],
               [<M>{'y(y + \\cos x)\\text{ by hand}'}</M>, fmt(gx, 4)],
-              [<Key c="cc">{'\\bar y = \\partial f/\\partial y'}</Key>, k === 9 ? fmt(adj![1], 4) : '…'],
+              [<Key c="cc" name="Sensitivity to y">{'\\bar y = \\partial f/\\partial y'}</Key>, k === 9 ? fmt(adj![1], 4) : '…'],
               [<M>{'2xy + \\sin x\\text{ by hand}'}</M>, fmt(gy, 4)],
             ]}
           />
@@ -252,7 +252,7 @@ export function ForwardModeFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(live, true) }} />
           <Readout
             rows={[
-              [<Key c="ce">{'\\dot f'}</Key>, k === 4 ? fmt(dot[5], 4) : '…'],
+              [<Key c="ce" name="Derivative carried forward">{'\\dot f'}</Key>, k === 4 ? fmt(dot[5], 4) : '…'],
               ['This sweep gives', seed.s === 0 ? '∂f/∂x only' : '∂f/∂y only'],
             ]}
           />

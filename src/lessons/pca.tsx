@@ -77,19 +77,19 @@ export function PCAFigure({ no }: { no?: string }) {
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`C = \\begin{pmatrix} ${fmt(C[0][0])} & ${fmt(C[0][1])} \\\\ ${fmt(C[1][0])} & ${fmt(C[1][1])} \\end{pmatrix}`, true) }} />
           <Readout
             rows={[
-              [<Key c="ca">{'\\lambda_1'}</Key>, fmt(l1, 3)],
-              [<Key c="cb">{'\\lambda_2'}</Key>, fmt(l2, 3)],
-              [<M>{'\\operatorname{tr} C = \\lambda_1 + \\lambda_2'}</M>, fmt(total, 3)],
+              [<Key c="ca" name="Variance along PC1">{'\\lambda_1'}</Key>, fmt(l1, 3)],
+              [<Key c="cb" name="Variance along PC2">{'\\lambda_2'}</Key>, fmt(l2, 3)],
+              [<>Total variance <M>{'\\operatorname{tr} C = \\lambda_1 + \\lambda_2'}</M></>, fmt(total, 3)],
               ['Explained by PC1', `${fmt(P.explained * 100, 1)}%`],
             ]}
           />
-          <Slider label="\theta" value={st.th} min={0} max={180} step={1} digits={0} color="var(--ce)" onChange={(v) => set((s) => ({ ...s, th: v, mode: 'u' }))} />
+          <Slider label="\theta\ \text{(angle of the line)}" value={st.th} min={0} max={180} step={1} digits={0} color="var(--ce)" onChange={(v) => set((s) => ({ ...s, th: v, mode: 'u' }))} />
           <table className="readout">
             <tbody>
               {[
                 ['', 'variance', 'error'],
                 [<Key c="ce">{'\\text{your }\\vu'}</Key>, fmt(varU, 3), fmt(errU, 3)],
-                [<Key c="ca">{'\\text{PC1 }\\vv_1'}</Key>, fmt(l1, 3), fmt(P.reconErr, 3)],
+                [<Key c="ca" name="First principal direction">{'\\text{PC1 }\\vv_1'}</Key>, fmt(l1, 3), fmt(P.reconErr, 3)],
               ].map((r, i) => (
                 <tr key={i}>
                   <td>{r[0]}</td>
@@ -99,7 +99,7 @@ export function PCAFigure({ no }: { no?: string }) {
               ))}
             </tbody>
           </table>
-          <Readout rows={[[<M>{'\\vu^\\top C\\vu + E(\\vu)'}</M>, fmt(varU + errU, 3)]]} />
+          <Readout rows={[[<>Variance kept + error lost <M>{'\\vu^\\top C\\vu + E(\\vu)'}</M></>, fmt(varU + errU, 3)]]} />
           <div className="hint">
             {gap < 0.5
               ? 'Your line sits on PC1: variance is at its maximum and reconstruction error at its minimum.'

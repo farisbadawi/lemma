@@ -60,8 +60,8 @@ export function SlopeFigure({ no }: { no?: string }) {
           />
           <Readout
             rows={[
-              ['P', `(${n2(st.p[0])}, ${n2(st.p[1])})`],
-              ['Q', `(${n2(st.q[0])}, ${n2(st.q[1])})`],
+              ['Point P', `(${n2(st.p[0])}, ${n2(st.p[1])})`],
+              ['Point Q', `(${n2(st.q[0])}, ${n2(st.q[1])})`],
               ['Intercept c (value at x = 0)', L ? n2(L.c) : 'none'],
             ]}
           />

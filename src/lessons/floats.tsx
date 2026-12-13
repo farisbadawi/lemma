@@ -323,7 +323,7 @@ function FormatsFigure({ no }: { no?: string }) {
       title="Three formats: bits, range and precision"
       side={
         <>
-          <Slider label="\log_{10} x" value={lg} min={-46} max={40} step={0.01} digits={2} color="var(--ca)" onChange={(k) => set({ x: 10 ** k })} />
+          <Slider label="\log_{10} x" hint="Sets x to 10 raised to this power, so you can make x huge or tiny." value={lg} min={-46} max={40} step={0.01} digits={2} color="var(--ca)" onChange={(k) => set({ x: 10 ** k })} />
           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
             {[0.1, 1 / 3, 1000.5, 70000, 1e-6, 1e-9, 1e38].map((p) => (
               <button key={p} className="btn ghost" style={{ padding: '2px 8px' }} onClick={() => set({ x: p })}>
@@ -445,7 +445,7 @@ function BenchFigure({ no }: { no?: string }) {
     )
     side = (
       <>
-        <Slider label="\log_{10} x" value={st.k} min={0} max={38} step={0.1} digits={1} color="var(--ca)" onChange={(k) => set((s) => ({ ...s, k }))} />
+        <Slider label="\log_{10} x" hint="Sets x to 10 raised to this power." value={st.k} min={0} max={38} step={0.1} digits={1} color="var(--ca)" onChange={(k) => set((s) => ({ ...s, k }))} />
         <Readout rows={[['x', sci(x, 4)], [<>x² in float32</>, sci(f32(f32(x) * f32(x)), 4)], [<span className="c-a">naive √(x² + x²)</span>, sci(naive(x), 4)], [<span className="c-d">scaled |x|·√2</span>, sci(safe(x), 4)]]} />
         <div className="hint">The answer is about 1.4x, far below the maximum, yet the naive route squares first and overflows once x passes about 1.8e19. Rescaling before squaring avoids it.</div>
       </>
@@ -478,7 +478,7 @@ function BenchFigure({ no }: { no?: string }) {
     )
     side = (
       <>
-        <Slider label="n" value={st.n} min={1} max={60} step={1} digits={0} color="var(--ca)" onChange={(n) => set((s) => ({ ...s, n }))} />
+        <Slider label="n\ \text{(count of factors)}" hint="Multiplies 0.1 by itself n times." value={st.n} min={1} max={60} step={1} digits={0} color="var(--ca)" onChange={(n) => set((s) => ({ ...s, n }))} />
         <Readout rows={[['True product', `1e−${st.n}`], [<span className="c-a">float32 product</span>, sci(p, 4)], [<span className="c-d">Sum of logs, n·ln 0.1</span>, sci(st.n * Math.log(0.1), 5)]]} />
         <div className="hint">Past n = 37 the product drops into the subnormals and loses digits; at n = 46 it is exactly 0, and every later answer is 0. The dashed green line, the sum of logs, never has this problem. That is the next lesson.</div>
       </>
@@ -509,7 +509,7 @@ function BenchFigure({ no }: { no?: string }) {
     const v = r32(h)
     side = (
       <>
-        <Slider label="\log_{10} h" value={st.h} min={-10} max={0} step={0.05} digits={2} color="var(--ca)" onChange={(k) => set((s) => ({ ...s, h: k }))} />
+        <Slider label="\log_{10} h" hint="Sets h to 10 raised to this power. Further left means a smaller h." value={st.h} min={-10} max={0} step={0.05} digits={2} color="var(--ca)" onChange={(k) => set((s) => ({ ...s, h: k }))} />
         <Readout rows={[['h', sci(h, 6)], [<span className="c-a">(1 + h) − 1, float32</span>, sci(v, 6)], [<span className="c-b">(1 + h) − 1, float64</span>, sci(r64(h), 10)], ['Correct digits (float32)', v === 0 ? '0' : Math.max(0, -Math.log10(rel(v, h))).toFixed(1)]]} />
         <div className="hint">Adding 1 rounds h to the grid near 1, whose spacing is 1.2e-7. Subtracting 1 removes the big part exactly and leaves only that rounding error, now huge relative to h.</div>
       </>

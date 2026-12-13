@@ -79,9 +79,9 @@ export function CurveFigure({ no }: { no?: string }) {
           </div>
           <Readout
             rows={[
-              [<Key c="ca">{'z'}</Key>, fmt(z0)],
-              [<Key c="cd">{'f(z)'}</Key>, fmt(y0, 3)],
-              [<Key c="cc">{"f'(z)"}</Key>, fmt(d0, 3)],
+              [<Key c="ca" name="Input">{'z'}</Key>, fmt(z0)],
+              [<Key c="cd" name="Output">{'f(z)'}</Key>, fmt(y0, 3)],
+              [<Key c="cc" name="Slope">{"f'(z)"}</Key>, fmt(d0, 3)],
               ['Share of gradient passed back', pct(Math.abs(d0))],
             ]}
           />
@@ -98,7 +98,7 @@ export function CurveFigure({ no }: { no?: string }) {
         </>
       }
     >
-      <Plot dom={[-5, 5, -1.5, 3]} aspect={1.7} maxH={430} label={`${A.name} and its derivative`} xlabel="z">
+      <Plot dom={[-5, 5, -1.5, 3]} aspect={1.7} maxH={430} label={`${A.name} and its derivative`} xlabel="input z">
         {(s) => (
           <>
             {st.shade &&

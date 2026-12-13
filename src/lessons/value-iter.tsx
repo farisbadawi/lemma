@@ -115,7 +115,7 @@ export function ValueIterationFigure({ no }: { no?: string }) {
           ) : (
             <div className="hint">Hover a cell to see its Bellman optimality backup.</div>
           )}
-          <Slider label="\gamma" value={st.gamma} min={0.1} max={0.99} step={0.01} color="var(--ce)" onChange={(gamma) => (setPlaying(false), set((q) => ({ ...q, gamma })))} />
+          <Slider label="\gamma\ \text{(discount factor)}" hint="How much a reward one step later is worth, compared with one now." value={st.gamma} min={0.1} max={0.99} step={0.01} color="var(--ce)" onChange={(gamma) => (setPlaying(false), set((q) => ({ ...q, gamma })))} />
           <Slider label="\text{slip}" value={st.slip} min={0} max={0.6} step={0.05} color="var(--cb)" onChange={(slip) => (setPlaying(false), set((q) => ({ ...q, slip })))} />
           <Readout
             rows={[
@@ -280,7 +280,7 @@ export function GammaFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="\gamma" value={st.gamma} min={0.1} max={0.99} step={0.01} color="var(--ce)" onChange={(gamma) => set((q) => ({ ...q, gamma }))} />
+          <Slider label="\gamma\ \text{(discount factor)}" value={st.gamma} min={0.1} max={0.99} step={0.01} color="var(--ce)" onChange={(gamma) => set((q) => ({ ...q, gamma }))} />
           <Slider label="\text{step reward}" value={st.stepR} min={-0.8} max={0.3} step={0.01} color="var(--cb)" onChange={(stepR) => set((q) => ({ ...q, stepR }))} />
           <Readout
             rows={[

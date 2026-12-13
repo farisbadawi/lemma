@@ -70,9 +70,9 @@ export function SumFigure({ no }: { no?: string }) {
   const hint = !idx.length
     ? 'The upper bound is below the lower bound, so there are no terms. The loop body never runs and the answer is the starting value: 0 for Σ, 1 for Π.'
     : {
-        i: op === 'sum' ? 'From m = 1 this is 1 + 2 + … + n, which §4 shows always equals n(n + 1)/2.' : 'The product 1 × 2 × … × n is n factorial, written n!. It grows faster than any power.',
+        i: op === 'sum' ? 'Start at 1 and this is 1 + 2 + 3 + … up to the stop value. §4 finds a shortcut for it.' : 'Start at 1 and the product 1 × 2 × 3 × … is called a factorial, written with an exclamation mark: 4! = 24. It grows faster than any power.',
         sq: 'Squares grow quickly, so the last few terms dominate the total.',
-        pow2: op === 'sum' ? 'Each term beats all earlier terms combined. From m = 0 the sum is always 2ⁿ⁺¹ − 1.' : 'Multiplying powers of 2 adds their exponents: 2¹ × 2² × 2³ = 2⁶.',
+        pow2: op === 'sum' ? 'Each term beats all earlier terms combined. Start at 0 and the sum is always one less than the next power of 2.' : 'Multiplying powers of 2 adds their exponents: 2¹ × 2² × 2³ = 2⁶.',
         recip: op === 'sum' ? 'The terms shrink toward 0, yet the total keeps creeping up and never levels off.' : 'Multiplying numbers below 1 drives the result toward 0 very fast. This is why ML adds logs instead of multiplying probabilities.',
         data: op === 'sum' ? 'With bounds 1 to 8 this totals all the data: 31. Divide by the 8 terms for the mean, 3.875.' : 'A product of data values. Change one entry to 0 and the whole product would be 0.',
       }[k]
@@ -87,8 +87,8 @@ export function SumFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label={'\\ca{m}\\text{ (start)}'} value={m} min={lowMin(k)} max={8} step={1} digits={0} color="var(--ca)" onChange={(v) => upd({ m: v })} />
-          <Slider label={'\\ca{n}\\text{ (stop)}'} value={n} min={0} max={highMax(k)} step={1} digits={0} color="var(--ca)" onChange={(v) => upd({ n: v })} />
+          <Slider label={<><M>i</M> starts at</>} hint="The small number under the Σ." value={m} min={lowMin(k)} max={8} step={1} digits={0} color="var(--ca)" onChange={(v) => upd({ m: v })} />
+          <Slider label={<><M>i</M> stops at</>} hint="The small number on top of the Σ." value={n} min={0} max={highMax(k)} step={1} digits={0} color="var(--ca)" onChange={(v) => upd({ n: v })} />
           <div className="live" style={{ fontFamily: 'var(--mono)', fontSize: 12.5, lineHeight: 1.6, whiteSpace: 'pre' }}>
             {`total = ${start}\nfor i = `}
             <span className="c-a">{m}</span>
@@ -101,7 +101,7 @@ export function SumFigure({ no }: { no?: string }) {
           </div>
           <Readout
             rows={[
-              ['Number of terms, n − m + 1', String(idx.length)],
+              ['Number of terms (stop − start + 1)', String(idx.length)],
               ...(vis ? ([[`After i = ${idx[pk]}`, `${np(tot[pk])}`]] as [string, string][]) : []),
             ]}
           />
@@ -120,7 +120,7 @@ export function SumFigure({ no }: { no?: string }) {
             disabled={!idx.length}
           />
           <Seg value={op} label="Operation" options={[{ v: 'sum', l: 'Σ sum' }, { v: 'prod', l: 'Π product' }]} onChange={(v) => upd({ op: v })} />
-          <Seg value={k} label="Term" options={(Object.keys(TERMS) as TermKey[]).map((v) => ({ v, l: <M>{TERMS[v].tex}</M> }))} onChange={(v) => upd({ k: v })} />
+          <Seg value={k} label={op === 'sum' ? 'Add up' : 'Multiply'} options={(Object.keys(TERMS) as TermKey[]).map((v) => ({ v, l: <M>{TERMS[v].tex}</M> }))} onChange={(v) => upd({ k: v })} />
         </>
       }
     >
@@ -299,8 +299,8 @@ function IndexFigure({ no }: { no?: string }) {
             </div>
             <Readout
               rows={[
-                [<M>{'\\vx\\in\\R^5'}</M>, '5 entries'],
-                [<M>{'A\\in\\R^{3\\times 4}'}</M>, '3 rows × 4 columns'],
+                [<>A list of 5 numbers <M>{'\\vx\\in\\R^5'}</M></>, '5 entries'],
+                [<>A grid, 3 rows by 4 columns <M>{'A\\in\\R^{3\\times 4}'}</M></>, '3 rows × 4 columns'],
                 ['In Python (counts from 0)', s.v === 'x' ? `x[${s.i - 1}]` : `A[${s.i - 1}][${s.j - 1}]`],
               ]}
             />
@@ -575,7 +575,8 @@ export default function Notation() {
 
       <Section id="math" no="§2" title="The mathematics">
         <p>
-          For any list of numbers <M>{'a_m, a_{m+1}, \\dots, a_n'}</M>, the sum and product are defined as:
+          To state the rule for any bounds, give them names: call the start <M>{'\\ca{m}'}</M> and the stop <M>{'\\ca{n}'}</M>. For any list of numbers{' '}
+          <M>{'a_m, a_{m+1}, \\dots, a_n'}</M>, the sum and product are defined as:
         </p>
         <MB>{'\\sum_{i=\\ca{m}}^{\\ca{n}} \\cb{a_i} = \\cb{a_m} + \\cb{a_{m+1}} + \\dots + \\cb{a_n} \\qquad \\prod_{i=\\ca{m}}^{\\ca{n}} \\cb{a_i} = \\cb{a_m} \\times \\cb{a_{m+1}} \\times \\dots \\times \\cb{a_n}'}</MB>
         <p>

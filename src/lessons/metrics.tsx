@@ -116,7 +116,7 @@ export function ThresholdFigure({ no, sh }: { no?: string; sh: Shared }) {
           <Readout
             rows={[
               ['Accuracy', pctOf(r.accuracy)],
-              [<M>{'F_1'}</M>, fmt(r.f1, 3)],
+              ['F1 score', fmt(r.f1, 3)],
               ['False positive rate', pctOf(r.fpr)],
               ['Always say “negative”', pctOf(base)],
             ]}

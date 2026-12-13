@@ -50,18 +50,18 @@ export function LogisticFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`p = \\sigma(\\ca{${fmt(P.w1)}}x_1 + \\ca{${fmt(P.w2)}}x_2 + \\ca{${fmt(P.b)}})`, true) }} />
-          <Slider label="w_1" value={P.w1} min={-6} max={6} color="var(--ca)" onChange={(w1) => set((s) => ({ ...s, p: { ...s.p, w1 } }))} />
-          <Slider label="w_2" value={P.w2} min={-6} max={6} color="var(--ca)" onChange={(w2) => set((s) => ({ ...s, p: { ...s.p, w2 } }))} />
-          <Slider label="b" value={P.b} min={-6} max={6} color="var(--ca)" onChange={(b) => set((s) => ({ ...s, p: { ...s.p, b } }))} />
+          <Slider label="w_1\ \text{(weight on } x_1)" value={P.w1} min={-6} max={6} color="var(--ca)" onChange={(w1) => set((s) => ({ ...s, p: { ...s.p, w1 } }))} />
+          <Slider label="w_2\ \text{(weight on } x_2)" value={P.w2} min={-6} max={6} color="var(--ca)" onChange={(w2) => set((s) => ({ ...s, p: { ...s.p, w2 } }))} />
+          <Slider label="b\ \text{(bias)}" value={P.b} min={-6} max={6} color="var(--ca)" onChange={(b) => set((s) => ({ ...s, p: { ...s.p, b } }))} />
           <Readout
             rows={[
               [<M>{'L\\text{ (mean BCE)}'}</M>, fmt(L, 4)],
               ['Accuracy', `${Math.round(acc * 100)}%`],
-              [<M>{'\\nabla L'}</M>, `(${fmt(g.w1, 3)}, ${fmt(g.w2, 3)}, ${fmt(g.b, 3)})`],
-              [<M>{'\\|\\vw\\|'}</M>, fmt(wn, 3)],
+              [<>Gradient of the loss <M>{'\\nabla L'}</M></>, `(${fmt(g.w1, 3)}, ${fmt(g.w2, 3)}, ${fmt(g.b, 3)})`],
+              [<>Size of the weights <M>{'\\|\\vw\\|'}</M></>, fmt(wn, 3)],
             ]}
           />
-          <Slider label="\eta" value={st.lr} min={0.01} max={5} log digits={3} color="var(--ce)" onChange={(lr) => set((s) => ({ ...s, lr }))} />
+          <Slider label="\eta\ \text{(learning rate)}" value={st.lr} min={0.01} max={5} log digits={3} color="var(--ce)" onChange={(lr) => set((s) => ({ ...s, lr }))} />
           <div className="hint">The arrow is <M>{'\\vw'}</M>: it is perpendicular to the boundary and points toward higher probability. Doubling every weight keeps the boundary but sharpens the transition.</div>
         </>
       }
@@ -128,10 +128,10 @@ export function SoftmaxFigure({ no }: { no?: string }) {
       side={
         <>
           {st.z.map((z, i) => (
-            <Slider key={i} label={`z_{\\text{${names[i]}}}`} value={z} min={-5} max={5} color={colors[i]} onChange={(v) => set((s) => ({ ...s, z: s.z.map((q, j) => (j === i ? v : q)) }))} />
+            <Slider key={i} label={`z_{\\text{${names[i]}}}\\ \\text{(score)}`} value={z} min={-5} max={5} color={colors[i]} onChange={(v) => set((s) => ({ ...s, z: s.z.map((q, j) => (j === i ? v : q)) }))} />
           ))}
-          <Slider label="T" value={st.T} min={0.05} max={10} log digits={2} color="var(--ce)" onChange={(T) => set((s) => ({ ...s, T }))} />
-          <Readout rows={[[<M>{'\\sum_k p_k'}</M>, fmt(p.reduce((a, b) => a + b, 0), 6)], ['Largest', `${names[p.indexOf(Math.max(...p))]} (${fmt(Math.max(...p) * 100, 1)}%)`]]} />
+          <Slider label="T\ \text{(temperature)}" value={st.T} min={0.05} max={10} log digits={2} color="var(--ce)" onChange={(T) => set((s) => ({ ...s, T }))} />
+          <Readout rows={[[<>Probabilities add up to <M>{'\\sum_k p_k'}</M></>, fmt(p.reduce((a, b) => a + b, 0), 6)], ['Largest', `${names[p.indexOf(Math.max(...p))]} (${fmt(Math.max(...p) * 100, 1)}%)`]]} />
         </>
       }
     >

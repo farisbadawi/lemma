@@ -40,3 +40,13 @@ export default { minutes: 25, keywords: 'search words synonyms', lab: { title: '
 
 ## Done means
 `npx tsc --noEmit` shows no errors in your files, `npx vitest run src/math/<id>.test.ts` passes, no em dashes (`grep -n "—" yourfiles` is empty). Do not take screenshots and do not edit any file you did not create.
+
+## Clarity rule: no unnamed symbols on a figure
+
+A figure must be readable by someone who has not read the prose yet.
+
+- Never label a control, readout row or axis with a bare symbol. Write the plain-words name with it: `\eta\ \text{(learning rate)}`, `<>Steepness <M>{'\\|\\nabla f\\|'}</M></>`, `xlabel="slope w"`.
+- Never introduce a letter in a figure that does not appear in that figure's own formula. If the formula sums over `i`, the sliders say "i starts at" and "i stops at", not `m` and `n`.
+- Keep slider labels short (about 22 characters). Put anything longer in the slider's `hint` prop, one plain sentence shown under it.
+- Every `Seg` needs a `label`; it is shown next to the options.
+- `node scripts/audit-labels.mjs` (dev server on port 5199) lists any readout row that is still symbol-only.

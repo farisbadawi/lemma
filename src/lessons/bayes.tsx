@@ -70,7 +70,7 @@ export function TestFigure({ no }: { no?: string }) {
               [<M>{'P(+)\\text{, tested positive}'}</M>, pct(r.pPos)],
               ['Accuracy', pct(r.tp + r.tn)],
               [<M>{'P(D\\mid -)\\text{, missed}'}</M>, pct(r.negPosterior)],
-              [<M>{'\\text{LR} = P(+\\mid D)/P(+\\mid\\neg D)'}</M>, fmt(st.sens / (1 - st.spec), 1)],
+              [<>Likelihood ratio <M>{'\\text{LR} = P(+\\mid D)/P(+\\mid\\neg D)'}</M></>, fmt(st.sens / (1 - st.spec), 1)],
             ]}
           />
           <div className="hint">
@@ -151,12 +151,12 @@ export function SeqFigure({ no }: { no?: string }) {
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned}\\text{logit}(p_3) &= \\ce{${fmt(lo[0])}} ${lo.slice(1).map((l, i) => signed(l - lo[i])).join(' ')}\\\\ &= \\cd{${fmt(lo[3])}}\\\\ p_3 = \\sigma(\\cd{${fmt(lo[3])}}) &= \\cd{${fmt(ps[3], 3)}}\\end{aligned}`, true) }} />
           <Slider label="\text{prior } P(D)" value={st.prior} min={0.001} max={0.5} log digits={3} color="var(--ce)" onChange={(prior) => set((s) => ({ ...s, prior }))} />
-          <Slider label="P(+\mid D)" value={st.sens} min={0.5} max={0.999} digits={3} color="var(--ca)" onChange={(sens) => set((s) => ({ ...s, sens }))} />
-          <Slider label="P(-\mid \neg D)" value={st.spec} min={0.5} max={0.999} digits={3} color="var(--cb)" onChange={(spec) => set((s) => ({ ...s, spec }))} />
+          <Slider label="\text{sensitivity } P(+\mid D)" value={st.sens} min={0.5} max={0.999} digits={3} color="var(--ca)" onChange={(sens) => set((s) => ({ ...s, sens }))} />
+          <Slider label="\text{specificity } P(-\mid \neg D)" value={st.spec} min={0.5} max={0.999} digits={3} color="var(--cb)" onChange={(spec) => set((s) => ({ ...s, spec }))} />
           <Readout
             rows={[
-              [<M>{'\\text{LR}_+,\\ \\ln\\text{LR}_+'}</M>, `${fmt(lrP, 1)}, ${fmt(Math.log(lrP))}`],
-              [<M>{'\\text{LR}_-,\\ \\ln\\text{LR}_-'}</M>, `${fmt(lrN, 3)}, ${fmt(Math.log(lrN))}`],
+              [<>Positive test: ratio and its log <M>{'\\text{LR}_+,\\ \\ln\\text{LR}_+'}</M></>, `${fmt(lrP, 1)}, ${fmt(Math.log(lrP))}`],
+              [<>Negative test: ratio and its log <M>{'\\text{LR}_-,\\ \\ln\\text{LR}_-'}</M></>, `${fmt(lrN, 3)}, ${fmt(Math.log(lrN))}`],
             ]}
           />
           <div className="hint">Each result multiplies the odds by its likelihood ratio, so it adds a fixed step to the log-odds. That only holds if the tests err independently once disease status is known.</div>

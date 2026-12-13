@@ -111,7 +111,7 @@ export function GNNFigure({ no }: { no?: string }) {
         <>
           <Seg value={st.dims} label="Feature size" options={[{ v: 1, l: '1 number' }, { v: 2, l: '2 numbers' }]} onChange={(dims) => update({ dims })} />
           {st.dims === 1 ? (
-            <Slider label="\ca{w}" value={st.w} min={-1.5} max={1.5} color="var(--ca)" onChange={(w) => update({ w }, false)} />
+            <Slider label="\ca{w}\ \text{(shared weight)}" value={st.w} min={-1.5} max={1.5} color="var(--ca)" onChange={(w) => update({ w }, false)} />
           ) : (
             <div className="ctl">
               <span>
@@ -131,7 +131,7 @@ export function GNNFigure({ no }: { no?: string }) {
               ['Relative spread', fmt(run.hist[run.hist.length - 1], 3)],
             ]}
           />
-          <Plot dom={[0, Math.max(10, k), 0, Math.max(1, ...run.hist)]} aspect={1.9} maxH={120} xlabel="k" ylabel="spread" label="Relative spread of node features after each layer">
+          <Plot dom={[0, Math.max(10, k), 0, Math.max(1, ...run.hist)]} aspect={1.9} maxH={120} xlabel="layer k" ylabel="spread" label="Relative spread of node features after each layer">
             {(s) => <path d={pathOf(s, run.hist.map((v, i) => [i, v]))} fill="none" stroke="var(--ce)" strokeWidth={1.8} />}
           </Plot>
         </>

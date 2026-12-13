@@ -152,7 +152,7 @@ export function WarpFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               [<Key c="cd">{'\\text{area of image} / h^2'}</Key>, fmt(ratio, 3)],
-              [<Key c="cc">{'\\det J'}</Key>, fmt(det, 3)],
+              [<Key c="cc" name="Area scale factor">{'\\det J'}</Key>, fmt(det, 3)],
               ['Bend: gap to the parallelogram', `${fmt(bend * 100, 1)}% of its size`],
             ]}
           />

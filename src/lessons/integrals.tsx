@@ -49,7 +49,7 @@ export function RiemannFigure({ no }: { no?: string }) {
           <Seg value={st.rule} label="Height taken at" options={RULES} onChange={(rule) => set((s) => ({ ...s, rule }))} />
           <Readout
             rows={[
-              [<M>{'\\Delta x = (b - a)/n'}</M>, fmt(R.dx, 4)],
+              [<>Rectangle width <M>{'\\Delta x = (b - a)/n'}</M></>, fmt(R.dx, 4)],
               [<Key c="cb">{'\\text{rectangles}'}</Key>, fmt(R.sum, 4)],
               [<Key c="cd">{'\\text{exact area}'}</Key>, fmt(C.exact, 4)],
               ['Error', (err >= 0 ? '+' : '') + fmt(err, 4)],
@@ -170,7 +170,7 @@ export function SweepFigure({ no }: { no?: string }) {
             rows={[
               [<Key c="cc">{'f(x)\\text{, height}'}</Key>, fmt(fx, 4)],
               [<Key c="cd">{'F(x)\\text{, area so far}'}</Key>, fmt(Fx, 4)],
-              [<Key c="cc">{'\\tfrac{F(x+h)-F(x-h)}{2h}'}</Key>, fmt(sl, 4)],
+              [<Key c="cc" name="Slope of the area so far">{'\\tfrac{F(x+h)-F(x-h)}{2h}'}</Key>, fmt(sl, 4)],
             ]}
           />
           <div className="hint">
@@ -192,7 +192,7 @@ export function SweepFigure({ no }: { no?: string }) {
         {both(true)}
       </Plot>
       <div style={{ height: 6 }} />
-      <Plot dom={[x0, x1, -0.06, 1.1]} aspect={2.3} maxH={250} label="Cumulative distribution function" xlabel="x" ylabel="F(x)">
+      <Plot dom={[x0, x1, -0.06, 1.1]} aspect={2.3} maxH={250} label="Cumulative distribution function" xlabel="x" ylabel="cumulative F(x)">
         {both(false)}
       </Plot>
     </Figure>
@@ -221,8 +221,8 @@ export function MeanFigure({ no }: { no?: string }) {
       side={
         <>
           <div className="live" dangerouslySetInnerHTML={{ __html: tex(`\\begin{aligned}\\E[X] &= \\textstyle\\int x\\,p(x)\\,dx\\\\ &= \\htmlClass{pos}{${fmt(pos, 3)}} - \\htmlClass{neg}{${fmt(neg, 3)}} = \\cd{${fmt(pos - neg, 3)}}\\end{aligned}`, true) }} />
-          {st.d === 'gauss' && <Slider label="\mu" value={st.gk} min={-1.5} max={2.5} step={0.05} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, gk: v }))} />}
-          {st.d === 'expo' && <Slider label="\lambda" value={st.ek} min={0.5} max={1.2} step={0.02} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, ek: v }))} />}
+          {st.d === 'gauss' && <Slider label="\mu\ \text{(centre of the bell)}" value={st.gk} min={-1.5} max={2.5} step={0.05} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, gk: v }))} />}
+          {st.d === 'expo' && <Slider label="\lambda\ \text{(decay rate)}" value={st.ek} min={0.5} max={1.2} step={0.02} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, ek: v }))} />}
           {st.d === 'mix' && <Slider label="\text{weight on right bump}" value={st.mk} min={0} max={1} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, mk: v }))} />}
           <Readout rows={[[<Key c="cd">{'\\E[X]\\text{ (formula)}'}</Key>, fmt(D.mean, 3)], ['Area right of 0 minus left', fmt(pos - neg, 3)]]} />
           <div className="hint">The thin curve is p(x). Multiplying by x stretches it: far-right values count more, values left of 0 count negative. The net area lands exactly on the balance point.</div>

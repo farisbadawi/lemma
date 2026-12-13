@@ -270,9 +270,11 @@ export function Predict({ prompt, options, reveal }: { prompt: ReactNode; option
 }
 
 /** Small legend chip mapping a colour to a symbol, so diagrams and equations share one vocabulary. */
-export const Key = ({ c, children }: { c: string; children: string }) => (
-  <span style={{ whiteSpace: 'nowrap' }}>
+export const Key = ({ c, children, name }: { c: string; children: string; name?: ReactNode }) => (
+  <span style={name ? undefined : { whiteSpace: 'nowrap' }}>
     <i className="swatch" style={{ background: `var(--${c})` }} />
+    {name}
+    {name ? ' ' : null}
     <M>{children}</M>
   </span>
 )

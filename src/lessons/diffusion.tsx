@@ -60,7 +60,7 @@ export function ForwardFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <Slider label="t" value={st.t} min={0} max={T} step={1} digits={0} color="var(--ce)" onChange={(t) => (setPlaying(false), set((s) => ({ ...s, t: Math.round(t) })))} />
+          <Slider label="t\ \text{(noise step)}" hint="Step 0 is the clean data. Every step adds a little more noise." value={st.t} min={0} max={T} step={1} digits={0} color="var(--ce)" onChange={(t) => (setPlaying(false), set((s) => ({ ...s, t: Math.round(t) })))} />
           <div
             className="live"
             dangerouslySetInnerHTML={{
@@ -72,8 +72,8 @@ export function ForwardFigure({ no }: { no?: string }) {
           />
           <Readout
             rows={[
-              [<M>{'\\beta_t'}</M>, fmt(S.beta[st.t], 4)],
-              [<M>{'\\bar\\alpha_t = \\prod_{s\\le t}(1-\\beta_s)'}</M>, fmt(ab, 4)],
+              [<>Noise added this step <M>{'\\beta_t'}</M></>, fmt(S.beta[st.t], 4)],
+              [<>Signal left <M>{'\\bar\\alpha_t = \\prod_{s\\le t}(1-\\beta_s)'}</M></>, fmt(ab, 4)],
               [<Key c="cb">{'\\sqrt{\\bar\\alpha_t}\\ \\text{(signal)}'}</Key>, fmt(a, 3)],
               [<Key c="ce">{'\\sqrt{1-\\bar\\alpha_t}\\ \\text{(noise)}'}</Key>, fmt(b, 3)],
             ]}
@@ -129,7 +129,7 @@ export function ForwardFigure({ no }: { no?: string }) {
           </>
         )}
       </Plot>
-      <Plot dom={[0, T, 0, 1.04]} aspect={3.6} maxH={170} label="Noise schedule: beta and alpha-bar against t" xlabel="t" grid={false} onBackground={(x) => (setPlaying(false), set((q) => ({ ...q, t: Math.max(0, Math.min(T, Math.round(x))) })))}>
+      <Plot dom={[0, T, 0, 1.04]} aspect={3.6} maxH={170} label="Noise schedule: beta and alpha-bar against t" xlabel="noise step t" grid={false} onBackground={(x) => (setPlaying(false), set((q) => ({ ...q, t: Math.max(0, Math.min(T, Math.round(x))) })))}>
         {(s) => {
           const other = SCHED[st.sched === 'linear' ? 'cosine' : 'linear']
           const tt = Array.from({ length: T + 1 }, (_, i) => i)
@@ -212,7 +212,7 @@ export function ReverseFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               ['Step', `t = ${run.t}`],
-              [<M>{'\\bar\\alpha_t'}</M>, fmt(S.abar[run.t], 4)],
+              [<>Signal left <M>{'\\bar\\alpha_t'}</M></>, fmt(S.abar[run.t], 4)],
               [<Key c="cc">{'\\hat{\\boldsymbol\\varepsilon}\\text{ (tracked)}'}</Key>, `(${fmt(d0.eps[0])}, ${fmt(d0.eps[1])})`],
               [<Key c="cd">{'\\hat{\\mathbf x}_0\\text{ (tracked)}'}</Key>, `(${fmt(d0.x0[0])}, ${fmt(d0.x0[1])})`],
               ['Mean distance to nearest training point', fmt(meanDist, 3)],

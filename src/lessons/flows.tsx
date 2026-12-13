@@ -56,12 +56,12 @@ export function DensityFigure({ no }: { no?: string }) {
       side={
         <>
           <Seg value={st.nonlin ? 'n' : 'a'} label="Map" options={[{ v: 'a', l: 'Affine' }, { v: 'n', l: 'Affine, then tanh' }]} onChange={(v) => set((s) => ({ ...s, nonlin: v === 'n' }))} />
-          <Slider label="a" value={st.a} min={0.3} max={3} step={0.05} color="var(--ca)" onChange={(a) => set((s) => ({ ...s, a }))} />
-          <Slider label="b" value={st.b} min={-2} max={2} step={0.05} color="var(--ca)" onChange={(b) => set((s) => ({ ...s, b }))} />
+          <Slider label="a\ \text{(stretch)}" value={st.a} min={0.3} max={3} step={0.05} color="var(--ca)" onChange={(a) => set((s) => ({ ...s, a }))} />
+          <Slider label="b\ \text{(shift)}" value={st.b} min={-2} max={2} step={0.05} color="var(--ca)" onChange={(b) => set((s) => ({ ...s, b }))} />
           {st.nonlin && (
             <>
-              <Slider label="\alpha" value={st.alpha} min={-0.9} max={3} step={0.05} color="var(--ca)" onChange={(alpha) => set((s) => ({ ...s, alpha }))} />
-              <Slider label="c" value={st.c} min={-2} max={2} step={0.05} color="var(--ca)" onChange={(c) => set((s) => ({ ...s, c }))} />
+              <Slider label="\alpha\ \text{(bend strength)}" value={st.alpha} min={-0.9} max={3} step={0.05} color="var(--ca)" onChange={(alpha) => set((s) => ({ ...s, alpha }))} />
+              <Slider label="c\ \text{(where it bends)}" value={st.c} min={-2} max={2} step={0.05} color="var(--ca)" onChange={(c) => set((s) => ({ ...s, c }))} />
             </>
           )}
           <div
@@ -72,8 +72,8 @@ export function DensityFigure({ no }: { no?: string }) {
           />
           <Readout
             rows={[
-              [<M>{'x = f(z)'}</M>, fmt(x0, 3)],
-              [<Key c="cc">{"f'(z) = dx/dz"}</Key>, fmt(dF(z0), 3)],
+              [<>Output <M>{'x = f(z)'}</M></>, fmt(x0, 3)],
+              [<Key c="cc" name="Local stretch">{"f'(z) = dx/dz"}</Key>, fmt(dF(z0), 3)],
             ]}
           />
           <div className="hint">Each shaded strip holds exactly 10% of the probability, before and after. Narrow strips must be tall.</div>
@@ -83,14 +83,14 @@ export function DensityFigure({ no }: { no?: string }) {
         <>
           <PlayBar playing={playing} onPlay={(v) => (v && st.lam >= 1 && set((s) => ({ ...s, lam: 0 })), setPlaying(v))} onReset={() => (setPlaying(false), set((s) => ({ ...s, lam: 0 })))} counter={`flow ${Math.round(lam * 100)}%`} />
           <div style={{ width: 170 }}>
-            <Slider label="\lambda" value={lam} min={0} max={1} step={0.01} color="var(--ce)" onChange={(l) => (setPlaying(false), set((s) => ({ ...s, lam: l })))} />
+            <Slider label="\lambda\ \text{(progress)}" value={lam} min={0} max={1} step={0.01} color="var(--ce)" onChange={(l) => (setPlaying(false), set((s) => ({ ...s, lam: l })))} />
           </div>
           <Seg value="" label="Presets" options={Object.keys(PRESETS).map((k) => ({ v: k, l: k }))} onChange={(k) => set((s) => ({ ...s, ...PRESETS[k], lam: 1 }))} />
         </>
       }
     >
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14, alignItems: 'start' }}>
-        <Plot dom={[-3.5, 3.5, -6, 6]} aspect={0.95} maxH={420} label="The map from z to x with equal-probability strips" xlabel="z" ylabel="x" grid={false}>
+        <Plot dom={[-3.5, 3.5, -6, 6]} aspect={0.95} maxH={420} label="The map from z to x with equal-probability strips" xlabel="input z" ylabel="x" grid={false}>
           {(s) => (
             <>
               {QB.slice(0, -1).map((q, i) => (
@@ -232,9 +232,9 @@ export function CouplingFigure({ no }: { no?: string }) {
           )}
           <Readout
             rows={[
-              ...pr.logdets.map((l, k) => [<M>{`\\log|\\det J_${k + 1}| = s_${k + 1}`}</M>, fmt(l, 3)] as [ReactNode, ReactNode]),
-              [<Key c="cc">{'\\textstyle\\sum_k \\log|\\det J_k|'}</Key>, fmt(pr.logdet, 3)],
-              [<M>{'e^{\\sum}'}</M>, fmt(Math.exp(pr.logdet), 3)],
+              ...pr.logdets.map((l, k) => [<>Log volume change, layer {k + 1} <M>{`\\log|\\det J_${k + 1}| = s_${k + 1}`}</M></>, fmt(l, 3)] as [ReactNode, ReactNode]),
+              [<Key c="cc" name="Log volume change, total">{'\\textstyle\\sum_k \\log|\\det J_k|'}</Key>, fmt(pr.logdet, 3)],
+              [<>Volume change, total <M>{'e^{\\sum}'}</M></>, fmt(Math.exp(pr.logdet), 3)],
               ['Measured area ratio', fmt(ratio, 3)],
             ]}
           />
@@ -251,7 +251,7 @@ export function CouplingFigure({ no }: { no?: string }) {
           <Seg value={st.n} label="Layers" options={[1, 2, 4].map((n) => ({ v: n, l: n === 1 ? '1 layer' : `${n} layers, alternating` }))} onChange={(n) => set((s) => ({ ...s, n }))} />
           <PlayBar playing={playing} onPlay={(v) => (v && st.lam >= 1 && set((s) => ({ ...s, lam: 0 })), setPlaying(v))} onReset={() => (setPlaying(false), set((s) => ({ ...s, lam: 0 })))} counter={`flow ${Math.round(st.lam * 100)}%`} />
           <div style={{ width: 170 }}>
-            <Slider label="\lambda" value={st.lam} min={0} max={1} step={0.01} color="var(--ce)" onChange={(l) => (setPlaying(false), set((s) => ({ ...s, lam: l })))} />
+            <Slider label="\lambda\ \text{(progress)}" value={st.lam} min={0} max={1} step={0.01} color="var(--ce)" onChange={(l) => (setPlaying(false), set((s) => ({ ...s, lam: l })))} />
           </div>
         </>
       }

@@ -89,7 +89,7 @@ function ErrorChart({ curve, k }: { curve: { k: number; train: number; loo: numb
   const best = curve.reduce((a, c) => (c.loo < a.loo ? c : a), curve[0])
   const last = curve[curve.length - 1]
   return (
-    <Plot dom={[1, curve.length, 0, hi]} aspect={2} maxH={140} label="Training and leave-one-out error for each k" xlabel="k" ylabel="error">
+    <Plot dom={[1, curve.length, 0, hi]} aspect={2} maxH={140} label="Training and leave-one-out error for each k" xlabel="neighbours k" ylabel="error">
       {(s) => (
         <>
           <line x1={s.x(k)} x2={s.x(k)} y1={s.y(0)} y2={s.y(hi)} stroke="var(--ce)" strokeDasharray="3 3" />
@@ -156,11 +156,11 @@ export function KnnFigure({ no }: { no?: string }) {
             }}
           />
           <Ballot pts={pts} nb={nb} k={k} />
-          <Slider label="k" value={st.k} min={1} max={15} step={1} digits={0} color="var(--ce)" onChange={(v) => (setGrow(null), set((s) => ({ ...s, k: Math.round(v) })))} />
+          <Slider label="k\ \text{(neighbours that vote)}" value={st.k} min={1} max={15} step={1} digits={0} color="var(--ce)" onChange={(v) => (setGrow(null), set((s) => ({ ...s, k: Math.round(v) })))} />
           <Seg value={m} label="Distance" options={METRICS} onChange={(v) => (setGrow(null), set((s) => ({ ...s, m: v })))} />
           <Readout
             rows={[
-              [<Key c="ce">{'r = d_{(k)}'}</Key>, fmt(rad, 3)],
+              [<Key c="ce" name="Radius of the ball">{'r = d_{(k)}'}</Key>, fmt(rad, 3)],
               ['Training error', here ? `${fmt(here.train * 100, 0)}%` : 'n/a'],
               [<span key="l" className="c-d">Leave-one-out error</span>, here ? `${fmt(here.loo * 100, 0)}%` : 'n/a'],
             ]}
