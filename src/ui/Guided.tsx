@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { investigate, type Problem } from '../content/depth'
-import { Proof } from './Proof'
-import { Section } from './lesson'
-import { byId } from '../content/curriculum'
 import { Link } from 'react-router-dom'
+import { investigate, type Problem } from '../content/depth'
+import { byId } from '../content/curriculum'
+import { Icon } from './controls'
+import { Section } from './lesson'
+import { Proof } from './Proof'
 
 function Step({ problem: [question, answer, reason], name }: { problem: Problem; name: string }) {
   const [v, set] = useState('')
@@ -13,67 +14,72 @@ function Step({ problem: [question, answer, reason], name }: { problem: Problem;
   }
   const solved = state === 'correct' || state === 'shown'
   return (
-    <div className="studybox">
-      <span className="eyebrow">{name}</span>
-      <p>{question}</p>
+    <div className={'check practice' + (state === 'correct' ? ' correct' : '')}>
+      <div className="check-head">
+        <span className="eyebrow">{name}</span>
+        {state === 'correct' && <span className="badge ok">Solved</span>}
+      </div>
+      <div className="prompt">{question}</div>
       {!solved && (
-        <div className="studyrow">
+        <div className="numrow">
           <input
             type="number"
             step="any"
             aria-label={name}
-            placeholder="Round to 3 decimals"
+            placeholder="To 3 decimals"
             value={v}
             onChange={(e) => set(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter') check()
             }}
           />
-          <button type="button" className="btn primary" disabled={!v.trim()} onClick={check}>
-            Check step
+          <button type="button" className="btn" disabled={!v.trim()} onClick={check}>
+            Check
           </button>
-          <button className="btn ghost" onClick={() => mark('shown')}>
-            Walk me through it
+          <button type="button" className="btn ghost" onClick={() => mark('shown')}>
+            Show me how
           </button>
         </div>
       )}
       {state && (
-        <div role="status">
-          <b>{solved ? (state === 'correct' ? 'Correct' : 'Solution') + ' · ' + Number(answer.toFixed(3)) : 'Try this step'}</b>
-          <p>{reason}</p>
+        <div className={'feedback ' + (state === 'miss' ? 'no' : 'ok')} role="status">
+          <b>{state === 'correct' ? 'Correct.' : state === 'shown' ? 'Solution.' : 'Not yet.'}</b> {solved && <>The answer is {Number(answer.toFixed(3))}. </>}
+          {reason}
         </div>
       )}
     </div>
   )
 }
+
 export function Guided({ id }: { id: string }) {
   const [seed, change] = useState(() => Math.floor(Math.random() * 56))
   const [title, first, last] = investigate(id, seed)
+  const prereqs = byId[id].prereqs
   return (
     <Section id="guided-practice" no="+" title="Go deeper">
       <Proof id={id} />
-      <h3>{title}</h3>
-      <p>Work through both questions. Explain what carries over to the second problem. These guided attempts leave independent review scores unchanged.</p>
+      <div className="guided-head">
+        <h3>{title}</h3>
+        <button className="btn ghost" onClick={() => change((seed + 9) % 56)}>
+          <Icon name="shuffle" size={14} /> New numbers
+        </button>
+      </div>
+      <p>Two linked questions. The second reuses the idea from the first. These attempts are for practice and do not change your review scores.</p>
       <div key={seed}>
         <Step name="Build the idea" problem={first} />
         <Step name="Apply it" problem={last} />
       </div>
-      <div className="studyrow">
-        <button className="btn" onClick={() => change((seed + 9) % 56)}>
-          Change the numbers
-        </button>
-        <Link to="/study">Mixed practice</Link>
+      <div className="chips guided-links">
+        <Link className="chip" to="/study">
+          Mixed practice
+        </Link>
+        {prereqs.length > 0 && <span className="field-label">Need a refresher?</span>}
+        {prereqs.map((key) => (
+          <Link key={key} className="chip" to={'/learn/' + key}>
+            {byId[key].title}
+          </Link>
+        ))}
       </div>
-      {byId[id].prereqs.length > 0 && (
-        <p>
-          Need a refresher?{' '}
-          {byId[id].prereqs.map((key) => (
-            <Link key={key} to={'/learn/' + key}>
-              {byId[key].title} ·{' '}
-            </Link>
-          ))}
-        </p>
-      )}
     </Section>
   )
 }

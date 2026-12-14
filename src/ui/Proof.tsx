@@ -1,3 +1,4 @@
+import { Icon } from './controls'
 import { byId } from '../content/curriculum'
 import { Steps } from './lesson'
 import { Link } from 'react-router-dom'
@@ -139,18 +140,26 @@ export function Proof({ id }: { id: string }) {
   })
   const [count, set] = useState(1)
   return (
-    <details className="studybox">
-      <summary>Track derivation · {title}</summary>
+    <details className="studybox fold">
+      <summary>
+        <span>
+          {title}
+          <small>A derivation to rebuild one line at a time</small>
+        </span>
+        <span className="chev">
+          <Icon name="chev" size={14} />
+        </span>
+      </summary>
       <p>{opening}</p>
       <Steps rows={rows.slice(0, count)} />
       {count < rows.length ? (
         <>
-          <p>Write the next line and explain why it follows.</p>
+          <p>Before you reveal it, write the next line yourself and say why it follows.</p>
           <div className="studyrow">
             <button className="btn primary" onClick={() => set(count + 1)}>
               Reveal step {count + 1} of {rows.length}
             </button>
-            <button className="btn" onClick={() => set(rows.length)}>
+            <button className="btn ghost" onClick={() => set(rows.length)}>
               Show all steps
             </button>
           </div>
@@ -158,10 +167,16 @@ export function Proof({ id }: { id: string }) {
       ) : (
         <>
           <p>{example}</p>
-          {target !== id && <Link to={'/learn/' + target}>{byId[target].title}</Link>}{' '}
-          <button className="btn" onClick={() => set(1)}>
-            Rebuild derivation
-          </button>
+          <div className="studyrow">
+            {target !== id && (
+              <Link className="tlink" to={'/learn/' + target}>
+                {byId[target].title} <Icon name="arrow" size={14} />
+              </Link>
+            )}
+            <button className="btn ghost" onClick={() => set(1)}>
+              Start again
+            </button>
+          </div>
         </>
       )}
     </details>

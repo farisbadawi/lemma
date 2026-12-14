@@ -1,4 +1,5 @@
 import { usePersistent } from '../lib/store'
+import { Icon, Readout, Slider } from './controls'
 import { Figure, Question, Section, Predict, Steps, Worked, InML, Mistakes, NumQ, MCQ } from './lesson'
 // Ask learners to repair a plausible error before leaving the lesson.
 const repairs: Record<string, [string, string, string, string]> = {
@@ -44,49 +45,62 @@ type Props = { id: string; figures: Instrument[] }
 function Experiment({ id, f, no }: { id: string; f: Instrument; no: number }) {
   const [{ x }, set, reset] = usePersistent(id + '-' + no, { x: f.start })
   const values = Array.from({ length: f.max }, (_, i) => f.calc(i + 1))
-  const max = Math.max(...values)
+  const max = Math.max(...values) || 1
+  const W = 520, H = 250, base = 204, top = 34
+  const slot = W / f.max
+  const bw = Math.max(3, Math.min(34, slot * 0.72))
+  const h = (v: number) => Math.max(2, ((base - top) * v) / max)
+  const cx = (x - 0.5) * slot
   return (
     <Figure
       no={String(no)}
       title={f.result}
+      actions={
+        <button className="btn ghost" onClick={reset}>
+          <Icon name="reset" size={13} /> Reset
+        </button>
+      }
       side={
         <>
-          <label>
-            {f.label} · {x}
-            <input style={{ width: '100%' }} type="range" min={1} max={f.max} value={x} onChange={(e) => set({ x: +e.target.value })} />
-          </label>
-          <div className="live" aria-live="polite">
-            {f.result} = {+f.calc(x).toFixed(4)}
-          </div>
-          <button className="btn ghost" onClick={reset}>
-            Reset
-          </button>
+          <Slider tex={false} label={f.label} value={x} min={1} max={f.max} step={1} digits={0} color="var(--ca)" onChange={(v) => set({ x: v })} />
+          <Readout
+            rows={[
+              [f.result, String(+f.calc(x).toFixed(4))],
+              ['Tallest bar on the chart', String(+Math.max(...values).toFixed(3))],
+            ]}
+          />
+          <div className="hint">Drag the slider or click any bar. The vermilion bar is the value you picked.</div>
         </>
       }
     >
-      <div style={{ width: '100%', padding: 16 }}>
-        <small>
-          {f.result} · 0 to {+max.toFixed(3)}
-        </small>
-        <svg viewBox="0 0 500 180" width="100%" role="img" aria-label={f.result + ' by ' + f.label}>
-          {values.map((v, i) => (
-            <rect
-              key={i}
-              x={(i * 500) / f.max}
-              y={180 - (178 * v) / max}
-              height={(178 * v) / max}
-              width={480 / f.max}
-              fill={i + 1 === x ? 'var(--ca)' : 'var(--cb)'}
-              opacity={i + 1 === x ? 1 : 0.45}
-            />
-          ))}
-        </svg>
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <span>1</span>
+      <svg className="bars" viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={f.result + ' for each value of ' + f.label}>
+        <line x1={0} x2={W} y1={base + 0.5} y2={base + 0.5} stroke="var(--rule)" />
+        {values.map((v, i) => (
+          <rect
+            key={i}
+            x={(i + 0.5) * slot - bw / 2}
+            y={base - h(v)}
+            width={bw}
+            height={h(v)}
+            rx={Math.min(4, bw / 3)}
+            fill={i + 1 === x ? 'var(--ca)' : 'var(--cb)'}
+            opacity={i + 1 === x ? 1 : 0.42}
+            onClick={() => set({ x: i + 1 })}
+          />
+        ))}
+        <text className="v" x={Math.max(26, Math.min(W - 26, cx))} y={base - h(values[x - 1]) - 9} textAnchor="middle">
+          {+values[x - 1].toFixed(3)}
+        </text>
+        <text x={slot / 2} y={base + 20} textAnchor="middle">
+          1
+        </text>
+        <text x={W - slot / 2} y={base + 20} textAnchor="middle">
+          {f.max}
+        </text>
+        <text x={W / 2} y={H - 6} textAnchor="middle">
           {f.label}
-          <span>{f.max}</span>
-        </div>
-      </div>
+        </text>
+      </svg>
     </Figure>
   )
 }

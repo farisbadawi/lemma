@@ -197,7 +197,7 @@ function LessonView({ id }: { id: string }) {
                     {Math.max(0, total - passed)} of {total} checks left. Solve them to complete it.
                   </span>
                 </div>
-                <button className="btn primary lg" onClick={() => document.querySelector('.lesson .check:not(.correct)')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
+                <button className="btn primary lg" onClick={() => document.querySelector('.lesson .check:not(.correct):not(.practice)')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
                   Go to the next check
                 </button>
                 <button className="btn ghost" onClick={() => progress.complete(id)}>

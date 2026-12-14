@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePersistent } from '../lib/store'
+import { byId } from '../content/curriculum'
+import { Icon } from '../ui/controls'
 const projects = [
   {
     name: 'Fit a line',
@@ -55,21 +57,29 @@ function Project({ project: p }: { project: (typeof projects)[number] }) {
       { cell_type: 'code', execution_count: null, outputs: [], metadata: {}, source: [code] },
     ],
   }
+  const n3 = (v: number) => String(+v.toFixed(3))
+  const unit = p.lesson === 'metrics' ? 'cost' : 'MSE'
   return (
-    <details className="studybox">
+    <details className="studybox fold">
       <summary>
-        {p.name}
-        {done ? ' ✓' : ''}
+        <span>
+          {p.name}
+          <small>{byId[p.lesson].title}</small>
+        </span>
+        {done && <span className="badge ok">Done</span>}
+        <span className="chev">
+          <Icon name="chev" size={14} />
+        </span>
       </summary>
       <p>{p.task}</p>
-      <div className="studyrow">
-        {p.label}
+      <div className="chips" role="group" aria-label={p.label}>
+        <span className="field-label">{p.label}</span>
         {p.options.map((v) => (
           <button
             key={v}
             disabled={done}
             aria-pressed={choice === v}
-            className={'btn ' + (choice === v ? 'primary' : '')}
+            className="chip"
             onClick={() => {
               set((s) => ({ ...s, choice: v }))
               show(false)
@@ -79,51 +89,64 @@ function Project({ project: p }: { project: (typeof projects)[number] }) {
           </button>
         ))}
       </div>
-      <p>
-        {p.lesson === 'metrics' ? 'Validation cost' : 'Training MSE'} · {p.loss(choice)} {p.valid && ' · Validation MSE ' + p.valid(choice)}
-      </p>
-      <textarea
-        aria-label="Project reasoning"
-        placeholder="Why did you choose this value?"
-        value={note}
-        onChange={(e) => set((s) => ({ ...s, note: e.target.value }))}
-      />
+      <div className="tiles">
+        <div>
+          <span>{p.lesson === 'metrics' ? 'Validation cost' : 'Training MSE'}</span>
+          <b>{n3(p.loss(choice))}</b>
+        </div>
+        {p.valid && (
+          <div>
+            <span>Validation MSE</span>
+            <b>{n3(p.valid(choice))}</b>
+          </div>
+        )}
+        {done && (
+          <div>
+            <span>Test {unit}</span>
+            <b>{n3(p.test(choice))}</b>
+          </div>
+        )}
+      </div>
+      <textarea aria-label="Project reasoning" placeholder="Why did you choose this value?" value={note} onChange={(e) => set((s) => ({ ...s, note: e.target.value }))} />
       {done ? (
         <>
-          <p>
-            Test {p.lesson === 'metrics' ? 'cost' : 'MSE'} · {p.test(choice)}. {p.why}
-          </p>
+          <div className="feedback ok">{p.why}</div>
           <pre>{code}</pre>
-          <a href={'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(notebook))} download={p.lesson + '.ipynb'}>
-            Download editable NumPy notebook
-          </a>{' '}
-          <button
-            className="btn ghost"
-            onClick={() => {
-              reset()
-              show(false)
-            }}
-          >
-            Start over
-          </button>
+          <div className="studyrow">
+            <a className="btn" href={'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(notebook))} download={p.lesson + '.ipynb'}>
+              Download NumPy notebook
+            </a>
+            <button
+              className="btn ghost"
+              onClick={() => {
+                reset()
+                show(false)
+              }}
+            >
+              Start over
+            </button>
+          </div>
         </>
       ) : (
-        <button disabled={!note.trim()} className="btn primary" onClick={() => (score(choice) === best ? set((s) => ({ ...s, done: true })) : show(true))}>
-          Check choice
-        </button>
+        <div className="studyrow">
+          <button disabled={!note.trim()} className="btn primary" onClick={() => (score(choice) === best ? set((s) => ({ ...s, done: true })) : show(true))}>
+            Check my choice
+          </button>
+          {!note.trim() && <span className="muted">Write your reasoning first.</span>}
+        </div>
       )}
-      {hint && !done && <p>Another choice has lower {p.valid ? 'validation error' : 'loss'}. Compare all three.</p>}
-      <p>
-        <Link to={'/learn/' + p.lesson}>Revisit the lesson</Link>
-      </p>
+      {hint && !done && <div className="feedback no">Another choice has lower {p.valid ? 'validation error' : 'loss'}. Compare all three.</div>}
+      <Link className="tlink" to={'/learn/' + p.lesson}>
+        Revisit the lesson <Icon name="arrow" size={14} />
+      </Link>
     </details>
   )
 }
 export default function Projects() {
   return (
     <>
-      <h2>Projects</h2>
-      <p>Check your decisions, then compare your reasoning with the solution. Your written explanation is for self-review.</p>
+      <h2 className="study-sec">Projects</h2>
+      <p className="study-sub">Small decisions with real consequences. Pick a value, write down why, then see how it holds up on data you have not seen.</p>
       {projects.map((p) => (
         <Project key={p.lesson} project={p} />
       ))}

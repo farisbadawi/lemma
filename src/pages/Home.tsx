@@ -261,7 +261,7 @@ export default function Home() {
         <Cascade />
       </section>
 
-      <Plan />
+      <Plan home />
       <div className="section-head">
         <h2>The core path</h2>
         <p>Six lessons that take you from a vector to a trained neural network.</p>
