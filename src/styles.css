@@ -2711,3 +2711,20 @@ html.feed-mode { scroll-snap-type: y proximity; }
 .fig-side .seg-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
 .seg[data-more] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
 .readout td:last-child { white-space: nowrap; }
+
+/* Study and learning records */
+.study { max-width: 860px; padding-top: 48px; }
+.studybox { margin: 24px 0; padding: clamp(16px,3vw,30px); border-radius: 24px; background: var(--paper-2); box-shadow: var(--shadow); font: 16px/1.6 var(--sans); overflow-wrap:anywhere; }
+.studybox > * + * { margin-top: 14px; }
+.studybox a:not(.btn) { color: var(--cb); text-decoration: underline; text-underline-offset: 3px; }
+.studybox > a, .studybox small { display:block; }
+.studybox summary { cursor:pointer; font-weight:600; }
+.studyrow { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.studybox :is(input,select,textarea,pre) { padding:10px 14px; border-radius:12px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); max-width:100%; font-size:16px; }
+.studybox textarea { width:100%; min-height:100px; resize:vertical; font-family:inherit; }
+.studybox pre { overflow:auto; }
+.studybox form { padding:16px 0; }
+.studybox h3 { margin:12px 0; }
+@media(max-width:960px){ .nav { min-width:0; overflow-x:auto; } .topbar > :not(.nav) { flex-shrink:0; } }
+.studyrow > * { min-width:0; max-width:100%; }
+.studybox input[type=file] { display:block; width:100%; }

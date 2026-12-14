@@ -126,12 +126,12 @@ function useCheck(id: string) {
   const { id: lesson } = useContext(LessonCtx)
   registerCheck(lesson, id)
   const passed = useProgress((p) => (p.passed[lesson] ?? []).includes(id))
-  return { passed, pass: () => (!passed && chime('ok'), progress.pass(lesson, id)) }
+  return { passed, assist:()=>progress.assist(lesson), pass: () => (!passed && chime('ok'), progress.pass(lesson, id)) }
 }
 
 type Choice = { t: ReactNode; ok?: boolean; why: ReactNode }
 export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; choices: Choice[] }) {
-  const { passed, pass } = useCheck(id)
+  const { passed, pass, assist } = useCheck(id)
   const [picked, setPicked] = useState<number | null>(null)
   const right = choices.findIndex((c) => c.ok)
   const solved = picked === right || (passed && picked === null)
@@ -145,7 +145,7 @@ export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; ch
         if (i >= 0 && i < choices.length && picked !== right) {
           e.preventDefault()
           setPicked(i)
-          if (choices[i].ok) pass()
+          if (choices[i].ok) pass(); else assist()
         }
       }}
     >
@@ -170,7 +170,7 @@ export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; ch
               disabled={picked === right}
               onClick={() => {
                 setPicked(i)
-                if (c.ok) pass()
+                if (c.ok) pass(); else assist()
               }}
             >
               <span className="key">{String.fromCharCode(65 + i)}</span>
@@ -193,18 +193,18 @@ export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; ch
 
 /** Numeric answer with tolerance, a hint after the first miss, and a worked solution once solved or revealed. */
 export function NumQ({ id, prompt, answer, tol = 0.01, hint, solution, unit }: { id: string; prompt: ReactNode; answer: number; tol?: number; hint: ReactNode; solution: ReactNode; unit?: string }) {
-  const { passed, pass } = useCheck(id)
+  const { passed, pass, assist } = useCheck(id)
   const [v, setV] = useState('')
   const [tries, setTries] = useState(0)
   const [res, setRes] = useState<'ok' | 'no' | null>(null)
   const [shown, setShown] = useState(false)
   const check = () => {
-    const x = parseFloat(v.replace('−', '-'))
-    if (!isFinite(x)) return
+    const x = Number(v.replace('−', '-'))
+    if (!v.trim() || !isFinite(x)) return
     const ok = Math.abs(x - answer) <= tol * Math.max(1, Math.abs(answer))
     setRes(ok ? 'ok' : 'no')
     setTries((t) => t + 1)
-    if (ok) pass()
+    if (ok) pass(); else assist()
   }
   return (
     <div className={'check' + (res === 'ok' || passed ? ' correct' : '')}>

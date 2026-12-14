@@ -1,7 +1,13 @@
 // Local-first persistence. One small external store for learning progress, plus a hook for experiment settings.
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 
-type Progress = {
+export type Review = { skills?: number; retry?: number; level: number; due: number; misses: number; seed: number }
+export type Progress = {
+  reviews: Record<string, Review>
+  assisted: Record<string, boolean>
+  notes: Record<string, string>
+  snapshots: Record<string, string>
+  path: string
   passed: Record<string, string[]> // lessonId → check ids answered correctly
   done: Record<string, number> // lessonId → completion timestamp
   bookmarks: string[]
@@ -11,7 +17,7 @@ type Progress = {
 }
 
 const KEY = 'lemma:progress:v1'
-const empty: Progress = { passed: {}, done: {}, bookmarks: [], scroll: {}, days: {} }
+const empty: Progress = { reviews: {}, assisted: {}, notes: {}, snapshots: {}, path: 'found', passed: {}, done: {}, bookmarks: [], scroll: {}, days: {} }
 
 export const DAILY_GOAL = 5
 export const dayKey = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
@@ -61,6 +67,22 @@ export function registerCheck(lesson: string, id: string) {
 }
 
 export const progress = {
+  update: set,
+  assist(id: string) {
+    set({ assisted: { ...state.assisted, [id]: true } })
+  },
+  review(id: string, correct: boolean, seed: number, stage: number) {
+    const prev = state.reviews[id]
+    const skills = correct ? (prev?.skills ?? 0) | (1 << stage) : (prev?.skills ?? 0) & ~(1 << stage)
+    const level = correct ? Math.min(5, (prev?.level ?? 0) + Number(!prev || prev.due <= Date.now())) : 0
+    const due = correct && prev && prev.due > Date.now() ? prev.due : Date.now() + [0, 1, 3, 7, 14, 30][level] * 86400000
+    const k = dayKey()
+    const count = correct && (!prev || prev.due <= Date.now())
+    set({
+      reviews: { ...state.reviews, [id]: { skills, retry: correct ? undefined : stage, level, due, seed, misses: (prev?.misses ?? 0) + Number(!correct) } },
+      days: count ? { ...state.days, [k]: (state.days[k] ?? 0) + 1 } : state.days,
+    })
+  },
   pass(lesson: string, id: string) {
     const prev = state.passed[lesson] ?? []
     const passed = prev.includes(id) ? prev : [...prev, id]
@@ -94,7 +116,11 @@ export const progress = {
     const done = { ...state.done }
     delete passed[id]
     delete done[id]
-    set({ passed, done })
+    const assisted = { ...state.assisted },
+      reviews = { ...state.reviews }
+    delete assisted[id]
+    delete reviews[id]
+    set({ passed, done, assisted, reviews })
   },
   resetAll: () => set({ ...empty }),
 }

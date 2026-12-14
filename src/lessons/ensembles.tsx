@@ -302,7 +302,7 @@ export default function Ensembles() {
       <Predict
         prompt="In Figure 2, press Reset on the play bar (one tree), note the test accuracy, then press Play to grow the forest one tree at a time up to 50. What happens?"
         options={['The boundary gets more jagged and accuracy drops', 'The boundary smooths out and accuracy rises, then levels off', 'Nothing: every tree learns the same thing']}
-        reveal="Each faint staircase is one tree fitted to its own bootstrap sample. Their wiggles disagree, so the averaged boundary (green) smooths toward the true wave and test accuracy climbs several points before flattening. Extra trees never make it worse."
+        reveal="Each faint staircase is one tree fitted to its own bootstrap sample. Their wiggles disagree, so the averaged boundary (green) smooths toward the true wave and test accuracy climbs several points before flattening. Individual additions can still lower test accuracy."
       />
       <ForestFigure no="2" />
 

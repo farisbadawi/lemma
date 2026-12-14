@@ -19,7 +19,7 @@ Lemma is an interactive textbook for the maths behind machine learning and deep 
 - **Instruments, not illustrations.** Every figure runs the real algorithm live in your browser: real gradients, real eigenvectors, real backpropagation. Nothing is a canned animation.
 - **Equations that match the picture.** Colours are shared between diagrams and formulas, so the vermilion arrow is the vermilion symbol.
 - **Derivations with reasons.** Each step of a derivation sits next to the sentence explaining why it follows. No “it can be shown”.
-- **Checks that teach.** Numeric and multiple-choice questions with hints, worked solutions and an explanation for every wrong answer. A lesson only counts as complete when every check is solved.
+- **Checks that teach.** Numeric and multiple-choice questions with hints, worked solutions and an explanation for every wrong answer. Solve all checks or mark familiar material complete. Fresh practice is tracked separately.
 
 <p align="center"><img src="docs/lesson.png" alt="A lesson page" width="100%" /></p>
 
@@ -41,30 +41,39 @@ Every instrument is also available full width in the **Lab**, with settings save
 
 <p align="center"><img src="docs/map.png" alt="Prerequisite map" width="100%" /></p>
 
-**All 81 lessons are complete**, across 12 tracks connected by explicit prerequisites and laid out as a map you can hover to trace what each idea depends on and unlocks. Essential lessons are distinguished from optional depth, and the first six form the **core path**: from a vector to a trained neural network.
+**87 interactive lessons**, across 12 tracks connected by explicit prerequisites and laid out as a map you can hover to trace what each idea depends on and unlocks. Essential lessons are distinguished from optional depth, and six lessons form the **core path**: from a vector to a trained neural network.
 
 | # | Track | Lessons |
 |---|---|---|
 | 01 | **Foundations** | Notation, indices, sums and products, Variables, equations and functions, Graphs, slope and transformations, Exponents and logarithms |
 | 02 | **Linear algebra** | Vectors, norms and the dot product, Matrices as transformations, Span, basis, rank and null space, Linear systems, inverses and determinants, Eigenvectors and PSD matrices, Singular value decomposition |
 | 03 | **Calculus** | Derivatives and gradients, The chain rule in many dimensions, Jacobians and Hessians, Taylor approximations and curvature, Integrals and probability, Computational graphs and autodiff |
-| 04 | **Probability and statistics** | Conditional probability and Bayes' theorem, Random variables and distributions, Joint, marginal and conditional distributions, Expectation, variance and covariance, Sampling and the central limit theorem, Likelihood, MLE and MAP, Markov chains and MCMC, Uncertainty, correlation and causation |
+| 04 | **Probability and statistics** | Conditional probability and Bayes' theorem, Random variables and distributions, Joint, marginal and conditional distributions, Expectation, variance and covariance, Sampling and the central limit theorem, Likelihood, MLE and MAP, Markov chains and MCMC, Uncertainty, correlation and causation, Hypothesis tests and power, Bootstrap confidence intervals |
 | 05 | **Optimization** | Gradient descent, Batch, stochastic and mini-batch, Convexity, saddles and conditioning, Feature scaling, Constraints and Lagrange multipliers, Regularization and early stopping |
 | 06 | **Information theory** | Entropy, cross-entropy and KL divergence, Mutual information |
-| 07 | **Core machine learning** | Linear regression and loss, Least squares and the normal equation, Logistic regression and softmax, k-nearest neighbours, k-means clustering, Principal component analysis, Naive Bayes, Bagging and random forests, Gradient boosting, Train, validation, test and cross-validation, Gaussian processes, Gaussian mixtures and EM, Support vector machines, Decision trees and information gain, Bias, variance and generalization, L1 and L2 regularization, Metrics, thresholds, ROC and calibration |
+| 07 | **Core machine learning** | Linear regression and loss, Least squares and the normal equation, Logistic regression and softmax, k-nearest neighbours, k-means clustering, Principal component analysis, Naive Bayes, Bagging and random forests, Gradient boosting, Train, validation, test and cross-validation, Gaussian processes, Gaussian mixtures and EM, Support vector machines, Decision trees and information gain, Bias, variance and generalization, L1 and L2 regularization, Metrics, thresholds, ROC and calibration, Preparing messy data, Distribution shift, Fairness and group errors, Interpreting predictions |
 | 08 | **Deep learning** | Neural networks and backpropagation, Activation functions, Tensor shapes in networks, Initialization and vanishing gradients, Normalization, dropout and residuals, Convolution, padding, stride and pooling, Embeddings and position, Scaled dot-product attention, The transformer block |
 | 09 | **Network architectures** | Convolutional networks, Residual networks, Recurrent networks, LSTMs and GRUs, Sequence-to-sequence models, Autoencoders, Graph neural networks, Mixture of experts, Contrastive and self-supervised learning |
 | 10 | **Generative models** | Variational autoencoders, Generative adversarial networks, Normalizing flows, Diffusion models, Autoregressive language models |
 | 11 | **Reinforcement learning** | Markov decision processes, Value and policy iteration, Q-learning and deep Q-networks, Policy gradients and actor-critic |
 | 12 | **Numerical foundations** | Floating-point numbers, Stability and the log-sum-exp trick, Conditioning and sensitivity, Broadcasting and tensor dimensions, Finite-difference gradient checking |
 
-Every lesson has its own maths module with unit tests (574 tests in total), at least two interactive instruments, step-by-step derivations, a worked example and graded checks.
+Lessons pair interactive instruments with derivations, worked examples and graded checks.
+
+## Study
+
+Choose a path on the home page or take the optional four-question foundations check in Study. The refresher starts with the six core lessons. The other paths visit prerequisites first. All paths let you continue through the rest of the curriculum.
+
+Each lesson includes a guided pair of problems and a track derivation with progressive reveals. Independent practice cycles through recall, reasoning and application. Study offers five scheduled problems or a shuffled set of up to ten by track. A first independent success schedules another review in one day, followed by intervals of 3, 7, 14 and 30 days. A miss resets the interval. An early success keeps the existing due date. A miss makes that type due again. A review pass measures one skill, not mastery of an entire lesson.
+
+Three projects include editable NumPy notebooks for use with Jupyter. Notes, progress and lab snapshots stay in this browser. Export a backup from Study to move them to another browser. Restoring a lab snapshot replaces persistent lab settings across lessons. Live simulations restart.
+
 
 ## Also included
 
 - **Search** across lessons, planned topics and notation (<kbd>⌘K</kbd> or <kbd>/</kbd>).
 - **Glossary** of 54 terms with notation, linked from dotted-underlined terms in every lesson.
-- **Progress tracking** that only counts solved checks, plus bookmarks and saved reading position.
+- **Progress tracking** for lesson completion and independent review, plus bookmarks and saved reading position.
 - **A habit loop that serves learning**: a daily ring (solve 5 checks to close it), a streak counter, a soft chime and confetti for real progress, and **Play**, a vertical one-per-screen feed of every instrument, shuffled fresh each visit.
 - **3D where it helps**: every loss landscape and probability field flips into a drag-to-rotate 3D surface, with optimizer trails glowing on it or a network's decision surface reshaping as it trains.
 - **Liquid figures**: every mark eases to its new state, curves draw themselves in, and readout numbers roll.
@@ -90,10 +99,12 @@ npm run dev        # open the printed URL (http://localhost:5173)
 Other commands:
 
 ```bash
-npm test           # 574 unit tests for every mathematical routine (Vitest)
+npm test           # 577 unit tests for maths and practice (Vitest)
 npm run build      # type-check and build static files into dist/
 npm run preview    # serve the production build
 npm run e2e        # end-to-end checks: learning flows plus every lesson and lab rendering without errors (needs npm run dev on port 5199 and Chrome)
+node scripts/depth.mjs # guided lessons and independent progression
+node scripts/study.mjs # mobile practice, project and backup flow (same server as e2e)
 npm run shots      # regenerate the README screenshots into docs/
 ```
 

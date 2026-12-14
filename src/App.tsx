@@ -4,6 +4,7 @@ import { Icon } from './ui/controls'
 import { setTheme, useTheme } from './lib/theme'
 import { TOPICS, TRACKS } from './content/curriculum'
 import { GLOSSARY } from './content/glossary'
+import Study from './pages/Study'
 import Home from './pages/Home'
 import LessonPage from './pages/LessonPage'
 import Glossary from './pages/Glossary'
@@ -108,6 +109,7 @@ export default function App() {
           <NavLink viewTransition to="/" end>
             Curriculum
           </NavLink>
+          <NavLink viewTransition to="/study">Study</NavLink>
           <NavLink viewTransition to="/map">Map</NavLink>
           <NavLink viewTransition to="/play">Play</NavLink>
           <NavLink viewTransition to="/lab">Lab</NavLink>
@@ -140,6 +142,7 @@ export default function App() {
         <Route path="/glossary" element={<Glossary />} />
         <Route path="/lab" element={<LabIndex />} />
         <Route path="/lab/:id" element={<Lab />} />
+        <Route path="/study" element={<Study />} />
         <Route path="/map" element={<MapPage />} />
         <Route path="/play" element={<Play />} />
         <Route path="*" element={<Home />} />

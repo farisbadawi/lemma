@@ -1,0 +1,48 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import { readdirSync } from 'node:fs'
+const b = await chromium.launch({ channel: 'chrome' })
+try {
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } })
+  const url = 'http://localhost:' + (process.env.PORT || 5199) + '/#'
+  p.setDefaultTimeout(7000)
+  const errors = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  if (!process.argv.includes('--review-only'))
+    for (const file of readdirSync('src/lessons').filter((f) => f.endsWith('.tsx'))) {
+      const id = file.slice(0, -4)
+      await p.goto(url + '/learn/' + id)
+      const area = p.locator('#guided-practice')
+      await area.locator('summary').click()
+      await area.getByText('Show all steps').click()
+      assert.equal(await area.locator('.katex-error').count(), 0, id)
+      assert.equal(await area.locator('input').count(), 2, id)
+      const before = await area.locator('p').allTextContents()
+      await area.getByText('Change the numbers').click()
+      assert.notDeepEqual(await area.locator('p').allTextContents(), before, id)
+    }
+  await p.goto(url + '/learn/vectors')
+  await p.getByLabel('Build the idea').fill('9999')
+  await p.getByText('Check step').first().click()
+  await p.getByText('Try this step').waitFor()
+  assert.equal(await p.evaluate(() => JSON.parse(localStorage['lemma:progress:v1']).reviews.vectors), undefined)
+  await p.getByText('Try a fresh problem').click()
+  for (let i = 0; i < 3; i++) {
+    const q = await p.locator('form h3').innerText()
+    const [x, y, z] = q.match(/\d+/g).map(Number)
+    const answer = [z - y * Number(q.match(/\d+/g).at(-1)), (x + y) / 2, (y - x) ** 2 / 2][i]
+    await p.getByLabel('Practice answer').fill(String(answer))
+    await p.locator('form button').click()
+    await p.locator('form').getByText('Correct', { exact: false }).waitFor()
+    await p.getByText('New attempt').click()
+  }
+  await p.goto(url + '/study')
+  await p.getByLabel('Practice track').selectOption('linalg')
+  await p.getByText(/1 \/ 6 lessons/).waitFor()
+  await p.getByText(/Start mixed set/).click()
+  await p.getByLabel('Practice answer').waitFor()
+  assert.deepEqual(errors, [])
+  console.log('All guided lessons, derivations, review stages and mixed practice passed.')
+} finally {
+  await b.close()
+}

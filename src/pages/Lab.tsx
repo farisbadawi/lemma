@@ -1,3 +1,4 @@
+import { Journal } from "./Study"
 import { Suspense, lazy, type ComponentType } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { LESSONS } from '../lessons'
@@ -53,6 +54,7 @@ export function Lab() {
           <C />
         </Suspense>
       </LessonCtx.Provider>
+      <Journal id={id} lab/>
     </main>
   )
 }

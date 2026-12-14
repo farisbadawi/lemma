@@ -1,3 +1,4 @@
+import { usePlan, Plan } from './Study'
 import { Link } from 'react-router-dom'
 import { CORE_PATH, READY, TOPICS, TRACKS, byId } from '../content/curriculum'
 import { streakOf, useProgress } from '../lib/store'
@@ -198,7 +199,7 @@ export default function Home() {
   const nDone = READY.filter((t) => done[t.id]).length
   const solved = useProgress((p) => Object.values(p.passed).reduce((s, a) => s + a.length, 0))
   const bookmarks = useProgress((p) => p.bookmarks)
-  const nextCore = CORE_PATH.find((id) => !done[id]) ?? 'pca'
+  const {next:nextCore}=usePlan()
   const cDone = useCountUp(nDone)
   const cSolved = useCountUp(solved)
   const cStreak = useCountUp(useProgress((p) => streakOf(p.days)))
@@ -229,8 +230,8 @@ export default function Home() {
             computed live. Assumes arithmetic; rebuilds the rest.
           </p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <Link viewTransition className="btn primary lg" to={`/learn/${resume}`}>
-              {last ? 'Continue' : 'Start'}: {byId[resume].title}
+            <Link viewTransition className="btn primary lg" to={resume?`/learn/${resume}`:'/study'}>
+              {resume ? (last?'Continue':'Start')+' · '+byId[resume].title : 'Review your learning'}
               <span className="ico">
                 <Icon name="arrow" size={14} />
               </span>
@@ -260,6 +261,7 @@ export default function Home() {
         <Cascade />
       </section>
 
+      <Plan />
       <div className="section-head">
         <h2>The core path</h2>
         <p>Six lessons that take you from a vector to a trained neural network.</p>

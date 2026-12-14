@@ -1,6 +1,8 @@
+import { Guided } from "../ui/Guided"
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { CORE_PATH, READY_ORDER, TOPICS, TRACKS, byId, unlocks } from '../content/curriculum'
+import { Journal, usePlan } from "./Study"
+import { CORE_PATH, TOPICS, TRACKS, byId, unlocks } from '../content/curriculum'
 import { LESSONS } from '../lessons'
 import { progress, registry, useProgress } from '../lib/store'
 import { Icon } from '../ui/controls'
@@ -90,10 +92,12 @@ function LessonView({ id }: { id: string }) {
     wasDone.current = done
   }, [done])
 
-  const order = READY_ORDER
+  const {order}=usePlan()
   const i = order.indexOf(id)
   const prev = i > 0 ? byId[order[i - 1]] : null
-  const next = i >= 0 && i < order.length - 1 ? byId[order[i + 1]] : null
+  const completed=useProgress(p=>p.done)
+  const nextId=[...order.slice(i+1),...order.slice(0,i)].find(x=>!completed[x])
+  const next=nextId?byId[nextId]:null
   const siblings = useMemo(() => TOPICS.filter((x) => x.track === t.track), [t.track])
 
   return (
@@ -158,6 +162,7 @@ function LessonView({ id }: { id: string }) {
             <Suspense fallback={<div className="empty-state" style={{ marginTop: 40 }}>Loading lesson…</div>}>
               <Loaded onReady={() => setLoaded(true)}>
                 <Comp />
+                <Guided id={id}/>
               </Loaded>
             </Suspense>
           </LessonCtx.Provider>
@@ -202,6 +207,7 @@ function LessonView({ id }: { id: string }) {
             )}
           </div>
         )}
+        <Journal id={id}/>
         <div className="next">
           {prev ? (
             <Link viewTransition to={`/learn/${prev.id}`}>
