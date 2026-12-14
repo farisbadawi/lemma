@@ -144,7 +144,7 @@ export function Proof({ id }: { id: string }) {
       <summary>
         <span>
           {title}
-          <small>A derivation to rebuild one line at a time</small>
+          <small>{target === id ? 'The key derivation behind this lesson' : 'A key derivation from this track'}, rebuilt one line at a time</small>
         </span>
         <span className="chev">
           <Icon name="chev" size={14} />

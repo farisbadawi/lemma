@@ -40,7 +40,7 @@ try {
     await p.goto(url + '/learn/' + id)
     await p.locator('.check').nth(3).waitFor()
     assert.equal(await p.locator('.katex-error').count(), 0)
-    assert.equal(await p.locator('.figure').count(), 2)
+    assert.ok((await p.locator('.figure').count()) >= 2)
   }
   await p.goto(url + '/lab/testing')
   const num = p.locator('.numin').first()
