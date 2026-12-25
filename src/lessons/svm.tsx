@@ -84,7 +84,7 @@ export function MarginFigure({ no }: { no?: string }) {
             ]}
           />
           <div className="hint">
-            Drag any point. Ringed points are the support vectors: move an unringed one (without entering the band) and the line does not budge. Ochre dashes show slack{' '}
+            Drag any point. Ringed points are the support vectors: move an unringed one (on its own side, without entering the band) and the line does not budge. Ochre dashes show slack{' '}
             <M>{'\\cc{\\xi_i}'}</M>, how far a point sits on the wrong side of its edge of the street.
           </div>
         </>
@@ -279,13 +279,13 @@ export default function Svm() {
           for error: a new point a hair away lands on the wrong side. So pick the line whose street is as <em>wide</em> as possible. The width of that street is the <em>margin</em>.
         </p>
         <p>
-          The widest street is pinned by the few points touching its edges. These are the <strong>support vectors</strong>. Every other point could move anywhere outside the street, or
+          The widest street is pinned by the few points touching its edges. These are the <strong>support vectors</strong>. Every other point could move anywhere outside the street on its own side, or
           vanish, and the line would stay put. That makes the method depend on a handful of hard cases near the border, not on the bulk of easy points.
         </p>
       </Section>
 
       <Predict
-        prompt="In Figure 1, drag an unringed point around (keep it out of the violet band). What happens to the line?"
+        prompt="In Figure 1, drag an unringed point around (keep it on its own side and out of the violet band). What happens to the line?"
         options={['It shifts a little toward the point', 'Nothing at all', 'It rotates to stay equally far from every point']}
         reveal="Nothing. Only the ringed support vectors touch the street, so only they enter the solution. Now drag a ringed point: the street pivots and narrows or widens immediately."
       />
@@ -321,7 +321,7 @@ export default function Svm() {
         </p>
         <p>
           Switch on the misplaced red point in Figure 1. With <M>{'C = 100'}</M> the SVM bends over backwards to keep it on the red side and the street shrinks to about half its width. Slide{' '}
-          <M>C</M> down toward 0.3: the street reopens and the SVM accepts one violation.
+          <M>C</M> down toward 0.3: the street reopens and the SVM accepts one misclassified point, plus a few that intrude into the street.
         </p>
         <Deeper title="Why only support vectors matter: the dual">
           <p>
@@ -329,7 +329,7 @@ export default function Svm() {
           </p>
           <MB>{'\\vw = \\sum_{i=1}^n \\alpha_i\\, y_i\\, \\vx_i, \\qquad 0 \\le \\alpha_i \\le C, \\qquad \\sum_i \\alpha_i y_i = 0'}</MB>
           <p>
-            <M>{'\\alpha_i = 0'}</M> for every point strictly outside the street, so those points drop out of <M>{'\\vw'}</M> entirely. Points on the edge have <M>{'0 < \\alpha_i < C'}</M>; points
+            <M>{'\\alpha_i = 0'}</M> for every point strictly outside the street, so those points drop out of <M>{'\\vw'}</M> entirely. Points with <M>{'0 < \\alpha_i < C'}</M> sit exactly on the edge; points
             inside or across have <M>{'\\alpha_i = C'}</M>. The multipliers maximize <M>{'\\sum_i \\alpha_i - \\tfrac12\\sum_{i,j}\\alpha_i\\alpha_j y_i y_j\\,(\\vx_i\\cdot\\vx_j)'}</M>. Lemma's solver
             (SMO, sequential minimal optimization) repeatedly picks the two multipliers that most violate the optimality conditions and solves for that pair exactly. Its tests check that the two
             objectives agree at the end.
@@ -384,7 +384,7 @@ export default function Svm() {
       <Section id="ml" no="§5" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Kernel SVMs</strong> were the leading classifiers for text, images and bioinformatics before deep learning. In scikit-learn, <code>SVC(kernel='rbf', C=…, gamma=…)</code> exposes
+            <strong>SVMs</strong>, linear for text and with kernels elsewhere, were among the leading classifiers for text, images and bioinformatics before deep learning. In scikit-learn, <code>SVC(kernel='rbf', C=…, gamma=…)</code> exposes
             exactly the knobs of this lesson.
           </p>
           <p>
@@ -403,7 +403,7 @@ export default function Svm() {
               <strong>Reading the margin as 1/‖w‖.</strong> That is the distance from the line to one edge. The full street is <M>{'2/\\|\\vw\\|'}</M> wide.
             </>,
             <>
-              <strong>Getting C backwards.</strong> Large <M>C</M> punishes violations hard (narrow street, fits every point); small <M>C</M> tolerates them (wide street, smoother). It is the inverse
+              <strong>Getting C backwards.</strong> Large <M>C</M> punishes violations hard (narrow street, tries to fit every point); small <M>C</M> tolerates them (wide street, smoother). It is the inverse
               of a regularization strength.
             </>,
             <>
@@ -447,12 +447,12 @@ export default function Svm() {
           prompt="One red point sits deep among the blue ones. What does raising C from 0.1 to 100 do?"
           choices={[
             { t: 'Widens the street and ignores the point', why: 'That is what small C does. Large C makes each violation expensive.' },
-            { t: 'Narrows the street and bends the line to reduce that point’s violation', ok: true, why: 'With violations costly, the solver trades margin width for fewer and smaller slacks, which is what Figure 1 shows with the misplaced point.' },
+            { t: 'Narrows the street to reduce that violation', ok: true, why: 'With violations costly, the solver trades margin width for fewer and smaller slacks, which is what Figure 1 shows with the misplaced point.' },
             { t: 'No effect: C only matters for kernels', why: 'C sets the slack penalty in every soft-margin SVM, linear or kernel.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         SVMs cut the space with one carefully placed line, or a curve via a kernel. Decision trees take the opposite approach: many simple axis-aligned cuts, each chosen to make the groups purer.
       </Callout>
     </>

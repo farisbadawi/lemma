@@ -245,7 +245,7 @@ export default function KMeans() {
         </p>
       </Section>
 
-      <Predict prompt={<>Press Play in Figure 8.1 and watch the inertia chart (the total squared distance from points to their centroids). Will it ever go up?</>} options={['Yes, when a centroid jumps far', 'Yes, but only on assign steps', 'Never']} reveal="Try every preset, both inits and several values of k. Section 3 proves what you see. (Dragging or adding points starts a fresh chart, because that is you moving things, not the algorithm.)" />
+      <Predict prompt={<>Press Play in Figure 1 and watch the inertia chart (the total squared distance from points to their centroids). Will it ever go up?</>} options={['Yes, when a centroid jumps far', 'Yes, but only on assign steps', 'Never']} reveal="Try every preset, both inits and several values of k. Section 3 proves what you see. (Dragging or adding points starts a fresh chart, because that is you moving things, not the algorithm.)" />
       <KMeansFigure no="1" />
 
       <Section id="objective" no="§2" title="The objective">
@@ -347,7 +347,7 @@ export default function KMeans() {
           lowest <M>J</M>.
         </p>
         <p>
-          Some failures no initialization can fix. On <b>Elongated</b> with <M>k = 2</M>, the two true strips have <M>{'J \\approx 167'}</M>, while cutting the plane into left and right halves
+          Some failures are not about the start at all. On <b>Elongated</b> with <M>k = 2</M>, the two true strips have <M>{'J \\approx 167'}</M>, while cutting the plane into left and right halves
           gives <M>{'J \\approx 67'}</M>. k-means correctly finds the lower <M>J</M>; the objective itself is wrong for long, thin clusters.
         </p>
         <Deeper title="Choosing k: the elbow">
@@ -412,7 +412,7 @@ export default function KMeans() {
               <strong>Trusting a single run.</strong> The answer depends on the start. Run many starts (with k-means++) and keep the lowest <M>J</M>.
             </>,
             <>
-              <strong>Choosing k by inertia alone.</strong> <M>J</M> always falls as <M>k</M> grows, reaching 0 at <M>k = n</M>. Use the elbow, a silhouette score, or what the clusters are
+              <strong>Choosing k by inertia alone.</strong> The best achievable <M>J</M> never rises as <M>k</M> grows, and it reaches 0 at <M>k = n</M>. Use the elbow, a silhouette score, or what the clusters are
               for.
             </>,
           ]}
@@ -450,14 +450,14 @@ export default function KMeans() {
           id="km-long"
           prompt="On Elongated data with k = 2, even the best of many runs cuts the two strips into left and right halves. Why?"
           choices={[
-            { t: 'Every initialization was unlucky', why: 'Starting exactly at the true strips does not help either: that clustering has J ≈ 167, far above the left/right split.' },
-            { t: 'The left/right split has lower J, so the objective itself prefers it', ok: true, why: 'J rewards compact, round groups. Long, thin clusters need a method that models shape, such as a Gaussian mixture with full covariances.' },
+            { t: 'Every initialization was unlucky', why: 'Some starts do end at the true strips. But that clustering has J ≈ 167, far above the left/right split at J ≈ 67, so keeping the lowest J throws it away.' },
+            { t: 'The left/right split has the lower J', ok: true, why: 'J rewards compact, round groups. Long, thin clusters need a method that models shape, such as a Gaussian mixture with full covariances.' },
             { t: 'k-means did not converge', why: 'It converges on any data; the figure shows Converged. It converges to the wrong answer for this shape.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        k-means gives every point one hard label. A Gaussian mixture says “70% cluster A, 30% cluster B” instead, and those probabilities come from Bayes’ theorem, which is next.
+      <Callout label="Where this leads">
+        k-means gives every point one hard label. A Gaussian mixture says “70% cluster A, 30% cluster B” instead, and those probabilities come from Bayes’ theorem.
       </Callout>
     </>
   )

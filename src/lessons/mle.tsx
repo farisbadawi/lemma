@@ -489,7 +489,7 @@ export default function MLE() {
           <M>{'\\sum'}</M>. The flips are independent, which is why their probabilities multiply.
         </p>
         <p>
-          Multiplying many numbers below 1 gives tiny results: 1000 flips give values near <M>{'10^{-300}'}</M>, which a computer rounds to 0. Taking logs turns the product into a sum (
+          Multiplying many numbers below 1 gives tiny results: 2000 flips of a fair coin give a value near <M>{'10^{-602}'}</M>, which a computer rounds to 0. Taking logs turns the product into a sum (
           <M>{'\\ln(ab) = \\ln a + \\ln b'}</M>):
         </p>
         <MB>{'\\ell(\\ca{\\theta}) = \\ln L(\\ca{\\theta}) = \\cb{k}\\ln\\ca{\\theta} + (\\cb{n-k})\\ln(1-\\ca{\\theta})'}</MB>
@@ -618,7 +618,7 @@ export default function MLE() {
       <Section id="ml" no="§7" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Mean squared error is Gaussian maximum likelihood.</strong> Linear regression assumes <M>{'y = \\vw\\cdot\\vx + b + \\text{noise}'}</M> with Normal noise. By §6,
+            <strong>Mean squared error is Gaussian maximum likelihood.</strong> Suppose the targets in a linear regression follow <M>{'y = \\vw\\cdot\\vx + b + \\text{noise}'}</M>, with Normal noise of the same spread for every point. By §6,
             maximizing the likelihood of the targets is exactly minimizing <Term t="mse">MSE</Term>.
           </p>
           <p>
@@ -626,7 +626,7 @@ export default function MLE() {
             <M>{'-[y\\ln\\theta + (1-y)\\ln(1-\\theta)]'}</M>, is the binary <Term t="ce">cross-entropy</Term> loss. Language models are trained the same way on next-token probabilities.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Weight decay is MAP.</strong> A Normal prior on the weights adds <M>{'-\\lambda\\|\\vw\\|^2'}</M> to the log-posterior, which is L2 regularization. A Laplace prior gives
+            <strong>L2 regularization is MAP.</strong> A Normal prior on the weights adds <M>{'-\\lambda\\|\\vw\\|^2'}</M> to the log-posterior, which is the L2 penalty. (Under plain gradient descent this is the same as weight decay; under Adam it is not.) A Laplace prior gives
             L1 instead. Regularization is a prior in disguise.
           </p>
         </InML>
@@ -685,7 +685,7 @@ export default function MLE() {
           choices={[
             { t: 'Normal (Gaussian) noise with constant σ', ok: true, why: 'The Gaussian log-likelihood is a constant minus squared error over 2σ², so maximizing it minimizes squared error.' },
             { t: 'Coin-flip (Bernoulli) noise', why: 'Bernoulli likelihood gives the cross-entropy loss, used for binary classification.' },
-            { t: 'No assumption at all', why: 'Every loss corresponds to some noise model; squared error corresponds to Gaussian noise. That is why it is sensitive to outliers: Gaussians have thin tails.' },
+            { t: 'No assumption at all', why: 'You can minimize squared error without any assumption, but to call it maximum likelihood you need a noise model, and the one that gives squared error is Gaussian. That is also why it is sensitive to outliers: Gaussians have thin tails.' },
           ]}
         />
         <MCQ
@@ -693,13 +693,13 @@ export default function MLE() {
           prompt="Why do we maximize the log-likelihood rather than the likelihood?"
           choices={[
             { t: 'It gives a different, better estimate', why: 'ln is increasing, so both peak at the same parameter.' },
-            { t: 'Sums are easier to differentiate and do not underflow like products of tiny numbers', ok: true, why: 'Logs turn the product over data points into a sum, which is easy to differentiate and stays in a sensible numeric range.' },
+            { t: 'Sums are easier to handle and do not underflow', ok: true, why: 'Logs turn the product over data points into a sum, which is easy to differentiate and stays in a sensible numeric range.' },
             { t: 'The likelihood has no maximum', why: 'It has the same maximum as the log-likelihood, just at a value that may be too small to store.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        MAP gives one best value. Often we want the whole posterior instead, and for real models it has no neat formula. Next: Markov chains, and a random walk (MCMC) that draws samples
+      <Callout label="Where this leads">
+        MAP gives one best value. Often we want the whole posterior instead, and for real models it has no neat formula. That is what Markov chains are for: a random walk (MCMC) that draws samples
         from any distribution you can evaluate up to a constant.
       </Callout>
     </>

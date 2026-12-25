@@ -209,7 +209,7 @@ export function SamplerFigure({ no }: { no?: string }) {
             rows={[
               ['Characters generated', gen],
               [<>Entropy of <M>q</M></>, `${fmt(entropy(f.final), 2)} bits`],
-              ['Perplexity of the generated text', pp ? fmt(pp.pp, 2) : '–'],
+              ['Perplexity of the generated text', pp ? fmt(pp.pp, 2) : '…'],
             ]}
           />
           <div className="hint">Perplexity is scored by the unfiltered model. Cold sampling earns a low score by repeating the model’s favourite path, which is not the same as writing well.</div>
@@ -517,7 +517,7 @@ export default function LanguageModels() {
             ]}
           />
           <p>
-            A transformer maximizes the same quantity, the cross-entropy objective, by gradient descent because it has no closed form. Smoothing with <M>\alpha</M> trades a little fit for never
+            A transformer maximizes the same log-probability, which means minimizing the cross-entropy. It uses gradient descent because there is no closed-form solution. Smoothing adds a small number <M>\alpha</M> to every count, which trades a little fit for never
             assigning probability exactly 0.
           </p>
         </Deeper>
@@ -526,7 +526,7 @@ export default function LanguageModels() {
       <Section id="ml" no="§5" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Every chat model runs Figure 1’s loop.</strong> The context is thousands of tokens and the vocabulary has 50,000 to 200,000 entries, but each step is still: distribution, filter,
+            <strong>Almost every chat model runs Figure 1’s loop.</strong> The context is thousands of tokens and the vocabulary has tens to hundreds of thousands of entries, but each step is still: distribution, filter,
             draw, append. Temperature and top-p are the knobs exposed by model APIs.
           </p>
           <p>
@@ -597,7 +597,7 @@ export default function LanguageModels() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         The bigram model rests on a Markov assumption: the next step depends only on the current state. Markov decision processes keep that assumption and add actions and rewards, which starts
         the reinforcement-learning track.
       </Callout>

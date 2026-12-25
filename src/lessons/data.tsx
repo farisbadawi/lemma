@@ -691,11 +691,11 @@ export default function MessyData() {
             ['\\text{std}^2 = \\frac{1}{n}\\sum_i (\\cb{x_i} - \\bar x)^2 \\;\\ge\\; \\frac{\\ca{D}^2}{n}', 'The outlier’s own squared distance is one of the terms in the sum, and the other terms cannot be negative.'],
             ['\\text{std} \\;\\ge\\; \\frac{\\ca{D}}{\\sqrt n}', 'Take the square root. The standard deviation grows in step with the outlier.'],
             ['\\text{scaled outlier} = \\frac{\\ca{D}}{\\text{std}} \\;\\le\\; \\sqrt n', 'Divide D by something at least D/√n. However far you drag it, the outlier’s scaled value cannot pass √n. In Figure 3, n = 41, so the limit is about 6.4.'],
-            ['\\text{scaled ordinary point} = \\frac{\\cb{x_i} - \\bar x}{\\text{std}} \\;\\to\\; \\text{small}', 'The ordinary points pay for it. Their distances from the mean hardly change while the std keeps growing, so their scaled values shrink into a narrow band.'],
+            ['\\text{scaled gap between two ordinary points} = \\frac{\\cb{x_i} - \\cb{x_k}}{\\text{std}} \\;\\to\\; 0', 'The ordinary points pay for it. The gaps between them do not change while the std keeps growing, so their scaled values are squeezed into a narrow band.'],
           ]}
         />
         <p>
-          The median and the IQR depend only on the order of the values. Dragging the largest value further out changes neither, so robust scaling leaves the ordinary points alone.
+          The median and the IQR depend only on the values at the middle and at the two quarter marks of the sorted list. Dragging the largest value further out changes neither, so robust scaling leaves the ordinary points alone.
         </p>
         <Worked title="Worked example: five values">
           <p style={{ margin: 0 }}>Values 2, 4, 6, 8 and one outlier, 80.</p>
@@ -730,11 +730,11 @@ export default function MessyData() {
             leakage from the cross-validation lesson. Libraries bundle the repairs and the model into one pipeline so each fold refits them automatically.
           </p>
           <p>
-            <strong>Which models care.</strong> Linear models, neural networks and nearest-neighbour methods need scaling and indicators, because they multiply inputs by weights or
+            <strong>Which models care.</strong> Linear models, neural networks and nearest-neighbour methods need indicators, and all but plain least squares also need scaling, because they multiply inputs by weights or
             measure distances. Decision trees only ask “is the value above a threshold?”, so scaling and log transforms do not change them.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Many categories.</strong> A language model has tens of thousands of tokens. Its embedding table is an indicator encoding followed by a weight matrix: each category
+            <strong>Many categories.</strong> A language model has tens or hundreds of thousands of tokens in its vocabulary. Its embedding table is an indicator encoding followed by a weight matrix: each category
             picks out its own learned row of numbers. A category never seen in training gets all-zero indicators, or a reserved “other” column.
           </p>
         </InML>
@@ -816,7 +816,7 @@ export default function MessyData() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Every repair here was fitted on training data and then trusted on new data. That trust assumes new data look like the old. Distribution shift is what happens when they stop
         doing so.
       </Callout>

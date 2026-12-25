@@ -233,7 +233,7 @@ export default function Logistic() {
         <p>
           The outputs sum to one by construction: the denominator is the sum of the numerators. Adding the same constant to every logit changes nothing, since <M>{'e^{z_k + c} = e^c e^{z_k}'}</M>{' '}
           and <M>{'e^c'}</M> cancels. The <Term t="temperature">temperature</Term> <M>T</M> divides the logits first: small <M>T</M> exaggerates differences (approaching a hard argmax), large{' '}
-          <M>T</M> flattens toward uniform. With two classes, softmax reduces exactly to the sigmoid of <M>{'z_1 - z_2'}</M>.
+          <M>T</M> flattens toward uniform. With two classes, softmax reduces exactly to the sigmoid of <M>{'(z_1 - z_2)/T'}</M>, which is <M>{'z_1 - z_2'}</M> at the usual <M>{'T = 1'}</M>.
         </p>
         <SoftmaxFigure no="2" />
         <Deeper title="Computing softmax without overflow (the log-sum-exp trick)">
@@ -273,7 +273,7 @@ export default function Logistic() {
               <strong>Treating softmax outputs as calibrated confidences.</strong> They sum to 1, but a network can be 99% sure and wrong. Calibration must be measured.
             </>,
             <>
-              <strong>Applying softmax twice, or before a loss that expects logits.</strong> Most libraries' cross-entropy functions take raw logits and apply a stable log-softmax inside.
+              <strong>Applying softmax twice, or before a loss that expects logits.</strong> PyTorch's cross-entropy takes raw logits and applies a stable log-softmax inside. Keras expects probabilities unless you set <code>from_logits=True</code>. Check before you connect the two.
             </>,
           ]}
         />
@@ -301,7 +301,7 @@ export default function Logistic() {
           ]}
         />
       </Section>
-      <Callout label="Up next">Logistic regression can only draw straight boundaries. Stack several of them with nonlinearities in between and you get a neural network.</Callout>
+      <Callout label="Where this leads">Logistic regression can only draw straight boundaries. Stack several of them with nonlinearities in between and you get a neural network.</Callout>
     </>
   )
 }

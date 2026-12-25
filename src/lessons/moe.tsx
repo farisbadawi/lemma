@@ -422,7 +422,7 @@ export default function MoE() {
         <MB>{'\\mathcal L_{\\text{aux}} = E\\sum_{e=1}^{E} f_e\\,P_e, \\qquad f_e = \\frac{\\#\\{\\text{assignments to } e\\}}{k\\,n}, \\quad P_e = \\frac1n\\sum_{t=1}^{n} p_e(\\mathbf x_t)'}</MB>
         <p>
           <M>{'f_e'}</M> is the share of traffic expert <M>e</M> actually received; <M>{'P_e'}</M> is the average probability the router gave it. The total loss is the task loss plus about{' '}
-          <M>{'0.01\\,\\mathcal L_{\\text{aux}}'}</M>. Why a product? <M>{'f_e'}</M> comes from counting top-k winners, which has no gradient. <M>{'P_e'}</M> is smooth, and its gradient is{' '}
+          <M>{'0.01\\,\\mathcal L_{\\text{aux}}'}</M>. Why a product? <M>{'f_e'}</M> comes from counting top-k winners, which has no gradient. <M>{'P_e'}</M> is smooth, and the derivative of the loss with respect to it is{' '}
           <M>{'E f_e'}</M>: the busiest experts get their probabilities pushed down hardest.
         </p>
       </Section>
@@ -508,8 +508,8 @@ export default function MoE() {
               <strong>“MoE saves memory.”</strong> Every expert must be held in memory, so storage grows with <M>E</M>. MoE saves compute per token, not memory.
             </>,
             <>
-              <strong>Expecting tidy topic experts.</strong> Studies of trained routers (including Mixtral’s) find little specialization by subject such as maths or biology. Routing follows
-              lower-level patterns such as token type and position.
+              <strong>Expecting tidy topic experts.</strong> Studies of some trained routers (including Mixtral’s) find little specialization by subject such as maths or biology:
+              routing mostly follows lower-level patterns such as token type. Others, such as OLMoE’s, do find experts that favour certain subjects. It depends on the model, so check before you assume it.
             </>,
             <>
               <strong>Dropping the balancing loss.</strong> An expert that receives more tokens gets more training, gets better, and wins even more tokens. Without the loss routing tends to
@@ -550,13 +550,13 @@ export default function MoE() {
           id="moe-why"
           prompt={<>Why does the balancing loss multiply the traffic share <M>{'f_e'}</M> by the mean probability <M>{'P_e'}</M>, instead of just penalizing uneven <M>{'f_e'}</M>?</>}
           choices={[
-            { t: 'Because f_e is a count of top-k winners, which has no gradient; P_e is smooth and carries the gradient', ok: true, why: 'Gradient descent needs a smooth quantity. f_e only weights how hard each expert’s probability is pushed down.' },
+            { t: 'Because f_e is a count, which has no gradient', ok: true, why: 'Gradient descent needs a smooth quantity. f_e only weights how hard each expert’s probability is pushed down.' },
             { t: 'Because P_e is always equal to f_e', why: 'They are close during training but not equal: one is a hard count, the other an average of soft probabilities.' },
-            { t: 'To make the loss larger when routing is balanced', why: 'It is smallest, exactly 1, when routing is balanced (§4).' },
+            { t: 'To make the loss larger when routing is balanced', why: 'Balanced routing gives exactly 1, the smallest value when f_e and P_e move together (§4).' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Experts and routers still learn from labelled targets. Contrastive learning removes the labels: a model learns useful embeddings just by pulling two views of the same thing together
         and pushing everything else apart.
       </Callout>

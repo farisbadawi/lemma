@@ -426,7 +426,7 @@ export default function Seq2Seq() {
             </li>
           </ol>
         </Worked>
-        <Deeper title="Why the first seq2seq paper reversed its input">
+        <Deeper title="Why an early seq2seq paper reversed its input">
           <p>
             Sutskever, Vinyals and Le (2014) found their LSTM translated better when the <em>source</em> sentence was fed backwards. A recurrent encoder remembers recent tokens best, and
             reversing put the first source words closest to the first target words. Turn on “Older inputs fade” in Figure 1: on the Reverse task the first outputs (the newest inputs) are
@@ -438,7 +438,7 @@ export default function Seq2Seq() {
       <Section id="teacher" no="§4" title="Teacher forcing">
         <p>
           The decoder feeds its own previous output back in. During <strong>training</strong>, we usually feed it the <em>correct</em> previous token instead, whatever it actually predicted.
-          This is <strong>teacher forcing</strong>. It keeps each step’s training signal clean, and since every input is known in advance, all steps can be computed in parallel.
+          This is <strong>teacher forcing</strong>. It keeps each step’s training signal clean. In a transformer decoder, which has no recurrent state to wait for, it also lets all steps be computed in parallel. A recurrent decoder must still go one step at a time.
         </p>
         <p>
           At <strong>inference</strong> there is no correct answer to feed, so the decoder runs free on its own outputs. A model that never practised recovering from its own mistakes can
@@ -459,11 +459,11 @@ export default function Seq2Seq() {
             languages, crossing over where word order differs.
           </p>
           <p>
-            <strong>The transformer keeps the attention and drops the recurrence.</strong> Its encoder-decoder (cross) attention is exactly <M>{'\\cd{\\mathbf c_i} = \\sum_j \\ce{a_{ij}}\\mathbf h_j'}</M>, with
+            <strong>The transformer keeps the attention and drops the recurrence.</strong> Its encoder-decoder (cross) attention is the same weighted sum, taken over learned projections of the states: <M>{'\\cd{\\mathbf c_i} = \\sum_j \\ce{a_{ij}}\\mathbf h_j'}</M>, with
             the scaled dot product from the attention lesson as the score.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Teacher forcing is everywhere.</strong> Every language model is trained with it: predict token <M>{'t+1'}</M> from the true tokens up to <M>t</M>, all positions at once.
+            <strong>Teacher forcing is everywhere.</strong> GPT-style language models are pretrained with it: predict token <M>{'t+1'}</M> from the true tokens up to <M>t</M>, all positions at once.
           </p>
         </InML>
       </Section>
@@ -520,7 +520,7 @@ export default function Seq2Seq() {
           prompt="Why does attention keep working on long inputs when the fixed context vector fails?"
           choices={[
             { t: 'Its vectors have more dimensions', why: 'In Figure 1 both designs use the same d. The difference is how many vectors are kept.' },
-            { t: 'It keeps one vector per input position, so its memory grows with the input and nothing is added on top of anything else', ok: true, why: 'n separate vectors means no crosstalk between letters; the decoder only has to look up the right one.' },
+            { t: 'It keeps one vector per input position', ok: true, why: 'n separate vectors means no crosstalk between letters; the decoder only has to look up the right one.' },
             { t: 'It does not use a softmax', why: 'It does: the alignment weights are a softmax over input positions.' },
           ]}
         />
@@ -534,7 +534,7 @@ export default function Seq2Seq() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Once the decoder can attend to every encoder state, the recurrence itself starts to look optional. The transformer keeps only attention, adds residual connections and normalization,
         and processes all positions in parallel.
       </Callout>

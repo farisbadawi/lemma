@@ -240,7 +240,7 @@ export function VarianceFigure({ no }: { no?: string }) {
               </g>
             ))}
             <text x={s.x(xmax) - 4} y={s.y(-0.7) - 6} textAnchor="end" style={{ font: '11px var(--sans)', fill: 'var(--ink-3)' }}>
-              push on θ_B from one pull
+              push on B’s preference from one pull
             </text>
             {sets.map((v, row) => {
               const yRow = 1 - row
@@ -398,8 +398,8 @@ export function CorridorFigure({ no }: { no?: string }) {
               ['Episodes', sim.ep],
               [<Key c="ca">{'p = \\pi(\\text{right})'}</Key>, fmt(p, 3)],
               [<Key c="cd" name="Expected return">{'J(p)'}</Key>, fmt(corridorJ(p), 1)],
-              ['Last episode return', sim.Gs.length ? sim.Gs[sim.Gs.length - 1] : '–'],
-              ['Last change in p', sim.ep ? `${fmt(sim.pPrev, 3)} → ${fmt(p, 3)}` : '–'],
+              ['Last episode return', sim.Gs.length ? sim.Gs[sim.Gs.length - 1] : '…'],
+              ['Last change in p', sim.ep ? `${fmt(sim.pPrev, 3)} → ${fmt(p, 3)}` : '…'],
             ]}
           />
           {sim.ps.length > 1 && (
@@ -485,7 +485,7 @@ export default function PolicyGrad() {
       <Predict
         prompt={
           <>
-            Every arm pays a positive reward. With the baseline switched off, the agent pulls the <em>worst</em> arm A and gets +0.8. Does A’s preference go up or down?
+            Every arm pays a positive reward on average. With the baseline switched off, the agent pulls the <em>worst</em> arm A and gets +0.8. Does A’s preference go up or down?
           </>
         }
         options={['Up', 'Down', 'It stays the same']}
@@ -563,7 +563,7 @@ export default function PolicyGrad() {
 
       <Section id="sequences" no="§5" title="Episodes, stochastic policies and actor-critic">
         <p>
-          With several steps per episode, each action is credited with the return that followed it, <M>{'\\cb{G_t}'}</M> (the discounted sum of rewards from step <M>t</M> on):
+          With several steps per episode, each action is credited with the return that followed it, <M>{'\\cb{G_t}'}</M> (the sum of rewards from step <M>t</M> on; no discount here, since with one the exact gradient gets an extra factor <M>{'\\gamma^t'}</M> in every term):
         </p>
         <MB>{'\\nabla J = \\E\\Big[\\sum_t (\\cb{G_t} - b(s_t))\\,\\nabla_\\theta\\log\\pi_\\theta(a_t \\mid s_t)\\Big]'}</MB>
         <p>
@@ -581,7 +581,7 @@ export default function PolicyGrad() {
           <p>
             Solving the Bellman equations for the three cells gives the exact expected return <M>{'J(p) = \\frac{2p - 4}{p(1-p)}'}</M>. It is −∞ at both ends (stuck forever) and peaks
             where its derivative vanishes, <M>{'p^2 - 4p + 2 = 0'}</M>, so <M>{'p^* = 2 - \\sqrt2 \\approx 0.586'}</M> with <M>{'J \\approx -11.66'}</M>. Because the agent cannot see which
-            cell it is in, mixing the two actions is the best it can do. Policy gradients find this mixture by following the slope of <M>{'J'}</M>.
+            cell it is in and keeps no memory of its moves, mixing the two actions is the best it can do. Policy gradients find this mixture by following the slope of <M>{'J'}</M>.
           </p>
         </Deeper>
       </Section>
@@ -590,7 +590,7 @@ export default function PolicyGrad() {
         <InML>
           <p>
             <strong>Tuning language models.</strong> RLHF fine-tunes a chat model with PPO, a policy-gradient method with a learned critic. Newer methods such as GRPO sample several
-            answers to the same prompt and use their average reward as the baseline, exactly the variance trick of Figure 2.
+            answers to the same prompt and use their average reward as the baseline, the same idea as in Figure 2. They also divide by the spread of those rewards.
           </p>
           <p>
             <strong>Continuous control.</strong> Robots choose real-valued torques. A Gaussian policy outputs a mean and spread, and the same <M>{'\\nabla\\log\\pi'}</M> trick gives its
@@ -663,13 +663,13 @@ export default function PolicyGrad() {
           id="critic"
           prompt="In actor-critic, what does the critic contribute?"
           choices={[
-            { t: 'A learned value estimate whose TD error replaces G_t − b, reducing variance and allowing updates every step', ok: true, why: 'The critic’s δ = r + γV̂(s′) − V̂(s) is a lower-variance (slightly biased) stand-in for the full return minus a baseline.' },
+            { t: 'A learned estimate of how good each state is', ok: true, why: 'The critic’s δ = r + γV̂(s′) − V̂(s) is a lower-variance (slightly biased) stand-in for the full return minus a baseline.' },
             { t: 'The actions the agent takes', why: 'The actor (the policy) chooses actions; the critic only judges them.' },
             { t: 'An exact model of the environment’s probabilities', why: 'Neither part needs the model; the critic learns values from experience, like Q-learning.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         This completes the reinforcement-learning chapter: describe the problem as an MDP, plan with Bellman backups when the model is known, learn values from experience when it is
         not, and differentiate expected reward directly when the policy itself is what you want to shape.
       </Callout>

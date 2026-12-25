@@ -19,15 +19,18 @@ async function shot(name, route, { w = 1440, h = 900, theme = 'light', sel, act,
   console.log('docs/' + name + '.png')
 }
 const play = (ms) => async (p) => { await p.locator('.figure button:has-text("Play")').first().click(); await p.waitForTimeout(ms); await p.locator('.figure button:has-text("Pause")').first().click() }
-await shot('home', '/')
-await shot('lesson', '/learn/vectors')
-await shot('fig-vectors', '/learn/vectors', { sel: '.figure' })
-await shot('fig-gd', '/lab/gradient-descent', { sel: '.figure', act: async (p) => { await p.locator('label:has-text("Race all four")').click(); await play(4000)(p) } })
-await shot('fig-backprop', '/lab/backprop', { sel: '.figure', act: play(5000) })
-await shot('fig-logistic', '/lab/logistic-regression', { sel: '.figure', act: play(2500) })
-await shot('fig-pca', '/lab/pca', { sel: '.figure' })
-await shot('fig-attention', '/lab/attention', { sel: '.figure' })
-await shot('map', '/map', { theme: 'dark' })
-await shot('lesson-dark', '/learn/derivatives', { theme: 'dark', sel: '#gradient' })
-await shot('mobile', '/learn/logistic-regression', { w: 390, h: 844, mobile: true, sel: '.figure' })
+const jobs = [
+  () => shot('home', '/'),
+  () => shot('lesson', '/learn/vectors'),
+  () => shot('fig-vectors', '/learn/vectors', { sel: '.figure' }),
+  () => shot('fig-gd', '/lab/gradient-descent', { sel: '.figure', act: async (p) => { await p.locator('label:has-text("Race all four")').click(); await play(4000)(p) } }),
+  () => shot('fig-backprop', '/lab/backprop', { sel: '.figure', act: play(5000) }),
+  () => shot('fig-logistic', '/lab/logistic-regression', { sel: '.figure', act: play(2500) }),
+  () => shot('fig-pca', '/lab/pca', { sel: '.figure' }),
+  () => shot('fig-attention', '/lab/attention', { sel: '.figure' }),
+  () => shot('map', '/map', { theme: 'dark' }),
+  () => shot('lesson-dark', '/learn/derivatives', { theme: 'dark', sel: '#gradient' }),
+  () => shot('mobile', '/learn/logistic-regression', { w: 390, h: 844, mobile: true, sel: '.figure' }),
+]
+await Promise.all(Array.from({ length: 4 }, async () => { for (let j; (j = jobs.shift()); ) await j() }))
 await b.close()

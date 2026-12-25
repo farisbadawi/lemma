@@ -229,7 +229,7 @@ export default function Bayes() {
         </p>
         <p>
           <M>{'P(A)'}</M> is a number from 0 to 1 giving how much of the total probability lies inside <M>A</M>, with <M>{'P(\\Omega) = 1'}</M> and <M>{'P(\\neg A) = 1 - P(A)'}</M>. In Figure
-          9.1 probability is area: the whole rectangle has area 1. The <strong>joint probability</strong> <M>{'P(A, B)'}</M> is the chance that both happen, the area where they overlap. The red
+          1, probability is area: the whole rectangle has area 1. The <strong>joint probability</strong> <M>{'P(A, B)'}</M> is the chance that both happen, the area where they overlap. The red
           TP rectangle is <M>{'\\ca{P(D, +)}'}</M>.
         </p>
         <p>
@@ -272,14 +272,14 @@ export default function Bayes() {
           <Term t="posterior">posterior</Term> is your belief after. The evidence term <M>{'P(E)'}</M> only rescales so the posteriors of all hypotheses add to 1.
         </p>
         <Worked>
-          <p style={{ margin: 0 }}>Prevalence 1%, sensitivity 90%, specificity 91% (the default of Figure 9.1).</p>
+          <p style={{ margin: 0 }}>Prevalence 1%, sensitivity 90%, specificity 91% (the default of Figure 1).</p>
           <ol>
             <li>True positives: <M>{'\\ca{0.9 \\times 0.01 = 0.009}'}</M>.</li>
             <li>False positives: <M>{'\\cb{(1 - 0.91) \\times 0.99}'}</M> <M>{'= \\cb{0.0891}'}</M>.</li>
             <li>All positives: <M>{'P(+) = 0.009 + 0.0891'}</M> <M>{'= 0.0981'}</M>.</li>
             <li>Posterior: <M>{'P(D\\mid +) = 0.009 / 0.0981'}</M> <M>{'\\approx \\cd{0.092}'}</M>. In counts: 90 sick positives out of 981 positives per 10,000 people.</li>
           </ol>
-          <p style={{ margin: 0 }}>A positive result raised the probability tenfold, from 1% to 9.2%, yet most positives are still healthy.</p>
+          <p style={{ margin: 0 }}>A positive result raised the probability about ninefold, from 1% to 9.2%, yet most positives are still healthy.</p>
         </Worked>
       </Section>
 
@@ -302,7 +302,7 @@ export default function Bayes() {
             ]}
           />
           <p>
-            <M>{'\\ln O'}</M> is the <Term t="logit">logit</Term>. Each test that is independent of the others given <M>D</M> adds its own <M>{'\\cc{\\ln\\text{LR}}'}</M>. With LR = 0.9/0.09 = 10,
+            <M>{'\\ln O'}</M> is the <Term t="logit">logit</Term>. Each test that is independent of the others, both among the sick and among the healthy, adds its own <M>{'\\cc{\\ln\\text{LR}}'}</M>. With LR = 0.9/0.09 = 10,
             each positive adds <M>{'\\ln 10 \\approx 2.30'}</M>. Starting from <M>{'\\ln(1/99) \\approx -4.60'}</M>, three positives reach <M>{'2.31'}</M>, and the sigmoid{' '}
             <M>{'\\sigma(z) = 1/(1+e^{-z})'}</M> turns that back into <M>{'0.910'}</M>. Logistic regression computes <M>{'z = b + \\sum_j w_j x_j'}</M>, the same shape: the bias plays the prior
             log-odds and each feature adds a weight of evidence.
@@ -322,7 +322,7 @@ export default function Bayes() {
         </p>
         <MB>{'P(+_2\\mid +_1) = \\frac{0.01(0.81) + 0.99(0.0081)}{0.0981} \\approx 0.164 \\;>\\; P(+_2) = 0.0981.'}</MB>
         <p>
-          Figure 9.2 multiplies the likelihoods of the three tests, which is exactly the conditional independence assumption. <strong>Naive Bayes</strong> makes the same assumption about
+          Figure 2 multiplies the likelihoods of the three tests, which is exactly the conditional independence assumption. <strong>Naive Bayes</strong> makes the same assumption about
           words: given the class, each word is independent, so <M>{'P(w_1, \\dots, w_n\\mid \\text{spam}) = \\prod_i P(w_i\\mid\\text{spam})'}</M>. It is “naive” because words like “free” and
           “offer” clearly travel together, but it turns an impossible table of word combinations into one count per word.
         </p>
@@ -391,22 +391,22 @@ export default function Bayes() {
           prompt="A test has 99% sensitivity. Sam tests positive. What can you say about the chance Sam has the disease?"
           choices={[
             { t: 'It is 99%', why: '99% is P(+ | D), the chance a sick person tests positive. Sam’s chance is P(D | +), which flips the condition.' },
-            { t: 'It cannot be found without the prevalence and the false-positive rate', ok: true, why: 'Bayes’ theorem needs P(D) and P(+ | ¬D) as well. With 0.1% prevalence and 5% false positives it is only about 1.9%.' },
+            { t: 'It cannot be found from this alone', ok: true, why: 'Bayes’ theorem needs P(D) and P(+ | ¬D) as well. With 0.1% prevalence and 5% false positives it is only about 1.9%.' },
             { t: 'It is 1%, since 1% of results are wrong', why: 'Sensitivity says nothing about how often healthy people test positive, and false positives drive the answer.' },
           ]}
         />
         <MCQ
           id="rerun"
-          prompt="A lab reruns the same test on the same blood sample and it is positive again. Why might this raise P(D) less than Figure 9.2 shows?"
+          prompt="A lab reruns the same test on the same blood sample and it is positive again. Why might this raise P(D) less than Figure 2 shows?"
           choices={[
             { t: 'Bayes’ theorem can only be applied once', why: 'It can be applied as often as new evidence arrives; that is what sequential updating is.' },
-            { t: 'Whatever caused a false positive in that sample likely causes it again, so the results are not independent given D', ok: true, why: 'Figure 9.2 multiplies likelihoods, which assumes conditional independence. A repeated error carries little new evidence.' },
+            { t: 'Whatever caused one false positive likely causes the next', ok: true, why: 'Figure 2 multiplies likelihoods, which assumes conditional independence. A repeated error carries little new evidence.' },
             { t: 'The prior should be reset to the prevalence before each test', why: 'That throws away the first result. The issue is the dependence between results, not the order of updating.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Bayes’ theorem updates belief about one yes-or-no question. Next, entropy measures how uncertain a whole distribution is, and cross-entropy scores how well predicted probabilities match
+      <Callout label="Where this leads">
+        Bayes’ theorem updates belief about one yes-or-no question. Entropy measures how uncertain a whole distribution is, and cross-entropy scores how well predicted probabilities match
         what happened: the loss most classifiers minimize.
       </Callout>
     </>

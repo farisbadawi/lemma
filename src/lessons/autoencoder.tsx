@@ -327,7 +327,7 @@ export default function Autoencoder() {
       <AEFigure no="1" />
       <p>
         Watch the code strip under the plot while training. With colouring on, each tick has the colour of its point’s position along the arc. When the nonlinear model has learned, the
-        colours run in order from blue to violet: neighbours on the curve got neighbouring codes. The linear model sends both ends of the arc to the same codes, so its colours stay mixed.
+        colours run in order along the strip, from blue to violet or the other way round: neighbours on the curve got neighbouring codes. The linear model only records how far left or right a point is. Where the arc bends back at each side, points from two different stretches get the same code, so their colours mix.
       </p>
 
       <Section id="math" no="§2" title="The mathematics">
@@ -341,7 +341,7 @@ export default function Autoencoder() {
         </p>
         <MB>{'\\ce{z} = \\mathbf w_2 \\cdot \\tanh(W_1 \\cb{\\mathbf x} + \\mathbf b_1) + b_2, \\qquad \\cd{\\hat{\\mathbf x}} = V_2 \\tanh(\\mathbf v_1 \\ce{z} + \\mathbf c_1) + \\mathbf c_2'}</MB>
         <p>
-          <M>{'W_1'}</M> is 8×2, <M>{'V_2'}</M> is 2×8, and the bold lowercase symbols are vectors of 8 numbers. All 67 weights are learned together by{' '}
+          <M>{'W_1'}</M> is 8×2, <M>{'V_2'}</M> is 2×8, while <M>{'\\mathbf w_2'}</M>, <M>{'\\mathbf b_1'}</M>, <M>{'\\mathbf v_1'}</M> and <M>{'\\mathbf c_1'}</M> are vectors of 8 numbers and <M>{'\\mathbf c_2'}</M> has 2. All 67 weights are learned together by{' '}
           <Term t="backprop">backpropagation</Term> and the Adam optimizer. The linear model drops both tanh layers: <M>{'\\ce{z} = \\mathbf e\\cdot\\cb{\\mathbf x} + b_e'}</M> and{' '}
           <M>{'\\cd{\\hat{\\mathbf x}} = \\mathbf d\\,\\ce{z} + \\mathbf b_d'}</M>.
         </p>
@@ -405,8 +405,8 @@ export default function Autoencoder() {
         <Deeper title="Why one number cannot encode a closed loop">
           <p style={{ margin: 0 }}>
             Our curves all have two ends. A circle does not, and a continuous encoder from a circle to a line must fold it: walking once around the circle, <M>z</M> has to come back to
-            where it started, so two different points on the circle share a code. A ring of data therefore needs at least two latent numbers, or a decoder that tolerates a seam. The size
-            of the bottleneck must match the true number of degrees of freedom in the data, its intrinsic dimension.
+            where it started, so two different points on the circle share a code. A ring of data therefore needs at least two latent numbers, or an encoder that jumps at a seam. The size
+            of the bottleneck must be at least the true number of degrees of freedom in the data, its intrinsic dimension. Sometimes it must be more: a ring has intrinsic dimension 1 and still needs 2.
           </p>
         </Deeper>
       </Section>
@@ -439,7 +439,7 @@ export default function Autoencoder() {
             </>,
             <>
               <strong>Expecting the linear weights to be the eigenvectors.</strong> A linear autoencoder finds the same line (the same subspace) as PCA, but its weights can be any scaled
-              or rotated version of the principal direction.
+              version of the principal direction or, with a longer code, any invertible mix of the top ones.
             </>,
             <>
               <strong>Decoding arbitrary codes and expecting realistic samples.</strong> Codes between or beyond the training codes can decode to nonsense. Nothing in plain training shapes
@@ -491,12 +491,12 @@ export default function Autoencoder() {
           prompt="You widen the bottleneck of the 2D autoencoder from 1 number to 2. What happens to the training loss, and why is that not progress?"
           choices={[
             { t: 'It rises, because the code is harder to learn', why: 'More capacity cannot make the best achievable loss worse.' },
-            { t: 'It can fall to about zero, because the network can simply copy both coordinates', ok: true, why: 'With a code as large as the input, the identity map is available, and the model need not learn anything about the curve.' },
+            { t: 'It can fall to about zero: the network just copies', ok: true, why: 'With a code as large as the input, the identity map is available, and the model need not learn anything about the curve.' },
             { t: 'Nothing changes; bottleneck size does not matter', why: 'The bottleneck is what forces the model to find structure.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         The code space of a plain autoencoder has gaps: decode a random <M>z</M> and you may get nonsense. Variational autoencoders shape the code space into a smooth distribution you can
         sample from, which turns the decoder into a generator.
       </Callout>

@@ -673,7 +673,7 @@ export default function Shapes() {
             <M>{'d_{\\text{model}} = 768'}</M>.
           </p>
           <p>
-            <strong>Model sizes</strong> such as “124 million parameters” are sums of <M>{'n\\,m + m'}</M> terms like the ones in Figure 2, plus embedding tables.
+            <strong>Model sizes</strong> such as “124 million parameters” are sums of <M>{'n\\,m + m'}</M> terms like the ones in Figure 2, plus embedding tables and a few small normalization vectors.
           </p>
           <p style={{ margin: 0 }}>
             <strong>Convolutional networks</strong> use <M>{'(B, C, H, W)'}</M> in PyTorch and <M>{'(B, H, W, C)'}</M> in TensorFlow. Mixing the two conventions is a classic silent bug.
@@ -739,7 +739,7 @@ export default function Shapes() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         We quietly added a bias of shape <M>{'(m,)'}</M> to a table of shape <M>{'(B, m)'}</M>. Those shapes differ, yet the addition works. The rule that allows it is broadcasting, and it has
         traps of its own.
       </Callout>

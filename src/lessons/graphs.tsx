@@ -291,7 +291,7 @@ export default function Graphs() {
       </Section>
 
       <Predict
-        prompt={<>Keep Q at the same height but drag it further to the right of P. What happens to the slope?</>}
+        prompt={<>Q starts above and to the right of P. Keep Q at the same height but drag it further to the right. What happens to the slope?</>}
         options={['It gets bigger', 'It gets smaller', 'It stays the same']}
         reveal="The rise stays the same while the run grows, so rise ÷ run shrinks and the line flattens. Try it with Q in Figure 1."
       />
@@ -336,7 +336,7 @@ export default function Graphs() {
         </Worked>
       </Section>
 
-      <Section id="derivation" no="§4" title="Why every line is y = mx + c">
+      <Section id="derivation" no="§4" title="Why every non-vertical line is y = mx + c">
         <p>A straight line has the same slope between any two of its points. Use that to find the condition for a general point <M>{'(x, y)'}</M> to be on the line through P:</p>
         <Steps
           rows={[
@@ -393,10 +393,10 @@ export default function Graphs() {
           </p>
           <p>
             <strong>Standardizing data is a shift and a squeeze.</strong> Rescaling a feature to <M>{'(x - \\mu)/\\sigma'}</M> subtracts the mean (a shift by <M>{'\\mu'}</M>) and divides by
-            the spread (a stretch), so every feature is centred at 0 with similar width.
+            the spread (a squeeze if the spread is above 1, a stretch if it is below 1), so every feature is centred at 0 with similar width.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>A neuron moves its activation curve.</strong> A unit computes <M>{'\\sigma(wx + b) = \\sigma\\big(w(x + b/w)\\big)'}</M>: the weight squeezes the S-shaped{' '}
+            <strong>A neuron moves its activation curve.</strong> A unit computes <M>{'\\sigma(wx + b) = \\sigma\\big(w(x + b/w)\\big)'}</M>: a weight larger than 1 in size squeezes the S-shaped{' '}
             <Term t="sigmoid">sigmoid</Term> (sharper switch) and the bias shifts where it switches.
           </p>
         </InML>
@@ -450,8 +450,8 @@ export default function Graphs() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Lines and parabolas grow at steady or polynomial rates. Next come curves that grow by multiplying: exponentials, and the logarithms that undo them.
+      <Callout label="Where this leads">
+        Lines and parabolas grow at steady or polynomial rates. The next kind of curve grows by multiplying: exponentials, and the logarithms that undo them.
       </Callout>
     </>
   )

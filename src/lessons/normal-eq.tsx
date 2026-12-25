@@ -425,7 +425,7 @@ export default function NormalEq() {
           <M>{'\\cb{X}'}</M>, and the targets form a column <M>{'\\cb{\\mathbf y}'}</M>. A parameter vector <M>{'\\theta'}</M> predicts all targets at once: <M>{'X\\theta'}</M>.
         </p>
         <p>
-          The best <M>{'\\theta'}</M> leaves a <Term t="residual">residual</Term> vector <M>{'\\ce{\\mathbf r} = \\mathbf y - X\\theta'}</M> that no feature can shrink any further. That
+          The best <M>{'\\theta'}</M> leaves a <Term t="residual">residual</Term> vector <M>{'\\ce{\\mathbf r} = \\mathbf y - X\\theta'}</M> (target minus prediction, the opposite sign to the linear regression lesson) that no feature can shrink any further. That
           happens exactly when <M>{'\\ce{\\mathbf r}'}</M> is <Term t="orthogonal">orthogonal</Term> to every column of <M>X</M>: if it leaned along a column at all, adding a bit more of that
           column would shorten it. This one condition gives a formula for the answer.
         </p>
@@ -494,7 +494,7 @@ export default function NormalEq() {
           rows={[
             ['X^{\\top}\\mathbf r = \\mathbf 0', 'Row j of Xᵀ is column j of X, so entry j of Xᵀr is (column j)·r.'],
             ['X^{\\top}(\\mathbf y - X\\hat\\theta) = \\mathbf 0', 'Substitute r = y − Xθ̂.'],
-            ['X^{\\top}X\\,\\hat\\theta = X^{\\top}\\mathbf y', 'Distribute Xᵀ and move one term across. This is the normal equation ("normal" means perpendicular).'],
+            ['X^{\\top}X\\,\\hat\\theta = X^{\\top}\\mathbf y', 'Distribute Xᵀ and move one term across. This is the normal equation. (“Normal” can mean perpendicular, which is a good way to remember it.)'],
           ]}
         />
         <p>
@@ -511,7 +511,7 @@ export default function NormalEq() {
         <Deeper title="When XᵀX cannot be inverted">
           <p>
             If two columns are copies of each other (or more generally one column is a combination of others), or there are fewer points than features, <M>{'X^{\\top}X'}</M> is singular:
-            infinitely many <M>{'\\theta'}</M> fit equally well. Ridge regression adds <M>{'\\lambda I'}</M> to make it invertible,{' '}
+            infinitely many <M>{'\\theta'}</M> fit equally well. Ridge regression adds a positive number <M>{'\\lambda'}</M> to every diagonal entry (written <M>{'\\lambda I'}</M>, with <M>I</M> the identity matrix), which always makes it invertible,{' '}
             <M>{'\\hat\\theta = (X^{\\top}X + \\lambda I)^{-1}X^{\\top}\\mathbf y'}</M>, which picks the smallest-norm-ish answer. The SVD-based pseudo-inverse picks exactly the smallest one.
           </p>
         </Deeper>
@@ -537,7 +537,7 @@ export default function NormalEq() {
       <Section id="gd" no="§6" title="Normal equation versus gradient descent">
         <p>
           The normal equation is one linear solve. Gradient descent takes many cheap steps <M>{'\\theta_{k+1} = \\theta_k - \\ca{\\eta}\\,\\cc{\\nabla L(\\theta_k)}'}</M> down the same
-          bowl. They must arrive at the same place: the bottom is where the gradient is zero, which is the normal equation.
+          bowl. If the learning rate <M>{'\\ca{\\eta}'}</M> (the step size) is small enough, they arrive at the same place: the bottom is where the gradient is zero, which is the normal equation.
         </p>
         <GDFigure no="3" />
         <p>
@@ -628,13 +628,13 @@ export default function NormalEq() {
           prompt="You accidentally include the same feature twice (two identical columns in X). What happens to the normal equation?"
           choices={[
             { t: 'Nothing; the duplicate is ignored', why: 'Nothing in the formula ignores duplicates. Both columns get their own entries in XᵀX.' },
-            { t: 'XᵀX becomes singular, so infinitely many θ fit equally well', ok: true, why: 'Any split of the weight between the twin columns gives the same predictions. Ridge regularization or dropping a column fixes it.' },
+            { t: 'Infinitely many θ fit equally well', ok: true, why: 'Any split of the weight between the twin columns gives the same predictions. Ridge regularization or dropping a column fixes it.' },
             { t: 'The fit gets twice as good', why: 'The column space does not change, so the projection and the residual are identical.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        The raw-x valley in Figure 3 was a mild case of a serious problem. When <M>{'X^{\\top}X'}</M> is badly conditioned, tiny changes in the data swing the solution wildly. The next lesson
+      <Callout label="Where this leads">
+        The raw-x valley in Figure 3 was a mild case of a serious problem. When <M>{'X^{\\top}X'}</M> is badly conditioned, tiny changes in the data can swing the solution wildly. The lesson on conditioning
         measures that sensitivity with a single number.
       </Callout>
     </>

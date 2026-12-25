@@ -725,7 +725,7 @@ export default function Fairness() {
         </p>
         <Deeper title="The impossibility result, stated carefully">
           <p>
-            If two groups have different base rates, no classifier can have equal TPR, equal FPR and equal precision in both, with one exception: a model that never approves anyone who
+            If two groups have different base rates, no classifier that approves some repayers can have equal TPR, equal FPR and equal precision in both, with one exception: a model that never approves anyone who
             would not repay. The last row of the derivation shows it. Equal error rates and equal precision force <M>{'(1-\\pi)/\\pi'}</M> to be equal, or{' '}
             <M>{'\\text{FPR} = 0'}</M>, which makes precision 1 in both groups.
           </p>
@@ -769,7 +769,7 @@ export default function Fairness() {
           </p>
           <p>
             <strong>Choosing thresholds.</strong> Picking per-group operating points after training, as in Figure 3, is called post-processing. Hardt, Price and Srebro (2016) introduced
-            it along with equal opportunity and equalized odds, and Fairlearn's <code>ThresholdOptimizer</code> runs the search. Whether a decision may use group membership at all is a
+            the names equal opportunity and equalized odds and showed how to reach them this way, and Fairlearn's <code>ThresholdOptimizer</code> runs the search. Whether a decision may use group membership at all is a
             legal question that varies by field and country.
           </p>
           <p style={{ margin: 0 }}>
@@ -839,7 +839,7 @@ export default function Fairness() {
         />
         <MCQ
           id="imposs"
-          prompt="Two groups have base rates 0.5 and 0.2. A model has the same TPR and the same FPR in both, and its FPR is not zero. What follows?"
+          prompt="Two groups have base rates 0.5 and 0.2. A model has the same TPR and the same FPR in both, and neither rate is zero. What follows?"
           choices={[
             { t: 'Precision is the same in both groups', why: 'Precision depends on the base rate through (1 − π)/π, which is 1 for one group and 4 for the other.' },
             { t: 'Precision is lower in the group with base rate 0.2', ok: true, why: 'That group has four non-repayers per repayer, so the same FPR produces more false positives for each true one.' },
@@ -856,8 +856,8 @@ export default function Fairness() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        These rates say how a model's decisions fall on each group. Next: interpreting predictions, to see which features a model leans on to make them.
+      <Callout label="Where this leads">
+        These rates say how a model's decisions fall on each group. The lesson on explaining predictions looks inside, to see which features a model leans on to make them.
       </Callout>
     </>
   )

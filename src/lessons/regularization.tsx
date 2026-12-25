@@ -418,7 +418,7 @@ export default function Regularization() {
           ]}
         />
         <p>
-          That shrink factor is why deep learning calls an L2 penalty <strong>weight decay</strong>: every step, each weight decays a little toward zero unless the data push back.
+          That shrink factor is why deep learning calls an L2 penalty <strong>weight decay</strong>: every step, each weight decays a little toward zero unless the data push back. The two are the same only for plain gradient descent: with Adam, a penalty added to the loss is rescaled along with the gradient, so it acts differently.
         </p>
       </Section>
 
@@ -433,7 +433,7 @@ export default function Regularization() {
         </p>
         <EarlyStopFigure no="2" />
         <p>
-          The epoch axis is logarithmic, like the <M>{'\\lambda'}</M> axis: the training here runs to 20,000 epochs, and most of the visible change happens in the first few hundred.
+          The epoch axis is logarithmic, like the <M>{'\\lambda'}</M> axis: the training here runs to 20,000 epochs, and the training loss falls fastest in the first few hundred. With the default data the validation curve turns up only after roughly 2,000.
           The features are standardized (rescaled to mean 0 and spread 1) so that one learning rate suits every power of <M>x</M>.
         </p>
         <Deeper title="Why stopping early behaves like a penalty">
@@ -456,7 +456,7 @@ export default function Regularization() {
       <Section id="ml" no="§6" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Weight decay in neural networks.</strong> Optimizers such as AdamW apply exactly the shrink step of §4 to every weight, and large language models are routinely trained
+            <strong>Weight decay in neural networks.</strong> The optimizer AdamW applies a shrink step like that of §4 directly to the weights (its factor is <M>{'1 - \\eta\\lambda'}</M>) instead of adding a penalty to the loss, and large language models are routinely trained
             with it.
           </p>
           <p>
@@ -536,7 +536,7 @@ export default function Regularization() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Ridge charges for the squares of the coefficients. Charging for their absolute values instead (L1) behaves very differently: it sets some coefficients to exactly zero. The next
         lesson shows why, with a picture of diamonds and circles.
       </Callout>

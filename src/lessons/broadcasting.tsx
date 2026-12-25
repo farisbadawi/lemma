@@ -463,7 +463,7 @@ export default function Broadcasting() {
           ['= 2\\bigl(\\overline{y^2} - \\bar y^{\\,2}\\bigr) = 2\\,\\text{Var}(y)', 'Mean of the square minus square of the mean is the variance.'],
         ]}
       />
-      <p>So the buggy loss can never fall below twice the spread of the targets. Gradient descent on it pushes every prediction towards the mean of all targets, and the model learns nothing useful.</p>
+      <p>So perfect predictions score twice the variance of the targets, not 0. Predicting the mean of all targets every time scores only <M>{'\\text{Var}(y)'}</M>, which is the lowest value the buggy loss can reach. Gradient descent on it therefore pushes every prediction towards that mean, and the model learns nothing useful.</p>
 
       <Section id="ml" no="§5" title="Where this appears in ML">
         <InML>
@@ -559,7 +559,7 @@ export default function Broadcasting() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Broadcasting has a mirror image in backpropagation. If a bias was stretched across the batch axis in the forward pass, its gradient is <em>summed</em> over that axis in the backward pass.
         Every <code>.sum(dim=0)</code> in a bias gradient is a broadcast run in reverse.
       </Callout>

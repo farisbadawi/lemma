@@ -358,7 +358,7 @@ export default function Conv() {
             Figure 2 starts with the “Edge x” kernel. Where in the output will the numbers be far from zero?
           </>
         }
-        options={['Everywhere inside the square', 'Along the left and right sides of the square', 'Along the top and bottom of the square and the bar']}
+        options={['Everywhere inside the square', 'Along the left and right sides of the square, and more weakly at the two ends of the bar', 'Along the top and bottom of the square and the bar']}
         reveal="Press Fill all. Then switch to “Edge y” and compare: that kernel subtracts the row above from the row below."
       />
       <Conv2DFigure no="2" />
@@ -403,7 +403,7 @@ export default function Conv() {
         <Worked>
           <p style={{ margin: 0 }}>
             <M>{'n = 10,\\ k = 3,\\ p = 1,\\ s = 2'}</M>: <M>{'\\lfloor (10 + 2 - 3)/2 \\rfloor + 1 = \\lfloor 4.5 \\rfloor + 1 = 5'}</M>. Set the sliders in Figure 2 and count the output columns.
-            With <M>{'p = 1, s = 1'}</M> the output is 10 × 10, the same as the input; this “same” padding, <M>{'p = (k-1)/2'}</M>, is the usual default.
+            With <M>{'p = 1, s = 1'}</M> the output is 10 × 10, the same as the input; this “same” padding, <M>{'p = (k-1)/2'}</M> for odd <M>k</M>, is a very common choice, though PyTorch and Keras add no padding unless you ask.
           </p>
         </Worked>
       </Section>
@@ -518,7 +518,7 @@ export default function Conv() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Stacking convolutions, activations and pooling gives a convolutional network, where each layer sees a wider patch of the image than the one before: its receptive field.
       </Callout>
     </>

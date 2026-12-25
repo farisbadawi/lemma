@@ -36,6 +36,11 @@ export const M = memo(function M({ children }: { children: string }) {
   return <span dangerouslySetInnerHTML={{ __html: tex(children) }} />
 })
 
+/** Plain text with inline maths between dollar signs. */
+export const Rich = memo(function Rich({ children }: { children: string }) {
+  return <>{children.split(/\$([^$]+)\$/).map((part, i) => (i % 2 ? <M key={i}>{part}</M> : part))}</>
+})
+
 /** Display (block) math. */
 export const MB = memo(function MB({ children }: { children: string }) {
   return <div className="mb" dangerouslySetInnerHTML={{ __html: tex(children, true) }} />

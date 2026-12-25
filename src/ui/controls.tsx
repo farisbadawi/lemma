@@ -38,6 +38,8 @@ const P: Record<string, ReactNode> = {
   bookmark: <path d="M4.5 2.5h7v11l-3.5-2.6-3.5 2.6z" />,
   bookmarkFill: <path d="M4.5 2.5h7v11l-3.5-2.6-3.5 2.6z" fill="currentColor" />,
   check: <path d="M3.5 8.5l3 3 6-7" />,
+  cross: <path d="M4 4l8 8M12 4l-8 8" />,
+  tune: <path d="M2.5 4.5h6M12 4.5h1.5M2.5 11.5h1.5M7.5 11.5h6M10.2 2.8v3.4M5.8 9.8v3.4" />,
   chev: <path d="M6 3.5l4.5 4.5L6 12.5" />,
   arrow: <path d="M2.5 8h11M9 3.5L13.5 8 9 12.5" />,
   back: <path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5" />,

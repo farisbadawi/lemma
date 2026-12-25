@@ -14,12 +14,20 @@ export type Progress = {
   last?: string
   scroll: Record<string, number>
   days: Record<string, number> // local date → checks solved that day (drives the streak and daily ring)
+  custom: string[] // goal lessons of a path you built yourself
+  level: 0 | 1 | 2 // reading level for every lesson
+  known: Record<string, boolean> // skipped because you already know it (never counted as completed)
+  goal: number // checks per day
+  prefs: { first: 'try' | 'read'; figures: 'dark' | 'light'; text: 0 | 1 | 2; calm: boolean }
+  mastery: Record<string, Partial<Record<Task, number>>> // lessonId → mastery task → when it was passed
+  exams: Record<string, { score: number; of: number; at: number }> // path id → best final test
+  set: boolean // the learner has chosen a path
 }
+export type Task = 'explain' | 'derive' | 'mistake' | 'code'
 
 const KEY = 'lemma:progress:v1'
-const empty: Progress = { reviews: {}, assisted: {}, notes: {}, snapshots: {}, path: 'found', passed: {}, done: {}, bookmarks: [], scroll: {}, days: {} }
+const empty: Progress = { reviews: {}, assisted: {}, notes: {}, snapshots: {}, path: 'start', passed: {}, done: {}, bookmarks: [], scroll: {}, days: {}, custom: [], level: 1, known: {}, goal: 5, prefs: { first: 'read', figures: 'dark', text: 1, calm: false }, mastery: {}, exams: {}, set: false }
 
-export const DAILY_GOAL = 5
 export const dayKey = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 /** Consecutive active days ending today (or yesterday, so a streak survives until midnight). */
 export function streakOf(days: Record<string, number>) {
@@ -33,9 +41,14 @@ export function streakOf(days: Record<string, number>) {
   return n
 }
 
+/** Fill in anything an older save does not have, and rename the three original paths. */
+export function upgrade(old: Partial<Progress>): Progress {
+  const path = ({ found: 'start', core: 'quick' } as Record<string, string>)[old.path ?? ''] ?? old.path ?? empty.path
+  return { ...empty, ...old, path, prefs: { ...empty.prefs, ...old.prefs } }
+}
 function load(): Progress {
   try {
-    return { ...empty, ...JSON.parse(localStorage.getItem(KEY) || '{}') }
+    return upgrade(JSON.parse(localStorage.getItem(KEY) || '{}'))
   } catch {
     return empty
   }
@@ -60,10 +73,25 @@ export function useProgress<T>(sel: (p: Progress) => T): T {
   )
 }
 
+/** Mastery is a high bar on purpose: every mastery task passed, and right again in three reviews spread over at least four days. */
+export const MASTERY_REVIEWS = 3
+export function masteryOf(p: Progress, id: string, tasks: Task[]) {
+  const passed = tasks.filter((t) => p.mastery[id]?.[t])
+  const reviews = Math.min(MASTERY_REVIEWS, p.reviews[id]?.level ?? 0)
+  return { passed, reviews, mastered: !!p.done[id] && passed.length === tasks.length && reviews >= MASTERY_REVIEWS }
+}
+
 /** Every check rendered by a lesson registers here, so completion means "all checks correct". */
 export const registry: Record<string, Set<string>> = {}
 export function registerCheck(lesson: string, id: string) {
   ;(registry[lesson] ??= new Set()).add(id)
+}
+
+/** Derivations shown by a lesson, so the learner can be asked to rebuild one. */
+export const derivations: Record<string, [string, unknown][][]> = {}
+export function registerRows(lesson: string, rows: [string, unknown][]) {
+  const all = (derivations[lesson] ??= [])
+  if (!all.some((r) => r[0][0] === rows[0][0] && r.length === rows.length)) all.push(rows)
 }
 
 export const progress = {
@@ -92,9 +120,22 @@ export const progress = {
     const complete = all && [...all].every((c) => passed.includes(c))
     set({ days, passed: { ...state.passed, [lesson]: passed }, done: complete && !state.done[lesson] ? { ...state.done, [lesson]: Date.now() } : state.done })
   },
-  /** Mark a lesson done without solving its checks (for topics the learner already knows). */
-  complete(id: string) {
-    if (!state.done[id]) set({ done: { ...state.done, [id]: Date.now() } })
+  /** Skip a lesson you already know. It leaves your path but is never counted as completed. */
+  know(ids: string[], yes = true) {
+    const known = { ...state.known }
+    ids.forEach((id) => (yes ? (known[id] = true) : delete known[id]))
+    set({ known })
+  },
+  prefer(p: Partial<Progress['prefs']>) {
+    set({ prefs: { ...state.prefs, ...p } })
+  },
+  master(id: string, task: Task) {
+    const m = state.mastery[id] ?? {}
+    if (!m[task]) set({ mastery: { ...state.mastery, [id]: { ...m, [task]: Date.now() } } })
+  },
+  exam(path: string, score: number, of: number) {
+    const best = state.exams[path]
+    if (!best || score / of >= best.score / best.of) set({ exams: { ...state.exams, [path]: { score, of, at: Date.now() } } })
   },
   toggleBookmark(id: string) {
     set({ bookmarks: state.bookmarks.includes(id) ? state.bookmarks.filter((b) => b !== id) : [...state.bookmarks, id] })
@@ -117,10 +158,12 @@ export const progress = {
     delete passed[id]
     delete done[id]
     const assisted = { ...state.assisted },
-      reviews = { ...state.reviews }
+      reviews = { ...state.reviews },
+      mastery = { ...state.mastery }
     delete assisted[id]
     delete reviews[id]
-    set({ passed, done, assisted, reviews })
+    delete mastery[id]
+    set({ passed, done, assisted, reviews, mastery })
   },
   resetAll: () => set({ ...empty }),
 }

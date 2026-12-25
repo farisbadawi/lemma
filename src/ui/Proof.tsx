@@ -132,12 +132,14 @@ h=(B/(2A))^{1/3}|For positive A and B, set the derivative 2Ah−B/h² to zero an
     'gradcheck',
   ],
 }
-export function Proof({ id }: { id: string }) {
-  const [title, opening, raw, example, target] = proofs[byId[id].track]
-  const rows = raw.split('\n').map((line) => {
+export const proofRows = (id: string) =>
+  proofs[byId[id].track][2].split('\n').map((line) => {
     const k = line.lastIndexOf('|')
     return [line.slice(0, k), line.slice(k + 1)] as [string, string]
   })
+export function Proof({ id }: { id: string }) {
+  const [title, opening, , example, target] = proofs[byId[id].track]
+  const rows = proofRows(id)
   const [count, set] = useState(1)
   return (
     <details className="studybox fold">
@@ -151,7 +153,7 @@ export function Proof({ id }: { id: string }) {
         </span>
       </summary>
       <p>{opening}</p>
-      <Steps rows={rows.slice(0, count)} />
+      <Steps rows={rows.slice(0, count)} game={false} />
       {count < rows.length ? (
         <>
           <p>Before you reveal it, write the next line yourself and say why it follows.</p>

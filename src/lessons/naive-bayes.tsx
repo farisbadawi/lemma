@@ -477,7 +477,7 @@ export default function NaiveBayes() {
         />
         <p>
           Two practical wins fall out. Adding logs avoids multiplying hundreds of tiny numbers, which would underflow to exactly 0 on a computer. And the decision rule is a weighted sum of word
-          indicators, the same shape as logistic regression; naive Bayes just sets the weights by counting instead of by gradient descent.
+          counts, the same shape as logistic regression; naive Bayes just sets the weights by counting instead of by gradient descent.
         </p>
         <Deeper title="Why smoothing matters: the free lunch">
           <p>
@@ -493,7 +493,7 @@ export default function NaiveBayes() {
 
       <Section id="gaussian" no="§5" title="Continuous features: Gaussian naive Bayes">
         <p>
-          Words are on or off. For measurements like height or petal length, replace each word table with a bell curve per feature per class, with its own mean <M>{'\\mu_{c,j}'}</M> and variance{' '}
+          Words are things you count. For measurements like height or petal length, replace each word table with a bell curve per feature per class, with its own mean <M>{'\\mu_{c,j}'}</M> and variance{' '}
           <M>{'\\sigma^2_{c,j}'}</M> (the squared spread), both estimated from that class’s points:
         </p>
         <MB>{'p(x_j\\mid c) = \\frac{1}{\\sqrt{2\\pi\\sigma_{c,j}^2}}\\exp\\!\\left(-\\frac{(x_j - \\mu_{c,j})^2}{2\\sigma_{c,j}^2}\\right)'}</MB>
@@ -517,7 +517,7 @@ export default function NaiveBayes() {
           </p>
           <p>
             <strong>Generative versus discriminative.</strong> Naive Bayes models how each class generates data, then applies Bayes’ theorem. Logistic regression models the class probability
-            directly. Both end in a sigmoid of a weighted sum; they differ in how the weights are found.
+            directly. With word counts as features, both end in a sigmoid of a weighted sum; they differ in how the weights are found.
           </p>
           <p style={{ margin: 0 }}>
             <strong>The independence trick everywhere.</strong> Assuming features are independent given a hidden cause also underlies many mixture models and topic models, because it turns one
@@ -597,7 +597,7 @@ export default function NaiveBayes() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Naive Bayes lets every feature vote at once. Decision trees do the opposite: they ask one question at a time, choosing each question by how much it reduces uncertainty.
       </Callout>
     </>

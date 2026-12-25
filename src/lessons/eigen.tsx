@@ -440,7 +440,7 @@ export default function Eigen() {
         <MB>{'A\\ce{\\vv} = \\ce{\\lambda}\\,\\ce{\\vv}'}</MB>
         <p>
           In words: multiplying <M>{'\\vv'}</M> by the whole matrix gives the same result as multiplying it by one number. If <M>{'\\lambda > 1'}</M> the arrow grows, if{' '}
-          <M>{'0 < \\lambda < 1'}</M> it shrinks, if <M>{'\\lambda < 0'}</M> it flips backwards, and <M>{'\\lambda = 0'}</M> crushes it to the origin. Any multiple of an eigenvector is also
+          <M>{'0 < \\lambda < 1'}</M> it shrinks, if <M>{'\\lambda < 0'}</M> it flips backwards, and <M>{'\\lambda = 0'}</M> crushes it to the origin. Any nonzero multiple of an eigenvector is also
           an eigenvector, so what we really find is a line.
         </p>
         <p>To find the eigenvalues without hunting by angle, solve the characteristic equation (derived in §4):</p>
@@ -448,7 +448,7 @@ export default function Eigen() {
         <p>
           It is an ordinary quadratic in <M>{'\\lambda'}</M>. Its coefficients are the trace (the sum of the diagonal, <M>{'a + d'}</M>) and the determinant (<M>{'ad - bc'}</M>, the factor by
           which <M>A</M> scales areas). So the two eigenvalues always satisfy <M>{'\\lambda_1 + \\lambda_2 = \\operatorname{tr}A'}</M> and <M>{'\\lambda_1\\lambda_2 = \\det A'}</M>. If the
-          quadratic has no real roots, no direction survives unturned: that is a rotation.
+          quadratic has no real roots, every direction is turned. A rotation by anything other than a half-turn or a full turn is the simplest example.
         </p>
       </Section>
 
@@ -506,14 +506,14 @@ export default function Eigen() {
           <p>
             Put the unit eigenvectors of a symmetric matrix as the columns of <M>Q</M> and the eigenvalues on the diagonal of <M>{'\\Lambda'}</M>. Then{' '}
             <M>{'A = Q\\Lambda Q^{\\top}'}</M>. Read right to left: <M>{'Q^{\\top}'}</M> rotates the eigenvectors onto the axes, <M>{'\\Lambda'}</M> stretches each axis by its eigenvalue,{' '}
-            <M>Q</M> rotates back. Every symmetric matrix is a pure stretch along perpendicular axes, seen from a tilted viewpoint. The next lesson (SVD) extends this to every matrix.
+            <M>Q</M> rotates back. Every symmetric matrix is a pure stretch along perpendicular axes, seen from a tilted viewpoint. The SVD lesson extends this to every matrix.
           </p>
         </Deeper>
       </Section>
 
       <Section id="power" no="§5" title="Finding the top eigenvector by repetition">
         <p>
-          For big matrices nobody solves the characteristic equation. Instead: start with any vector, multiply by <M>A</M>, rescale to length 1, and repeat. This is power iteration. Each
+          For big matrices nobody solves the characteristic equation. Instead: start with a random vector (it almost surely has some component along the top eigenvector), multiply by <M>A</M>, rescale to length 1, and repeat. This is power iteration. Each
           multiplication boosts the eigen-direction with the largest <M>{'|\\lambda|'}</M> more than the others, so it gradually takes over.
         </p>
         <Steps
@@ -527,7 +527,7 @@ export default function Eigen() {
         <PowerFigure no="2" />
         <p>
           The ratio <M>{'|\\lambda_2/\\lambda_1|'}</M> is the speed limit. At 0.2 each step cuts the error fivefold; at 0.9 it takes about 22 steps just to cut it tenfold. The estimate{' '}
-          <M>{'\\hat\\lambda = \\vx_k^{\\top}A\\vx_k'}</M> (the Rayleigh quotient) converges to <M>{'\\lambda_1'}</M> even faster.
+          <M>{'\\hat\\lambda = \\vx_k^{\\top}A\\vx_k'}</M> (the Rayleigh quotient) converges to <M>{'\\lambda_1'}</M> too. For a symmetric <M>A</M> it is faster still: each step shrinks its error by the square of that ratio.
         </p>
       </Section>
 
@@ -547,7 +547,7 @@ export default function Eigen() {
           ]}
         />
         <p>
-          So the eigenvalue signs set the shape. Both positive: every direction goes uphill, a bowl. One zero: a flat-bottomed valley. Opposite signs: a saddle. <M>A</M> is called{' '}
+          So the eigenvalue signs set the shape. Both positive: every direction goes uphill, a bowl. One zero and one positive: a flat-bottomed valley. Opposite signs: a saddle. <M>A</M> is called{' '}
           <b>positive semidefinite</b> (PSD) when <M>{'\\vx^{\\top}A\\vx \\ge 0'}</M> for every <M>{'\\vx'}</M>, which by the last line happens exactly when every eigenvalue is{' '}
           <M>{'\\ge 0'}</M> (positive definite when all are <M>{'> 0'}</M>).
         </p>
@@ -576,7 +576,7 @@ export default function Eigen() {
             its direction.
           </p>
           <p>
-            <strong>Curvature of a loss.</strong> Near a minimum, a loss looks like the quadratic form of its Hessian (the matrix of second derivatives). PSD means a bowl; a negative eigenvalue
+            <strong>Curvature of a loss.</strong> Near a minimum, a loss looks like the quadratic form of its Hessian (the matrix of second derivatives). All eigenvalues positive means a bowl; a mix of positive and negative eigenvalues
             means a <Term t="saddle">saddle</Term>. The largest eigenvalue caps the learning rate: gradient descent is stable only for <M>{'\\eta < 2/\\lambda_{\\max}'}</M>.
           </p>
           <p style={{ margin: 0 }}>
@@ -655,7 +655,7 @@ export default function Eigen() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Eigenvectors describe square matrices that map a space to itself, and the neat perpendicular picture needs symmetry. The singular value decomposition gives every matrix, even a
         rectangular one, the same treatment: rotate, stretch along perpendicular axes, rotate.
       </Callout>

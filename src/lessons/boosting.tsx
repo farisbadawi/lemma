@@ -244,7 +244,7 @@ export default function Boosting() {
           prediction and the residuals shrink. Repeat. Each new stump works on whatever the stumps so far have not yet explained.
         </p>
         <p>
-          Bagging (previous lesson) trained independent trees and averaged them to cut variance. Boosting trains them in sequence and <em>adds</em> them, which cuts bias: a sum of many
+          Bagging (the ensembles lesson) trained independent trees and averaged them to cut variance. Boosting trains them in sequence and <em>adds</em> them, which cuts bias: a sum of many
           crude pieces can bend into almost any shape.
         </p>
       </Section>
@@ -314,7 +314,7 @@ export default function Boosting() {
         />
         <p>
           So boosting is <Term t="gradient">gradient</Term> descent where the thing being optimized is the prediction function itself, and each step direction is forced to be a simple tree.
-          The ochre bars in Figure 1 are the gradient; the violet stump is its best tree-shaped approximation.
+          The ochre bars in Figure 1 are the negative gradient; the violet stump is its best one-split approximation.
         </p>
         <Deeper title="Other losses: pseudo-residuals">
           <p>
@@ -350,15 +350,15 @@ export default function Boosting() {
       <Section id="ml" no="§6" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>XGBoost, LightGBM and CatBoost</strong> are gradient boosting with trees of depth 3 to 8 instead of stumps, plus regularization and second-derivative information. They
-            remain the usual winners on tabular data.
+            <strong>XGBoost, LightGBM and CatBoost</strong> are gradient boosting with deeper trees instead of stumps (XGBoost grows to depth 6 by default, LightGBM limits each tree to 31 leaves instead), plus regularization and second-derivative information. They
+            remain among the strongest methods for tabular data.
           </p>
           <p>
             <strong>The knobs are the ones in this lesson.</strong> <code>learning_rate</code> is <M>{'\\eta'}</M>, <code>n_estimators</code> is the number of rounds, and{' '}
             <code>early_stopping_rounds</code> picks the stopping point from validation loss.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Classification uses pseudo-residuals.</strong> Each tree is fitted to <M>{'y - p'}</M> on the logit scale, so a boosted classifier is a sum of trees passed through a sigmoid.
+            <strong>Two-class classification uses pseudo-residuals.</strong> Each tree is fitted to <M>{'y - p'}</M> on the logit scale, so a boosted classifier is a sum of trees passed through a sigmoid.
           </p>
         </InML>
       </Section>
@@ -420,8 +420,8 @@ export default function Boosting() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Early stopping needed loss on data the model never trained on. Next: how to split data into training, validation and test sets, and how cross-validation squeezes more out of a small dataset.
+      <Callout label="Where this leads">
+        Early stopping needed loss on data the model never trained on. The cross-validation lesson shows how to split data into training, validation and test sets, and how cross-validation squeezes more out of a small dataset.
       </Callout>
     </>
   )

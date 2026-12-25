@@ -448,7 +448,7 @@ export default function Autodiff() {
         </p>
         <CostFigure no="3" />
         <p>
-          Reverse mode has one price: the backward sweep needs every forward value (the local slopes use them), so they must all be stored until it runs. That stored set is the activation
+          Reverse mode has one price: the backward sweep needs many of the forward values (the local slopes use them), so they must be stored until it runs, or computed again. That stored set is the activation
           memory that makes training far hungrier than inference.
         </p>
       </Section>
@@ -537,7 +537,7 @@ export default function Autodiff() {
         />
         <MCQ
           id="accumulate"
-          prompt="You call loss.backward() twice in a row without zeroing the gradients. What does w.grad hold?"
+          prompt="Starting from empty gradients, you run the same forward pass and loss.backward() twice without zeroing in between. What does w.grad hold?"
           choices={[
             { t: 'The gradient from the second call only', why: 'Frameworks accumulate into .grad rather than overwrite it, for the same reason the backward rule uses +=.' },
             { t: 'Twice the gradient', ok: true, why: 'Both sweeps add their contribution into .grad. That is why training loops call zero_grad() before each backward pass.' },
@@ -545,7 +545,7 @@ export default function Autodiff() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         You have now seen the full machinery: local derivatives, the chain rule and a backward sweep. The backpropagation lesson applies it to a real network, layer by layer, and trains it.
       </Callout>
     </>

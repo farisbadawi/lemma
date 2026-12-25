@@ -382,7 +382,7 @@ export default function SVDLesson() {
 
       <Section id="derivation" no="§4" title="Why AᵀA gives the decomposition">
         <p>
-          The trick is to cancel <M>U</M>. Multiplying <M>A</M> by its own transpose does it, and leaves a symmetric matrix whose eigenvectors the previous lesson already knows how to find.
+          The trick is to cancel <M>U</M>. Multiplying <M>A</M> by its own transpose does it, and leaves a symmetric matrix whose eigenvectors the eigenvectors lesson already showed how to find.
         </p>
         <Steps
           rows={[
@@ -405,7 +405,7 @@ export default function SVDLesson() {
           <p>
             Forming <M>{'A^{\\top}A'}</M> squares every singular value. If <M>{'\\sigma = 10^{-9}'}</M> next to <M>{'\\sigma_1 = 1'}</M>, the eigenvalue is <M>{'10^{-18}'}</M>, below what
             double precision can resolve next to 1, so it is lost. This lesson's code uses the <M>{'A^{\\top}A'}</M> route because the matrices are tiny and well behaved. Libraries
-            (LAPACK, NumPy) instead reduce <M>A</M> to a two-diagonal form with reflections and iterate on that, never squaring anything. The lesson on conditioning shows why squaring hurts.
+            (LAPACK, NumPy) instead reduce <M>A</M> to a two-diagonal form with reflections and iterate on that, without ever forming <M>{'A^{\\top}A'}</M>. The lesson on conditioning shows why squaring hurts.
           </p>
         </Deeper>
         <Deeper title="Singular values are not eigenvalues">
@@ -419,7 +419,7 @@ export default function SVDLesson() {
       <Section id="lowrank" no="§5" title="Keeping only the biggest layers">
         <p>
           The sum of layers is ordered by importance: <M>{'\\ce{\\sigma_1}'}</M> is the largest. Keep the first <M>{'\\ca{k}'}</M> layers and you get <M>{'A_k'}</M>, a rank-
-          <M>{'\\ca{k}'}</M> matrix. The Eckart–Young theorem says no rank-<M>k</M> matrix is closer to <M>A</M>, and the error is exactly the discarded singular values:
+          <M>{'\\ca{k}'}</M> matrix. The Eckart-Young theorem says no rank-<M>k</M> matrix is closer to <M>A</M>, and the error is exactly the discarded singular values:
         </p>
         <MB>{'\\|A - A_{\\ca{k}}\\|_F = \\sqrt{\\ce{\\sigma_{k+1}}^2 + \\ce{\\sigma_{k+2}}^2 + \\dots + \\ce{\\sigma_r}^2}'}</MB>
         <p>
@@ -442,7 +442,7 @@ export default function SVDLesson() {
           </p>
           <p>
             <strong>Low-rank structure everywhere.</strong> Recommender systems model the user-by-item ratings matrix as approximately low rank (user tastes times item traits). LoRA
-            fine-tunes large language models by learning a weight update <M>{'\\Delta W = BA'}</M> of rank 4 to 64 instead of a full matrix.
+            fine-tunes large language models by learning a weight update <M>{'\\Delta W = BA'}</M> of small rank, for example 4 to 64, instead of a full matrix.
           </p>
           <p style={{ margin: 0 }}>
             <strong>Least squares and stability.</strong> The pseudo-inverse <M>{'A^{+} = V\\Sigma^{+}U^{\\top}'}</M> (invert the nonzero σ) solves least-squares problems, and the ratio{' '}
@@ -520,7 +520,7 @@ export default function SVDLesson() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         The ratio σ₁/σ₂ hints at how fragile a matrix is: a very thin ellipse means some directions are nearly crushed. Least squares and conditioning both build on this: the first finds the
         best answer when no exact one exists, the second asks how much that answer can be trusted.
       </Callout>

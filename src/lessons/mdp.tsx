@@ -377,7 +377,7 @@ export default function MDP() {
       <Section id="ml" no="§6" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Every reinforcement-learning problem is phrased as an MDP.</strong> Game-playing agents (states are board positions), robot controllers (states are joint angles and
+            <strong>Most reinforcement-learning problems are phrased as an MDP, or as an extension of one.</strong> Game-playing agents (states are board positions), robot controllers (states are joint angles and
             velocities) and recommendation systems (states are what the user has seen) all reduce to states, actions, rewards and a discount.
           </p>
           <p>
@@ -385,8 +385,8 @@ export default function MDP() {
             is a learned score of how good the finished answer is.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Values are what agents learn.</strong> The rest of this chapter is about computing or learning <M>{'V'}</M> (and its cousin <M>{'Q'}</M>) when the world is too big, or
-            too unknown, to evaluate directly.
+            <strong>Many agents learn values.</strong> The next two lessons are about computing or learning <M>{'V'}</M> (and its cousin <M>{'Q'}</M>) when the world is too big, or
+            too unknown, to evaluate directly. The last lesson of the chapter learns the policy itself.
           </p>
         </InML>
       </Section>
@@ -455,15 +455,15 @@ export default function MDP() {
           id="markov"
           prompt="What does the Markov property say?"
           choices={[
-            { t: 'The next state’s probabilities depend only on the current state and action', ok: true, why: 'That is what lets the Bellman equation replace the whole future after s′ by the single number V(s′).' },
+            { t: 'The odds of the next state depend only on state and action', ok: true, why: 'That is what lets the Bellman equation replace the whole future after s′ by the single number V(s′).' },
             { t: 'The agent always moves where it aims', why: 'That would be a deterministic world. Markov worlds can be random, like the slippery grid.' },
             { t: 'Rewards never depend on the action', why: 'Rewards can depend on state, action and outcome. The property is about not needing the history.' },
             { t: 'The policy must be the same in every state', why: 'A policy can pick a different action in every state; the property concerns the environment, not the policy.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        You can now score any policy. But which policy is best? With four arrows on 19 tiles there are about 275 billion policies. Value iteration finds the best one by replacing the
+      <Callout label="Where this leads">
+        You can now score any policy. But which policy is best? With four arrows on 18 tiles there are about 69 billion policies. Value iteration finds the best one by replacing the
         average over a fixed arrow with a maximum over all arrows.
       </Callout>
     </>

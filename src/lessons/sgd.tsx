@@ -377,7 +377,7 @@ export default function Sgd() {
       />
       <RaceFigure no="1" />
       <p>
-        Two charts, two verdicts. Per update, the three curves nearly overlap: a batch of 10 points the right way almost as well as all 60. Per epoch, full batch is far behind, because it
+        Two charts, two verdicts. Per update, the full-batch and mini-batch curves nearly overlap: a batch of 10 points the right way almost as well as all 60. The single-example curve is jumpier and lags behind. Per epoch, full batch is far behind, because it
         spends 60 examples on every step. That is the whole trade: a slightly worse direction in exchange for many more steps.
       </p>
 
@@ -481,7 +481,7 @@ export default function Sgd() {
 
       <Section id="settle" no="§4" title="Why SGD never quite stops">
         <p>
-          At the minimum the full gradient is zero, but the individual example gradients are not: they only cancel on average. Go to the minimum in Figure 2 and the ochre arrow vanishes
+          At the minimum the full gradient is zero, but unless the model fits every example exactly, the individual example gradients are not: they only cancel on average. Go to the minimum in Figure 2 and the ochre arrow vanishes
           while the violet ones keep pointing everywhere.
         </p>
         <MB>{'\\cc{\\nabla L(\\theta^\\star)} = \\frac1N\\sum_i \\nabla\\ell_i(\\theta^\\star) = \\mathbf 0 \\qquad\\text{but}\\qquad \\nabla\\ell_i(\\theta^\\star) \\neq \\mathbf 0'}</MB>
@@ -495,14 +495,14 @@ export default function Sgd() {
         <InML>
           <p>
             <strong>Essentially every neural network is trained with mini-batches.</strong> Typical batch sizes are 32 to a few thousand. A GPU processes a whole batch in parallel, so a batch of
-            64 costs little more wall-clock time than a batch of 1.
+            64 costs little more wall-clock time than a batch of 1, as long as the GPU is not already fully busy.
           </p>
           <p>
             <strong>“SGD” in a framework usually means mini-batch SGD.</strong> PyTorch's <code>torch.optim.SGD</code> just applies the update; the batch comes from a data loader that
-            reshuffles the data every epoch, as the race here does.
+            reshuffles the data every epoch if you set <code>shuffle=True</code> (it is off by default), as the race here does.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Learning-rate schedules exist because of the noise.</strong> Step decay, cosine decay and warm restarts all shrink <M>\eta</M> late in training so the parameters can settle.
+            <strong>Noise is one reason for learning-rate schedules.</strong> Step decay and cosine decay shrink <M>\eta</M> late in training so the parameters can settle.
           </p>
         </InML>
       </Section>
@@ -517,7 +517,7 @@ export default function Sgd() {
               <strong>Thinking the noise makes SGD biased.</strong> Each batch gradient is wrong, but its average over random batches is exactly the full gradient. Noise is variance, not bias.
             </>,
             <>
-              <strong>Expecting constant-rate SGD to converge exactly.</strong> It hovers around the minimum. Shrink the learning rate, or accept the hover.
+              <strong>Expecting constant-rate SGD to converge exactly.</strong> Unless the model can fit every example exactly, it hovers around the minimum. Shrink the learning rate, or accept the hover.
             </>,
             <>
               <strong>Not shuffling.</strong> If the data are sorted (all cats, then all dogs), consecutive batches are not random samples and each one drags the model toward one class.
@@ -557,7 +557,7 @@ export default function Sgd() {
         />
         <MCQ
           id="atmin"
-          prompt="The parameters sit exactly at the minimum of the full training loss. What do mini-batch gradients look like there?"
+          prompt="A line is fitted to points that do not all lie on one line. The parameters sit exactly at the minimum of the full training loss. What do mini-batch gradients look like there?"
           choices={[
             { t: 'All exactly zero', why: 'Only their average over all batches is zero. Each batch still has its own residuals pulling the line toward its points.' },
             { t: 'Non-zero and pointing in varied directions, averaging to zero', ok: true, why: 'Single-example gradients only cancel in total. That is why constant-rate SGD keeps moving near the minimum.' },
@@ -569,13 +569,13 @@ export default function Sgd() {
           prompt="Why do practitioners usually prefer mini-batches of, say, 64 over pure SGD with B = 1?"
           choices={[
             { t: 'SGD with B = 1 gives a biased gradient', why: 'B = 1 is also unbiased. Its problem is variance, not bias.' },
-            { t: 'Hardware processes 64 examples nearly as fast as 1, and the gradient is about 8 times less noisy', ok: true, why: 'Parallel hardware makes small batches almost free, and noise falls like 1/√B: √64 = 8.' },
+            { t: 'Hardware runs 64 nearly as fast, with less noise', ok: true, why: 'Parallel hardware makes small batches almost free, and noise falls like 1/√B: √64 = 8.' },
             { t: 'A mini-batch gradient equals the full gradient', why: 'Only when B = N. A batch of 64 is still an estimate.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Every method here crawled along the same tilted valley of the loss. Next: what shapes make a landscape easy or hard to descend, from convex bowls to saddles and stretched valleys.
+      <Callout label="Where this leads">
+        Every method here crawled along the same tilted valley of the loss. The convexity lesson asks what shapes make a landscape easy or hard to descend, from convex bowls to saddles and stretched valleys.
       </Callout>
     </>
   )

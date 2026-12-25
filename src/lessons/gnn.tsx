@@ -429,7 +429,7 @@ export default function GNN() {
         <SmoothFigure no="2" />
         <p>
           Each column is one layer, each row one node. The stripes fade into a single colour from left to right. How fast depends on the graph: the Star blurs within a few layers because
-          every node is two steps from every other, while Two clusters joined by a single edge first agree inside each cluster and only slowly agree with each other. That is why most GNNs
+          every node is at most two steps from every other, while Two clusters joined by a single edge first agree inside each cluster and only slowly agree with each other. That is why most GNNs
           use only two to four layers.
         </p>
         <Deeper title="Where the common value comes from">
@@ -440,8 +440,8 @@ export default function GNN() {
           </p>
           <p style={{ margin: 0 }}>
             So every node ends at <M>{'\\sum_j \\pi_j h_j'}</M>. In Figure 1 only A starts non-zero, with <M>{'d_A + 1 = 3'}</M>, and <M>{'\\sum_m (d_m + 1) = 2 \\cdot 7 + 7 = 21'}</M>{' '}
-            (each edge counts twice), giving <M>{'3/21 \\approx 0.143'}</M>. The GCN paper uses the symmetric version <M>{'\\tilde D^{-1/2}(A + I)\\tilde D^{-1/2}'}</M>, which smooths in the
-            same way.
+            (each edge counts twice), giving <M>{'3/21 \\approx 0.143'}</M>. The GCN paper uses the symmetric version <M>{'\\tilde D^{-1/2}(A + I)\\tilde D^{-1/2}'}</M>, which smooths
+            just as fast, but towards values proportional to <M>{'\\sqrt{d_i + 1}'}</M> instead of one shared value.
           </p>
         </Deeper>
       </Section>
@@ -500,7 +500,7 @@ export default function GNN() {
         />
         <NumQ
           id="path"
-          prompt="Seven nodes form a path, 1–2–3–4–5–6–7. Only node 1 starts non-zero. How many layers until node 7 receives any signal?"
+          prompt="Seven nodes form a path, 1, 2, 3, 4, 5, 6, 7 in order. Only node 1 starts non-zero. How many layers until node 7 receives any signal?"
           answer={6}
           tol={0}
           hint="Each layer moves information one edge. Count the edges between node 1 and node 7."
@@ -511,9 +511,9 @@ export default function GNN() {
           prompt="A 40-layer GNN with mean aggregation gives nearly the same output for every node. What is the most direct cause?"
           choices={[
             { t: 'The learning rate is too high', why: 'This happens even with no training at all: it is a property of repeated averaging.' },
-            { t: 'Repeated neighbourhood averaging drives all features toward one shared value', ok: true, why: 'Â is an averaging (row-stochastic) matrix; its powers converge to identical rows, so all nodes converge.' },
+            { t: 'Averaging pulls all features together', ok: true, why: 'Â is an averaging (row-stochastic) matrix; its powers converge to identical rows, so all nodes converge.' },
             { t: 'The weight matrix W is not shared', why: 'Sharing W is standard; over-smoothing comes from Â, not from W.' },
-            { t: 'The graph has too few edges', why: 'More edges make the blur faster, not slower. Over-smoothing happens on any connected graph.' },
+            { t: 'The graph has too few edges', why: 'More edges usually make the blur faster, not slower. Over-smoothing happens on any connected graph.' },
           ]}
         />
         <MCQ
@@ -521,12 +521,12 @@ export default function GNN() {
           prompt="You renumber the nodes of a graph (same edges, same features, new labels) and run the same GNN. What happens to the outputs?"
           choices={[
             { t: 'They change unpredictably', why: 'Every operation is defined by edges and shared weights, not by node numbers.' },
-            { t: 'They are the same outputs, attached to the renumbered nodes', ok: true, why: 'Message passing is permutation-equivariant: relabelling inputs relabels outputs and changes nothing else.' },
+            { t: 'They follow their nodes, unchanged', ok: true, why: 'Message passing is permutation-equivariant: relabelling inputs relabels outputs and changes nothing else.' },
             { t: 'They all become identical', why: 'Renumbering does not average anything; only many layers of averaging do that.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         So far every input passes through the same weights. Mixture-of-experts models instead route each input to a few specialised sub-networks chosen on the fly, letting a model grow
         huge while each input uses only a small part of it.
       </Callout>

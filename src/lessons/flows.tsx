@@ -130,10 +130,10 @@ export function DensityFigure({ no }: { no?: string }) {
                 <line x1={s.x(x0)} x2={s.x(x0)} y1={s.y(0)} y2={s.y(pxAt(z0))} stroke="var(--ink-3)" strokeDasharray="3 3" />
                 <circle cx={s.x(x0)} cy={s.y(Math.min(0.88, pxAt(z0)))} r={4.5} fill="var(--cd)" stroke="var(--sheet)" strokeWidth={1.5} />
                 <text x={s.x(-5.8)} y={s.y(0.8)} style={lbl('var(--cd)')}>
-                  p_x(x)
+                  density of x
                 </text>
                 <text x={s.x(0.25)} y={s.y(normalPdf(0)) - 6} style={lbl('var(--ce)', 12)}>
-                  p_z
+                  density of z
                 </text>
               </>
             )}
@@ -315,7 +315,7 @@ export const Lab = () => (
 export default function Flows() {
   return (
     <>
-      <Question>If you push a simple bell curve through a function, what shape comes out, and can you compute the exact probability of any outcome?</Question>
+      <Question>If you push a simple bell curve through a function, what shape comes out, and can you compute its exact height (the probability density) at any point?</Question>
 
       <Section id="intuition" no="§1" title="Intuition">
         <p>
@@ -340,7 +340,7 @@ export default function Flows() {
       </p>
       <p>
         Where the vermilion curve is steep, a slice becomes wide, so its strip in the density panel must be short to keep its area. The
-        ochre panel shows that stretch factor directly.
+        ochre panel shows <M>{'|dz/dx|'}</M>, which is one divided by that stretch, so it dips wherever the map is steep.
       </p>
 
       <Section id="math" no="§2" title="The change-of-variables formula">
@@ -449,7 +449,7 @@ export default function Flows() {
       <Section id="ml" no="§6" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Exact-likelihood image models.</strong> RealNVP and Glow stack dozens of coupling layers over image pixels. They can report the exact probability of any image and
+            <strong>Exact-likelihood image models.</strong> RealNVP and Glow stack dozens of coupling layers over image pixels. They can report an exact log-density for any image and
             map images to and from a Gaussian in one pass each way.
           </p>
           <p>
@@ -457,7 +457,7 @@ export default function Flows() {
           </p>
           <p style={{ margin: 0 }}>
             <strong>Continuous flows and flow matching.</strong> Make the steps infinitesimally small and the chain of maps becomes a differential equation that moves points smoothly, like
-            the λ animation. Modern image generators such as Stable Diffusion 3 are trained this way (rectified flow), and the idea sits very close to diffusion, the next lesson.
+            the λ animation. Modern image generators such as Stable Diffusion 3 are trained this way (rectified flow), and the idea sits very close to diffusion.
           </p>
         </InML>
       </Section>
@@ -514,7 +514,7 @@ export default function Flows() {
           prompt="What makes affine coupling layers practical for high-dimensional flows?"
           choices={[
             { t: 'Their s and t networks are invertible', why: 'They need not be. The inverse only evaluates s and t forward on the untouched half.' },
-            { t: 'Their Jacobian is triangular, so the log-determinant is just the sum of s, and the inverse is a cheap formula', ok: true, why: 'Exactly: no D³ determinant and no iterative inversion, whatever networks s and t are.' },
+            { t: 'Their Jacobian is triangular, so its determinant is cheap', ok: true, why: 'Exactly: no D³ determinant and no iterative inversion, whatever networks s and t are.' },
             { t: 'They transform every coordinate in every layer', why: 'Each layer leaves half the coordinates unchanged. That restriction is what buys the cheap determinant.' },
             { t: 'They need no training', why: 's and t are trained by maximising the exact log-likelihood.' },
           ]}
@@ -529,7 +529,7 @@ export default function Flows() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Flows move probability with one carefully invertible map. Diffusion models move it in the opposite spirit: destroy the data with many small steps of noise, then learn to run the
         film backwards.
       </Callout>

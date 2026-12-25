@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { investigate, type Problem } from '../content/depth'
 import { byId } from '../content/curriculum'
+import { isAnswer } from '../lib/grade'
 import { Icon } from './controls'
 import { Section } from './lesson'
 import { Proof } from './Proof'
@@ -10,7 +11,7 @@ function Step({ problem: [question, answer, reason], name }: { problem: Problem;
   const [v, set] = useState('')
   const [state, mark] = useState<'correct' | 'miss' | 'shown'>()
   const check = () => {
-    if (v.trim()) mark(Math.abs(Number(v) - answer) < 0.00051 ? 'correct' : 'miss')
+    if (v.trim()) mark(isAnswer(Number(v), answer) ? 'correct' : 'miss')
   }
   const solved = state === 'correct' || state === 'shown'
   return (

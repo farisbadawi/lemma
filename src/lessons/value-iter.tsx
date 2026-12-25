@@ -120,7 +120,7 @@ export function ValueIterationFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               [<>Sweep <M>k</M></>, k],
-              [<>Largest change <M>{'\\Delta_k'}</M></>, k ? fmt(delta, 4) : '–'],
+              [<>Largest change <M>{'\\Delta_k'}</M></>, k ? fmt(delta, 4) : '…'],
               [<Key c="cd">{'V_k(\\text{start})'}</Key>, fmt(run.V[W.start], 3)],
             ]}
           />
@@ -205,9 +205,9 @@ export function PolicyIterationFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               ['Improvements made', st.iter],
-              ['Arrows changed last time', st.iter ? st.changed.length : '–'],
-              ['Sweeps inside last evaluation', st.V ? st.sweeps : '–'],
-              [<Key c="cd">{'V_\\pi(\\text{start})'}</Key>, st.V ? fmt(st.V[W2.start], 3) : '–'],
+              ['Arrows changed last time', st.iter ? st.changed.length : '…'],
+              ['Sweeps inside last evaluation', st.V ? st.sweeps : '…'],
+              [<Key c="cd">{'V_\\pi(\\text{start})'}</Key>, st.V ? fmt(st.V[W2.start], 3) : '…'],
             ]}
           />
           {st.vs.length > 0 && (
@@ -319,13 +319,13 @@ export default function ValueIter() {
   return (
     <>
       <Question>
-        The classic gridworld has 19 tiles and 4 arrows per tile, so about 275 billion policies. If you know exactly how the world works, how do you find the best one without
+        The classic gridworld has 18 tiles where the robot must choose and 4 arrows per tile, so about 69 billion policies. If you know exactly how the world works, how do you find the best one without
         trying them all?
       </Question>
 
       <Section id="intuition" no="§1" title="Intuition">
         <p>
-          In the last lesson the arrows were fixed and each tile’s value was an <em>average</em> over where its one arrow might land. To find the best behaviour, let every tile ask a
+          In the lesson on Markov decision processes the arrows were fixed and each tile’s value was an <em>average</em> over where its one arrow might land. To find the best behaviour, let every tile ask a
           sharper question: <em>which of my four arrows gives the best one-step lookahead?</em> Then keep the best answer as the tile’s new value.
         </p>
         <p>
@@ -351,7 +351,7 @@ export default function ValueIter() {
         </p>
         <MB>{"\\cd{V^*(s)} = \\max_{\\ca{a}} \\sum_{s'} \\cb{P(s' \\mid s, \\ca{a})}\\,\\big[\\cb{R(s')} + \\ce{\\gamma}\\,\\cd{V^*(s')}\\big]"}</MB>
         <p>
-          Compared with last lesson’s equation, the fixed action <M>{'\\pi(s)'}</M> became <M>{'\\max_a'}</M>: “take whichever arrow is best”. <strong>Value iteration</strong> turns
+          Compared with that lesson’s equation, the fixed action <M>{'\\pi(s)'}</M> became <M>{'\\max_a'}</M>: “take whichever arrow is best”. <strong>Value iteration</strong> turns
           the equation into an update, applied to every state each sweep (<M>k</M> counts sweeps):
         </p>
         <MB>{"\\cd{V_{k+1}(s)} \\leftarrow \\max_{\\ca{a}} \\sum_{s'} \\cb{P(s' \\mid s, \\ca{a})}\\,\\big[\\cb{R(s')} + \\ce{\\gamma}\\,\\cd{V_k(s')}\\big]"}</MB>
@@ -384,7 +384,7 @@ export default function ValueIter() {
 
       <Section id="derivation" no="§4" title="Why value iteration always converges">
         <p>
-          The chart in Figure 1 is a straight line on a log scale: the largest change shrinks by about the same factor every sweep. That factor is at most <M>{'\\gamma'}</M>. Call the
+          The chart in Figure 1 falls at every sweep on a log scale: the largest change is multiplied by a factor that varies from sweep to sweep but is never more than <M>{'\\gamma'}</M>. Call the
           update <M>T</M>, so <M>{'V_{k+1} = T V_k'}</M>, and measure the gap between two value tables by their largest difference,{' '}
           <M>{'\\|U - V\\|_\\infty = \\max_s |U(s) - V(s)|'}</M>.
         </p>
@@ -405,7 +405,7 @@ export default function ValueIter() {
       <Section id="pi" no="§5" title="Policy iteration">
         <p>
           Value iteration takes a tiny step on the values each sweep. <strong>Policy iteration</strong> takes big steps on the policy instead. It alternates two moves: <em>evaluate</em>{' '}
-          the current arrows exactly (last lesson’s Bellman expectation equation), then <em>improve</em> by pointing each arrow at its best lookahead under those values. When improving
+          the current arrows exactly (with the Bellman expectation equation), then <em>improve</em> by pointing each arrow at its best lookahead under those values. When improving
           changes nothing, the values satisfy the optimality equation, so the policy is optimal.
         </p>
         <PolicyIterationFigure no="2" />
@@ -422,7 +422,7 @@ export default function ValueIter() {
       <Section id="gamma" no="§6" title="What γ and the rewards decide">
         <p>
           The best policy is only best for the rewards and discount you chose. Small <M>{'\\gamma'}</M> makes the agent short-sighted: distant goals barely register. A harsh step cost
-          can make jumping into the pit the best move, because ending the pain early beats a long walk. A positive step reward makes the agent avoid finishing at all.
+          can make jumping into the pit the best move, because ending the pain early beats a long walk. A step reward that is positive and large enough makes the agent avoid finishing at all: at <M>{'\\gamma = 0.9'}</M>, walking forever beats the goal's +1 once each step pays more than 0.1.
         </p>
         <GammaFigure no="3" />
       </Section>
@@ -487,7 +487,7 @@ export default function ValueIter() {
             </>
           }
           answer={44}
-          tol={0.03}
+          tol={0}
           hint="Solve 0.9^k < 0.01 by taking logarithms: k > log(0.01) / log(0.9)."
           solution={<M>{'k > \\frac{\\ln 0.01}{\\ln 0.9} = \\frac{-4.605}{-0.1054} \\approx 43.7, \\text{ so } 44 \\text{ sweeps}'}</M>}
         />
@@ -514,7 +514,7 @@ export default function ValueIter() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Every backup here needed the map: the slip probability, where the pit is, what each tile pays. Q-learning drops that requirement and learns the same lookahead values from
         nothing but trial and error.
       </Callout>

@@ -175,7 +175,7 @@ export function DeepFigure({ no }: { no?: string }) {
         {r.rms.map((v, l) => fwdOn(l) && <circle key={l} cx={cx(l)} cy={by(v)} r={2.6} fill="var(--cb)" />)}
         {/* Panel C */}
         <text x={PL} y={C0 - 10} style={{ ...LBL, fill: 'var(--cc)' }}>
-          gradient arriving at each layer on the way back, ‖∂L/∂z‖, log scale
+          size of the gradient arriving at each layer on the way back, log scale
         </text>
         <rect x={PL} y={C0} width={640 - PL - PR} height={C1 - C0} fill="var(--sheet)" stroke="var(--rule)" />
         {decTicks(cl, ch).map((e) => (
@@ -257,7 +257,7 @@ export function VarFigure({ no }: { no?: string }) {
             ))}
             <path d={fnPath(s, (x) => normalPdf(x, 0, Math.max(sd, 1e-3)))} fill="none" stroke="var(--cd)" strokeWidth={2} />
             <text x={sd < 2.2 ? s.x(sd + 0.25) : s.x(0)} y={(sd < 2.2 ? s.y(Math.min(top * 0.9, normalPdf(sd, 0, Math.max(sd, 1e-3)))) : s.y(Math.min(top * 0.9, normalPdf(0, 0, sd)))) - 10} textAnchor={sd < 2.2 ? 'start' : 'middle'} style={{ font: '500 11.5px var(--sans)', fill: 'var(--cd)' }}>
-              predicted N(0, n·σ_w²·σ_x²)
+              predicted bell curve
             </text>
           </>
         )}
@@ -313,7 +313,7 @@ export default function Init() {
         </p>
         <Steps
           rows={[
-            ['\\text{Var}(z) = \\textstyle\\sum_{i=1}^{n} \\text{Var}(w_i x_i)', 'The n terms are independent, and the variance of a sum of independent terms is the sum of their variances.'],
+            ['\\text{Var}(z) = \\textstyle\\sum_{i=1}^{n} \\text{Var}(w_i x_i)', 'The weights are independent with mean 0, so any two of the n terms are uncorrelated, and the variance of a sum of uncorrelated terms is the sum of their variances.'],
             ['\\text{Var}(w_i x_i) = \\E[w_i^2 x_i^2] - \\bigl(\\E[w_i x_i]\\bigr)^2', 'Definition of variance: mean of the square minus square of the mean.'],
             ['= \\E[w_i^2]\\,\\E[x_i^2] - 0', 'Independence splits the expectation of a product. E[w] = 0 makes the second term vanish.'],
             ['= \\text{Var}(w)\\,\\E[x^2]', 'With mean 0, E[w²] is exactly Var(w).'],
@@ -341,8 +341,8 @@ export default function Init() {
           ]}
         />
         <p>
-          Writing <M>{'\\sigma_w = \\ca{g}/\\sqrt{n}'}</M>, the per-layer multiplier is <M>{'\\ca{g}^2'}</M> for tanh and <M>{'\\tfrac12\\ca{g}^2'}</M> for ReLU. After <M>L</M> layers it has been
-          applied <M>L</M> times, which is why the middle panel of Figure 1 is a straight line on a log scale.
+          Writing <M>{'\\sigma_w = \\ca{g}/\\sqrt{n}'}</M>, the per-layer multiplier is <M>{'\\ca{g}^2'}</M> for tanh (only while its signals stay near 0) and <M>{'\\tfrac12\\ca{g}^2'}</M> for ReLU. After <M>L</M> layers it has been
+          applied <M>L</M> times, which is why the middle panel of Figure 1 is close to a straight line, on its log scale, for ReLU and for tanh with small weights.
         </p>
         <Deeper title="The backward pass obeys the same rule">
           <p>
@@ -363,7 +363,7 @@ export default function Init() {
         <Deeper title="Why Xavier still slowly shrinks a deep tanh network">
           <p>
             The derivation assumed tanh is linear. Away from 0 its slope is below 1, so each layer loses a little more than predicted; Figure 1 with tanh and g = 1 drifts down over 30
-            layers. That is why PyTorch’s recommended gain for tanh is 5/3, slightly above 1. Try g = 1.67.
+            layers. PyTorch’s recommended gain for tanh is 5/3, well above 1, which makes up for that loss. Try g = 1.67.
           </p>
         </Deeper>
       </Section>
@@ -392,7 +392,7 @@ export default function Init() {
       <Section id="ml" no="§5" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Framework defaults</strong> encode these rules. PyTorch’s <code>nn.Linear</code> draws weights uniformly from <M>{'\\pm1/\\sqrt{n}'}</M> (variance <M>{'1/(3n)'}</M>), and{' '}
+            <strong>Framework defaults</strong> keep the <M>{'1/n'}</M> scaling but not always the exact rule. PyTorch’s <code>nn.Linear</code> draws weights uniformly from <M>{'\\pm1/\\sqrt{n}'}</M> (variance <M>{'1/(3n)'}</M>), and{' '}
             <code>kaiming_normal_</code> gives He initialization for ReLU networks.
           </p>
           <p>
@@ -412,7 +412,7 @@ export default function Init() {
               <strong>One fixed scale for every layer.</strong> The right <M>{'\\sigma_w'}</M> depends on the fan-in <M>n</M>. A value that suits a 64-wide layer is too large for a 4096-wide one.
             </>,
             <>
-              <strong>Xavier with ReLU.</strong> ReLU halves the mean square every layer, so 30 layers shrink it by <M>{'2^{-29}\\approx 2\\times10^{-9}'}</M>. Use He for ReLU.
+              <strong>Xavier with ReLU.</strong> ReLU halves the mean square every layer, so from layer 1 to layer 30 it falls to <M>{'2^{-29}\\approx 2\\times10^{-9}'}</M> of its size. Use He for ReLU.
             </>,
             <>
               <strong>All-zero initialization.</strong> Every unit in a layer then computes the same thing and receives the same gradient, so they stay identical forever. Randomness breaks the
@@ -460,12 +460,12 @@ export default function Init() {
           prompt="Why not start every weight at exactly 0?"
           choices={[
             { t: 'Because zero weights make the loss infinite', why: 'The loss is finite; the network just outputs a constant.' },
-            { t: 'Because every unit in a layer would compute the same output and get the same gradient, so they could never become different', ok: true, why: 'Identical starting points plus identical gradients keep the units identical. Random initialization breaks this symmetry.' },
+            { t: 'Because every unit would stay identical to the others', ok: true, why: 'Identical starting points plus identical gradients keep the units identical. Random initialization breaks this symmetry.' },
             { t: 'Because gradients cannot be computed at 0', why: 'Gradients are well defined at 0. The issue is that they are identical across units (and with ReLU they are zero).' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Initialization only fixes the starting point. During training the weights move and the variance can drift again. Normalization layers and residual connections keep it in range for the
         whole run.
       </Callout>

@@ -360,7 +360,7 @@ export default function Scaling() {
           </p>
           <p>
             Standardizing fixes each feature's scale but not the correlation between features. Rotating the features onto their principal components and then scaling those (called
-            whitening) would make the bowl perfectly round, <M>{'\\kappa = 1'}</M>. It is rarely worth it for inputs; adaptive optimizers such as Adam handle much of the rest.
+            whitening) would make the bowl perfectly round, <M>{'\\kappa = 1'}</M>. It is rarely worth it for inputs: a mild leftover tilt costs only a few extra steps. Adam does not remove it either, because it rescales one weight at a time and cannot rotate.
           </p>
         </Deeper>
       </Section>
@@ -452,8 +452,8 @@ export default function Scaling() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        So far the weights could go anywhere. Next: optimizing when they must satisfy a constraint, the idea behind support vector machines and a new reading of regularization.
+      <Callout label="Where this leads">
+        So far the weights could go anywhere. The lesson on constraints covers optimizing when they must satisfy a condition, the idea behind support vector machines and a new reading of regularization.
       </Callout>
     </>
   )

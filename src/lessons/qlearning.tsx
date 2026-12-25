@@ -122,7 +122,7 @@ export function QFigure({ q, no }: { q: QL; no?: string }) {
             rows={[
               ['Episodes', A.episode],
               ['Moves', A.steps],
-              [<Key c="cd" name="Discounted return">{'G'}</Key>, rets.length ? `${fmt(rets[rets.length - 1], 3)} (last episode)` : '–'],
+              [<Key c="cd" name="Discounted return">{'G'}</Key>, rets.length ? `${fmt(rets[rets.length - 1], 3)} (last episode)` : '…'],
               ['Arrows matching the optimal policy', `${match} of ${active}`],
             ]}
           />
@@ -212,7 +212,7 @@ export function ReplayFigure({ q, no }: { q: QL; no?: string }) {
           <Readout
             rows={[
               ['Transitions stored', `${buf.length} (last ${BUF} kept)`],
-              ['Different starting cells in batch', batch.length ? `${distinct} of 8` : '–'],
+              ['Different starting cells in batch', batch.length ? `${distinct} of 8` : '…'],
             ]}
           />
           <div className="hint">
@@ -321,7 +321,7 @@ export default function QLearning() {
 
       <Section id="math" no="§2" title="The mathematics">
         <p>
-          The optimal action values <M>{'Q^*(s,a)'}</M> obey the Bellman optimality equation from last lesson, written for actions instead of states:
+          The optimal action values <M>{'Q^*(s,a)'}</M> obey the Bellman optimality equation from the value iteration lesson, written for actions instead of states:
         </p>
         <MB>{"Q^*(s,\\ca{a}) = \\E\\big[\\,\\cb{r} + \\ce{\\gamma}\\,\\max_{a'} Q^*(s', a')\\,\\big]"}</MB>
         <p>
@@ -372,7 +372,7 @@ export default function QLearning() {
             ["Q \\leftarrow Q + \\alpha\\,(y - Q) = (1 - \\alpha)\\,Q + \\alpha\\,y", 'Rearrange the update: the new value is a blend of the old value and the new sample.'],
             ['Q_n = \\tfrac{1}{n}\\,(y_1 + \\dots + y_n) \\text{ when } \\alpha = \\tfrac1n', 'With α = 1/n on the n-th visit, the blend is exactly the running average of all targets seen.'],
             ["\\text{average of } y \\;\\to\\; \\E[\\,r + \\gamma \\max_{a'} Q(s',a')\\,]", 'Averages of samples approach the expectation. That expectation is the right side of the Bellman optimality equation.'],
-            ['Q \\to Q^* \\text{ if every } (s, a) \\text{ is tried infinitely often}', 'Repeatedly replacing Q by its Bellman target is value iteration done by sampling; exploration makes sure no pair is starved of samples.'],
+            ['Q \\to Q^* \\text{ if every } (s, a) \\text{ is tried infinitely often and } \\alpha \\text{ shrinks suitably, as } \\tfrac1n \\text{ does}', 'Repeatedly replacing Q by its Bellman target is value iteration done by sampling; exploration makes sure no pair is starved of samples. With a fixed α on a slippery floor, Q keeps jittering around the right values.'],
           ]}
         />
         <p>
@@ -389,7 +389,7 @@ export default function QLearning() {
         </p>
         <Steps
           rows={[
-            ["L(\\mathbf{w}) = \\tfrac12\\big(y - Q(s,a;\\mathbf{w})\\big)^2,\\quad y = r + \\gamma\\max_{a'} Q(s',a';\\mathbf{w}^-)", 'Treat the target y as a fixed label and fit Q to it, like regression.'],
+            ["L(\\mathbf{w}) = \\tfrac12\\big(y - Q(s,a;\\mathbf{w})\\big)^2,\\quad y = r + \\gamma\\max_{a'} Q(s',a';\\mathbf{w}^-)", 'Treat the target y as a fixed label and fit Q to it, like regression. Here w⁻ is a frozen copy of the weights, explained below.'],
             ['\\nabla_{\\mathbf{w}} L = -\\big(y - Q(s,a;\\mathbf{w})\\big)\\,\\nabla_{\\mathbf{w}} Q(s,a;\\mathbf{w})', 'Chain rule; y is held constant, so only Q contributes.'],
             ['\\mathbf{w} \\leftarrow \\mathbf{w} + \\alpha\\,\\delta\\,\\nabla_{\\mathbf{w}} Q(s,a;\\mathbf{w})', 'A gradient descent step. For a table (one weight per state and action) ∇Q is 1 for the visited entry and 0 elsewhere, which gives back the tabular update.'],
           ]}
@@ -412,12 +412,12 @@ export default function QLearning() {
       <Section id="ml" no="§6" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Atari from pixels.</strong> In 2015 a single DQN, with replay and a target network, learned dozens of Atari games from raw screens and the score, often at human
+            <strong>Atari from pixels.</strong> In 2015 a single DQN design, with replay and a target network, was trained separately on each of 49 Atari games from raw screens and the score, often reaching human
             level.
           </p>
           <p>
             <strong>Temporal-difference learning everywhere.</strong> The idea of training a guess toward “reward plus the next guess” powers value networks in game-playing systems and
-            the critics in actor-critic methods (next lesson).
+            the critics in actor-critic methods.
           </p>
           <p style={{ margin: 0 }}>
             <strong>Exploration versus exploitation.</strong> ε-greedy is the simplest answer to a question every recommender, ad system and online experiment faces: show what seems best,
@@ -442,7 +442,7 @@ export default function QLearning() {
               stale value forever.
             </>,
             <>
-              <strong>Training a network on consecutive frames with a moving target.</strong> Without replay and a target network, deep Q-learning often diverges. Both fixes are needed.
+              <strong>Training a network on consecutive frames with a moving target.</strong> Without replay and a target network, deep Q-learning is often unstable. The original DQN relied on both fixes.
             </>,
           ]}
         />
@@ -478,7 +478,7 @@ export default function QLearning() {
           id="offpolicy"
           prompt="The agent explores randomly 20% of the time, yet Q-learning converges to the values of the greedy policy. Why?"
           choices={[
-            { t: 'The target uses the max over next actions, not the action actually taken next', ok: true, why: 'The target asks how good s′ is if you act as well as possible from there, so exploratory moves do not leak into the values.' },
+            { t: 'The target uses the best next action, not the one taken', ok: true, why: 'The target asks how good s′ is if you act as well as possible from there, so exploratory moves do not leak into the values.' },
             { t: 'Exploration moves are not used for updates', why: 'Every move is used. The update for an exploratory move is just as valid; the target still uses the max.' },
             { t: 'Because ε is small enough to ignore', why: 'Even with ε = 0.9 the max in the target keeps learning greedy values, as long as every pair keeps being tried.' },
           ]}
@@ -487,14 +487,14 @@ export default function QLearning() {
           id="target"
           prompt="What is the target network in DQN for?"
           choices={[
-            { t: 'It keeps the regression target fixed for a while so the network is not chasing a target that moves with every update', ok: true, why: 'Without it, changing w changes y too, which can feed back into oscillation or divergence.' },
+            { t: 'It keeps the regression target fixed for a while', ok: true, why: 'Without it, changing w changes y too, which can feed back into oscillation or divergence.' },
             { t: 'It explores while the online network exploits', why: 'Exploration is done by ε-greedy on the online network. The target network only computes y.' },
             { t: 'It stores old transitions', why: 'That is the replay buffer.' },
             { t: 'It is a second network averaged with the first to reduce variance', why: 'It is not averaged in; it is a frozen copy used only to compute targets.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Q-learning learns values and derives a policy by taking the max. Policy gradients skip the values and adjust the policy’s probabilities directly, which also works when actions
         are continuous or the best policy is random.
       </Callout>

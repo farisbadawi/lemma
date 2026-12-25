@@ -769,7 +769,7 @@ export default function Explain() {
       <Section id="ml" no="§6" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Debugging a model that is too good.</strong> If the top-ranked feature is a record ID, a timestamp or something written down after the outcome, the model has found a leak, not a
+            <strong>Debugging a model that is too good.</strong> If the top-ranked feature is a record ID, a timestamp or something written down after the outcome, the model has probably found a leak, not a
             pattern. Permutation importance on held-out data is the standard first check, and it finds proxies the same way: a postcode standing in for income, a hospital name standing in for how
             sick the patients are.
           </p>
@@ -889,8 +889,8 @@ export default function Explain() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        So far every model made one prediction and stopped. Next come decisions that unfold over time, where each action changes what happens later: Markov decision processes.
+      <Callout label="Where this leads">
+        So far every model made one prediction and stopped. Reinforcement learning is about decisions that unfold over time, where each action changes what happens later: Markov decision processes.
       </Callout>
     </>
   )

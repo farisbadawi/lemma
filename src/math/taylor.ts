@@ -140,7 +140,7 @@ export const NSURFS: NSurf[] = [
     dom: [-3, 3, -2.4, 2.4],
     start: [-2.4, 0.5],
     levels: [-0.9, -0.6, -0.3, 0, 0.5, 1, 2, 3, 4.5, 6.5],
-    note: 'Minima sit at y = ±1.41. Start with |y| < 0.82 and the model is a saddle: Newton jumps to the saddle point at the origin, while gradient descent slides off to a minimum.',
+    note: 'Minima sit at y = ±1.41. Start with |y| below 0.63 and Newton falls into the saddle point at the origin, while gradient descent slides off to a minimum. From 0.63 to 0.82 the model is still a saddle, but Newton overshoots and lands in a valley.',
   },
 ]
 

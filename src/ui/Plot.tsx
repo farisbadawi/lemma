@@ -35,6 +35,32 @@ type PlotProps = {
   label: string
 }
 
+/** Spare height beside a tall control panel. The plot grows into it, so the stage has no empty bands. */
+function useSpare(wrap: { current: HTMLDivElement | null }) {
+  const [extra, setExtra] = useState(0)
+  useLayoutEffect(() => {
+    const el = wrap.current!
+    const stage = el.closest<HTMLElement>('.fig-stage')
+    const side = stage?.parentElement?.querySelector<HTMLElement>(':scope > .fig-side')
+    if (!stage || !side) return
+    const measure = () => {
+      const S = stage.getBoundingClientRect(), D = side.getBoundingClientRect()
+      const last = side.lastElementChild?.getBoundingClientRect(), first = stage.firstElementChild?.getBoundingClientRect(), end = stage.lastElementChild?.getBoundingClientRect()
+      if (!last || !first || !end) return
+      const plots = [...stage.querySelectorAll<HTMLElement>('[data-grow]')]
+      const own = end.bottom - first.top + 2 * parseFloat(getComputedStyle(stage).paddingTop) - plots.reduce((t, p) => t + +p.dataset.grow!, 0)
+      const want = last.bottom - D.top + parseFloat(getComputedStyle(side).paddingBottom)
+      const next = D.top > S.bottom - 8 ? 0 : Math.max(0, Math.floor((want - own) / Math.max(1, plots.length)))
+      setExtra((old) => (Math.abs(next - old) > 24 || (next === 0 && old > 0) ? next : old)) // ignore small changes, so nothing jitters while dragging
+    }
+    const ro = new ResizeObserver(measure)
+    ro.observe(stage)
+    for (const c of side.children) ro.observe(c)
+    return () => ro.disconnect()
+  }, [wrap])
+  return extra
+}
+
 export function Plot({ dom, aspect = 1.6, equal, maxH = 520, xlabel, ylabel, axes = true, grid = true, heat, onBackground, children, label }: PlotProps) {
   const wrap = useRef<HTMLDivElement>(null)
   const [W, setW] = useState(640)
@@ -44,14 +70,21 @@ export function Plot({ dom, aspect = 1.6, equal, maxH = 520, xlabel, ylabel, axe
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
+  const extra = useSpare(wrap)
   const [x0, x1, y0, y1] = dom
   const a = equal ? (x1 - x0) / (y1 - y0) : aspect
   let H = Math.round(W / a)
   let Wd = W
-  if (H > maxH) {
-    H = maxH
+  const cap = maxH + extra
+  if (H > cap) {
+    H = cap
     if (equal) Wd = Math.round(H * a)
-  }
+  } else if (!equal) H = Math.max(H, Math.min(H + extra, Math.round(W * 0.86)))
+  useLayoutEffect(() => {
+    // How much taller than its natural size this plot is now, so the next measurement can subtract it.
+    const natural = Math.min(Math.round(W / a), maxH)
+    wrap.current!.dataset.grow = String(Math.max(0, H - natural))
+  })
   const pad = axes ? PAD : { l: 6, r: 6, t: 6, b: 6 }
   const w = Wd - pad.l - pad.r
   const h = H - pad.t - pad.b

@@ -227,7 +227,7 @@ export function DropoutFigure({ no }: { no?: string }) {
               ['Units kept', `${mask.reduce((s2, m) => s2 + m, 0)} of ${ACT.length}`],
               [<Key c="cb">{'\\textstyle\\sum a_i\\text{ (input)}'}</Key>, fmt(sum(ACT))],
               [<Key c="cd">{'\\textstyle\\sum y_i\\text{ (this mask)}'}</Key>, fmt(sum(y))],
-              [<Key c="ce">{`\\textstyle\\text{average over ${run.n} masks}`}</Key>, avg ? fmt(sum(avg)) : '–'],
+              [<Key c="ce">{`\\textstyle\\text{average over ${run.n} masks}`}</Key>, avg ? fmt(sum(avg)) : '…'],
             ]}
           />
           <div className="hint">
@@ -473,7 +473,7 @@ export default function NormDropout() {
       <Deeper title="Why give the scale back with γ and β?">
         <p>
           Forcing every layer to mean 0 and spread 1 could remove something useful (for example, a sigmoid works very differently near 0 than near 3). With{' '}
-          <M>{'\\ca{\\gamma} = \\sqrt{\\sigma^2+\\varepsilon}'}</M> and <M>{'\\ca{\\beta} = \\mu'}</M> the layer can undo the normalization exactly, so nothing is lost. What changes is that the
+          <M>{'\\ca{\\gamma} = \\sqrt{\\sigma^2+\\varepsilon}'}</M> and <M>{'\\ca{\\beta} = \\mu'}</M> batch norm can undo the normalization of that batch exactly, so little is lost. (Layer norm cannot: each sample has its own <M>{'\\mu'}</M> and <M>{'\\sigma'}</M>, while the scale and shift are shared by all samples.) What changes is that the
           scale is now held in two parameters that gradient descent can adjust directly, instead of being smeared across every weight in earlier layers.
         </p>
         <p>
@@ -567,7 +567,7 @@ export default function NormDropout() {
       </Section>
       <ResidualFigure no="3" />
       <p>
-        With small weights (<M>{'\\sigma = 0.5'}</M>) the violet plain curve dives towards <M>{'10^{-10}'}</M> while the ochre residual curve stays near <M>{'10^0 = 1'}</M>. Push{' '}
+        With small weights (<M>{'\\sigma = 0.5'}</M>) the violet plain curve dives towards <M>{'10^{-10}'}</M> while the ochre residual curve stays within a factor of 10 of <M>{'10^0 = 1'}</M>. Push{' '}
         <M>{'\\sigma'}</M> and <M>L</M> up and the residual gradient grows instead, because every block adds a little. Choosing <M>{'F(x)/\\sqrt L'}</M> shrinks each branch and keeps it
         near 1 at any depth. Real networks do the same job by putting normalization inside each branch or starting each branch’s last <M>{'\\gamma'}</M> at zero.
       </p>
@@ -593,7 +593,7 @@ export default function NormDropout() {
         <Mistakes
           items={[
             <>
-              <strong>Normalizing along the wrong axis.</strong> Batch norm averages over samples, so with a batch of one every variance is 0 and every output is <M>{'\\beta'}</M>. Use
+              <strong>Normalizing along the wrong axis.</strong> Batch norm averages over samples, so in a dense layer a batch of one makes every variance 0 and every output <M>{'\\beta'}</M>. Use
               layer norm when batches are tiny or sequences vary in length.
             </>,
             <>
@@ -605,7 +605,7 @@ export default function NormDropout() {
               Frameworks already apply it; do not add it again.
             </>,
             <>
-              <strong>Thinking residuals solve everything.</strong> The skip path stops gradients from vanishing, but unscaled branches make activations and gradients grow with depth, as
+              <strong>Thinking residuals solve everything.</strong> The skip path makes vanishing gradients unlikely, but unscaled branches make activations and gradients grow with depth, as
               Figure 3 shows at large <M>{'\\sigma'}</M>. Branches still need normalization or careful scaling.
             </>,
           ]}
@@ -660,7 +660,7 @@ export default function NormDropout() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         These three tools appear together in the transformer block: attention and an MLP, each wrapped as <M>{'\\mathbf x + F(\\text{LN}(\\mathbf x))'}</M>, with dropout on the branches.
       </Callout>
     </>

@@ -499,7 +499,7 @@ export default function Transformer() {
         </p>
         <p>
           <strong>Multi-head attention.</strong> Split the work into <M>h</M> heads. Head <M>k</M> has its own projections <M>{'W_Q^{(k)}, W_K^{(k)}, W_V^{(k)}\\in\\R^{d\\times d_k}'}</M> with{' '}
-          <M>{'d_k = d/h'}</M>, and runs the attention of the previous lesson:
+          <M>{'d_k = d/h'}</M>, and runs the attention from the attention lesson:
         </p>
         <MB>{'\\text{head}_k = \\text{softmax}\\!\\Big(\\tfrac{Q_k K_k^\\top}{\\sqrt{d_k}}\\Big)V_k, \\qquad \\ce{\\text{MHA}(X)} = [\\text{head}_1,\\dots,\\text{head}_h]\\,W_O'}</MB>
         <p>
@@ -602,12 +602,12 @@ export default function Transformer() {
             rows={[
               ['\\mathbf x_{\\ell+1} = \\mathbf x_\\ell + F_\\ell(\\mathbf x_\\ell)', 'One pre-norm block: the stream plus an update (the norm is inside F).'],
               ['\\mathbf x_L = \\mathbf x_0 + \\sum_{\\ell=0}^{L-1} F_\\ell(\\mathbf x_\\ell)', 'Apply it L times. Every update lands on the same running sum.'],
-              ['\\frac{\\partial \\mathbf x_L}{\\partial \\mathbf x_0} = I + \\frac{\\partial}{\\partial \\mathbf x_0}\\sum_{\\ell} F_\\ell(\\mathbf x_\\ell)', 'Differentiate. The identity I survives whatever the F’s do, so gradients reach the first block undiminished.'],
+              ['\\frac{\\partial \\mathbf x_L}{\\partial \\mathbf x_0} = I + \\frac{\\partial}{\\partial \\mathbf x_0}\\sum_{\\ell} F_\\ell(\\mathbf x_\\ell)', 'Differentiate. The identity I is always there: a direct path to the first block that passes through no F. The gradient vanishes only if the F terms happen to cancel it, which is unlikely.'],
             ]}
           />
           <p>
             In post-norm, <M>{'\\mathbf x_{\\ell+1} = \\text{LN}(\\mathbf x_\\ell + F_\\ell(\\mathbf x_\\ell))'}</M>. Every path back to <M>{'\\mathbf x_0'}</M> passes through <M>L</M> layer norms, each dividing
-            by a spread, and there is no clean <M>I</M>. That is why the original transformer needed a slow learning-rate warm-up, and why deep models switched to pre-norm.
+            by a spread, and there is no clean <M>I</M>. Xiong et al. (2020) also showed that, at initialization, post-norm gives large gradients near the output layer, which is why the original transformer needed a slow learning-rate warm-up. Pre-norm can train without one.
           </p>
         </Deeper>
       </Section>
@@ -623,7 +623,7 @@ export default function Transformer() {
           </p>
           <p style={{ margin: 0 }}>
             <strong>Modern variants keep the skeleton.</strong> Llama-style models swap layer norm for RMSNorm (no mean subtraction), the ReLU MLP for a gated one (SwiGLU), and added positions for
-            rotary ones. A forward pass costs about 2 multiply-adds per parameter per token, which is why the MLP dominates compute as well.
+            rotary ones. A forward pass costs about one multiply and one add (2 operations) per weight per token, so the MLP dominates compute as well, unless the context is several times longer than <M>d</M>.
           </p>
         </InML>
       </Section>
@@ -685,7 +685,7 @@ export default function Transformer() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Stack these blocks, add a causal mask and a softmax over the vocabulary, and you have a language model. The MLP holds two thirds of each block; mixture of experts keeps many MLPs and lets
         each token use only a few.
       </Callout>

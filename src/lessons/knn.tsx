@@ -274,7 +274,7 @@ export function CurseFigure({ no }: { no?: string }) {
           />
           <div className="hint">
             Each run draws {NPTS} points and one query uniformly in the cube <M>{'[0,1]^d'}</M>, and plots every distance divided by the farthest one. The theory also averages over random queries, so
-            it fits one query best when <M>d</M> is large.
+            one fixed query gives a slightly smaller value, close to <M>{'\\sqrt{1.2/d}'}</M>, however large <M>d</M> is.
           </div>
         </>
       }
@@ -430,11 +430,11 @@ export default function Knn() {
 
       <Section id="curse" no="§5" title="The curse of dimensionality">
         <p>
-          kNN assumes that a query’s nearest neighbours are much nearer than a random point. In two dimensions that holds. With hundreds of features (pixels, word counts, sensor readings) it quietly
+          kNN assumes that a query’s nearest neighbours are much nearer than a random point. In two dimensions that holds. With hundreds of features that vary independently of each other it quietly
           breaks: every point ends up roughly the same distance away.
         </p>
         <p>
-          Figure 2 measures this. It scatters 300 points at random in a cube with <M>d</M> sides and records the distance from one random query to each. Watch the ratio of nearest to farthest as{' '}
+          Figure 2 measures this. It scatters 300 points at random in a cube with <M>d</M> dimensions and records the distance from one random query to each. Watch the ratio of nearest to farthest as{' '}
           <M>d</M> grows.
         </p>
         <CurseFigure no="2" />
@@ -445,7 +445,7 @@ export default function Knn() {
         <MB>{'\\frac{\\text{sd}(D^2)}{\\text{mean}(D^2)} = \\sqrt{\\frac{1.4}{d}}'}</MB>
         <p>
           Read it as: the wobble of squared distances, compared with their size, shrinks like one over root <M>d</M>. At <M>{'d = 100'}</M> it is about 0.12, so nearly every point sits within a
-          few percent of the same distance. Compare the formula with the measured value in the readout.
+          margin of 12% around the typical distance. The measured value in the readout uses one fixed query, so it comes out slightly lower, near <M>{'\\sqrt{1.2/d}'}</M>.
         </p>
         <Deeper title="Deriving the 1/√d law">
           <p>
@@ -471,7 +471,7 @@ export default function Knn() {
             distance. Retrieval for language models works this way.
           </p>
           <p>
-            <strong>Learned features beat raw ones.</strong> The curse of dimensionality is why kNN on raw pixels is weak but kNN on a network’s embeddings is strong: the network maps data to a space
+            <strong>Learned features beat raw ones.</strong> kNN on raw photo pixels is weak, because two photos of the same thing can differ at almost every pixel. kNN on a network’s embeddings is strong: the network maps data to a space
             where distance means similarity.
           </p>
           <p style={{ margin: 0 }}>
@@ -494,7 +494,7 @@ export default function Knn() {
               <strong>Using an even k with two classes.</strong> Votes can tie. Pick an odd <M>k</M> or state a tie rule (here: the single nearest neighbour decides).
             </>,
             <>
-              <strong>Thinking “no training” means cheap.</strong> Every prediction measures the distance to all <M>n</M> stored points, and in high dimensions those distances barely differ.
+              <strong>Thinking “no training” means cheap.</strong> Done simply, every prediction measures the distance to all <M>n</M> stored points. Tree indexes and approximate search avoid most of that work, but the data must still be stored and searched.
             </>,
           ]}
         />
@@ -533,7 +533,7 @@ export default function Knn() {
           id="k1train"
           prompt="You fit kNN with k = 1 and then measure accuracy on the same training points. What do you get?"
           choices={[
-            { t: '100%, whatever the data', ok: true, why: 'Each training point finds itself at distance 0 and copies its own label. (Exact duplicates with different labels are the only exception.) This is why training accuracy cannot choose k.' },
+            { t: '100%, unless identical points disagree', ok: true, why: 'Each training point finds itself at distance 0 and copies its own label. (Exact duplicates with different labels are the only exception.) This is why training accuracy cannot choose k.' },
             { t: 'About the same as on new data', why: 'New points do not have a copy of themselves in the data set, so they can land in a noisy island and be misclassified.' },
             { t: 'About 50% for two classes', why: 'That would be guessing. kNN at k = 1 is the opposite: it memorizes the training set perfectly.' },
           ]}
@@ -552,7 +552,7 @@ export default function Knn() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         kNN uses distance to copy labels. k-means uses the same distances with no labels at all: it invents groups by repeatedly assigning each point to its nearest centre.
       </Callout>
     </>

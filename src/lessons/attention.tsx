@@ -376,7 +376,7 @@ export default function Attention() {
         </p>
         <p>
           Each query is compared with every key by a <Term t="dot">dot product</Term>, so aligned vectors score high. A <Term t="softmax">softmax</Term> turns one token’s scores into weights that
-          are positive and sum to 1. The token’s output is the weighted average of all the values. Nothing is picked outright: every token gets some share, and the shares are learned.
+          are positive and sum to 1. The token’s output is the weighted average of all the values. Nothing is picked outright: every token gets some share, and the shares are worked out afresh for each input from learned matrices.
         </p>
       </Section>
       <Predict
@@ -403,8 +403,8 @@ export default function Attention() {
           <M>{'\\cd{\\text{out}_i} = \\sum_j a_{ij}\\,\\cc{\\mathbf v_j}'}</M>, a weighted average of values.
         </p>
         <p>
-          Why separate <M>{'W_Q'}</M> and <M>{'W_K'}</M>? Because <M>{'QK^\\top = X W_Q W_K^\\top X^\\top'}</M>, and with <M>{'W_Q = W_K'}</M> this is symmetric: “sat” would attend to “cat” exactly as
-          much as “cat” attends to “sat”. Different matrices allow one-way relations. Try the <em>Rotate keys</em> preset: every score with itself becomes exactly 0, and <M>{'s_{ij} = -s_{ji}'}</M>.
+          Why separate <M>{'W_Q'}</M> and <M>{'W_K'}</M>? Because <M>{'QK^\\top = X W_Q W_K^\\top X^\\top'}</M>, and with <M>{'W_Q = W_K'}</M> this is symmetric: “sat” would score “cat” exactly as
+          highly as “cat” scores “sat”. Different matrices allow one-way relations. Try the <em>Rotate keys</em> preset: every score with itself becomes exactly 0, and <M>{'s_{ij} = -s_{ji}'}</M>.
         </p>
       </Section>
 
@@ -462,7 +462,7 @@ export default function Attention() {
         </p>
         <MB>{'M_{ij} = \\begin{cases} 0 & j \\le i \\\\ -\\infty & j > i \\end{cases}, \\qquad A = \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}} + M\\right)'}</MB>
         <p>
-          Since <M>{'e^{-\\infty} = 0'}</M>, future tokens get weight exactly 0, and the softmax denominator now sums only over allowed tokens, so each row still sums to 1. In Figure 11.1 the
+          Since <M>{'e^{-\\infty} = 0'}</M>, future tokens get weight exactly 0, and the softmax denominator now sums only over allowed tokens, so each row still sums to 1. In Figure 1 the
           hatched cells are the masked ones; the row for “the” collapses to a single 1.
         </p>
       </Section>
@@ -478,11 +478,11 @@ export default function Attention() {
             Each head has its own <M>{'W^{(h)} \\in \\R^{d_{\\text{model}}\\times d_k}'}</M>, usually with <M>{'d_k = d_v = d_{\\text{model}}/H'}</M>. Concatenating the <M>H</M> outputs side by side
             gives an <M>{'n\\times d_{\\text{model}}'}</M> matrix, and <M>{'W_O \\in \\R^{d_{\\text{model}}\\times d_{\\text{model}}}'}</M> mixes the heads back together. Because each head is narrower,
             <M>H</M> heads cost about the same as one full-width head. GPT-2 small uses <M>{'d_{\\text{model}} = 768'}</M> split into 12 heads of 64. Separate matrices mean separate notions of
-            “match”: trained heads often specialize, one tracking the previous word, another a matching bracket.
+            “match”: trained heads often specialize, one tracking the previous word, another linking a verb to its object.
           </p>
         </Deeper>
         <p>
-          Attention by itself cannot see word order. Let <M>P</M> be a permutation matrix (it reorders rows; <M>{'P^\\top P = I'}</M>) and feed in <M>PX</M>:
+          Attention without a mask cannot see word order. Let <M>P</M> be a permutation matrix (it reorders rows; <M>{'P^\\top P = I'}</M>) and feed in <M>PX</M>:
         </p>
         <Steps
           rows={[
@@ -561,14 +561,14 @@ export default function Attention() {
           id="att-mask"
           prompt="Why does a causal mask put −∞ into the scores before the softmax, instead of setting future weights to 0 afterwards?"
           choices={[
-            { t: 'Because e^(−∞) = 0, so future tokens get exactly zero weight and the allowed weights still sum to 1', ok: true, why: 'The softmax denominator then sums only over allowed tokens, so each row renormalizes by itself.' },
-            { t: 'There is no difference; both give the same weights', why: 'Zeroing afterwards keeps the other weights as they were, so each row sums to less than 1. For “the” only about a quarter of the weight would survive.' },
+            { t: 'Because future tokens then get exactly zero weight', ok: true, why: 'The softmax denominator then sums only over allowed tokens, so each row renormalizes by itself.' },
+            { t: 'There is no difference; both give the same weights', why: 'Zeroing afterwards keeps the other weights as they were, so each row sums to less than 1. With the starting values of Figure 1, the row for “the” would sum to only 0.78.' },
             { t: 'Because −∞ is cheaper to compute than 0', why: 'Both are a single assignment. What matters is how the softmax treats the value.' },
           ]}
         />
         <MCQ
           id="att-perm"
-          prompt="A model has attention but no positional information. You reverse the order of the input tokens. What happens to the attention outputs?"
+          prompt="A model has attention with no mask and no positional information. You reverse the order of the input tokens. What happens to the attention outputs?"
           choices={[
             { t: 'Nothing at all; the outputs come back in the original order', why: 'Each output stays attached to its own token, so the list of outputs is reversed as well.' },
             { t: 'Each token gets the same output as before, and the list is reversed too', ok: true, why: 'Attention is permutation-equivariant (§6): reorder the input rows and the output rows reorder the same way. Without positions it cannot tell “dog bites man” from “man bites dog”.' },
@@ -576,7 +576,7 @@ export default function Attention() {
           ]}
         />
       </Section>
-      <Callout label="Up next">Attention lets tokens share information. The transformer block wraps it with an MLP, residual connections and normalization, then stacks the block many times.</Callout>
+      <Callout label="Where this leads">Attention lets tokens share information. The transformer block wraps it with an MLP, residual connections and normalization, then stacks the block many times.</Callout>
     </>
   )
 }

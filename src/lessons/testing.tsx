@@ -799,7 +799,7 @@ export default function Testing() {
         <MB>{'p_{(k)} \\le \\frac{k}{\\cb{m}}\\,\\ca{\\alpha}'}</MB>
         <p>
           Read: “the <M>k</M>-th smallest p-value must be at most <M>{'k/m'}</M> of <M>{'\\alpha'}</M>”. Find the largest <M>k</M> that passes, and call that test and every test with a
-          smaller p-value a discovery. BH does not promise zero false alarms. It promises that, on average, at most a share <M>{'\\alpha'}</M> of your discoveries are false.
+          smaller p-value a discovery. BH does not promise zero false alarms. When the tests are independent, or tend to move together, it promises that, on average, at most a share <M>{'\\alpha'}</M> of your discoveries are false.
         </p>
         <Worked title="Worked example: three rules, five p-values">
           <p style={{ margin: 0 }}>
@@ -848,7 +848,7 @@ export default function Testing() {
           </p>
           <p>
             <strong>p-hacking across metrics and seeds.</strong> Train with 5 seeds, track 8 metrics, and you have 40 comparisons. By §5 the chance that at least one looks significant by
-            luck is <M>{'1 - 0.95^{40} = 87\\%'}</M>. Fix the metric before the run, or correct for the number of comparisons.
+            luck would be <M>{'1 - 0.95^{40} = 87\\%'}</M> if they were independent. Metrics from the same run overlap, so the real figure is lower, but still far above 5%. Fix the metric before the run, or correct for the number of comparisons.
           </p>
           <p style={{ margin: 0 }}>
             <strong>Screening at scale.</strong> Interpretability and feature-selection work often tests thousands of neurons or features for a link to some behaviour. BH is the usual
@@ -937,7 +937,7 @@ export default function Testing() {
           prompt="A comparison of two models gives p = 0.03. Which statement is correct?"
           choices={[
             { t: 'There is a 3% chance that the models are equally good', why: 'That would be the probability of the null given the data. The p-value goes the other way: it assumes the null and asks about the data.' },
-            { t: 'If the models were equally good, a gap at least this large would show up in 3% of experiments', ok: true, why: 'This is the definition: the tail area of the null distribution beyond the observed gap.' },
+            { t: 'If they were equal, 3% of runs would show such a gap or more', ok: true, why: 'This is the definition: the tail area of the null distribution beyond the observed gap.' },
             { t: 'The new model is 3% better', why: 'The p-value is not an effect size. A tiny gain can have a tiny p-value when n is huge.' },
             { t: '97% of repeat experiments would also be significant', why: 'That is a question about power, which depends on the true effect and the sample size, not on this one p-value.' },
           ]}
@@ -947,7 +947,7 @@ export default function Testing() {
           prompt="An experiment with 20% power to detect a 2-point gain returns p = 0.30. What can you conclude?"
           choices={[
             { t: 'The new model is no better than the old one', why: 'With 20% power the test misses a real 2-point gain 4 times out of 5, so a miss tells you almost nothing.' },
-            { t: 'Very little: this result was likely whether or not a 2-point gain exists', ok: true, why: 'An underpowered test usually fails to fire either way. Collect more data, or report an interval for the gain.' },
+            { t: 'Very little: the test was too weak to tell', ok: true, why: 'An underpowered test usually fails to fire either way. Collect more data, or report an interval for the gain.' },
             { t: 'The new model is worse', why: 'A large p-value is not evidence for the opposite effect. It only says the data are compatible with no difference.' },
           ]}
         />
@@ -961,8 +961,8 @@ export default function Testing() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        A p-value answers “could this be luck?”. It does not say how large the gain plausibly is. Next comes the bootstrap, which puts a range around any number you measure by resampling the
+      <Callout label="Where this leads">
+        A p-value answers “could this be luck?”. It does not say how large the gain plausibly is. The bootstrap does: it puts a range around any number you measure by resampling the
         data you already have, with no bell-curve formula required.
       </Callout>
     </>

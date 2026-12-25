@@ -535,8 +535,8 @@ export default function Metrics() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        These tools evaluate any classifier. Next we open up the most flexible one: a neural network, and the backpropagation algorithm that trains it.
+      <Callout label="Where this leads">
+        These tools evaluate any classifier. The backpropagation lesson opens up the most flexible one: a neural network, and the backpropagation algorithm that trains it.
       </Callout>
     </>
   )

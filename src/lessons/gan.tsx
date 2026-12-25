@@ -60,8 +60,8 @@ export function GameFigure({ no, store, init, title }: { no?: string; store: str
               ['Round', String(game.t)],
               [<Key c="cb">{'\\overline{D(x_{\\text{real}})}'}</Key>, fmt(meanD(real.slice(0, 300)), 3)],
               [<Key c="ca" name="Average score given to fakes">{'\\overline{D(G(z))}'}</Key>, fmt(meanD(fake.slice(0, 300)), 3)],
-              [<Key c="ce">{'D\\text{ loss}'}</Key>, last ? fmt(last.d, 3) : '–'],
-              [<Key c="ca">{'G\\text{ loss}'}</Key>, last ? fmt(last.g, 3) : '–'],
+              [<Key c="ce">{'D\\text{ loss}'}</Key>, last ? fmt(last.d, 3) : '…'],
+              [<Key c="ca">{'G\\text{ loss}'}</Key>, last ? fmt(last.g, 3) : '…'],
               ['Fakes with x < 0', `${Math.round(left * 100)}%`],
             ]}
           />
@@ -213,10 +213,10 @@ export function OptimalFigure({ no }: { no?: string }) {
                 D*(x)
               </text>
               <text x={s.x(1.5)} y={s.y(pd(1.5)) - 7} textAnchor="middle" style={lbl('var(--cb)')}>
-                p_data
+                real data
               </text>
               <text x={s.x(st.m)} y={Math.max(s.y(1.04), s.y(pg(st.m)) - 7)} textAnchor="middle" style={lbl('var(--ca)')}>
-                p_g
+                generated data
               </text>
               <line x1={s.x(st.x)} x2={s.x(st.x)} y1={s.y(0)} y2={s.y(D)} stroke="var(--ink-3)" strokeDasharray="3 3" />
               <Handle s={s} x={st.m} y={Math.min(1.02, pg(st.m))} color="var(--ca)" label="Generator bump: drag to move and reshape" onMove={(x, y) => set((q) => ({ ...q, m: +x.toFixed(2), s: +Math.max(0.25, Math.min(2, 1 / (Math.max(0.2, y) * Math.sqrt(2 * Math.PI)))).toFixed(2) }))} />
@@ -356,7 +356,7 @@ export default function GAN() {
           so the global optimum of the game is <M>{'p_g = p_{\\text{data}}'}</M>, with <M>{'D^* = \\tfrac12'}</M> and <M>{'V = -\\log 4'}</M>.
         </p>
         <p>
-          The lower panel of Figure 2 also shows the catch. Slide <M>m</M> far from the data: once the bumps stop overlapping, JSD is stuck at <M>{'\\ln 2'}</M> and the curve is flat,
+          The lower panel of Figure 2 also shows the catch. Slide the generator’s mean (the slider labelled <M>m</M>, not the mixture above) far from the data: once the bumps stop overlapping, JSD is stuck at <M>{'\\ln 2'}</M> and the curve is flat,
           so its gradient is zero and gives no hint which way to move. This is why GANs need the non-saturating loss, a discriminator that is not trained to perfection, or other distances
           (the Wasserstein GAN).
         </p>
@@ -369,10 +369,10 @@ export default function GAN() {
         <GameFigure no="3" store="gan-fig3" init={{ real: 'two', kind: 'mlp', seed: 1 }} title="Two real bumps: the generator covers only one" />
         <p>
           From this initialization every fake ends up on the left bump. <M>D</M> stays near 1 over the right bump (only real data there) and dips over the left one, yet no fake moves
-          right. The reason is in the chain rule: the generator only feels <M>D</M>'s slope <em>where its own samples are</em>, and <M>D</M> is flat between the bumps.
+          right. The reason is in the chain rule: the generator only feels <M>D</M>'s slope <em>where its own samples are</em>, and there <M>D</M> is nearly flat, at about one third. It climbs only further right, where there are no fakes to feel it.
         </p>
         <p>
-          Nothing in the objective rewards variety. Press "New initialization": some seeds cover both bumps, some collapse. Real GANs suffer the same lottery at scale, producing one face, one pose or one
+          The full game does reward variety: its best outcome is an exact match with the data. A single generator step does not. It only asks each fake, one at a time, to look real to the current <M>D</M>. Press "New initialization": some seeds cover both bumps, some collapse. Real GANs suffer the same lottery at scale, producing one face, one pose or one
           digit over and over.
         </p>
       </Section>
@@ -380,7 +380,7 @@ export default function GAN() {
       <Section id="ml" no="§6" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Image synthesis.</strong> StyleGAN produced photorealistic faces years before diffusion models, and GANs remain the fastest generators: one forward pass per image, no
+            <strong>Image synthesis.</strong> StyleGAN (2018) produced photorealistic faces years before diffusion models did, and GANs are still among the fastest generators: one forward pass per image, no
             iterative sampling.
           </p>
           <p>
@@ -389,7 +389,7 @@ export default function GAN() {
           </p>
           <p style={{ margin: 0 }}>
             <strong>Why diffusion took over.</strong> The instability and mode collapse you saw are the main reasons most large image generators now use diffusion, which is trained with a
-            plain regression loss and covers all modes.
+            plain regression loss and usually covers more of the data.
           </p>
         </InML>
       </Section>
@@ -450,7 +450,7 @@ export default function GAN() {
           prompt="Why can a generator that is capable of making both bumps still collapse onto one?"
           choices={[
             { t: 'The discriminator does not know the second bump is real', why: 'It does: D stays close to 1 over the uncovered bump, because only real data are there.' },
-            { t: 'It only receives gradient from D\u2019s slope at its own samples, so a distant high-D region exerts no pull', ok: true, why: 'Right. The update is ∂(loss)/∂x · ∂G/∂θ evaluated at generated points. If D is flat between the modes, nothing moves samples across.' },
+            { t: 'It only feels the slope of D at its own samples', ok: true, why: 'Right. The update is ∂(loss)/∂x · ∂G/∂θ evaluated at generated points. If D is flat where the samples sit, nothing moves them across.' },
             { t: 'Its learning rate is too small', why: 'A larger step does not create a gradient where there is none; it mostly adds instability.' },
             { t: 'The minimax objective has its optimum at one mode', why: 'The optimum of the game is p_g = p_data, both modes. Collapse is a failure of the training dynamics, not of the objective.' },
           ]}
@@ -465,7 +465,7 @@ export default function GAN() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         GANs never compute a likelihood, and VAEs only bound it. Normalizing flows compute it exactly, by building the generator from invertible maps and tracking how each one stretches
         space.
       </Callout>

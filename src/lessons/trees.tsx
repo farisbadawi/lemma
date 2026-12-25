@@ -415,8 +415,8 @@ export default function Trees() {
         </p>
         <MB>{'H(p) = -p\\log_2 p - (1-p)\\log_2(1-p), \\qquad G(p) = 2p(1-p)'}</MB>
         <p>
-          Both are 0 for a pure group (<M>{'p = 0'}</M> or <M>{'p = 1'}</M>) and largest for a 50/50 mix. Entropy is the average number of yes-or-no questions still needed to name a point’s colour;
-          Gini is the chance that two points drawn at random have different colours.
+          Both are 0 for a pure group (<M>{'p = 0'}</M> or <M>{'p = 1'}</M>) and largest for a 50/50 mix. Entropy is the average number of yes-or-no questions needed per point to name the colours, when many points are asked about together as cleverly as possible;
+          Gini is the chance that two points drawn at random (putting the first back before drawing the second) have different colours.
         </p>
         <p>
           A split sends <M>{'n_L'}</M> points left (red share <M>{'p_L'}</M>) and <M>{'n_R'}</M> right (red share <M>{'p_R'}</M>). Writing <M>I</M> for whichever impurity you chose:
@@ -494,7 +494,7 @@ export default function Trees() {
             (gradient boosting, as in XGBoost and LightGBM) are among the strongest methods for tabular data.
           </p>
           <p>
-            <strong>Feature importance.</strong> Adding up the information gain each feature contributes across all its splits gives a quick ranking of which inputs the model relies on.
+            <strong>Feature importance.</strong> Adding up the information gain each feature contributes across all its splits, with each split weighted by the share of points that reach it, gives a quick ranking of which inputs the model relies on.
           </p>
           <p style={{ margin: 0 }}>
             <strong>No scaling needed.</strong> A split only asks whether a value is below a threshold, so stretching a feature’s units changes nothing. Compare k-nearest neighbours, where units
@@ -507,10 +507,10 @@ export default function Trees() {
         <Mistakes
           items={[
             <>
-              <strong>Choosing depth by training accuracy.</strong> A deep enough tree always reaches 100% on its training data. Judge depth on data the tree has not seen.
+              <strong>Choosing depth by training accuracy.</strong> A deep enough tree reaches 100% on its training data unless two points with the same inputs carry different labels. Judge depth on data the tree has not seen.
             </>,
             <>
-              <strong>Assuming greedy means optimal.</strong> On XOR-shaped data no single split has any gain, yet two splits classify perfectly. The greedy rule can stall or pick a poor first question.
+              <strong>Assuming greedy means optimal.</strong> On XOR-shaped data no single split has any gain, yet two levels of splits classify perfectly. The greedy rule can stall or pick a poor first question.
             </>,
             <>
               <strong>Forgetting the weights.</strong> Without the <M>{'n_L/n'}</M> and <M>{'n_R/n'}</M> factors, peeling off one point into a pure side would look like a great split.
@@ -558,7 +558,7 @@ export default function Trees() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Information gain measured how much a split tells you about the label. Mutual information generalizes that idea: how much knowing any one variable reduces uncertainty about another.
       </Callout>
     </>

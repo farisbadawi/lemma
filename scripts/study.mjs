@@ -7,8 +7,9 @@ try {
   const errors = []
   p.on('pageerror', (e) => errors.push(e.message))
   const url = 'http://localhost:' + (process.env.PORT || 5199) + '/#'
-  await p.goto(url + '/')
-  await p.locator('.plan').getByRole('button', { name: 'Transformers' }).click()
+  await p.goto(url + '/start')
+  await p.getByText('How language models work').first().click()
+  assert.equal(await p.evaluate(() => JSON.parse(localStorage['lemma:progress:v1']).path), 'lm')
   await p.goto(url + '/learn/testing')
   await p.getByLabel('Lesson notes').fill('test note')
   await p.getByText('Try a fresh problem').click()
@@ -53,14 +54,11 @@ try {
   await p.waitForFunction(() => document.querySelector('.numin')?.value === '7')
   await p.goto(url + '/study')
   await p.locator('summary', { hasText: 'Fit a line' }).getByText('Done').waitFor()
-  await p.getByText('Check my starting point').click()
-  for (let i = 0; i < 4; i++) {
-    await p.getByLabel('Practice answer').fill('999')
-    await p.locator('form button').click()
-    await p.locator('form button').click()
-  }
-  await p.getByText('Use this path').click()
-  assert.equal(await p.locator('.plan button[aria-pressed="true"]').innerText(), 'Foundations first')
+  await p.goto(url + '/start')
+  await p.getByRole('button', { name: 'Find my starting point' }).click()
+  await p.locator('.quiz input').waitFor()
+  while (await p.locator('.quiz input').count()) await p.getByRole('button', { name: 'I don’t know this' }).click()
+  await p.getByText(/From \d+ answers/).waitFor()
   assert.deepEqual(errors, [])
   console.log('Study, project, backup and mobile checks passed')
 } finally {

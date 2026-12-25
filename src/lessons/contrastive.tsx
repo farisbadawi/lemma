@@ -203,7 +203,7 @@ export function TemperatureFigure({ no }: { no?: string }) {
           <>
             <path d={fnPath(sc, (x) => Math.exp(x / st.tau) / Z)} fill="none" stroke="var(--ce)" strokeWidth={1.4} strokeDasharray="5 4" />
             <text x={sc.x(-1.02)} y={sc.y(0.97)} style={{ font: '10.5px var(--sans)', fill: 'var(--ce)' }}>
-              dashed: e^(s/τ) / Z, the weight any similarity would get
+              dashed: the share any similarity would get
             </text>
             {st.s.map((v, j) => {
               const p = a.p[j]
@@ -273,11 +273,11 @@ export default function Contrastive() {
         <MB>{'\\ell_i = -\\log \\frac{e^{\\cd{S_{ii}}/\\ca{\\tau}}}{\\sum_{j=1}^{N} e^{S_{ij}/\\ca{\\tau}}}'}</MB>
         <p>
           Read: “softmax the row with temperature <M>{'\\ca{\\tau}'}</M>, and pay minus the log of the probability given to the true partner”. It is exactly the{' '}
-          <Term t="ce">cross-entropy</Term> of an <M>N</M>-way classifier. If all similarities are equal the softmax is uniform and <M>{'\\ell_i = \\log N'}</M>; a perfect match drives it to 0.
+          <Term t="ce">cross-entropy</Term> of an <M>N</M>-way classifier. If all similarities are equal the softmax is uniform and <M>{'\\ell_i = \\log N'}</M>; the further the true partner stands above the rest, the closer the loss gets to 0.
         </p>
         <p>
           The symmetric version used by CLIP and in Figure 1 also scores every column (each b-view must pick its a-view) and averages all <M>2N</M> terms:{' '}
-          <M>{'L = \\frac{1}{2N}\\sum_i (\\ell_i^{\\text{row}} + \\ell_i^{\\text{col}})'}</M>. A small <M>\tau</M> (0.05 to 0.5 in practice) sharpens the softmax, as in Figure 2.
+          <M>{'L = \\frac{1}{2N}\\sum_i (\\ell_i^{\\text{row}} + \\ell_i^{\\text{col}})'}</M>. A small <M>\tau</M> (roughly 0.01 to 0.5 in practice) sharpens the softmax, as in Figure 2.
         </p>
       </Section>
 
@@ -323,11 +323,11 @@ export default function Contrastive() {
         <p>
           So a step <em>against</em> the gradient moves the anchor toward its partner <M>{'\\mathbf b_i'}</M> and away from <M>{'\\sum_j p_j\\mathbf b_j'}</M>, the softmax-weighted average of
           all candidates. Negatives the anchor already finds similar carry the biggest weights. Finally the step is projected onto the circle (its component along <M>{'\\mathbf a_i'}</M> is
-          removed) and the vector rescaled to length 1. The grey arrows in Figure 1 are exactly these steps.
+          removed) and the vector rescaled to length 1. The grey arrows in Figure 1 show these steps for the symmetric loss, which adds the matching column terms, with lengths rescaled for drawing.
         </p>
         <Deeper title="Why normalize, and why negatives are essential">
           <p>
-            Without the length-1 constraint the loss could shrink just by stretching vectors: doubling every vector doubles every similarity, which acts like halving <M>\tau</M>. Normalizing
+            Without the length-1 constraint the loss could shrink just by stretching vectors: doubling every vector multiplies every similarity by 4, which acts like dividing <M>\tau</M> by 4. Normalizing
             leaves direction as the only thing to learn.
           </p>
           <p>
@@ -341,7 +341,7 @@ export default function Contrastive() {
       <Section id="ml" no="§5" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>SimCLR</strong> trains image encoders exactly this way, with crops, colour jitter and blur as the augmentations, very large batches, and every other view in the batch as a
+            <strong>SimCLR</strong> trains image encoders in nearly this way, with crops, colour jitter and blur as the augmentations, very large batches, and every other view in the batch as a
             negative. A linear classifier trained on the frozen embeddings then rivals fully supervised training.
           </p>
           <p>
@@ -364,7 +364,7 @@ export default function Contrastive() {
             </>,
             <>
               <strong>“Lower τ is always better.”</strong> Low <M>\tau</M> pours the push onto the hardest negatives and makes training jumpy; high <M>\tau</M> pushes everything weakly and the
-              embeddings spread poorly. Typical values are 0.05 to 0.5.
+              embeddings spread poorly. Typical values run from about 0.01 to 0.5.
             </>,
             <>
               <strong>Dropping the negatives.</strong> Pulling positives together alone is solved by collapsing everything to one point. Methods without explicit negatives (BYOL, DINO) need other
@@ -399,7 +399,7 @@ export default function Contrastive() {
           prompt="You lower τ from 0.5 to 0.05. What happens to the push on the negatives?"
           choices={[
             { t: 'All negatives are pushed equally', why: 'Equal pushes happen at large τ, where the softmax flattens.' },
-            { t: 'Almost all of the push goes to the most similar (hardest) negative', ok: true, why: 'The push on negative j is p_j/τ, and a small τ makes the softmax concentrate on the largest similarity. Figure 2 at τ = 0.1 shows it.' },
+            { t: 'The most similar negatives get almost all of it', ok: true, why: 'The push on negative j is p_j/τ, and a small τ makes the softmax concentrate on the largest similarity. Figure 2 at τ = 0.1 shows it.' },
             { t: 'The easiest negatives get the most push', why: 'Easy negatives have low similarity, so their softmax shares become negligible.' },
           ]}
         />
@@ -413,7 +413,7 @@ export default function Contrastive() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Contrastive learning builds good embeddings but cannot create new images. Variational autoencoders learn a latent space you can sample from, and decode the samples back into data.
       </Callout>
     </>

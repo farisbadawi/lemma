@@ -19,7 +19,9 @@ Lemma is an interactive textbook for the maths behind machine learning and deep 
 - **Instruments, not illustrations.** Every figure runs the real algorithm live in your browser: real gradients, real eigenvectors, real backpropagation. Nothing is a canned animation.
 - **Equations that match the picture.** Colours are shared between diagrams and formulas, so the vermilion arrow is the vermilion symbol.
 - **Derivations with reasons.** Each step of a derivation sits next to the sentence explaining why it follows. No “it can be shown”.
-- **Checks that teach.** Numeric and multiple-choice questions with hints, worked solutions and an explanation for every wrong answer. Solve all checks or mark familiar material complete. Fresh practice is tracked separately.
+- **Checks that teach.** Numeric and multiple-choice questions with hints, worked solutions and an explanation for every wrong answer. A lesson is complete when every check is solved.
+- **Mastery tasks.** Each lesson ends with an explanation to write in your own words, a wrong argument to find the bad line in, and fresh problems. Sixteen lessons also have Python to write, run in the page and test.
+- **Sources you can open.** Each lesson lists where its claims come from.
 
 <p align="center"><img src="docs/lesson.png" alt="A lesson page" width="100%" /></p>
 
@@ -60,14 +62,22 @@ Every instrument is also available full width in the **Lab**, with settings save
 
 Lessons pair interactive instruments with derivations, worked examples and graded checks.
 
+## Make it yours
+
+- **Ten paths**, plus one you build yourself: from zero to a neural network, the short version, language models, computer vision, image generators, practical data science, a university course, reinforcement learning, just the maths, or the whole book. Each path puts prerequisites first and ends with a twelve-question final test.
+- **Three levels**, changeable at any time. Intuition shows figures and plain words. Working adds formulas, worked examples and calculations. Rigorous opens every optional proof.
+- **A placement check** finds a starting point from a few questions.
+- **Settings** for theme, text size, motion, daily goal and whether you try the figure before reading the explanation.
+
+## Live models
+
+Three small models run in the page with no server. A word-level transformer trained on TinyStories writes one word at a time and shows its probabilities. A convolutional network trained on MNIST reads digits you draw. A small network trains from scratch while you watch.
+
 ## Study
 
-Choose a path on the home page or take the optional four-question foundations check in Study. The refresher starts with the six core lessons. The other paths visit prerequisites first. All paths let you continue through the rest of the curriculum.
-
-Each lesson includes a guided pair of problems and a track derivation with progressive reveals. Independent practice cycles through recall, reasoning and application. Study offers five scheduled problems or a shuffled set of up to ten by track. A first independent success schedules another review in one day, followed by intervals of 3, 7, 14 and 30 days. A miss resets the interval. An early success keeps the existing due date. A miss makes that type due again. A review pass measures one skill, not mastery of an entire lesson.
+Independent practice cycles through recall, reasoning and application. Study offers scheduled reviews or a shuffled set from the subject you choose. A first independent success schedules another review in one day, followed by intervals of 3, 7, 14 and 30 days. A miss resets the interval. A review pass measures one skill, not mastery of an entire lesson.
 
 Three projects include editable NumPy notebooks for use with Jupyter. Notes, progress and lab snapshots stay in this browser. Export a backup from Study to move them to another browser. Restoring a lab snapshot replaces persistent lab settings across lessons. Live simulations restart.
-
 
 ## Also included
 
@@ -87,7 +97,7 @@ Three projects include editable NumPy notebooks for use with Jupyter. Notes, pro
 
 The fastest way is the live site: **https://farisbadawi.github.io/lemma/** (every push to `main` redeploys it automatically). To run it locally:
 
-Requires Node 20 or newer. Everything runs locally; there are no accounts, APIs or paid services.
+Requires Node 20 or newer. There are no accounts or paid services. Everything runs in the browser. The one download from elsewhere is Python itself (Pyodide, from the jsDelivr CDN), fetched the first time you run a code task.
 
 ```bash
 git clone https://github.com/farisbadawi/lemma.git
@@ -99,12 +109,13 @@ npm run dev        # open the printed URL (http://localhost:5173)
 Other commands:
 
 ```bash
-npm test           # 577 unit tests for maths and practice (Vitest)
+npm test           # unit tests for the maths, the grading, the paths and every worked number (Vitest)
 npm run build      # type-check and build static files into dist/
 npm run preview    # serve the production build
-npm run e2e        # end-to-end checks: learning flows plus every lesson and lab rendering without errors (needs npm run dev on port 5199 and Chrome)
+npm run e2e        # add `-- --quick` for the learning flows alone; end-to-end checks: learning flows plus every lesson and lab rendering without errors (needs npm run dev on port 5199 and Chrome)
 node scripts/depth.mjs # guided lessons and independent progression
 node scripts/study.mjs # mobile practice, project and backup flow (same server as e2e)
+python3 scripts/check-code.py # every code task: the solution passes, the starter does not (needs NumPy)
 npm run shots      # regenerate the README screenshots into docs/
 ```
 
@@ -112,7 +123,7 @@ The production build is a static site (hash routing, relative paths), so `dist/`
 
 ## How it is built
 
-React, TypeScript and Vite. KaTeX for typesetting. Hand-written SVG and canvas for every chart, so each figure is exactly as complex as it needs to be. Fonts (Source Serif 4, IBM Plex Sans and Mono) are bundled, so it works offline.
+React, TypeScript and Vite. KaTeX for typesetting. Hand-written SVG and canvas for every chart, so each figure is exactly as complex as it needs to be. The Geist font is bundled.
 
 ```
 src/
@@ -120,12 +131,17 @@ src/
                PCA, k-means, softmax/log-sum-exp, information theory, attention, Bayes
   ui/          design system: Plot (scales, axes, draggable handles, heatmaps), contours,
                controls (sliders, playback), lesson blocks (derivation steps, checks, glossary terms)
-  content/     curriculum graph with prerequisites, glossary
+  content/     curriculum graph, paths, levels, code tasks, glossary, and extras.json: the mastery
+               material and sources for every lesson, with extras.checks.json recomputing its numbers
   lessons/     one file per lesson; each exports the lesson and its Lab instrument
-  pages/       home, lesson workspace, map, lab, glossary
+  pages/       home, start (choose a path), lesson workspace, map, lab, live models, study, final test, glossary
 ```
 
 Mathematics is separated from presentation, so every algorithm is unit tested on its own: hand-worked examples (the dot product of (1,2,3) and (4,5,6) is 32; gradient descent on x² with η = 0.1 shrinks by exactly 0.8 per step), edge cases (zero vectors, singular matrices, logits of 1000, empty clusters) and finite-difference gradient checks of every analytic derivative, including full backpropagation through all three activations.
+
+## Retraining the live models
+
+`scripts/train-lm.py` reads `data_ts/train.txt` and `data_ts/valid.txt` (TinyStories V2, licence CDLA-Sharing-1.0). `scripts/train-digits.py` reads the four MNIST `.gz` files from `data_mnist/`. Both need PyTorch. The data is not in this repository. The exported weights are in `public/models/`.
 
 ## Adding a lesson
 
@@ -133,3 +149,4 @@ Mathematics is separated from presentation, so every algorithm is unit tested on
 2. Create `src/lessons/<id>.tsx` exporting a default lesson and a `Lab` instrument. Copy the structure of `vectors.tsx`: question, intuition, figure, mathematics, worked example, derivation, ML connection, mistakes, checks.
 3. Register it in `src/lessons/index.ts`.
 4. Put any new maths in `src/math/` with tests beside it.
+5. Add its mastery material and sources to `src/content/extras.json` and the arithmetic behind it to `src/content/extras.checks.json`. The tests fail until both exist.

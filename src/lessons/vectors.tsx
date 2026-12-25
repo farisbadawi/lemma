@@ -157,7 +157,7 @@ export default function Vectors() {
       <Section id="worked" no="§3" title="Worked example">
         <Worked>
           <p style={{ margin: 0 }}>
-            Take <M>{'\\vu = (3, 1)'}</M> and <M>{'\\vv = (1, 2)'}</M>, the default position of Figure 1.1.
+            Take <M>{'\\vu = (3, 1)'}</M> and <M>{'\\vv = (1, 2)'}</M>, the default position of Figure 1.
           </p>
           <ol>
             <li>
@@ -210,7 +210,7 @@ export default function Vectors() {
         <Deeper title="Other norms: L1, L2 and L∞">
           <p>
             The Euclidean norm is the <M>{'L_2'}</M> norm. Machine learning also uses <M>{'\\|\\vu\\|_1 = \\sum_i |u_i|'}</M> (the “taxicab” distance, which encourages sparse weights in L1
-            regularization) and <M>{'\\|\\vu\\|_\\infty = \\max_i |u_i|'}</M> (the largest single component). The distance between two points is the norm of their difference,{' '}
+            regularization) and <M>{'\\|\\vu\\|_\\infty = \\max_i |u_i|'}</M> (the size of the largest component, ignoring signs). The distance between two points is the norm of their difference,{' '}
             <M>{'d(\\vu,\\vv) = \\|\\vu - \\vv\\|'}</M>, and the choice of norm changes which points count as “near”, which matters for k-nearest neighbours and k-means.
           </p>
         </Deeper>
@@ -219,11 +219,11 @@ export default function Vectors() {
       <Section id="ml" no="§5" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Every linear model is a dot product.</strong> A linear regression or the first layer of a neural network computes <M>{'\\hat y = \\vw\\cdot\\vx + b'}</M>: weights times
-            features, summed. A large positive weight means “this feature pushes the prediction up”.
+            <strong>Every linear model is a dot product.</strong> A linear regression computes <M>{'\\hat y = \\vw\\cdot\\vx + b'}</M>, and each unit in the first layer of a neural network computes the same thing before a nonlinear function is applied: weights times
+            features, summed. A large positive weight means that raising this feature, with the others held fixed, raises the prediction a lot.
           </p>
           <p>
-            <strong>Similarity search runs on cosine similarity.</strong> Text and image embeddings are vectors with hundreds of components. Retrieval systems find the stored vectors with
+            <strong>Similarity search often runs on cosine similarity.</strong> Text and image embeddings are vectors with hundreds of components. Many retrieval systems find the stored vectors with
             the highest cosine similarity to a query vector.
           </p>
           <p style={{ margin: 0 }}>
@@ -310,8 +310,8 @@ export default function Vectors() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Dot products measure alignment between fixed arrows. Next we ask how a function’s output changes as we move its input, which produces a new vector, the gradient, whose dot product
+      <Callout label="Where this leads">
+        Dot products measure alignment between fixed arrows. The derivatives lesson asks how a function’s output changes as we move its input, which produces a new vector, the gradient, whose dot product
         with a direction gives the rate of change in that direction.
       </Callout>
     </>

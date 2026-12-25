@@ -204,7 +204,7 @@ export default function Derivatives() {
           For <M>{'f(x,y) = x^2 + 3xy'}</M> at <M>{'(1, 2)'}</M>: treating <M>y</M> as a constant, <M>{'\\partial f/\\partial x = 2x + 3y = 8'}</M>. Treating <M>x</M> as constant,{' '}
           <M>{'\\partial f/\\partial y = 3x = 3'}</M>. So <M>{'\\nabla f(1,2) = (8, 3)'}</M>, and walking along <M>{'\\mathbf u = (0, 1)'}</M> changes <M>f</M> at rate <M>{'(8,3)\\cdot(0,1) = 3'}</M>.
         </Worked>
-        <Deeper title="Why the power rule works for every n">
+        <Deeper title="Why the power rule works for every positive whole number n">
           <p>
             By the binomial theorem, <M>{'(x+h)^n = x^n + n x^{n-1} h + \\binom{n}{2}x^{n-2}h^2 + \\dots + h^n'}</M>. Subtract <M>{'x^n'}</M> and divide by <M>h</M>: you get{' '}
             <M>{'n x^{n-1}'}</M> plus terms that each still contain at least one factor of <M>h</M>. Those vanish in the limit, leaving <M>{'n x^{n-1}'}</M>.
@@ -220,7 +220,7 @@ export default function Derivatives() {
           </p>
           <p style={{ margin: 0 }}>
             <strong>Gradient checking uses the secant.</strong> To test a hand-written backward pass, compare it to <M>{'(f(x+h)-f(x-h))/2h'}</M>, the central difference. Lemma's own test suite does
-            this for every derivative in these lessons.
+            this for many of the derivatives in these lessons.
           </p>
         </InML>
       </Section>
@@ -268,7 +268,7 @@ export default function Derivatives() {
           ]}
         />
       </Section>
-      <Callout label="Up next">The gradient tells us how a function responds to its inputs. Next we build a function worth differentiating: the loss of a model fitted to data.</Callout>
+      <Callout label="Where this leads">The gradient tells us how a function responds to its inputs. Linear regression gives you a function worth differentiating: the loss of a model fitted to data.</Callout>
     </>
   )
 }

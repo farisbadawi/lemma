@@ -361,7 +361,7 @@ export default function MutualInfo() {
             ['H(X) = -\\sum_{x,y} p(x,y)\\log_2 p(x)', 'Write H(X) as an average over the whole table. Summing p(x,y) over y gives back p(x), so nothing changes.'],
             ['I = -\\sum_{x,y} p(x,y)\\big[\\log_2 p(x) + \\log_2 p(y) - \\log_2 p(x,y)\\big]', 'Do the same for H(Y), and use the definition of H(X,Y). All three are now sums over the same cells.'],
             ['I = \\sum_{x,y} p(x,y)\\log_2\\frac{p(x,y)}{p(x)\\,p(y)}', 'Combine the logs: adding logs multiplies, subtracting divides. The minus sign flips the fraction.'],
-            ['I = \\text{KL}\\big(p(x,y)\\,\\|\\,p(x)p(y)\\big) \\;\\ge\\; 0', 'This is exactly the KL divergence of the product table from the joint table. KL is never negative and is 0 only when the two tables are identical, which is independence.'],
+            ['I = \\text{KL}\\big(p(x,y)\\,\\|\\,p(x)p(y)\\big) \\;\\ge\\; 0', 'This is exactly the KL divergence of the joint table from the product table. KL is never negative and is 0 only when the two tables are identical, which is independence.'],
           ]}
         />
         <Deeper title="Why H(X | Y) = H(X,Y) − H(Y)">
@@ -461,8 +461,8 @@ export default function MutualInfo() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Decision trees choose each question by its information gain, which is the mutual information between the answer and the label. The trees lesson puts this to work, one split at a time.
+      <Callout label="Where this leads">
+        Many decision trees choose each question by its information gain, which is the mutual information between the answer and the label. The trees lesson puts this to work, one split at a time.
       </Callout>
     </>
   )

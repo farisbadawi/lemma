@@ -395,7 +395,7 @@ export default function Ensembles() {
             better uncertainty estimates.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Trees can be trained in parallel.</strong> They never look at each other, unlike boosting (next lesson), where each tree depends on the previous ones.
+            <strong>Trees can be trained in parallel.</strong> They never look at each other, unlike boosting, where each tree depends on the previous ones.
           </p>
         </InML>
       </Section>
@@ -408,7 +408,7 @@ export default function Ensembles() {
               not <M>B</M>, controls how much each tree overfits.
             </>,
             <>
-              <strong>Bagging a stable, biased model.</strong> At max depth 1 in Figure 2 the forest barely beats one tree: stumps are already low variance, and averaging does not fix bias.
+              <strong>Bagging a model that is too simple.</strong> At max depth 1 in Figure 2 the forest barely beats one tree: a vote of single cuts still cannot follow the wave. Averaging removes variance, not bias.
             </>,
             <>
               <strong>Thinking each tree sees all the data, or a clean subset.</strong> A bootstrap sample has the full size <M>n</M>, about 63% of the distinct points, and repeats.
@@ -451,13 +451,13 @@ export default function Ensembles() {
           id="whichbag"
           prompt="Which model gains the most from bagging?"
           choices={[
-            { t: 'A depth-1 tree (a stump)', why: 'Stumps barely change between bootstrap samples (low variance), so averaging them changes little.' },
+            { t: 'A depth-1 tree (a stump)', why: 'A stump is held back mostly by bias: one cut is too simple for most data. Averaging steadies it but leaves that bias in place.' },
             { t: 'Ordinary least-squares linear regression', why: 'A linear fit is stable; the average of bagged linear fits is close to the original fit.' },
             { t: 'A fully grown decision tree', ok: true, why: 'Deep trees have low bias and high variance, exactly the error that averaging removes.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Bagging grows trees independently and averages away their variance. Boosting grows them one after another, each fitted to the errors the previous trees left, which attacks bias instead.
       </Callout>
     </>

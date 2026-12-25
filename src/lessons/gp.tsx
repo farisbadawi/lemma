@@ -239,7 +239,7 @@ export default function Gp() {
         </p>
         <MB>{'k(x, x\') = \\ca{\\sigma_f^2}\\,\\exp\\!\\Big(-\\frac{(x-x\')^2}{2\\,\\ca{\\ell}^2}\\Big)'}</MB>
         <p>
-          Read it as “similarity decays like a bell curve with distance”. At zero distance it equals <M>{'\\ca{\\sigma_f^2}'}</M>, the signal variance: how far the function typically strays from 0. At a
+          Read it as “similarity decays like a bell curve with distance”. At zero distance it equals <M>{'\\ca{\\sigma_f^2}'}</M>, the signal variance. Its square root <M>{'\\sigma_f'}</M> says how far the function typically strays from 0. At a
           distance of one <M>{'\\ca{\\ell}'}</M> it has dropped to <M>{'e^{-1/2} \\approx 0.61'}</M> of that, and by <M>{'3\\ca{\\ell}'}</M> it is about 1%.
         </p>
         <p>
@@ -250,7 +250,7 @@ export default function Gp() {
         <MB>{'\\cd{\\mu_*} = \\mathbf k_*^{\\top}\\,(K + \\ca{\\sigma_n^2} I)^{-1}\\,\\cb{\\mathbf y}, \\qquad \\cd{\\sigma_*^2} = k_{**} - \\mathbf k_*^{\\top}\\,(K + \\ca{\\sigma_n^2} I)^{-1}\\,\\mathbf k_*'}</MB>
         <p>
           Read the mean as a weighted sum of the observed <M>{'\\cb{y_i}'}</M>, with weights <M>{'\\mathbf w = (K + \\sigma_n^2 I)^{-1}\\mathbf k_*'}</M>: similar inputs get large weights, and the inverse
-          stops two nearby points from being counted twice. Read the variance as “prior uncertainty minus what the data explain”. It never depends on the <M>{'\\cb{y}'}</M> values, only on where the
+          stops two nearby points from being counted twice. Read the variance as “prior uncertainty minus what the data explain”. For fixed kernel settings and noise, it never depends on the <M>{'\\cb{y}'}</M> values, only on where the
           inputs are.
         </p>
       </Section>
@@ -408,8 +408,8 @@ export default function Gp() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Every formula here ends in solving a linear system on a computer, where numbers have only about seven significant digits. The numerical foundations track starts with how those floating-point numbers
+      <Callout label="Where this leads">
+        Every formula here ends in solving a linear system on a computer, where a 32-bit number keeps only about seven significant digits. The numerical foundations track starts with how those floating-point numbers
         actually work.
       </Callout>
     </>

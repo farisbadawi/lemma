@@ -245,7 +245,7 @@ export default function BiasVariance() {
         />
         <Deeper title="Why variance explodes at high degree">
           <p>
-            For least squares, the variance at <M>x</M> works out to <M>{'\\sigma^2\\,\\vx^\\top (X^\\top X)^{-1}\\vx'}</M>, where <M>{'\\vx = (1, x, \\dots, x^d)'}</M> and <M>X</M> is the
+            For least squares with the training inputs held fixed, the variance at <M>x</M> works out to <M>{'\\sigma^2\\,\\vx^\\top (X^\\top X)^{-1}\\vx'}</M>, where <M>{'\\vx = (1, x, \\dots, x^d)'}</M> and <M>X</M> is the
             design matrix. Two things follow. It does not depend on the true function at all, only on where the inputs are and how noisy they are. And it grows with the degree, especially
             near the edges of the data where high powers of <M>x</M> are large and few points pin the curve down. More points make <M>{'X^\\top X'}</M> larger, which shrinks the variance.
           </p>
@@ -342,13 +342,13 @@ export default function BiasVariance() {
           prompt={<>You collect four times as much training data. Which term shrinks, and what happens to the best degree?</>}
           choices={[
             { t: 'Bias shrinks; the best degree drops', why: 'Bias comes from the model family. With least squares on more data, the average fit hardly moves.' },
-            { t: 'Variance shrinks; the best degree stays the same or rises', ok: true, why: 'More points pin each fit down, so variance falls, most for flexible models. Their cost drops, so the bottom of the U can move right. Try n = 60 in Figure 2.' },
+            { t: 'Variance shrinks; the best degree may rise', ok: true, why: 'More points pin each fit down, so variance falls, most for flexible models. Their cost drops, so the bottom of the U can move right. Try n = 60 in Figure 2.' },
             { t: 'Noise shrinks; nothing else changes', why: 'σ² is a property of each measurement and stays the same however many you take.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        You never see bias and variance directly in practice: you see error on data held out from training. The next lesson is about doing that holding-out properly, with validation sets,
+      <Callout label="Where this leads">
+        You never see bias and variance directly in practice: you see error on data held out from training. The cross-validation lesson is about doing that holding-out properly, with validation sets,
         cross-validation and a test set you touch only once.
       </Callout>
     </>

@@ -181,15 +181,15 @@ export default function Backprop() {
           these in parallel on the input, producing new features. The output unit then does logistic regression on <em>those</em> features instead of the raw inputs.
         </p>
         <p>
-          On XOR (top-right and bottom-left are one class) no single line works. But one hidden unit can learn “is <M>{'x_1 + x_2'}</M> large?” and another “is <M>{'x_1 - x_2'}</M> large?”,
-          and in that new coordinate system the classes are separable. Training discovers such features automatically.
+          On XOR (top-right and bottom-left are one class) no single line works. But one hidden unit can learn “is <M>{'x_1 + x_2'}</M> large?” and another “is <M>{'x_1 + x_2'}</M> very negative?”.
+          Each corner of the first class switches on one of these units, and the other two corners switch on neither, so in that new coordinate system the four corners are separable. Training discovers such features automatically.
         </p>
         <p>
           Training needs the gradient of the loss with respect to every weight. <Term t="backprop">Backpropagation</Term> computes all of them in one backward sweep using the{' '}
           <Term t="chain">chain rule</Term>, reusing each intermediate result instead of recomputing it.
         </p>
       </Section>
-      <Predict prompt="On XOR with 4 tanh hidden units, press Play. Will the network reach 100% accuracy?" options={['Yes, within a few hundred epochs', 'No, XOR is not linearly separable', 'Only with ReLU']} reveal="Then switch to 2 hidden units and try several initializations: sometimes it gets stuck, which is a real phenomenon (bad local minima and dead units are more common in tiny networks)." />
+      <Predict prompt="On XOR with 4 tanh hidden units, press Play. Will the network reach 100% accuracy?" options={['Yes, within about a thousand epochs', 'No, XOR is not linearly separable', 'Only with ReLU']} reveal="Then switch to 2 hidden units and try several initializations: it stalls short of 100% every time. Two units are too few to carve out four whole quadrants, so the limit here is capacity, not bad luck." />
       <NetFigure no="1" />
 
       <Section id="forward" no="§2" title="The forward pass">
@@ -291,7 +291,7 @@ export default function Backprop() {
               <strong>Forgetting the activation derivative.</strong> The <M>{"\\varphi'(\\mathbf z_1)"}</M> factor is what makes hidden-layer gradients depend on whether a unit was active.
             </>,
             <>
-              <strong>Dead ReLUs.</strong> A ReLU unit whose input is negative for every example has zero gradient and never recovers. Switch the figure to ReLU with 2 units and look for
+              <strong>Dead ReLUs.</strong> A ReLU unit whose input is negative for every example has zero gradient and never recovers. Switch the figure to the Circle data and ReLU with 2 units, train from several initializations, and look for
               hidden nodes stuck at 0.
             </>,
           ]}
@@ -306,7 +306,7 @@ export default function Backprop() {
           prompt="Remove every activation function from a 10-layer network. What can it represent?"
           choices={[
             { t: 'Anything a 10-layer network can', why: 'Without nonlinearities, the composition of affine maps is a single affine map.' },
-            { t: 'Exactly what a single linear layer can', ok: true, why: 'Products of matrices are one matrix and the biases combine into one bias. Depth adds nothing without φ.' },
+            { t: 'No more than a single linear layer can', ok: true, why: 'Products of matrices are one matrix and the biases combine into one bias. Depth adds nothing without φ.' },
             { t: 'Nothing: it cannot be trained', why: 'It can be trained; it just cannot represent curved boundaries.' },
           ]}
         />
@@ -315,7 +315,7 @@ export default function Backprop() {
           prompt="Why is backpropagation far cheaper than estimating each gradient with finite differences?"
           choices={[
             { t: 'It skips some weights', why: 'It computes the exact gradient for every weight.' },
-            { t: 'It reuses each node’s error signal for all edges entering that node', ok: true, why: 'δ for a node is computed once and multiplied by each incoming value. The whole gradient costs about one extra pass instead of one pass per parameter.' },
+            { t: 'It reuses each node’s error signal', ok: true, why: 'δ for a node is computed once and multiplied by each incoming value. The whole gradient costs about one extra pass instead of one pass per parameter.' },
             { t: 'It approximates the chain rule', why: 'It applies the chain rule exactly, up to floating-point rounding.' },
           ]}
         />

@@ -151,7 +151,7 @@ export function ConfounderFigure({ no }: { no?: string }) {
                 const y1 = shown[j * 4 + 3]
                 return isFinite(x1) && k <= 6 ? (
                   <text key={'t' + j} x={s.x(x1) + 6} y={s.y(y1) + 4} style={{ font: '500 10.5px var(--mono)', fill: tempColor((j + 0.5) / k) }}>
-                    {Math.round(TEMP[0] + j * w)}–{Math.round(TEMP[0] + (j + 1) * w)}°
+                    {Math.round(TEMP[0] + j * w)} to {Math.round(TEMP[0] + (j + 1) * w)}°
                   </text>
                 ) : null
               })}
@@ -526,13 +526,13 @@ export default function Causation() {
             ['\\frac{\\bar x - \\mu}{\\sigma/\\sqrt n} \\approx \\mathcal N(0, 1)', 'The central limit theorem: the standardized sample mean is close to a standard Normal.'],
             ['P\\Big(-1.96 \\le \\frac{\\bar x - \\mu}{\\sigma/\\sqrt n} \\le 1.96\\Big) = 0.95', '95% of a standard Normal lies within ±1.96.'],
             ['P\\Big(\\bar x - 1.96\\tfrac{\\sigma}{\\sqrt n} \\le \\mu \\le \\bar x + 1.96\\tfrac{\\sigma}{\\sqrt n}\\Big) = 0.95', 'Rearrange both inequalities to isolate μ. The random quantity is now the interval; μ is fixed.'],
-            ['\\sigma \\to s,\\;\\; 1.96 \\to t^*_{n-1}', 'σ is unknown, so use the sample s. That adds noise, so the critical value comes from the wider t distribution with n − 1 degrees of freedom.'],
+            ['\\sigma \\to s,\\;\\; 1.96 \\to t^*_{n-1}', 'σ is unknown, so use the sample s. That adds noise, so the critical value comes from the wider t distribution with n − 1 degrees of freedom (exact when the data are Normal, approximate otherwise).'],
           ]}
         />
         <Deeper title="Why t is wider than z for small samples">
           <p style={{ margin: 0 }}>
             With 3 observations, <M>s</M> is a rough guess at <M>{'\\sigma'}</M>, and sometimes far too small. Intervals built with 1.96 then come out too narrow and cover only about 81% of
-            the time instead of 95%. The t distribution has fatter tails to compensate: <M>{'t^*_{2} = 4.30'}</M>, <M>{'t^*_{9} = 2.26'}</M>, <M>{'t^*_{29} = 2.05'}</M>, approaching 1.96 as{' '}
+            the time instead of 95% (for Normal data, as in Figure 3). The t distribution has fatter tails to compensate: <M>{'t^*_{2} = 4.30'}</M>, <M>{'t^*_{9} = 2.26'}</M>, <M>{'t^*_{29} = 2.05'}</M>, approaching 1.96 as{' '}
             <M>n</M> grows. Turn t off in Figure 3 with <M>{'n = 3'}</M> and play to watch the shortfall.
           </p>
         </Deeper>
@@ -542,7 +542,7 @@ export default function Causation() {
         <InML>
           <p>
             <strong>Shortcut learning.</strong> A pneumonia model trained on chest X-rays from several hospitals learned to recognize which hospital an image came from (from
-            markings on the film), and the hospitals had very different pneumonia rates. Hospital is a confounder: it predicts the label in training data but says nothing about a new
+            metal markers in the picture and other traces of where it was taken), and the hospitals had very different pneumonia rates. Hospital is a confounder: it predicts the label in training data but says nothing about a new
             patient elsewhere.
           </p>
           <p>
@@ -554,7 +554,7 @@ export default function Causation() {
             the outcome.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Error bars on results.</strong> Benchmark scores are estimates from a finite test set. Report intervals, and treat gaps smaller than them as unresolved.
+            <strong>Error bars on results.</strong> Benchmark scores are estimates from a finite test set. Report intervals, and to compare two models, give an interval for the gap between them.
           </p>
         </InML>
       </Section>
@@ -615,7 +615,7 @@ export default function Causation() {
           prompt="Within each temperature band, ice cream sales and drownings show r ≈ 0, although across all days r = 0.7. What is the best conclusion?"
           choices={[
             { t: 'Ice cream causes drowning only on hot days', why: 'Within the hot band the correlation is also about 0, so there is no sign of an effect there either.' },
-            { t: 'Temperature explains the association; there is no evidence of a direct effect', ok: true, why: 'Holding the confounder fixed removes the link, as the covariance derivation predicts when β = 0.' },
+            { t: 'Temperature explains the association', ok: true, why: 'Holding the confounder fixed removes the link, as the covariance derivation predicts when β = 0.' },
             { t: 'Splitting the data destroyed the real signal', why: 'If ice cream had a real effect (β > 0), it would show up inside the bands too, as the β slider demonstrates.' },
           ]}
         />
@@ -629,8 +629,8 @@ export default function Causation() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        That completes the probability toolkit: sampling, likelihood, random walks and the limits of observational data. Next comes optimization, starting with gradient descent, the method
+      <Callout label="Where this leads">
+        That is the core of the probability toolkit: sampling, likelihood, random walks and the limits of observational data. (Hypothesis tests and the bootstrap build on it.) The optimization lessons build on it too, starting with gradient descent, the method
         that actually finds the maximum-likelihood parameters of large models.
       </Callout>
     </>

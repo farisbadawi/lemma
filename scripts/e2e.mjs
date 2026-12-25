@@ -1,6 +1,6 @@
 // End-to-end checks of key learning flows. Run with the dev server up: npm run dev, then npm run e2e.
 import { chromium } from 'playwright'
-import { readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 const IDS = readdirSync(new URL('../src/lessons', import.meta.url)).filter((f) => f.endsWith('.meta.ts')).map((f) => f.replace('.meta.ts', ''))
 const base = `http://localhost:${process.env.PORT || 5199}/#`
 const b = await chromium.launch({ channel: process.env.CHANNEL || 'chrome' })
@@ -32,7 +32,7 @@ ok(!(await text('.toc-col')).includes('Complete'), 'lesson not complete after 2 
 await p.locator('.choice:has-text("Both double")').click()
 ok(await p.locator('.feedback.no').first().isVisible(), 'wrong choice explains why')
 await p.locator('.choice:has-text("cosine similarity is unchanged")').click()
-await p.locator('.choice').filter({ hasText: /^B/ }).nth(1).click()
+for (const c of await p.locator('.check:has(.choice)').last().locator('.choice').all()) if (await c.isEnabled()) await c.click() // answers are shuffled, so try each until one is right
 await p.waitForTimeout(200)
 ok((await text('.toc-col')).includes('Complete'), 'lesson marked complete after all checks')
 
@@ -41,8 +41,8 @@ await p.locator('button[aria-label="Bookmark this lesson"]').click()
 await p.goto(base + '/')
 await p.reload()
 await p.waitForTimeout(600)
-ok((await text('.stats')).includes('/' + IDS.length), 'home stats count all lessons after reload')
-ok((await p.content()).includes('Bookmarked'), 'bookmark listed on home')
+ok(/1 of \d+ lessons/.test(await text('.now')), 'home shows progress on the path after reload')
+ok(await p.evaluate(() => JSON.parse(localStorage['lemma:progress:v1']).bookmarks.includes('vectors')), 'bookmark survives a reload')
 
 // 3. Search navigates to lessons.
 await p.keyboard.press('Meta+k')
@@ -66,18 +66,95 @@ await fig.locator('button:has-text("Play")').click()
 await p.waitForTimeout(5000)
 ok(await fig.locator('.badge.warn:has-text("Diverged")').isVisible(), 'η = 1.05 visibly diverges')
 
-// 5. Every lesson and lab renders without runtime errors.
-for (const id of IDS) {
-  await p.goto(base + '/learn/' + id)
-  await p.waitForTimeout(500)
-  await p.locator('.check').first().waitFor({ timeout: 5000 }).catch(() => {})
-  const figs = await p.locator('.figure').count()
-  const checks = await p.locator('.check').count()
-  const texErr = await p.locator('.katex-error').count()
-  ok(figs > 0 && checks >= 3 && texErr === 0, `lesson ${id}: ${figs} figures, ${checks} checks, ${texErr} TeX errors`)
-  await p.goto(base + '/lab/' + id)
-  ok(await p.locator('.figure').first().waitFor({ timeout: 4000 }).then(() => true, () => false), `lab ${id} renders`)
+// 5. Levels, mastery tasks and the final test.
+const fresh = async (path, store) => {
+  const page = await (await b.newContext({ viewport: { width: 1280, height: 900 } })).newPage()
+  page.on('pageerror', (e) => errors.push(path + ': ' + e.message))
+  if (store) await page.addInitScript((v) => localStorage.setItem('lemma:progress:v1', v), JSON.stringify(store))
+  await page.goto(base + path)
+  return page
 }
+const extras = JSON.parse(readFileSync(new URL('../src/content/extras.json', import.meta.url)))
+const mastered = (page) => page.evaluate(() => JSON.parse(localStorage['lemma:progress:v1']).mastery)
+const flows = [
+  async () => {
+    const page = await fresh('/learn/gradient-descent')
+    await page.locator('.lvl button', { hasText: 'Intuition' }).click()
+    await page.waitForTimeout(400)
+    const easy = await page.locator('.check:has(.eyebrow:text("Calculate"))').count()
+    await page.locator('.lvl button', { hasText: 'Rigorous' }).click()
+    await page.waitForTimeout(400)
+    ok(easy === 0 && (await page.locator('.lesson details.deeper[open]').count()) > 0, 'levels: Intuition hides calculations, Rigorous opens the proofs')
+  },
+  async () => {
+    const page = await fresh('/learn/mdp')
+    await page.locator('.taskhead', { hasText: /mistake/i }).click()
+    await page.locator('.argument .line').nth(extras.mdp.mistake.wrong).click()
+    await page.locator('.taskbody .fixed').waitFor()
+    ok(!!(await mastered(page)).mdp?.mistake, 'finding the wrong line counts towards mastery')
+  },
+  async () => {
+    const page = await fresh('/learn/gradient-descent')
+    await page.locator('.taskhead').nth(3).click()
+    await page.getByRole('button', { name: 'See a solution' }).click()
+    await page.locator('.editor textarea').fill(await page.locator('.solution').innerText())
+    await page.getByRole('button', { name: 'Run and check' }).click()
+    await page.locator('.results .feedback.ok').waitFor({ timeout: 60000 })
+    ok(!!(await mastered(page))['gradient-descent']?.code, 'Python runs in the page and a correct solution passes')
+  },
+  async () => {
+    const page = await fresh('/test/quick')
+    await page.getByRole('button', { name: 'Begin' }).click()
+    for (let k = 0; k < 12; k++) {
+      await page.locator('.quiz-q').waitFor()
+      if (await page.locator('.quiz input').count()) await page.getByRole('button', { name: 'I don’t know' }).click()
+      else await page.locator('.argument .line').first().click()
+      await page.getByRole('button', { name: /Next question|See your result/ }).click()
+    }
+    ok(/^\d+ of 12/.test(await page.locator('main.test').innerText()), 'final test runs to a score')
+  },
+  async () => {
+    const page = await fresh('/live/words')
+    await page.waitForFunction(() => document.querySelector('.btn.primary')?.disabled === false)
+    const before = (await page.locator('.say textarea').inputValue()).length
+    await page.getByRole('button', { name: 'One word' }).click()
+    await page.waitForTimeout(300)
+    ok((await page.locator('.say textarea').inputValue()).length > before, 'the language model writes the next word')
+  },
+  async () => {
+    const page = await fresh('/learn/activations')
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.waitForTimeout(1500)
+    const seen = new Set()
+    for (let k = 0; k < 4; k++) {
+      await page.evaluate(() => dispatchEvent(new Event('resize')))
+      await page.waitForTimeout(350)
+      seen.add(await page.evaluate(() => [...document.querySelectorAll('.fig-stage svg text')].map((t) => t.style.translate).join()))
+    }
+    ok(seen.size === 1 && /px/.test([...seen][0]), 'labels moved apart stay where they were put')
+  },
+]
+await Promise.all(flows.map((f) => f().catch((e) => ok(false, e.message.split('\n')[0]))))
+
+// 6. Every lesson and lab renders without runtime errors. Six pages share the work.
+const queue = process.argv.includes('--quick') ? [] : [...IDS] // --quick skips the sweep
+await Promise.all(
+  Array.from({ length: 6 }, async () => {
+    const page = await fresh('/')
+    for (let id; (id = queue.shift()); ) {
+      await page.goto(base + '/learn/' + id)
+      await page.locator('#mastery .taskhead').first().waitFor({ timeout: 9000 }).catch(() => {})
+      const figs = await page.locator('.figure').count()
+      const checks = await page.locator('.check').count()
+      const sources = await page.locator('.sources a').count()
+      const texErr = await page.locator('.katex-error').count()
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+      ok(figs > 0 && checks >= 3 && sources > 0 && texErr === 0 && wide <= 0, `lesson ${id}: ${figs} figures, ${checks} checks, ${sources} sources, ${texErr} TeX errors`)
+      await page.goto(base + '/lab/' + id)
+      ok(await page.locator('.figure').first().waitFor({ timeout: 5000 }).then(() => true, () => false), `lab ${id} renders`)
+    }
+  }),
+)
 ok(errors.length === 0, 'no runtime errors' + (errors.length ? ': ' + errors.join(' | ') : ''))
 await b.close()
 console.log(failed ? `\n${failed} FAILED` : '\nAll checks passed')

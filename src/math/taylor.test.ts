@@ -78,4 +78,13 @@ describe('Newton versus gradient steps', () => {
     for (let i = 0; i < 300; i++) r = gdStep(NSURFS[2], r, 0.05)
     close(Math.abs(r[1]), Math.SQRT2, 1e-3)
   })
+  it('the saddle note is true: |y| below √(2/5) falls to the origin, 0.65 to 0.8 overshoots into a valley', () => {
+    const end = (y: number) => {
+      let q: [number, number] = [0.5, y]
+      for (let i = 0; i < 60; i++) q = newtonStep(NSURFS[2], q)! as [number, number]
+      return Math.abs(q[1])
+    }
+    for (const y of [0.1, 0.4, 0.6, 0.63]) close(end(y), 0, 1e-6)
+    for (const y of [0.65, 0.7, 0.75, 0.8]) close(end(y), Math.SQRT2, 1e-6)
+  })
 })

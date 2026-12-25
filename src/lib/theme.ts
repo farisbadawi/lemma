@@ -1,3 +1,4 @@
+import { REDUCED } from '../ui/motion'
 import { useSyncExternalStore } from 'react'
 
 type Theme = 'light' | 'dark'
@@ -24,8 +25,7 @@ export function setTheme(t: Theme, origin?: { x: number; y: number }) {
     subs.forEach((f) => f())
   }
   const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> } }
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (!origin || !doc.startViewTransition || reduced) return run()
+  if (!origin || !doc.startViewTransition || REDUCED) return run()
   const { x, y } = origin
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
   const root = document.documentElement

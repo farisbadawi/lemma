@@ -16,8 +16,6 @@ const INPUTS: Record<string, number[]> = {
   Silent: pad([]),
   Alternating: Array.from({ length: NMAX }, (_, i) => (i % 2 ? -1 : 1)),
 }
-const SUB = '₀₁₂₃₄₅₆₇₈₉'
-const sub = (k: number) => String(k).split('').map((d) => SUB[+d]).join('')
 /** Number for TeX: decimals, or a × 10^k form when very small or very large. */
 const tn = (v: number, d = 2) => {
   const s = fmt(v, d)
@@ -120,7 +118,7 @@ export function UnrolledFigure({ no }: { no?: string }) {
       <svg ref={svg} viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Unrolled recurrent network: inputs, hidden states and the gradient reaching each state" style={{ display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x={cx(t) - step / 2} y={22} width={step} height={H - 26} rx={6} fill="color-mix(in oklab, var(--ce) 9%, transparent)" />
         <text x={6} y={70} style={{ ...LBL, fill: 'var(--cc)' }}>gradient</text>
-        <text x={6} y={84} style={{ ...LBL, fill: 'var(--cc)' }}>{`∂h${sub(T)}/∂hₜ`}</text>
+        <text x={6} y={84} style={{ ...LBL, fill: 'var(--cc)' }}>gradient</text>
         <text x={6} y={116} style={{ ...LBL, fill: 'var(--cc)' }}>backward</text>
         <text x={6} y={CY + cs / 2 + 4} style={{ ...LBL, fill: 'var(--cd)' }}>state hₜ</text>
         <text x={6} y={(GT + GB) / 2 + 4} style={{ ...LBL, fill: 'var(--cb)' }}>input xₜ</text>
@@ -266,7 +264,7 @@ export function HorizonFigure({ no }: { no?: string }) {
       }
     >
       <div style={{ font: '500 12px var(--sans)', color: 'var(--ink-2)', margin: '2px 0 4px 38px' }}>Size of the gradient n steps back, on a log scale: each gridline up is ×10</div>
-      <Plot dom={[0, N, -10, 10]} aspect={1.9} maxH={330} label="Log of the gradient magnitude against steps back" xlabel="steps back n" ylabel="log₁₀ |∂h_T/∂h_{T−n}|">
+      <Plot dom={[0, N, -10, 10]} aspect={1.9} maxH={330} label="Log of the gradient magnitude against steps back" xlabel="steps back n" ylabel="gradient size, as a power of 10">
         {(s) => (
           <>
             <rect x={s.x(0)} y={s.y(-3)} width={s.x(N) - s.x(0)} height={s.y(-10) - s.y(-3)} fill="color-mix(in oklab, var(--neg) 7%, transparent)" />
@@ -406,7 +404,7 @@ export default function RNN() {
           <p>
             <strong>Gradient clipping</strong> rescales the gradient whenever its length exceeds a threshold, so an explosion cannot throw the weights far away. It treats the symptom of
             exploding gradients and works well. <strong>Truncated BPTT</strong> only backpropagates a fixed number of steps, which saves memory but gives up on long-range learning
-            deliberately. Neither helps with vanishing gradients; that needs a different cell, the subject of the next lesson.
+            deliberately. Neither helps with vanishing gradients; that needs a different cell, the subject of the LSTM lesson.
           </p>
         </Deeper>
       </Section>
@@ -422,8 +420,8 @@ export default function RNN() {
             recurrence attractive for on-device audio and sensor data.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>The recurrence is back.</strong> State-space models such as Mamba are recurrences with carefully designed, near-1 transition factors, chosen exactly so gradients survive
-            thousands of steps.
+            <strong>The recurrence is back.</strong> State-space models such as Mamba are recurrences with no squashing between steps. Their transition factors are set up so that part of the memory can fade very slowly,
+            which helps information and gradients last over long sequences.
           </p>
         </InML>
       </Section>
@@ -470,7 +468,7 @@ export default function RNN() {
             </>
           }
           answer={0.0424}
-          tol={0.02}
+          tol={0.0006}
           hint="Thirty links, each multiplying by 0.9: compute 0.9 to the power 30."
           solution={
             <>
@@ -487,7 +485,7 @@ export default function RNN() {
           }
           choices={[
             { t: 'It explodes, because |w| > 1', why: 'That ignores the tanh slope. Each factor is w(1 − h²), not w alone.' },
-            { t: 'It vanishes, because each factor is 1.5 × (1 − 0.86²) ≈ 0.39', ok: true, why: 'Saturation shrinks the tanh slope to about 0.26, so each step back multiplies by about 0.39. Check it with the Pulse preset in Figure 1.' },
+            { t: 'It vanishes: each factor is about 0.39', ok: true, why: 'Saturation shrinks the tanh slope to about 0.26, so each step back multiplies by about 0.39. Check it with the Pulse preset in Figure 1.' },
             { t: 'It stays at exactly 1', why: 'That would need every factor w(1 − h²) to equal 1, which requires h² = 1/3 at every step.' },
           ]}
         />
@@ -496,14 +494,14 @@ export default function RNN() {
           prompt="An RNN with one hidden number is unrolled over 100 steps. How many recurrent weights does gradient descent update?"
           choices={[
             { t: '100, one per step', why: 'The steps are copies of the same cell; they share the weight.' },
-            { t: 'One, whose gradient is the sum of 100 contributions', ok: true, why: 'Weight sharing means one w. Each step adds its own term to ∂L/∂w, and the terms from far-away steps are the ones scaled by the vanishing product.' },
+            { t: 'One, a sum of 100 contributions', ok: true, why: 'Weight sharing means one w. Each step adds its own term to ∂L/∂w, and the terms from far-away steps are the ones scaled by the vanishing product.' },
             { t: '99, one per link between steps', why: 'Every link uses the same w, so there is only one number to update.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        The trouble is a product of many factors, each a multiplication by roughly <M>w</M>. The LSTM changes the shape of the memory path so that going back one step means adding, with a
-        gate close to 1, instead of squashing and multiplying.
+      <Callout label="Where this leads">
+        The trouble is a product of many factors, each a multiplication by roughly <M>w</M>. The LSTM changes the shape of the memory path so that going back one step multiplies only
+        by a gate, which the network can hold close to 1, with no squashing slope and no repeated weight.
       </Callout>
     </>
   )

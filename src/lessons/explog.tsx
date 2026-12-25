@@ -556,7 +556,7 @@ export default function ExpLog() {
           <M>{'a = c'}</M> everything cancels, so <M>{'b^0 = 1'}</M>. With nothing on top, <M>{'b^{-c} = 1/b^{c}'}</M>: a negative exponent means divide.
         </p>
         <p>
-          Exponents need not be whole numbers. The power rule says <M>{'(b^{1/2})^2 = b^1 = b'}</M>, so <M>{'b^{1/2}'}</M> is the number whose square is <M>b</M>: <M>{'\\sqrt b'}</M>.
+          Exponents need not be whole numbers. The power rule says <M>{'(b^{1/2})^2 = b^1 = b'}</M>, so <M>{'b^{1/2}'}</M> is the positive number whose square is <M>b</M>: <M>{'\\sqrt b'}</M>.
           Filling in every real exponent this way gives the smooth curve <M>{'y = b^x'}</M>, the <strong>exponential</strong>. The most important base is{' '}
           <M>{'e \\approx 2.718'}</M>, written <M>{'\\exp(x) = e^x'}</M>.
         </p>
@@ -564,7 +564,7 @@ export default function ExpLog() {
 
       <Section id="logs" no="§3" title="Logarithms undo exponentials">
         <p>
-          The logarithm base <M>b</M> answers “what power of <M>b</M> gives <M>y</M>?”:
+          For a positive base <M>b</M> other than 1 and a positive <M>y</M>, the logarithm base <M>b</M> answers “what power of <M>b</M> gives <M>y</M>?”:
         </p>
         <MB>{'\\cd{\\log_b y = x} \\quad\\iff\\quad \\cb{b^x = y}'}</MB>
         <p>
@@ -613,15 +613,15 @@ export default function ExpLog() {
       <Section id="scale" no="§6" title="Log scales">
         <p>
           On a log scale, equal vertical distances mean equal <em>ratios</em>: 1 to 10 takes the same space as 10 to 100. Exponential growth multiplies by the same factor{' '}
-          <M>{'\\ca{g}'}</M> every step, so taking logs gives <M>{'\\log y = x \\log \\ca{g}'}</M>, a straight line. The simulated data below shows both kinds of growth.
+          <M>{'\\ca{g}'}</M> every step. If the starting value is 1, taking logs gives <M>{'\\log y = x \\log \\ca{g}'}</M>, a straight line (any other starting value just moves the line up or down). The simulated data below shows both kinds of growth.
         </p>
       </Section>
       <LogScaleFigure no="3" />
 
       <Section id="likelihood" no="§7" title="Why ML adds logs instead of multiplying probabilities">
         <p>
-          A model’s <Term t="likelihood">likelihood</Term> on a dataset is the product of the probabilities it gives each correct answer, <M>{'\\prod_i \\cb{p_i}'}</M>. Each factor is below
-          1, so the product shrinks by a constant factor per data point, which is exponential decay. A computer stores numbers with limited range, and soon the product becomes exactly 0.
+          A model’s <Term t="likelihood">likelihood</Term> on a dataset of independent examples is the product of the probabilities it gives each correct answer, <M>{'\\prod_i \\cb{p_i}'}</M>. Each factor is below
+          1, so the product shrinks with every data point. If a typical factor is <M>g</M>, then after <M>n</M> points it is roughly <M>{'g^n'}</M>, which is exponential decay. A computer stores numbers with limited range, and soon the product becomes exactly 0.
         </p>
         <p>
           The log-likelihood <M>{'\\sum_i \\ln \\cb{p_i}'}</M> holds the same information as a manageable negative number. Because <M>{'\\ln'}</M> always increases, the model with the higher
@@ -691,13 +691,13 @@ export default function ExpLog() {
           prompt="Why do ML libraries maximize the log-likelihood rather than the likelihood itself?"
           choices={[
             { t: 'The log gives a different, better model', why: 'ln always increases, so the same parameters maximize both. Nothing about the best model changes.' },
-            { t: 'The product of many probabilities underflows to 0, while the sum of logs stays a finite number with the same maximizer', ok: true, why: 'Exactly what Figure 4 shows. Sums are also easier to differentiate than long products.' },
+            { t: 'A product of many probabilities underflows to 0', ok: true, why: 'Exactly what Figure 4 shows. Sums are also easier to differentiate than long products.' },
             { t: 'Logs make every probability positive', why: 'Logs of probabilities are negative (or 0). The point is range and stability, not sign.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        With notation, functions, graphs and logs in hand, the foundations are done. Next, data becomes vectors: lists of numbers with a length, a direction and a dot product.
+      <Callout label="Where this leads">
+        With notation, functions, graphs and logs in hand, the foundations are done. In the vectors lesson, data becomes lists of numbers with a length, a direction and a dot product.
       </Callout>
     </>
   )

@@ -132,8 +132,8 @@ export function ExplorerFigure({ no }: { no?: string }) {
           {st.id === 'exponential' && <Slider label="\lambda\ \text{(rate)}" value={st.rate} min={0.4} max={3} step={0.05} color="var(--ca)" onChange={(x) => set1('rate', x)} />}
           <Readout
             rows={[
-              [<>Mean: <span className="c-d">theory</span> vs <span className="c-b">samples</span></>, <><span className="c-d">{fmt(d.mean, 3)}</span> vs <span className="c-b">{N ? fmt(stats.mean, 3) : '–'}</span></>],
-              [<>Variance: <span className="c-d">theory</span> vs <span className="c-b">samples</span></>, <><span className="c-d">{fmt(d.variance, 3)}</span> vs <span className="c-b">{N ? fmt(stats.variance, 3) : '–'}</span></>],
+              [<>Mean: <span className="c-d">theory</span> vs <span className="c-b">samples</span></>, <><span className="c-d">{fmt(d.mean, 3)}</span> vs <span className="c-b">{N ? fmt(stats.mean, 3) : '…'}</span></>],
+              [<>Variance: <span className="c-d">theory</span> vs <span className="c-b">samples</span></>, <><span className="c-d">{fmt(d.variance, 3)}</span> vs <span className="c-b">{N ? fmt(stats.variance, 3) : '…'}</span></>],
               [<Key c="ce" name={d.discrete ? 'Chance of exactly this value' : 'Density at this value'}>{d.discrete ? `P(X=${q})` : `f(${fmt(q, 2)})`}</Key>, fmt(d.f(q), 4)],
               [<Key c="ce" name="Chance of this value or less">{`F(${d.discrete ? q : fmt(q, 2)}) = P(X\\le ${d.discrete ? q : fmt(q, 2)})`}</Key>, fmt(d.F(q), 4)],
             ]}
@@ -515,12 +515,12 @@ export default function RandVars() {
           choices={[
             { t: 'The sampler is broken', why: 'Thirty samples are too few to expect the histogram to match the PMF bar by bar.' },
             { t: 'The true mean is about 4', why: 'The mean is np = 5 by definition of the distribution you sampled from; the sample is what fluctuates.' },
-            { t: 'Nothing worrying: small samples are noisy, and the histogram converges as N grows', ok: true, why: 'P(4) = 0.205 and P(5) = 0.246 are close, so with 30 draws either can win. Press Play in Figure 1 and watch the bars settle.' },
+            { t: 'Nothing worrying: small samples are noisy', ok: true, why: 'P(4) = 0.205 and P(5) = 0.246 are close, so with 30 draws either can win. Press Play in Figure 1 and watch the bars settle.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        One random variable at a time is rarely enough: weather and umbrellas, pixels and labels. Next we put two variables in one table and ask how knowing one changes the other.
+      <Callout label="Where this leads">
+        One random variable at a time is rarely enough: weather and umbrellas, pixels and labels. The lesson on joint distributions puts two variables in one table and asks how knowing one changes the other.
       </Callout>
     </>
   )

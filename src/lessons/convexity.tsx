@@ -472,7 +472,7 @@ export default function Convexity() {
         <LensFigure no="2" />
         <p>
           Start on the saddle between the two wells, then drag into a well. The lens morphs from crossing curves into closed rings as the violet axis turns green: the moment where{' '}
-          <M>{'\\lambda_1'}</M> changes sign is the edge of the convex region.
+          <M>{'\\lambda_2'}</M> changes sign is the edge of the convex region.
         </p>
         <Worked title="Worked example: the sneaky saddle">
           <p style={{ margin: 0 }}>
@@ -542,17 +542,16 @@ export default function Convexity() {
       <Section id="ml" no="§5" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Linear and logistic regression are convex.</strong> Their losses have no false bottoms, so gradient descent, Newton's method or any other sound solver reaches the same best
-            weights. Adding an L2 penalty <M>{'\\lambda\\|\\mathbf w\\|^2'}</M> keeps the loss convex and adds <M>{'2\\lambda'}</M> to every Hessian eigenvalue, which also lowers{' '}
+            <strong>Linear and logistic regression are convex.</strong> Their losses have no false bottoms, so gradient descent, Newton's method or any other sound solver heads for the same lowest loss. The best weights are unique too, provided no feature is a combination of the others and, for logistic regression, no boundary separates the classes perfectly (otherwise the weights grow without limit). Adding an L2 penalty <M>{'\\lambda\\|\\mathbf w\\|^2'}</M> keeps the loss convex and adds <M>{'2\\lambda'}</M> to every Hessian eigenvalue, which also lowers{' '}
             <M>\kappa</M>.
           </p>
           <p>
-            <strong>Neural network losses are not convex.</strong> But with millions of parameters, a flat point is a minimum only if millions of curvatures are all positive. Most flat points
+            <strong>Neural network losses are not convex.</strong> But with millions of parameters, a flat point is a minimum only if not one of millions of curvatures is negative. Most flat points
             are saddles, and noisy gradients slide off them.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Poor conditioning is fought everywhere.</strong> Feature scaling (next lesson), batch normalization, momentum, Adam and second-order methods all aim to make the effective
-            bowl rounder.
+            <strong>Poor conditioning is fought everywhere.</strong> Feature scaling, batch normalization, Adam and second-order methods aim to make the effective
+            bowl rounder. Momentum leaves the bowl as it is but crosses a stretched one in far fewer steps.
           </p>
         </InML>
       </Section>
@@ -626,8 +625,8 @@ export default function Convexity() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        A stretched bowl is slow, and one of the commonest causes is mundane: input features measured in very different units. Next: how standardizing features rounds the bowl.
+      <Callout label="Where this leads">
+        A stretched bowl is slow, and one of the commonest causes is mundane: input features measured in very different units. The feature scaling lesson shows how standardizing features rounds the bowl.
       </Callout>
     </>
   )

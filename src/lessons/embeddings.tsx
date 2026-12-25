@@ -357,7 +357,7 @@ export default function Embeddings() {
           ]}
         />
         <p>
-          Only the gap <M>{'p - q'}</M> appears, which is why the bump in Figure 3 keeps its shape as it slides. Nearby positions are similar because, for a small gap, every{' '}
+          Only the gap <M>{'p - q'}</M> appears, which is why the bump in Figure 3 keeps its shape as it slides. Nearby positions are similar because, for a small gap and all but the fastest few pairs,{' '}
           <M>{'\\cos((p-q)\\omega_k)'}</M> is near 1.
         </p>
         <Worked>
@@ -379,8 +379,8 @@ export default function Embeddings() {
       <Section id="ml" no="§6" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Every language model starts with an embedding lookup.</strong> The vocabulary has tens of thousands of tokens and each row has hundreds or thousands of numbers.
-            Frameworks index the row directly (<code>nn.Embedding</code>); the one-hot product is the mathematical description, and it explains why a training step only updates the rows of
+            <strong>Neural language models start with an embedding lookup.</strong> The vocabulary has tens to hundreds of thousands of tokens and each row has hundreds or thousands of numbers.
+            Frameworks index the row directly (<code>nn.Embedding</code>); the one-hot product is the mathematical description, and it explains why the lookup sends gradient only to the rows of
             words that appeared in the batch.
           </p>
           <p>
@@ -398,7 +398,7 @@ export default function Embeddings() {
         <Mistakes
           items={[
             <>
-              <strong>Ranking neighbours by raw dot product.</strong> Long vectors (often very frequent words) then beat everything. Divide by the lengths, or normalize the table once.
+              <strong>Ranking neighbours by raw dot product.</strong> Long vectors then tend to win simply because they are long. Divide by the lengths, or normalize the table once.
             </>,
             <>
               <strong>Forgetting to exclude the input words.</strong> The vector nearest to king − man + woman is frequently king itself. Every analogy benchmark removes a, b and c.
@@ -457,7 +457,7 @@ export default function Embeddings() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Embeddings plus positions are the input to the transformer block, where attention compares these vectors with dot products and layer norm and residuals keep the deep stack trainable.
       </Callout>
     </>

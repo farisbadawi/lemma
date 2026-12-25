@@ -349,7 +349,7 @@ export const Lab = () => (
 export default function L1L2() {
   return (
     <>
-      <Question>Two penalties that look almost the same on paper behave completely differently: one shrinks every weight a little, the other switches some weights off entirely. Why?</Question>
+      <Question>Two penalties that look almost the same on paper behave completely differently: one shrinks the weights without switching any off, the other sets some of them to exactly zero. Why?</Question>
 
       <Section id="intuition" no="§1" title="Intuition">
         <p>
@@ -370,7 +370,7 @@ export default function L1L2() {
       />
       <BudgetFigure no="1" />
       <p>
-        Two things to try. Switch to L2 and notice the circle has no corners: the green point slides smoothly around it and a weight is zero only if <M>{'\\ca{\\hat\\vw}'}</M> already
+        Two things to try. Switch to L2 and notice the circle has no corners: the green point slides smoothly around it and, for the Round and Stretched shapes, a weight is zero only if <M>{'\\ca{\\hat\\vw}'}</M> already
         sat on an axis. Then choose the Correlated shape: when two features overlap, the ellipses tilt, and in some directions the corner advantage shrinks.
       </p>
 
@@ -429,7 +429,7 @@ export default function L1L2() {
         />
         <p>
           The three L1 cases combine into the <strong>soft-thresholding</strong> rule <M>{'S(\\hat w, \\lambda) = \\text{sign}(\\hat w)\\max(|\\hat w| - \\lambda, 0)'}</M>. The key is the
-          kink in <M>{'|w|'}</M>: its slope jumps from <M>{'-\\lambda'}</M> to <M>{'+\\lambda'}</M> at zero, enough to hold back any pull smaller than <M>\lambda</M>. The square{' '}
+          kink in <M>{'\\lambda|w|'}</M>: its slope jumps from <M>{'-\\lambda'}</M> to <M>{'+\\lambda'}</M> at zero, enough to hold back any pull smaller than <M>\lambda</M>. The square{' '}
           <M>{'w^2'}</M> has slope 0 at zero, so it holds nothing back there.
         </p>
         <ShrinkFigure no="2" />
@@ -442,7 +442,7 @@ export default function L1L2() {
             rows={[
               ['\\rho_j = \\frac1n\\sum_i \\cb{x_{ij}}\\Big(\\cb{y_i} - \\sum_{k\\ne j} w_k \\cb{x_{ik}}\\Big)', 'The partial residual: what is left after the other features, correlated with feature j.'],
               ['w_j \\leftarrow S(\\rho_j, \\lambda)', 'With a standardized feature, that is the one-weight answer above.'],
-              ['\\text{repeat over } j = 1, \\dots, p \\text{ until nothing changes}', 'Each update can only lower J, and J is convex, so the sweep converges to the minimum.'],
+              ['\\text{repeat over } j = 1, \\dots, p \\text{ until nothing changes}', 'Each update can only lower J. J is convex and its kinks are separate, one per weight, so the sweep converges to the minimum.'],
             ]}
           />
           <p>This is exactly what Figure 3 runs for every value of λ, and it is how standard lasso solvers work.</p>
@@ -459,7 +459,7 @@ export default function L1L2() {
         <p>
           Read the lasso panel from left to right. The two useless features hit zero first (the hollow dots mark where each weight leaves for good). Then <em>rooms</em> drops out even
           though it truly matters: it carries much the same information as <em>size</em>, and L1 prefers to keep one of a correlated pair. Above <M>{'\\lambda_{\\max}'}</M> every weight
-          is zero. The ridge lines only bend toward zero and never reach it.
+          is zero. The ridge weights shrink as a group and reach zero only in the limit. A single ridge line can rise for a while or cross zero on the way, as <em>rooms</em> and <em>distance</em> do, but it never stays there.
         </p>
       </Section>
 
@@ -474,7 +474,7 @@ export default function L1L2() {
             across correlated features more evenly, instead of picking one arbitrarily.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Neural networks.</strong> L2 in the form of weight decay is the default. L1 appears when sparsity is the goal, for example to push many weights or activations to zero.
+            <strong>Neural networks.</strong> Weight decay is the usual choice, and with plain gradient descent it is the same as an L2 penalty. L1 appears when sparsity is the goal, for example to push many weights or activations to zero.
           </p>
         </InML>
       </Section>
@@ -483,7 +483,7 @@ export default function L1L2() {
         <Mistakes
           items={[
             <>
-              <strong>Expecting ridge to select features.</strong> L2 shrinks every weight but leaves them all nonzero, as the ridge panel shows. For exact zeros you need L1.
+              <strong>Expecting ridge to select features.</strong> L2 shrinks the weights as a group but does not switch any of them off, as the ridge panel shows. For exact zeros you need L1.
             </>,
             <>
               <strong>Skipping standardization.</strong> Both penalties compare weight sizes across features. If one feature is in metres and another in millimetres, the penalty is unfair
@@ -545,8 +545,8 @@ export default function L1L2() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Shrinking weights makes a model less flexible and its predictions less jumpy from one training set to the next. The next lesson measures exactly that trade: bias, variance and
+      <Callout label="Where this leads">
+        Shrinking weights makes a model less flexible and its predictions less jumpy from one training set to the next. The bias and variance lesson measures exactly that trade: bias, variance and
         how they add up to test error.
       </Callout>
     </>

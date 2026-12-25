@@ -135,7 +135,7 @@ export function LinesFigure({ no }: { no?: string }) {
   )
 }
 
-/* ---------- Figure 2: Gauss–Jordan elimination, one row operation per step ---------- */
+/* ---------- Figure 2: Gauss-Jordan elimination, one row operation per step ---------- */
 const SYSTEMS: Record<string, Mat> = {
   'One solution': [[1, 1, 1, 6], [2, 1, -1, 1], [1, -1, 2, 5]],
   'No solution': [[1, 1, 1, 6], [2, 1, -1, 1], [3, 2, 0, 5]],
@@ -398,7 +398,7 @@ export default function Systems() {
         <MB>{'\\det A = \\ca{a_{11}}\\,\\cb{a_{22}} - \\ca{a_{12}}\\,\\cb{a_{21}}'}</MB>
         <p>
           In words: multiply down the main diagonal, subtract the product of the other diagonal. If <M>{'\\det A \\neq 0'}</M> there is exactly one solution. If{' '}
-          <M>{'\\det A = 0'}</M> the lines are parallel, and there are none or infinitely many depending on <M>{'\\mathbf b'}</M>. Here is why zero means parallel:
+          <M>{'\\det A = 0'}</M> the lines are parallel, and there are none or infinitely many depending on <M>{'\\mathbf b'}</M>. Here is why parallel lines give zero (the reverse also holds, as long as each equation describes a line):
         </p>
         <Steps
           rows={[
@@ -451,7 +451,7 @@ export default function Systems() {
             reversible (subtract <M>{'kE_1'}</M> again), so no solution is gained or lost. The same goes for swapping and for scaling by a nonzero number.
           </p>
           <p style={{ margin: 0 }}>
-            Here we only swap when a pivot is exactly 0, to keep the numbers whole. Real software swaps in the row with the <em>largest</em> pivot (partial pivoting), because dividing by a
+            Here we only swap when a pivot is exactly 0, to keep the numbers whole. Real software swaps in the row whose pivot is <em>largest in size, ignoring its sign</em> (partial pivoting), because dividing by a
             tiny pivot magnifies rounding errors. Library solvers such as LAPACK, which NumPy calls, do this.
           </p>
         </Deeper>
@@ -463,7 +463,7 @@ export default function Systems() {
           <M>{'\\ca{\\mathbf a_1}'}</M> and <M>{'\\cb{\\mathbf a_2}'}</M>, the columns. Its area is <M>{'|\\det A|'}</M>, and every grid cell scales the same way, so{' '}
           <M>{'|\\det A|'}</M> is the factor by which <M>A</M> multiplies every area. The sign records orientation: negative means the plane was flipped over.
         </p>
-        <p>Writing the columns as <M>{'(a, c)'}</M> and <M>{'(b, d)'}</M>, so that <M>{'\\det A = ad - bc'}</M>, here is the area for the case where all four numbers are positive:</p>
+        <p>Writing the columns as <M>{'(a, c)'}</M> and <M>{'(b, d)'}</M>, so that <M>{'\\det A = ad - bc'}</M>, here is the area for the case where all four numbers are positive and <M>{'ad > bc'}</M>:</p>
         <Steps
           rows={[
             ['(a + b)(c + d)', 'Area of the smallest axis-aligned box around the parallelogram.'],
@@ -511,10 +511,10 @@ export default function Systems() {
         <InML>
           <p>
             <strong>Least squares is a linear system.</strong> The best weights for linear regression solve <M>{'(X^{\\top}X)\\,\\vw = X^{\\top}\\mathbf y'}</M>, the normal equation.
-            Libraries solve it by elimination-style factorisations, never by computing an inverse.
+            Widely used libraries avoid inverting <M>{'X^{\\top}X'}</M>. Most do not even form it: they factorize <M>X</M> itself, which loses less accuracy.
           </p>
           <p>
-            <strong>A tiny determinant is a warning.</strong> Nearly duplicate features make <M>{'X^{\\top}X'}</M> nearly flat, like the nearly parallel lines in Figure 1: tiny changes in
+            <strong>Nearly duplicate columns are a warning.</strong> Nearly duplicate features make <M>{'X^{\\top}X'}</M> nearly flat, like the nearly parallel lines in Figure 1: tiny changes in
             the data swing the weights wildly. Ridge regression adds <M>{'\\lambda I'}</M> to push it away from flat.
           </p>
           <p style={{ margin: 0 }}>
@@ -604,8 +604,8 @@ export default function Systems() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Most directions get turned by a matrix. A few special ones are only stretched. Next: eigenvectors and eigenvalues, and why the determinant equals the product of the stretches.
+      <Callout label="Where this leads">
+        Most directions get turned by a matrix. A few special ones are only stretched. Those are the eigenvectors, and their lesson also shows why the determinant equals the product of the stretches.
       </Callout>
     </>
   )

@@ -486,7 +486,7 @@ export default function Markov() {
           whose stationary distribution is that target. Run the chain long enough and the places it visits are samples.
         </p>
         <p>
-          The catch in practice: Bayesian posteriors are known only up to a constant, <M>{'p(x) = \\tilde p(x)/Z'}</M>, where <M>Z</M> is an integral nobody can compute. The Metropolis
+          The catch in practice: most Bayesian posteriors are known only up to a constant, <M>{'p(x) = \\tilde p(x)/Z'}</M>, where <M>Z</M> is an integral with no usable formula. The Metropolis
           algorithm never needs <M>Z</M>:
         </p>
         <MB>{'\\ce{x\'} = x + \\ca{w}\\,\\varepsilon,\\;\\; \\varepsilon\\sim\\mathcal N(0,1); \\qquad \\alpha = \\min\\!\\Big(1,\\; \\frac{\\tilde p(\\ce{x\'})}{\\tilde p(x)}\\Big)'}</MB>
@@ -504,7 +504,7 @@ export default function Markov() {
             ['T(x \\to x\') = q(x\'\\mid x)\\,\\min\\!\\Big(1, \\tfrac{p(x\')}{p(x)}\\Big)', 'Probability (density) of moving from x to a different x′: propose it, then accept it. q is the symmetric Normal proposal.'],
             ['p(x)\\,T(x\\to x\') = q\\,\\min\\big(p(x),\\, p(x\')\\big)', 'Multiply in p(x). Since q(x′|x) = q(x|x′), call it q.'],
             ['= p(x\')\\,T(x\'\\to x)', 'The right side is symmetric in x and x′, so swapping them gives the same value. This is detailed balance.'],
-            ['\\textstyle\\int p(x)\\,T(x\\to x\')\\,dx = p(x\')', 'Integrate over x: the flow into x′ equals the flow out of it, so p is stationary for the chain.'],
+            ['\\textstyle\\int p(x)\\,T(x\\to x\')\\,dx + p(x\')\\,R(x\') = p(x\')', 'R(x′) is the probability that a proposal made at x′ is rejected, so the chain stays there. Integrate over x: as much probability moves into x′ as moves out, and the rest never left. So p is stationary for the chain.'],
           ]}
         />
       </Section>
@@ -597,8 +597,8 @@ export default function Markov() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Every lesson so far assumed we knew how the data were generated. Next we ask what observed data can and cannot tell us: correlation, confounding, Simpson’s paradox and confidence
+      <Callout label="Where this leads">
+        Every lesson so far assumed we knew how the data were generated. The causation lesson asks what observed data can and cannot tell us: correlation, confounding, Simpson’s paradox and confidence
         intervals.
       </Callout>
     </>

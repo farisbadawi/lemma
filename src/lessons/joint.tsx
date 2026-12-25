@@ -242,7 +242,7 @@ export function GaussFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               [<Key c="cd" name="Average of Y on the slice">{'\\E[Y\\mid X=x_0]'}</Key>, fmt(cg.mean, 2)],
-              [<Key c="cb">{'\\text{avg } y \\text{ of nearby points}'}</Key>, near.length ? `${fmt(nearMean, 2)} (${near.length} pts)` : '–'],
+              [<Key c="cb">{'\\text{avg } y \\text{ of nearby points}'}</Key>, near.length ? `${fmt(nearMean, 2)} (${near.length} pts)` : '…'],
               ['Spread of Y on the slice', fmt(cg.sd, 2)],
               [<Key c="ce">{'\\text{sd of } Y \\text{ alone}'}</Key>, '1.00'],
             ]}
@@ -458,7 +458,7 @@ export default function Joint() {
             product of small tables.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Marginalizing is summing out.</strong> Latent-variable models (mixtures, VAEs) compute <M>{'p(x) = \\sum_z p(x, z)'}</M>: the sum rule over a hidden variable.
+            <strong>Marginalizing is summing out.</strong> Latent-variable models define <M>{'p(x) = \\sum_z p(x, z)'}</M>: the sum rule over a hidden variable. A mixture adds it up exactly. In a VAE the sum is an integral that cannot be computed, so training uses a lower bound on it.
           </p>
         </InML>
       </Section>
@@ -520,8 +520,8 @@ export default function Joint() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Tables and slices describe whole distributions. Next we compress a distribution into a few numbers: its expectation, its spread, and how two variables move together (covariance).
+      <Callout label="Where this leads">
+        Tables and slices describe whole distributions. The expectation lesson compresses a distribution into a few numbers: its expectation, its spread, and how two variables move together (covariance).
       </Callout>
     </>
   )

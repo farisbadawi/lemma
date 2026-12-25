@@ -410,7 +410,7 @@ const TROWS: [string, string, string, string][] = [
   ['Leaky ReLU', 'z \\text{ if } z>0,\\ \\alpha z \\text{ otherwise}', '1 \\text{ or } \\alpha', 'A small slope α keeps negative inputs alive.'],
   ['tanh', '\\dfrac{e^{z}-e^{-z}}{e^{z}+e^{-z}}', '1-\\tanh^2 z', 'S-curve centred on 0; saturates for |z| > 2.2.'],
   ['Sigmoid', '\\sigma(z) = \\dfrac{1}{1+e^{-z}}', '\\sigma(z)\\,(1-\\sigma(z))', 'S-curve in (0, 1); slope never above 0.25.'],
-  ['GELU', 'z\\,\\Phi(z)', '\\Phi(z)+z\\,\\varphi(z)', 'Smooth ReLU; the default in transformers.'],
+  ['GELU', 'z\\,\\Phi(z)', '\\Phi(z)+z\\,\\varphi(z)', 'Smooth ReLU; used in BERT and GPT-2.'],
   ['SiLU (swish)', 'z\\,\\sigma(z)', '\\sigma(z)\\,\\bigl(1+z(1-\\sigma(z))\\bigr)', 'Smooth ReLU; used in many vision and language models.'],
 ]
 const td = { padding: '7px 10px', borderBottom: '1px solid var(--rule-2)', verticalAlign: 'middle' as const }
@@ -528,7 +528,7 @@ export default function Activations() {
               ['1 - \\tanh^2 z = 1 - (2s-1)^2 = 4s - 4s^2 = 4s(1-s)', 'Expand the square. The two expressions agree, so tanh′ = 1 − tanh².'],
             ]}
           />
-          <p>The stretch makes tanh’s peak slope 1 instead of 0.25, which is why it was preferred to the sigmoid in hidden layers before ReLU took over.</p>
+          <p>The stretch makes tanh’s peak slope 1 instead of 0.25. That, and outputs centred on 0 rather than always positive, is why it was preferred to the sigmoid in hidden layers before ReLU took over.</p>
         </Deeper>
         <Deeper title="GELU and SiLU: the product rule">
           <p>
@@ -569,11 +569,11 @@ export default function Activations() {
         </p>
         <p>
           That is a <strong>dead ReLU</strong>. If <M>z</M> is negative for every example, the gradients of the neuron’s weights and bias are all exactly zero, so gradient descent never
-          changes them and the neuron stays dead for the rest of training. The usual cause is one oversized update (a <Term t="lr">learning rate</Term> too large) that shoves the bias far
+          changes them while that lasts. In the first hidden layer, where the inputs are fixed, the neuron is then dead for good. Deeper in the network it can revive only if earlier layers change its inputs. The usual cause is one oversized update (a <Term t="lr">learning rate</Term> too large) that shoves the bias far
           negative.
         </p>
         <p>
-          Leaky ReLU keeps slope <M>{'\\alpha'}</M> everywhere, so it cannot die. GELU and SiLU keep a small nonzero slope for moderately negative <M>z</M>, which helps, but they also go flat far
+          Leaky ReLU keeps a small slope <M>{'\\alpha'}</M> where <M>z</M> is negative, so it cannot die. GELU and SiLU keep a small nonzero slope for moderately negative <M>z</M>, which helps, but they also go flat far
           to the left: try them on <em>Dead unit</em> too.
         </p>
       </Section>
@@ -619,11 +619,11 @@ export default function Activations() {
       <Section id="ml" no="§8" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>ReLU</strong> is the default in convolutional networks: one comparison per neuron, and a slope of exactly 1 for active units, so gradients do not shrink layer by layer.
+            <strong>ReLU</strong> is the default in convolutional networks: one comparison per neuron, and a slope of exactly 1 for active units, so an active unit passes its gradient back at full strength.
           </p>
           <p>
             <strong>GELU</strong> sits inside the feed-forward block of BERT and GPT-style transformers, and <strong>SiLU</strong> inside the SwiGLU blocks of LLaMA-style language models. Their
-            smoothness tends to give slightly better accuracy at the cost of a few more operations.
+            main attraction is slightly better measured accuracy, at the cost of a few more operations. Why they help is not settled.
           </p>
           <p style={{ margin: 0 }}>
             <strong>Sigmoid and tanh</strong> survive where a bounded output is the point: probabilities at a binary output, and the gates of LSTMs that decide how much to remember (0 to 1).
@@ -638,10 +638,10 @@ export default function Activations() {
               <strong>Forgetting the activation.</strong> Stacking linear layers without <M>f</M> between them gives a deep-looking model that is exactly one linear layer (§7).
             </>,
             <>
-              <strong>Sigmoid in deep hidden layers.</strong> Its slope never exceeds 0.25, so the gradient shrinks by at least 4× per layer. Use ReLU, GELU or SiLU inside the network.
+              <strong>Sigmoid in deep hidden layers.</strong> Its slope never exceeds 0.25, so each layer’s activation alone shrinks the gradient by at least 4×. Use ReLU, GELU or SiLU inside the network.
             </>,
             <>
-              <strong>Ignoring dead units.</strong> A ReLU unit that outputs 0 for every example never recovers. If many units are always zero, lower the learning rate or use leaky ReLU.
+              <strong>Ignoring dead units.</strong> A ReLU unit that outputs 0 for every example gets no gradient, so it cannot repair itself. If many units are always zero, lower the learning rate or use leaky ReLU.
             </>,
             <>
               <strong>Confusing hidden and output activations.</strong> The output activation is chosen by the task (sigmoid for a probability, nothing for regression). A ReLU on a regression
@@ -685,7 +685,7 @@ export default function Activations() {
           prompt="A model is five linear layers stacked with no activation between them. Can it learn XOR (opposite corners of a square share a class)?"
           choices={[
             { t: 'Yes, five layers give it enough capacity', why: 'Depth only helps with nonlinearity. Five linear layers multiply out to one matrix, which still draws a single straight boundary.' },
-            { t: 'No, it is equivalent to one linear layer, and XOR needs a bent boundary', ok: true, why: 'W₅W₄W₃W₂W₁ is one matrix. One straight line cannot put opposite corners on the same side.' },
+            { t: 'No, it is equivalent to one linear layer', ok: true, why: 'W₅W₄W₃W₂W₁ is one matrix. One straight line cannot separate one pair of opposite corners from the other pair.' },
             { t: 'Only if the layers are wide enough', why: 'Width does not help either: the product of any number of matrices, of any size, is still a linear map.' },
           ]}
         />
@@ -694,12 +694,12 @@ export default function Activations() {
           prompt="A ReLU neuron has bias b = −10, and w·x lies between −2 and 2 for every training example. What happens during training?"
           choices={[
             { t: 'The bias increases until the neuron activates', why: 'The bias gradient is ∂L/∂a · f′(z), and f′(z) = 0 for every example, so the bias gradient is zero too.' },
-            { t: 'Nothing: z < 0 always, so every gradient for this neuron is zero and it never changes', ok: true, why: 'z = w·x − 10 ≤ −8 for every example. ReLU’s slope is 0 there, so the weights and the bias receive zero gradient: a dead ReLU.' },
+            { t: 'Nothing: every gradient for it is zero', ok: true, why: 'z = w·x − 10 ≤ −8 for every example. ReLU’s slope is 0 there, so the weights and the bias receive zero gradient: a dead ReLU.' },
             { t: 'Its weights shrink towards zero', why: 'Shrinking would need a nonzero gradient (or weight decay, which is a separate mechanism). The loss gradient for these weights is exactly zero.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         One neuron loses gradient when its <M>z</M> lands in a flat region. In a deep network these slopes multiply across dozens of layers. Initialization is about choosing starting weights
         that keep every layer’s <M>z</M> in the useful range.
       </Callout>

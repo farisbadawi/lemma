@@ -259,7 +259,7 @@ export const Lab = () => (
 export default function Integrals() {
   return (
     <>
-      <Question>A Gaussian density is 0.4 tall at its peak, yet the chance of hitting any exact value is zero. Where does the probability live, and how do you add up infinitely many infinitely thin pieces?</Question>
+      <Question>The standard Gaussian density (mean 0, spread 1) is about 0.4 tall at its peak, yet the chance of hitting any exact value is zero. Where does the probability live, and how do you add up infinitely many infinitely thin pieces?</Question>
 
       <Section id="intuition" no="§1" title="Intuition">
         <p>
@@ -438,8 +438,8 @@ export default function Integrals() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        You can now turn a density into probabilities and means. Next, likelihood flips the question: given data, which density’s parameters make it most probable, and why that gives the losses you already use.
+      <Callout label="Where this leads">
+        You can now turn a density into probabilities and means. Likelihood flips the question: given data, which density’s parameters make it most probable, and why that gives the losses you already use.
       </Callout>
     </>
   )

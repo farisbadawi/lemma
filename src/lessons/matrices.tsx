@@ -540,7 +540,7 @@ export default function Matrices() {
             output neuron is one row of <M>W</M> dotted with <M>{'\\vx'}</M> (the row view).
           </p>
           <p>
-            <strong>Batches are matrix products too.</strong> Stack 64 inputs as the rows of a 64×784 matrix <M>X</M>; then <M>{'XW^{\\top}'}</M> runs the layer on all of them at once.
+            <strong>Batches are matrix products too.</strong> Stack 64 inputs as the rows of a 64×784 matrix <M>X</M>; then <M>{'XW^{\\top}'}</M> multiplies all of them by <M>W</M> at once. Here <M>{'W^{\\top}'}</M>, the transpose, is <M>W</M> with its rows written as columns. The bias is then added to every row.
             This is why GPUs are built to multiply matrices fast.
           </p>
           <p style={{ margin: 0 }}>
@@ -630,8 +630,8 @@ export default function Matrices() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Project flattened the whole plane onto a line. Next we ask exactly which outputs a matrix can reach (its span and rank) and which inputs it erases to zero (its null space).
+      <Callout label="Where this leads">
+        Project flattened the whole plane onto a line. The lesson on span asks exactly which outputs a matrix can reach (its span and rank) and which inputs it erases to zero (its null space).
       </Callout>
     </>
   )

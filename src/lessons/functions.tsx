@@ -524,7 +524,7 @@ export default function Functions() {
       <Section id="solve" no="§3" title="Solving an equation: keep the balance">
         <p>
           Think of the equals sign as a balance that is level. Each <M>x</M> is a box of unknown weight and each number is that many unit weights. You may do anything you like as long
-          as you do it to <em>both</em> pans: the balance stays level, so the solution does not change. The goal is a pan holding a single <M>x</M>.
+          as you do it to <em>both</em> pans and could undo it afterwards: the balance stays level and the solution does not change. The goal is a pan holding a single <M>x</M>.
         </p>
         <p>
           The slider tries a weight for <M>x</M>. Only the solution levels the beam, and it stays the solution after every step.
@@ -601,7 +601,7 @@ export default function Functions() {
       <Section id="ml" no="§8" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>A model is a function.</strong> A trained model is a machine <M>{'f: \\R^n \\to \\R'}</M>: features in, prediction out. Its <Term t="parameter">parameters</Term> are the
+            <strong>A model is a function.</strong> A trained model is a machine, for example <M>{'f: \\R^n \\to \\R'}</M>: <M>n</M> features in, one prediction out. Its <Term t="parameter">parameters</Term> are the
             constants in the rule. During training they are the unknowns we solve for; during prediction they are fixed.
           </p>
           <p>
@@ -630,7 +630,7 @@ export default function Functions() {
               sides is divided.
             </>,
             <>
-              <strong>Forgetting the flip.</strong> From <M>{'-3x > 6'}</M>, dividing by <M>{'-3'}</M> gives <M>{'x < -2'}</M>. Keeping <M>{'>'}</M> gives the exact opposite set.
+              <strong>Forgetting the flip.</strong> From <M>{'-3x > 6'}</M>, dividing by <M>{'-3'}</M> gives <M>{'x < -2'}</M>. Keeping <M>{'>'}</M> gives <M>{'x > -2'}</M>, the wrong side of the boundary.
             </>,
           ]}
         />
@@ -665,7 +665,7 @@ export default function Functions() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         A function can also be drawn. Plot every input against its output and the rule becomes a curve, with a slope you can measure and a shape you can shift and stretch.
       </Callout>
     </>

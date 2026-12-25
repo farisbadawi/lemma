@@ -1,15 +1,15 @@
 import { useProgress } from '../lib/store'
 import { byId } from '../content/curriculum'
 
-export type St = 'done' | 'started' | 'ready' | 'planned'
+export type St = 'done' | 'known' | 'started' | 'ready' | 'planned'
 
 export function useStatus(id: string): St {
-  return useProgress((p) => (p.done[id] ? 'done' : (p.passed[id]?.length ?? 0) > 0 || p.last === id ? 'started' : byId[id]?.ready ? 'ready' : 'planned'))
+  return useProgress((p) => (p.done[id] ? 'done' : p.known[id] ? 'known' : (p.passed[id]?.length ?? 0) > 0 || p.last === id ? 'started' : byId[id]?.ready ? 'ready' : 'planned'))
 }
 
-/** Status glyph: filled tick = complete, half disc = started, ring = available, dashed ring = planned. */
+/** Status glyph: filled tick = complete, plain tick = already known, half disc = started, ring = available, dashed ring = planned. */
 export function Glyph({ s }: { s: St }) {
-  const label = { done: 'Complete', started: 'In progress', ready: 'Not started', planned: 'Planned' }[s]
+  const label = { done: 'Complete', known: 'Skipped, already known', started: 'In progress', ready: 'Not started', planned: 'Planned' }[s]
   return (
     <svg className="glyph" viewBox="0 0 14 14" role="img" aria-label={label}>
       {s === 'done' && (
@@ -18,6 +18,7 @@ export function Glyph({ s }: { s: St }) {
           <path d="M4 7.2l2 2 4-4.4" stroke="var(--paper)" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </>
       )}
+      {s === 'known' && <path d="M4 7.2l2 2 4-4.4" stroke="var(--ink-3)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />}
       {s === 'started' && (
         <>
           <circle cx="7" cy="7" r="5.8" fill="none" stroke="var(--ca)" strokeWidth="1.4" />

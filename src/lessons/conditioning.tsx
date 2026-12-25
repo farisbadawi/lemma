@@ -371,7 +371,7 @@ export default function Conditioning() {
               Data error: <M>{'0.01/\\|(2, 2.01)\\| = 0.01/2.836 \\approx 0.35\\%'}</M>. Answer error: <M>{'\\|(-1, 1)\\|/\\|(1, 1)\\| = 100\\%'}</M>. Amplified about 284 times.
             </li>
             <li>
-              Condition number: <M>A</M> is symmetric, so its singular values are its eigenvalues. Trace 2.01, determinant 0.01, giving <M>{'\\lambda \\approx 2.005'}</M> and{' '}
+              Condition number: <M>A</M> is symmetric with positive eigenvalues, so its singular values are its eigenvalues. Trace 2.01, determinant 0.01, giving <M>{'\\lambda \\approx 2.005'}</M> and{' '}
               <M>{'0.004988'}</M>. So <M>{'\\kappa \\approx 402'}</M>.
             </li>
             <li>
@@ -413,7 +413,7 @@ export default function Conditioning() {
       <Section id="loss" no="§5" title="Ill-conditioned loss surfaces">
         <p>
           The same number governs training speed. Near its minimum a loss looks like a bowl <M>{'\\tfrac12\\mathbf w^{\\top}H\\mathbf w'}</M>, where the Hessian <M>H</M> holds the second
-          derivatives. For linear regression <M>H</M> is the features' covariance, so a feature measured in big units makes the bowl steep in one direction and flat in another. Its condition
+          derivatives. For linear regression with centred features, <M>H</M> is proportional to the features' covariance, so a feature measured in big units makes the bowl steep in one direction and flat in another. Its condition
           number <M>{'\\kappa(H) = \\lambda_{\\max}/\\lambda_{\\min}'}</M> is that steep-to-flat ratio.
         </p>
         <p>
@@ -483,7 +483,7 @@ export default function Conditioning() {
           id="cond-bound"
           prompt="A system has κ = 1000. The data b carry a relative error of 10⁻⁶. What is the largest possible relative error in x? (Type 0.001 or 1e-3.)"
           answer={0.001}
-          tol={0.01}
+          tol={0.00001}
           hint="Multiply the data's relative error by κ."
           solution={
             <>
@@ -514,7 +514,7 @@ export default function Conditioning() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         κ told us how a bowl's shape slows gradient descent. The optimization lessons take this further: momentum and adaptive methods are ways of moving through thin valleys faster
         without fixing the data first.
       </Callout>

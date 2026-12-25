@@ -379,7 +379,7 @@ export default function ChainRule() {
         <Deeper title="What if Δu is exactly zero?">
           <p>
             With the (sin x)² preset, put x just left of π/2 ≈ 1.57 and pick Δx so the two points sit symmetrically around the peak of sin. Then Δu = 0, the middle ratio is undefined, and the
-            figure says so. The careful proof replaces Δy/Δu by a helper that equals f′(u) whenever Δu = 0; the conclusion is unchanged. Here g′ = 0 at the peak, so the chain rule gives a slope of 0, which
+            figure says so. The careful proof replaces Δy/Δu by a helper that equals f′(u) whenever Δu = 0; the conclusion is unchanged. Here the two outputs are equal as well, so the overall ratio Δy/Δx is 0, which
             is what panel 3 shows.
           </p>
         </Deeper>
@@ -416,7 +416,7 @@ export default function ChainRule() {
       <Section id="jacobians" no="§5" title="Vector in, vector out: Jacobians multiply">
         <p>
           A network layer takes a vector in and gives a vector out. Its derivative is a table with one row per output and one column per input; entry <M>{'(i, j)'}</M> is{' '}
-          <M>{'\\partial y_i/\\partial x_j'}</M>. That table is the <em>Jacobian</em>, the subject of the next lesson. The chain rule keeps its shape: the Jacobian of a composition is the product of
+          <M>{'\\partial y_i/\\partial x_j'}</M>. That table is the <em>Jacobian</em>, the subject of the Jacobian lesson. The chain rule keeps its shape: the Jacobian of a composition is the product of
           the stage Jacobians.
         </p>
         <MB>{'\\frac{\\partial \\mathbf y}{\\partial \\vx} = \\frac{\\partial \\mathbf y}{\\partial \\mathbf u}\\,\\frac{\\partial \\mathbf u}{\\partial \\vx}, \\qquad \\frac{\\partial y_i}{\\partial x_j} = \\sum_k \\frac{\\partial y_i}{\\partial u_k}\\,\\frac{\\partial u_k}{\\partial x_j}'}</MB>
@@ -434,11 +434,11 @@ export default function ChainRule() {
             Jacobians starting from the loss end, so each step is a vector times a matrix instead of a matrix times a matrix.
           </p>
           <p>
-            <strong>Vanishing gradients are a long product.</strong> Each sigmoid stage contributes a factor of at most 0.25. Twenty of them multiply to under <M>{'10^{-12}'}</M>, so early layers barely
+            <strong>Vanishing gradients are a long product.</strong> With weights of size 1, each sigmoid stage contributes a factor of at most 0.25. Twenty of them multiply to under <M>{'10^{-12}'}</M>, so early layers barely
             learn. ReLU, careful initialization and residual connections exist to keep that product near 1.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Exploding gradients are the same product with factors above 1.</strong> Recurrent networks multiply the same Jacobian once per time step, which is why gradient clipping exists.
+            <strong>Exploding gradients are the same product with factors above 1.</strong> Recurrent networks multiply one Jacobian per time step, each built from the same weight matrix, which is why gradient clipping exists.
           </p>
         </InML>
       </Section>
@@ -458,7 +458,7 @@ export default function ChainRule() {
               <M>{'(k\\times n)'}</M> matrix gives <M>{'m\\times n'}</M>, outputs by inputs.
             </>,
             <>
-              <strong>Treating “du cancels” as the proof.</strong> It is a good memory aid, but the argument is the limit in §3, which needs the inner function to be smooth.
+              <strong>Treating “du cancels” as the proof.</strong> It is a good memory aid, but the argument is the limit in §3, which needs both functions to be differentiable.
             </>,
           ]}
         />
@@ -516,8 +516,8 @@ export default function ChainRule() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        The Jacobian was the matrix that made the chain rule work for vectors. Next we look at it directly, as the best linear approximation of a warp of space, and add its second-order sibling, the
+      <Callout label="Where this leads">
+        The Jacobian was the matrix that made the chain rule work for vectors. The Jacobian lesson looks at it directly, as the best linear approximation of a warp of space, and adds its second-order sibling, the
         Hessian, which measures curvature.
       </Callout>
     </>

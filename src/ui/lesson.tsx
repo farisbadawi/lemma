@@ -1,11 +1,13 @@
-import { createContext, useContext, useEffect, useId, useState, type ReactNode } from 'react'
-import { progress, registerCheck, useProgress } from '../lib/store'
+import { Children, createContext, isValidElement, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { isClose } from '../lib/grade'
+import { progress, registerCheck, registerRows, useProgress } from '../lib/store'
 import { GLOSSARY } from '../content/glossary'
 import { Icon } from './controls'
 import { M, tex } from './Tex'
 import { chime } from './motion'
 
 export const LessonCtx = createContext<{ id: string }>({ id: 'lab' })
+const useLevel = () => useProgress((p) => p.level)
 
 /** Numbered section. `id` becomes the anchor used by the on-page table of contents. */
 export function Section({ id, no, title, children }: { id: string; no: string; title: string; children: ReactNode }) {
@@ -20,6 +22,20 @@ export function Section({ id, no, title, children }: { id: string; no: string; t
   )
 }
 
+/** "Try it first": the first prediction and its figure move above the explanation, in the page itself, so reading order matches. */
+export function withOrder(Lesson: () => ReactNode) {
+  return function Ordered() {
+    const tryFirst = useProgress((p) => p.prefs.first === 'try')
+    const page = Lesson()
+    if (!tryFirst || !isValidElement<{ children: ReactNode }>(page)) return page
+    const kids = Children.toArray(page.props.children)
+    const to = kids.findIndex((k) => isValidElement(k) && k.type === Section)
+    const at = kids.findIndex((k) => isValidElement(k) && k.type === Predict)
+    if (to < 0 || at < to || !kids[at + 1]) return page
+    return <>{[...kids.slice(0, to), kids[at], kids[at + 1], ...kids.slice(to, at), ...kids.slice(at + 2)]}</>
+  }
+}
+
 export const Question = ({ children }: { children: ReactNode }) => (
   <div className="question">
     <span className="eyebrow">The question</span>
@@ -27,7 +43,33 @@ export const Question = ({ children }: { children: ReactNode }) => (
   </div>
 )
 
+/** A wide, short diagram beside a tall control panel ends up tiny in an empty box. Then the controls move underneath and the diagram gets the full width. */
+function useWide(on: boolean) {
+  const body = useRef<HTMLDivElement>(null)
+  const [wide, setWide] = useState(false)
+  useLayoutEffect(() => {
+    const el = body.current
+    if (!on || !el || wide) return
+    const ro = new ResizeObserver(() => {
+      const [stage, side] = [el.children[0], el.children[1]]
+      if (innerWidth < 1000 || !stage.lastElementChild || !side?.lastElementChild) return
+      const tops = [...stage.querySelectorAll('.plot')].map((x) => x.getBoundingClientRect().top)
+      if (tops.length && !tops.some((t, i) => i && Math.abs(t - tops[0]) < 8)) return // a plot on its own grows taller instead
+      const tall = stage.lastElementChild.getBoundingClientRect().bottom - stage.firstElementChild!.getBoundingClientRect().top
+      const panel = side.lastElementChild.getBoundingClientRect().bottom - side.getBoundingClientRect().top
+      if (tall > 0 && panel > tall * 1.6 && panel - tall > 120) {
+        stage.querySelectorAll<SVGSVGElement>(':scope > svg[viewBox]').forEach((x) => (x.style.maxWidth = `${Math.round(x.viewBox.baseVal.width * 1.3)}px`))
+        setWide(true)
+      }
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [on, wide])
+  return { body, wide }
+}
+
 export function Figure({ no, title, children, side, foot, actions }: { no?: string; title: string; children: ReactNode; side?: ReactNode; foot?: ReactNode; actions?: ReactNode }) {
+  const { body, wide } = useWide(!!side)
   return (
     <figure className="figure" aria-label={title}>
       <div className="fig-core">
@@ -36,7 +78,7 @@ export function Figure({ no, title, children, side, foot, actions }: { no?: stri
         <span className="title">{title}</span>
         {actions && <div className="actions">{actions}</div>}
       </div>
-      <div className={side ? 'fig-body' : 'fig-body single'}>
+      <div ref={body} className={'fig-body' + (side ? '' : ' single') + (wide ? ' wide' : '')}>
         <div className="fig-stage">{children}</div>
         {side && <div className="fig-side">{side}</div>}
       </div>
@@ -47,8 +89,9 @@ export function Figure({ no, title, children, side, foot, actions }: { no?: stri
 }
 
 export function Deeper({ title, tag = 'Optional depth', children, open }: { title: string; tag?: string; children: ReactNode; open?: boolean }) {
+  const level = useLevel()
   return (
-    <details className="deeper" open={open}>
+    <details className="deeper" open={open || level === 2}>
       <summary>
         <span className="chev">
           <Icon name="chev" size={14} />
@@ -61,21 +104,43 @@ export function Deeper({ title, tag = 'Optional depth', children, open }: { titl
   )
 }
 
-/** A glossary term with an accessible definition popover. */
+/** A glossary term. The definition opens on hover, focus or tap, and always stays on the screen. */
 export function Term({ t, children }: { t: string; children?: ReactNode }) {
   const g = GLOSSARY.find((x) => x.id === t)
   const id = useId()
+  const [open, setOpen] = useState(false)
+  const pop = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const el = pop.current
+    if (!open || !el) return
+    const r = el.getBoundingClientRect()
+    const edge = 12
+    const dx = r.left < edge ? edge - r.left : r.right > document.documentElement.clientWidth - edge ? document.documentElement.clientWidth - edge - r.right : 0
+    el.style.setProperty('--dx', `${dx}px`)
+    if (r.top < 80) el.classList.add('below')
+  }, [open])
   if (!g) return <>{children}</>
   return (
-    <button type="button" className="term" aria-describedby={id}>
+    <button
+      type="button"
+      className="term"
+      aria-describedby={open ? id : undefined}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+      onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+    >
       {children ?? g.term}
-      <span className="pop" role="tooltip" id={id}>
-        <b>
-          {g.term}
-          {g.tex && <span style={{ fontWeight: 400, marginLeft: 8 }} dangerouslySetInnerHTML={{ __html: tex(g.tex) }} />}
-        </b>
-        {g.def}
-      </span>
+      {open && (
+        <span className="pop" role="tooltip" id={id} ref={pop}>
+          <b>
+            {g.term}
+            {g.tex && <span style={{ fontWeight: 400, marginLeft: 8 }} dangerouslySetInnerHTML={{ __html: tex(g.tex) }} />}
+          </b>
+          {g.def}
+        </span>
+      )}
     </button>
   )
 }
@@ -102,17 +167,35 @@ export const Worked = ({ title = 'Worked example', children }: { title?: string;
   </div>
 )
 
-/** A derivation: each row is an equation plus the reason it follows from the previous row. */
-export const Steps = ({ rows }: { rows: [string, ReactNode][] }) => (
-  <div className="deriv">
-    {rows.map(([eq, why], i) => (
-      <div className="deriv-step" key={i}>
-        <div className="eq" dangerouslySetInnerHTML={{ __html: tex(eq) }} />
-        <div className="why">{why}</div>
-      </div>
-    ))}
-  </div>
-)
+/** A derivation: each row is an equation plus the reason it follows from the previous row. Folded at the Intuition level. */
+export function Steps({ rows, game = true }: { rows: [string, ReactNode][]; game?: boolean }) {
+  const { id } = useContext(LessonCtx)
+  const level = useLevel()
+  if (game) registerRows(id, rows)
+  const list = (
+    <div className="deriv">
+      {rows.map(([eq, why], i) => (
+        <div className="deriv-step" key={i}>
+          <div className="eq" dangerouslySetInnerHTML={{ __html: tex(eq) }} />
+          <div className="why">{why}</div>
+        </div>
+      ))}
+    </div>
+  )
+  if (level > 0 || !game) return list
+  return (
+    <details className="deeper">
+      <summary>
+        <span className="chev">
+          <Icon name="chev" size={14} />
+        </span>
+        Show the derivation
+        <span className="badge tag">{rows.length} steps</span>
+      </summary>
+      <div className="body">{list}</div>
+    </details>
+  )
+}
 
 export const InML = ({ children }: { children: ReactNode }) => (
   <div className="inml">
@@ -129,10 +212,20 @@ function useCheck(id: string) {
   return { passed, assist:()=>progress.assist(lesson), pass: () => (!passed && chime('ok'), progress.pass(lesson, id)) }
 }
 
+const shuffled = <T,>(a: T[]) => {
+  const b = [...a]
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[b[i], b[j]] = [b[j], b[i]]
+  }
+  return b
+}
 type Choice = { t: ReactNode; ok?: boolean; why: ReactNode }
 export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; choices: Choice[] }) {
   const { passed, pass, assist } = useCheck(id)
   const [picked, setPicked] = useState<number | null>(null)
+  // Answers appear in a new random order on every visit, so position never gives one away.
+  const [order] = useState(() => shuffled(choices.map((_, i) => i)))
   const right = choices.findIndex((c) => c.ok)
   const solved = picked === right || (passed && picked === null)
   return (
@@ -144,8 +237,8 @@ export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; ch
         const i = 'abcdefgh'.includes(k) && k.length === 1 ? 'abcdefgh'.indexOf(k) : '12345678'.indexOf(k)
         if (i >= 0 && i < choices.length && picked !== right) {
           e.preventDefault()
-          setPicked(i)
-          if (choices[i].ok) pass(); else assist()
+          setPicked(order[i])
+          if (choices[order[i]].ok) pass(); else assist()
         }
       }}
     >
@@ -159,7 +252,8 @@ export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; ch
       </div>
       <div className="prompt">{prompt}</div>
       <div className="choices" role="radiogroup">
-        {choices.map((c, i) => {
+        {order.map((i, at) => {
+          const c = choices[i]
           const state = picked === null ? (passed && i === right ? 'right' : '') : i === picked ? (c.ok ? 'right' : 'wrong') : ''
           return (
             <button
@@ -173,7 +267,7 @@ export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; ch
                 if (c.ok) pass(); else assist()
               }}
             >
-              <span className="key">{String.fromCharCode(65 + i)}</span>
+              <span className="key">{String.fromCharCode(65 + at)}</span>
               <span>{c.t}</span>
             </button>
           )
@@ -192,7 +286,9 @@ export function MCQ({ id, prompt, choices }: { id: string; prompt: ReactNode; ch
 }
 
 /** Numeric answer with tolerance, a hint after the first miss, and a worked solution once solved or revealed. */
-export function NumQ({ id, prompt, answer, tol = 0.01, hint, solution, unit }: { id: string; prompt: ReactNode; answer: number; tol?: number; hint: ReactNode; solution: ReactNode; unit?: string }) {
+type NumProps = { id: string; prompt: ReactNode; answer: number; tol?: number; hint: ReactNode; solution: ReactNode; unit?: string }
+export const NumQ = (q: NumProps) => (useLevel() === 0 ? null : <Calculate {...q} />)
+function Calculate({ id, prompt, answer, tol = 0.01, hint, solution, unit }: NumProps) {
   const { passed, pass, assist } = useCheck(id)
   const [v, setV] = useState('')
   const [tries, setTries] = useState(0)
@@ -201,7 +297,7 @@ export function NumQ({ id, prompt, answer, tol = 0.01, hint, solution, unit }: {
   const check = () => {
     const x = Number(v.replace('−', '-'))
     if (!v.trim() || !isFinite(x)) return
-    const ok = Math.abs(x - answer) <= tol * Math.max(1, Math.abs(answer))
+    const ok = isClose(x, answer, tol)
     setRes(ok ? 'ok' : 'no')
     setTries((t) => t + 1)
     if (ok) pass(); else assist()
@@ -255,13 +351,13 @@ export function Predict({ prompt, options, reveal }: { prompt: ReactNode; option
       <div style={{ marginTop: 6 }}>{prompt}</div>
       <div className="opts">
         {options.map((o, i) => (
-          <button key={i} className="btn" aria-pressed={p === i} style={p === i ? { borderColor: 'var(--ce)', color: 'var(--ce)' } : undefined} onClick={() => setP(i)}>
+          <button key={i} className="btn" aria-pressed={p === i} onClick={() => setP(i)}>
             {o}
           </button>
         ))}
       </div>
       {p !== null && (
-        <div className="feedback" style={{ background: 'color-mix(in oklab, var(--ce) 8%, transparent)' }}>
+        <div className="feedback">
           You said <b>{options[p]}</b>. Now test it in the figure below. {reveal}
         </div>
       )}

@@ -292,7 +292,7 @@ function GraphView({ mu, sigma, eps, z, g, direct }: { mu: number; sigma: number
         decoder g
       </text>
       {back([P.dec[0] + 34, P.dec[1]], P.l, '', -12)}
-      {back(P.z, [P.dec[0] - 34, P.dec[1]], `∂ℓ/∂z = ${fmt(g, 2)}`, -12)}
+      {back(P.z, [P.dec[0] - 34, P.dec[1]], `slope ${fmt(g, 2)}`, -12)}
       {node(P.mu[0], P.mu[1], 'μ', fmt(mu, 2), 'var(--ca)')}
       {node(P.sg[0], P.sg[1], 'σ', fmt(sigma, 2), 'var(--ca)')}
       {node(P.z[0], P.z[1], 'z', fmt(z, 2), 'var(--ink)')}
@@ -559,7 +559,7 @@ export default function VAE() {
               Dimension 2: <M>{'\\tfrac12(1 + 0.25 - 1 - \\ln 1) = \\tfrac12(0.25) = 0.125'}</M>, since <M>{'\\ln 1 = 0'}</M>.
             </li>
             <li>
-              Total: <M>{'\\ce{\\mathrm{KL}} = 0.818 + 0.125 = 0.943'}</M>. The narrow first dimension costs far more than the off-centre second one.
+              Total: <M>{'\\ce{\\mathrm{KL}} = 0.818 + 0.125 = 0.943'}</M>. The first dimension costs far more: 0.5 of its 0.818 comes from being off-centre (<M>{'\\mu = 1'}</M>) and 0.318 from being narrow (<M>{'\\sigma = 0.5'}</M>).
             </li>
             <li>
               A draw <M>{'\\varepsilon = (-0.8, 2)'}</M> gives <M>{'z = \\mu + \\sigma\\varepsilon = (1 - 0.4,\\; 0.5 + 2) = (0.6, 2.5)'}</M>.
@@ -654,7 +654,7 @@ export default function VAE() {
             here, at the cost of blurrier reconstructions.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Anomaly detection and science.</strong> A low ELBO means "this input is unlike the training data", which flags faults and fraud. VAEs also generate candidate
+            <strong>Anomaly detection and science.</strong> A low ELBO suggests that an input is unlike the training data, which can help flag faults and fraud. It is a hint, not proof: such models sometimes score unfamiliar images higher than familiar ones. VAEs also generate candidate
             molecules by decoding points in a learned chemical latent space.
           </p>
         </InML>
@@ -718,7 +718,7 @@ export default function VAE() {
           prompt="Why does a VAE write z = μ + σε instead of drawing z from N(μ, σ²)?"
           choices={[
             { t: 'Drawing from N(μ, σ²) directly is slower', why: 'Speed is the same. Both need one standard normal draw.' },
-            { t: 'So the randomness sits in ε, which has no parameters, and z becomes a differentiable function of μ and σ', ok: true, why: 'Exactly. The chain rule then gives ∂z/∂μ = 1 and ∂z/∂σ = ε, so the reconstruction gradient reaches the encoder.' },
+            { t: 'So that z is a differentiable function of μ and σ', ok: true, why: 'Exactly. The chain rule then gives ∂z/∂μ = 1 and ∂z/∂σ = ε, so the reconstruction gradient reaches the encoder.' },
             { t: 'It removes randomness from training', why: 'ε is still random; each step uses a fresh draw. Only where the randomness enters has moved.' },
             { t: 'It is what makes the KL have a closed form', why: 'The KL is closed-form because both distributions are Gaussian. That holds with or without the trick.' },
           ]}
@@ -728,13 +728,13 @@ export default function VAE() {
           prompt="You train with a very large β. What do you expect?"
           choices={[
             { t: 'Sharper reconstructions', why: 'A heavy KL weight pulls every cloud toward the prior, so codes carry less information and reconstructions get worse, not sharper.' },
-            { t: 'Every cloud becomes N(0, I) and the decoder outputs the same average sample for every input', ok: true, why: 'This is posterior collapse: KL is driven to zero by ignoring the input. Figure 1 shows it at β = 4.' },
+            { t: 'Every input decodes to the same average sample', ok: true, why: 'This is posterior collapse: KL is driven to zero by ignoring the input. Figure 1 shows it at β = 4.' },
             { t: 'σ shrinks to zero', why: 'That is the β = 0 case: with no KL cost, a dot-sized cloud gives the best reconstruction.' },
             { t: 'Nothing, β only rescales the loss', why: 'β changes the balance between the two terms, not the overall scale, so the optimum moves.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         A VAE learns by maximising a bound on the likelihood. Generative adversarial networks drop likelihoods entirely: a second network, the discriminator, judges real against fake, and
         the generator learns by fooling it.
       </Callout>

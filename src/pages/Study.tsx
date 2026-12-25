@@ -1,54 +1,14 @@
+import { isAnswer } from '../lib/grade'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { investigate } from '../content/depth'
-import { byId, TRACKS, CORE_PATH, READY_ORDER } from '../content/curriculum'
-import { DAILY_GOAL, dayKey, progress, streakOf, useProgress, type Progress } from '../lib/store'
+import { byId, TRACKS } from '../content/curriculum'
+import { BOOK, pathById } from '../content/paths'
+import { usePlan } from '../lib/plan'
+import { dayKey, progress, streakOf, upgrade, type Progress } from '../lib/store'
 import { challenge } from '../content/practice'
 import Projects from './Projects'
-import { Icon, Seg } from '../ui/controls'
-
-const short: Record<string, string> = { found: 'Foundations first', core: 'Core ML maths', lm: 'Transformers' }
-const paths: Record<string, string> = { found: 'Rebuild foundations', core: 'Refresh ML maths', lm: 'Understand transformers' }
-export function usePlan() {
-  const p = useProgress((p) => p)
-  const order: string[] = []
-  function visit(id: string) {
-    if (order.includes(id)) return
-    byId[id].prereqs.forEach(visit)
-    order.push(id)
-  }
-  if (p.path === 'core') order.push(...CORE_PATH)
-  if (p.path === 'lm') visit('lm')
-  if (p.path === 'found') ['notation', 'functions', 'graphs', 'explog'].forEach(visit)
-  READY_ORDER.forEach(visit)
-  const due = order
-    .filter((id) => (p.done[id] || p.reviews[id]) && (p.reviews[id]?.due ?? 0) <= Date.now())
-    .sort((a, b) => (p.reviews[b]?.misses ?? 0) - (p.reviews[a]?.misses ?? 0))
-  return { order, due, next: order.find((id) => !p.done[id]), p }
-}
-export function Plan({ home = false }: { home?: boolean }) {
-  const { due, p, next } = usePlan()
-  return (
-    <div className={'plan' + (home ? ' home' : '')}>
-      <div className="plan-path">
-        <span className="plan-label">Your path</span>
-        <Seg bare value={p.path} label="Learning path" options={Object.entries(short).map(([v, l]) => ({ v, l }))} onChange={(path) => progress.update({ path, last: undefined })} />
-      </div>
-      {next && (
-        <Link viewTransition className="plan-next" to={'/learn/' + next}>
-          <span>Next on your path</span>
-          <b>{byId[next].title}</b>
-          <Icon name="arrow" size={16} />
-        </Link>
-      )}
-      {home && (
-        <Link viewTransition className={'btn' + (due.length ? ' primary' : '')} to="/study">
-          {due.length ? `Review ${due.length} due` : 'Open study'}
-        </Link>
-      )}
-    </div>
-  )
-}
+import { Icon } from '../ui/controls'
 
 const labels = ['Recall', 'Reasoning', 'Application']
 function stageFor(r: Progress['reviews'][string] | undefined) {
@@ -56,9 +16,9 @@ function stageFor(r: Progress['reviews'][string] | undefined) {
   const missing = labels.findIndex((_, i) => !((r?.skills ?? 0) & (1 << i)))
   return missing < 0 ? 2 : missing
 }
-function Practice({ ids, placement = false, exam = false }: { ids: string[]; placement?: boolean; exam?: boolean }) {
+function Practice({ ids, exam = false }: { ids: string[]; exam?: boolean }) {
   const { p } = usePlan()
-  const [stages] = useState(() => ids.map((id, i) => (placement ? 0 : exam ? 1 + (i % 2) : stageFor(p.reviews[id]))))
+  const [stages] = useState(() => ids.map((id, i) => (exam ? 1 + (i % 2) : stageFor(p.reviews[id]))))
 
   const [i, index] = useState(0),
     [value, input] = useState(''),
@@ -73,14 +33,6 @@ function Practice({ ids, placement = false, exam = false }: { ids: string[]; pla
         <b>
           {ids.length - miss.length} of {ids.length} correct
         </b>
-        {placement && (
-          <div className="studyrow">
-            <span className="muted">Suggested path: {paths[miss.length ? 'found' : 'core']}</span>
-            <button className="btn" onClick={() => progress.update({ path: miss.length ? 'found' : 'core', last: undefined })}>
-              Use this path
-            </button>
-          </div>
-        )}
         {miss.length > 0 && (
           <div className="chips">
             <span className="field-label">Worth another look</span>
@@ -108,8 +60,8 @@ function Practice({ ids, placement = false, exam = false }: { ids: string[]; pla
           return
         }
         if (!value.trim() || !Number.isFinite(Number(value))) return
-        const ok = Math.abs(Number(value) - answer) < 0.00051
-        if (!placement) progress.review(id, ok, seed, stage)
+        const ok = isAnswer(Number(value), answer)
+        progress.review(id, ok, seed, stage)
         if (!ok) setMiss([...miss, id])
         show(ok)
       }}
@@ -152,17 +104,6 @@ function Practice({ ids, placement = false, exam = false }: { ids: string[]; pla
   )
 }
 
-const books: Record<string, string[]> = {
-  found: ['Dive into Deep Learning · Preliminaries', 'https://d2l.ai/chapter_preliminaries/index.html'],
-  prob: ['OpenIntro Statistics · Probability and inference', 'https://www.openintro.org/book/os/'],
-  ml: ['An Introduction to Statistical Learning · Models and resampling', 'https://www.statlearning.com/'],
-  fairness: ['Fairness and Machine Learning', 'https://fairmlbook.org/'],
-  explain: ['Interpretable Machine Learning', 'https://christophm.github.io/interpretable-ml-book/'],
-  rl: ['Dive into Deep Learning · Reinforcement learning', 'https://d2l.ai/chapter_reinforcement-learning/index.html'],
-  arch: ['Dive into Deep Learning · Network architectures', 'https://d2l.ai/'],
-  gen: ['Dive into Deep Learning · Generative models', 'https://d2l.ai/'],
-}
-const chapters: Record<string, string> = { linalg: '2', calc: '4', opt: '8', info: '3', dl: '6', num: '4' }
 function settings(all = true) {
   return JSON.stringify(
     Object.fromEntries(
@@ -175,8 +116,6 @@ function settings(all = true) {
 export function Journal({ id, lab = false }: { id: string; lab?: boolean }) {
   const { p } = usePlan(),
     r = p.reviews[id]
-  const track = byId[id].track
-  const [title, url] = books[id] ?? books[track] ?? ['Deep Learning · Chapter ' + chapters[track], 'https://www.deeplearningbook.org/']
   const status: [string, string] = r?.level
     ? ['ok', 'Reviewed. Next review ' + new Date(r.due).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })]
     : r
@@ -238,13 +177,6 @@ export function Journal({ id, lab = false }: { id: string; lab?: boolean }) {
         </summary>
         <Repeat id={id} />
       </details>
-      <a className="readmore" href={url} target="_blank" rel="noreferrer">
-        <div>
-          <span>Further reading</span>
-          <b>{title}</b>
-        </div>
-        <Icon name="arrow" size={16} />
-      </a>
     </div>
   )
 }
@@ -294,10 +226,10 @@ function Backup({ p }: { p: Progress }) {
                   q: Progress = data.p
                 if (
                   data.version !== 1 ||
-                  !Object.hasOwn(paths, q.path) ||
+                  !(q.path === 'custom' || pathById[upgrade(q).path]) ||
                   !Array.isArray(q.bookmarks) ||
-                  q.bookmarks.some((id) => !READY_ORDER.includes(id)) ||
-                  (q.last && !READY_ORDER.includes(q.last))
+                  q.bookmarks.some((id) => !BOOK.includes(id)) ||
+                  (q.last && !BOOK.includes(q.last))
                 )
                   throw Error()
                 for (const obj of [q.notes, q.days, q.reviews, q.snapshots, q.scroll, q.done, q.assisted, q.passed])
@@ -321,7 +253,7 @@ function Backup({ p }: { p: Progress }) {
                 const old = settings()
                 try {
                   restore(data.settings)
-                  localStorage.setItem('lemma:progress:v1', JSON.stringify(q))
+                  localStorage.setItem('lemma:progress:v1', JSON.stringify(upgrade(q)))
                 } catch {
                   restore(old)
                   throw Error()
@@ -342,12 +274,12 @@ function Backup({ p }: { p: Progress }) {
   )
 }
 export default function Study() {
-  const { p, due, order } = usePlan()
-  const [session, start] = useState<{ ids: string[]; placement?: boolean; exam?: boolean }>()
-  const [track, select] = useState('all')
-  const pool = order.filter((id) => track === 'all' || byId[id].track === track)
+  const { p, due, route, title } = usePlan()
+  const [session, start] = useState<{ ids: string[]; exam?: boolean }>()
+  const [track, select] = useState('path')
+  const pool = track === 'path' ? route : BOOK.filter((id) => track === 'all' || byId[id].track === track)
   const covered = (id: string) => p.reviews[id]?.skills === 7
-  const records = order.filter((id) => p.notes[id] || p.reviews[id] || p.snapshots[id] || p.done[id])
+  const records = BOOK.filter((id) => p.notes[id] || p.reviews[id] || p.snapshots[id] || p.done[id])
   const nCovered = pool.filter(covered).length
   const week = [6, 5, 4, 3, 2, 1, 0].map((back) => {
     const d = new Date()
@@ -358,7 +290,7 @@ export default function Study() {
   return (
     <main className="page study">
       <header className="study-head">
-        <h1>Study</h1>
+        <h1>Practise</h1>
         <p>Short reviews, spaced out, so what you learn stays learned.</p>
       </header>
       <div className="study-stats">
@@ -371,21 +303,20 @@ export default function Study() {
           <span>lessons complete</span>
         </div>
         <div>
-          <b>{order.filter(covered).length}</b>
+          <b>{BOOK.filter(covered).length}</b>
           <span>fully reviewed</span>
         </div>
       </div>
-      <Plan />
       <section className="review hero-dark" id="practice-session">
         {session ? (
           <>
             <div className="box-head">
-              <span className="eyebrow">{session.placement ? 'Starting point' : session.exam ? 'Mixed practice' : 'Review'}</span>
+              <span className="eyebrow">{session.exam ? 'Mixed practice' : 'Review'}</span>
               <button className="btn ghost" onClick={() => start(undefined)}>
                 End session
               </button>
             </div>
-            <Practice exam={session.exam} ids={session.ids} placement={session.placement} />
+            <Practice exam={session.exam} ids={session.ids} />
           </>
         ) : (
           <div className="review-grid">
@@ -394,12 +325,12 @@ export default function Study() {
             <h2>{due.length ? `${due.length} ${due.length === 1 ? 'lesson is' : 'lessons are'} ready to review` : 'Nothing is due. Practise ahead.'}</h2>
             <p>A finished lesson comes back after 1, 3, 7, 14 and then 30 days. Miss a question and it stays due until you get it right.</p>
             <div className="studyrow">
-              <button className="btn primary lg" onClick={() => start({ ids: (due.length ? due : order).slice(0, 5) })}>
+              <button className="btn primary lg" onClick={() => start({ ids: (due.length ? due : route).slice(0, 5) })}>
                 {due.length ? 'Review ' + Math.min(5, due.length) + ' now' : 'Practise five'}
               </button>
-              <button className="btn ghost" onClick={() => start({ ids: ['functions', 'graphs', 'notation', 'explog'], placement: true })}>
-                Check my starting point
-              </button>
+              <Link viewTransition className="btn ghost" to={`/test/${p.path}`}>
+                Take the final test
+              </Link>
             </div>
             <div className="ladder" aria-hidden="true">
               {[0, 1, 3, 7, 14, 30].map((d) => (
@@ -415,7 +346,7 @@ export default function Study() {
               <div className="week-bars" aria-hidden="true">
                 {week.map((d) => (
                   <span key={d.k} className={d.n ? 'on' : ''}>
-                    <i style={{ height: 8 + 46 * Math.min(1, d.n / DAILY_GOAL) }} />
+                    <i style={{ height: 8 + 46 * Math.min(1, d.n / p.goal) }} />
                     {d.l}
                   </span>
                 ))}
@@ -424,7 +355,7 @@ export default function Study() {
                 {streakOf(p.days)} day streak
               </b>
               <span>
-                {p.days[dayKey()] ?? 0} of {DAILY_GOAL} solved today
+                {p.days[dayKey()] ?? 0} of {p.goal} solved today
               </span>
             </div>
           </div>
@@ -438,10 +369,13 @@ export default function Study() {
               {nCovered} of {pool.length} lessons fully covered
             </span>
           </div>
-          <p>Ten questions with no hints, drawn from the track you pick. A lesson is covered once you pass its recall, reasoning and application questions.</p>
-          <div className="chips" role="group" aria-label="Practice track">
+          <p>Ten questions with no hints, drawn from the lessons you pick. A lesson is covered once you pass its recall, reasoning and application questions.</p>
+          <div className="chips" role="group" aria-label="What to practise">
+            <button className="chip" aria-pressed={track === 'path'} onClick={() => select('path')}>
+              {title}
+            </button>
             <button className="chip" aria-pressed={track === 'all'} onClick={() => select('all')}>
-              All tracks
+              Everything
             </button>
             {TRACKS.map((t) => (
               <button key={t.id} className="chip" aria-pressed={track === t.id} onClick={() => select(t.id)}>

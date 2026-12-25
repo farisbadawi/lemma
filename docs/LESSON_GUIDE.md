@@ -8,10 +8,10 @@ Visual learner, rusty on algebra. Learns from **explanation + visual + maths + i
 - Every equation is read aloud in plain words right after it, and every symbol is defined at first use.
 - Colours mean the same thing in prose, equations (`\ca{}`…) and figures. Say "the vermilion arrow" only if it is vermilion.
 - Every figure is an instrument: the learner changes something and the maths visibly responds (live equation with the current numbers in a `.live` box, readouts, charts). Real computation, never canned animation.
-- Each lesson has a "Predict first" before the main figure, a worked example whose numbers the learner can reproduce in a figure, and derivations as `Steps` rows (each row: equation + why it follows). No "it can be shown"; no filler; no emoji; **no em dashes (—)**.
+- Each lesson has a "Predict first" before the main figure, a worked example whose numbers the learner can reproduce in a figure, and derivations as `Steps` rows (each row: equation + why it follows). No "it can be shown"; no filler; no emoji; **no em or en dashes**.
 
 ## Lesson skeleton (default export)
-`Question` → §1 Intuition → `Predict` + main `Figure` → §2 The mathematics (symbols defined) → worked example (`Worked`) → derivation (`Steps`, optional depth in `Deeper`) → second figure where it helps → §N "Where this appears in ML" (`InML`) → "Common mistakes" (`Mistakes`, 3–4) → "Check your understanding" (2 `NumQ` + 2 `MCQ`, every wrong choice explains why) → `Callout label="Up next"`. Sections: `<Section id="kebab" no="§1" title="...">`. Figures numbered locally: `no="1"`, `no="2"`. Also `export const Lab = () => <MainFigure />` (may render several figures). Aim for ~350–450 lines.
+`Question` → §1 Intuition → `Predict` + main `Figure` → §2 The mathematics (symbols defined) → worked example (`Worked`) → derivation (`Steps`, optional depth in `Deeper`) → second figure where it helps → §N "Where this appears in ML" (`InML`) → "Common mistakes" (`Mistakes`, 3–4) → "Check your understanding" (2 `NumQ` + 2 `MCQ`, every wrong choice explains why) → `Callout label="Where this leads"`. Sections: `<Section id="kebab" no="§1" title="...">`. Figures numbered locally: `no="1"`, `no="2"`. Also `export const Lab = () => <MainFigure />` (may render several figures). Aim for ~350–450 lines.
 
 ## Meta file
 ```ts
@@ -39,7 +39,7 @@ export default { minutes: 25, keywords: 'search words synonyms', lab: { title: '
 **Glossary ids for `Term`**: scalar vector component norm dot cosine orthogonal projection matrix tensor derivative limit partial gradient directional chain loss residual mse parameter hyper lr convex saddle momentum adam logit odds sigmoid softmax temperature boundary ce entropy kl surprisal neuron activation backprop epoch covariance eigenvector pc explained centroid inertia prior likelihood posterior conditional query mask lse overfit.
 
 ## Done means
-`npx tsc --noEmit` shows no errors in your files, `npx vitest run src/math/<id>.test.ts` passes, no em dashes (`grep -n "—" yourfiles` is empty). Do not take screenshots and do not edit any file you did not create.
+`npx tsc --noEmit` shows no errors in your files, `npx vitest run src/math/<id>.test.ts` passes, no em dashes or en dashes in anything a reader sees. Do not take screenshots and do not edit any file you did not create.
 
 ## Clarity rule: no unnamed symbols on a figure
 
@@ -50,3 +50,15 @@ A figure must be readable by someone who has not read the prose yet.
 - Keep slider labels short (about 22 characters). Put anything longer in the slider's `hint` prop, one plain sentence shown under it.
 - Every `Seg` needs a `label`; it is shown next to the options.
 - `node scripts/audit-labels.mjs` (dev server on port 5199) lists any readout row that is still symbol-only.
+
+## Truth rule: every claim is checkable
+
+- Every lesson needs an entry in `src/content/extras.json` (idea, model answer, points, a wrong argument with its bad line, sources) and its arithmetic in `src/content/extras.checks.json`. `npm test` recomputes the numbers.
+- Sources are papers, textbooks or official documentation, opened and read before they are cited.
+- If prose or a figure note states what a simulation does ("diverges above 0.2", "about 290 steps"), pin it with a test that runs that simulation.
+- Lessons sit on several paths, so never write "the next lesson" or "the previous lesson". Name the lesson.
+- In multiple choice, keep the right answer about as long as the others. Put the reasoning in `why`.
+
+## Layout: what fits itself
+
+`src/ui/fit.ts` shrinks wide equations, scales diagrams on phones and moves free labels apart. Short wide figures put their controls underneath. Check a new lesson at 390 px and 1280 px anyway: a label can only move so far.

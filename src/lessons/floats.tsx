@@ -146,8 +146,8 @@ export function FloatFigure({ no }: { no?: string }) {
             rows={[
               ['You typed (as a double)', sci(x, 10)],
               ['Rounding error', isFinite(err) ? sci(err, 3) : 'overflow'],
-              ['Relative error', isFinite(err) && x !== 0 ? sci(Math.abs(err / x), 3) : '–'],
-              ['Gap to the next float', isFinite(r) ? sci(ulp(r, F32), 3) : '–'],
+              ['Relative error', isFinite(err) && x !== 0 ? sci(Math.abs(err / x), 3) : '…'],
+              ['Gap to the next float', isFinite(r) ? sci(ulp(r, F32), 3) : '…'],
               ['Kind', enc.kind],
             ]}
           />
@@ -263,7 +263,7 @@ function LineFigure({ no }: { no?: string }) {
               ['Smallest positive', sci(I.minSub)],
               [<>Probe <span className="c-a">x</span> rounds to</>, <span className="c-d">{sci(near)}</span>],
               ['Gap there', sci(gap)],
-              ['Gap ÷ value', near > 0 ? sci(gap / near, 3) : '–'],
+              ['Gap ÷ value', near > 0 ? sci(gap / near, 3) : '…'],
             ]}
           />
           <div className="hint">Drag the vermilion probe. On the linear axis the gap keeps growing; divide it by the value and it stays near {sci(2 ** -st.m, 3)} for every normal number.</div>
@@ -536,7 +536,7 @@ export default function Floats() {
         </p>
         <p>
           A fixed number of significant digits has two consequences. Most numbers, including 0.1, cannot be stored exactly and get rounded. And the gaps between storable numbers grow with size: near 1
-          they are tiny, near a billion they are larger than 1.
+          they are tiny, near a billion they are 64 in float32 (in float64, still only about 0.0000001).
         </p>
       </Section>
 
@@ -621,7 +621,7 @@ export default function Floats() {
           bits (about 2 digits).
         </p>
         <FormatsFigure no="3" />
-        <p>Move the slider past 65504 and float16 overflows while bfloat16 carries on. Try 1/3 and compare the relative errors: about 1e-4 for float16 against 1e-3 for bfloat16.</p>
+        <p>Move the slider past 65504 and float16 overflows while bfloat16 carries on. Try 1/3 and compare the relative errors: about 2e-4 for float16 against 2e-3 for bfloat16.</p>
       </Section>
 
       <Section id="failures" no="§6" title="Four ways floating point bites">
@@ -640,10 +640,10 @@ export default function Floats() {
           </p>
           <p>
             <strong>Loss scaling.</strong> With float16, small gradients underflow to 0. Training multiplies the loss by a large factor (say 1024) before backpropagation and divides the gradients afterwards.
-            bfloat16’s wider range makes this unnecessary, which is why it is the default on TPUs and recent GPUs.
+            bfloat16’s wider range makes this unnecessary, which is a main reason to choose it on hardware that supports it, such as TPUs and recent GPUs.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>NaN losses.</strong> An exponential of a large logit overflows to <M>\infty</M>, the softmax divides <M>\infty</M> by <M>\infty</M>, and the loss becomes NaN. The next lesson fixes this.
+            <strong>NaN losses.</strong> An exponential of a large logit overflows to <M>\infty</M>, the softmax divides <M>\infty</M> by <M>\infty</M>, and the loss becomes NaN. The log-sum-exp lesson fixes this.
           </p>
         </InML>
       </Section>
@@ -676,7 +676,7 @@ export default function Floats() {
             </>
           }
           answer={2 ** -13}
-          tol={0.01}
+          tol={0.000003}
           hint="1024 = 2¹⁰, and the gap in [2ᵉ, 2ᵉ⁺¹) is 2^(e − 23)."
           solution={<M>{'2^{10-23} = 2^{-13} \\approx 0.000122'}</M>}
         />
@@ -706,12 +706,12 @@ export default function Floats() {
           prompt="Why is bfloat16 usually preferred over float16 for training large networks?"
           choices={[
             { t: 'It is more precise', why: 'It is less precise: 7 mantissa bits against float16’s 10.' },
-            { t: 'It has float32’s exponent range, so values rarely overflow or underflow', ok: true, why: 'Training mostly tolerates low precision but not values turning into ∞ or 0. bfloat16 keeps 8 exponent bits, so its range matches float32.' },
+            { t: 'It has the exponent range of float32', ok: true, why: 'Training mostly tolerates low precision but not values turning into ∞ or 0. bfloat16 keeps 8 exponent bits, so its range matches float32.' },
             { t: 'It uses fewer bits than float16', why: 'Both use 16 bits. They split them differently between exponent and mantissa.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Softmax and cross-entropy exponentiate logits, which is exactly where overflow and underflow strike. The log-sum-exp trick computes them safely, using nothing but the facts from this lesson.
       </Callout>
     </>

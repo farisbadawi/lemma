@@ -319,7 +319,7 @@ export default function Expectation() {
       </Section>
 
       <Section id="linearity" no="§5" title="Linearity of expectation">
-        <p>Expectation passes straight through sums and scalings, with no conditions at all:</p>
+        <p>Expectation passes straight through sums and scalings. The variables do not need to be independent; the means only have to exist:</p>
         <MB>{'\\E[aX + b] = a\\,\\E[X] + b, \\qquad \\E[X + Y] = \\E[X] + \\E[Y]'}</MB>
         <p>
           Read: “scale and shift the values, and the mean is scaled and shifted the same way; the mean of a sum is the sum of the means, even when <M>X</M> and <M>Y</M> are linked.” Variance
@@ -375,11 +375,11 @@ export default function Expectation() {
               <strong>
                 Assuming <M>{'\\E[X^2] = (\\E[X])^2'}</M>.
               </strong>{' '}
-              The gap between them is the variance, which is never negative. Likewise <M>{'\\E[f(X)] \\ne f(\\E[X])'}</M> for curved <M>f</M>.
+              The gap between them is the variance, which is never negative. Likewise, <M>{'\\E[f(X)]'}</M> and <M>{'f(\\E[X])'}</M> usually differ when <M>f</M> is curved.
             </>,
             <>
               <strong>Adding variances of linked variables.</strong> <M>{'\\mathrm{Var}(X+Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y)'}</M> only when the covariance is 0. One die read twice has
-              double the spread, not the same.
+              double the variance of two separate dice: 11.67 against 5.83.
             </>,
             <>
               <strong>Reading zero covariance as independence.</strong> The U shape has covariance 0 and strong dependence. Independence implies zero covariance, not the reverse.
@@ -422,13 +422,13 @@ export default function Expectation() {
           prompt={<>You convert x from metres to centimetres (multiply by 100). What happens to Cov(X, Y) and to the correlation?</>}
           choices={[
             { t: 'Both grow 100 times', why: 'Correlation divides by σ_X, which also grows 100 times, so it is unchanged.' },
-            { t: 'Covariance grows 100 times; correlation is unchanged', ok: true, why: 'Every rectangle is 100 times wider, so the covariance scales; dividing by σ_X cancels it in the correlation.' },
+            { t: 'Only the covariance grows', ok: true, why: 'Every rectangle is 100 times wider, so the covariance scales; dividing by σ_X cancels it in the correlation.' },
             { t: 'Neither changes', why: 'Each (x − x̄) is 100 times larger, so the covariance must change.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        For continuous variables every sum on this page becomes an integral, the area under a curve. Next we make that precise and see how areas under a density give probabilities and means.
+      <Callout label="Where this leads">
+        For continuous variables every sum on this page becomes an integral, the area under a curve. The integrals lesson makes that precise and shows how areas under a density give probabilities and means.
       </Callout>
     </>
   )

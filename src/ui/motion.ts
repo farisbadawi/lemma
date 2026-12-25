@@ -1,7 +1,10 @@
 // Motion primitives. Everything respects prefers-reduced-motion.
 import { useEffect, useRef, useState } from 'react'
 
-export const REDUCED = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+const system = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+/** True when the device asks for less motion, or the learner chose Calm in the settings. Importers see the current value. */
+export let REDUCED = system
+export const setCalm = (on: boolean) => void (REDUCED = system || on)
 
 /** Smooth deceleration used for every glide in the app. */
 export const easeOut = (k: number) => 1 - (1 - k) ** 3

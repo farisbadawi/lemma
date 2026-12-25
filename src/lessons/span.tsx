@@ -366,11 +366,11 @@ export default function Span() {
 
       <Section id="intuition" no="§1" title="Intuition">
         <p>
-          In the last lesson, <M>{'A\\vx'}</M> was a recipe: some amount of one arrow plus some amount of another. Flip the question around. Given two arrows, which points can{' '}
+          In the matrices lesson, <M>{'A\\vx'}</M> was a recipe: some amount of one arrow plus some amount of another. Flip the question around. Given two arrows, which points can{' '}
           <em>any</em> recipe reach? That set of reachable points is called their <strong>span</strong>.
         </p>
         <p>
-          If the two arrows point in different directions, you can reach every point of the plane: one arrow moves you along, the other moves you sideways. If they point along the same
+          If the two arrows do not lie on one line, you can reach every point of the plane: one arrow moves you along, the other moves you sideways. If they point along the same
           line, every recipe stays on that line, however much of each you use. The second arrow added nothing new.
         </p>
       </Section>
@@ -430,13 +430,13 @@ export default function Span() {
 
       <Section id="rank" no="§4" title="Rank and null space">
         <p>
-          Now apply this to a matrix. From the last lesson, <M>{'A\\vx = x_1\\ca{\\mathbf a_1} + x_2\\cb{\\mathbf a_2}'}</M>: every output is a combination of the columns. So the set of all
+          Now apply this to a matrix. From the matrices lesson, <M>{'A\\vx = x_1\\ca{\\mathbf a_1} + x_2\\cb{\\mathbf a_2}'}</M>: every output is a combination of the columns. So the set of all
           outputs, the <strong>column space</strong>, is the span of the columns. Its dimension is the <strong>rank</strong> of <M>A</M>: how many genuinely different directions the
           outputs can go in.
         </p>
         <p>
           The flip side is the <strong>null space</strong>: every input that <M>A</M> sends to zero. It always contains <M>{'\\mathbf 0'}</M>. If it contains anything else, information
-          is being destroyed. The two are tied together by the <strong>rank–nullity theorem</strong>, where <M>n</M> is the number of columns (the input dimension):
+          is being destroyed. The two are tied together by the <strong>rank-nullity theorem</strong>, where <M>n</M> is the number of columns (the input dimension):
         </p>
         <MB>{'\\cd{\\operatorname{rank}(A)} + \\ce{\\operatorname{nullity}(A)} = n'}</MB>
         <p>
@@ -456,12 +456,12 @@ export default function Span() {
         />
         <p>
           The last row is the practical point. Once two different inputs produce the same output, no function can tell them apart afterwards. That is why a matrix with a nontrivial null
-          space has no inverse, which is the next lesson's subject.
+          space has no inverse, which the lesson on linear systems explains.
         </p>
         <Deeper title="Rank of bigger matrices, and low-rank factorisations">
           <p>
             An <M>{'m\\times n'}</M> matrix has <M>n</M> columns living in <M>{'\\R^m'}</M>, so its rank is at most <M>{'\\min(m, n)'}</M>. A 64×512 weight matrix has rank at most 64,
-            so by rank–nullity its null space has dimension at least <M>{'512 - 64 = 448'}</M>: a 448-dimensional family of input changes it cannot see.
+            so by rank-nullity its null space has dimension at least <M>{'512 - 64 = 448'}</M>: a 448-dimensional family of input changes it cannot see.
           </p>
           <p style={{ margin: 0 }}>
             Conversely, a product <M>{'W = UV'}</M> with <M>U</M> of shape <M>{'m\\times r'}</M> and <M>V</M> of shape <M>{'r\\times n'}</M> has rank at most <M>r</M>, because every
@@ -474,12 +474,12 @@ export default function Span() {
       <Section id="ml" no="§5" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Bottlenecks forget on purpose.</strong> An autoencoder or embedding layer that maps 512 numbers to 64 has a null space of dimension at least 448. Training decides which
+            <strong>Bottlenecks forget on purpose.</strong> A linear layer that maps 512 numbers to 64, such as one in the narrow middle of a network, has a null space of dimension at least 448. Training decides which
             input differences fall into it, ideally the ones that do not matter for the task.
           </p>
           <p>
             <strong>Duplicate features break regression.</strong> If one column of the data matrix is the sum of two others, the data matrix has a nonzero null vector. Adding it to any
-            weight vector changes nothing, so infinitely many weight vectors fit equally well. Regularisation is what picks one.
+            weight vector changes nothing, so infinitely many weight vectors fit equally well. Ridge (L2) regularization picks exactly one.
           </p>
           <p style={{ margin: 0 }}>
             <strong>Low-rank fine-tuning.</strong> LoRA adapts a large model by learning an update <M>{'\\Delta W = UV'}</M> of small rank <M>r</M>, using the factorisation above to
@@ -530,7 +530,7 @@ export default function Span() {
           prompt="A 3×5 matrix has rank 3. What is the dimension of its null space?"
           answer={2}
           tol={0}
-          hint="Rank–nullity uses n, the number of columns (the input dimension)."
+          hint="Rank-nullity uses n, the number of columns (the input dimension)."
           solution={<M>{'\\text{nullity} = n - \\text{rank} = 5 - 3 = 2'}</M>}
         />
         <MCQ
@@ -557,9 +557,9 @@ export default function Span() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Rank and null space decide whether <M>{'A\\vx = \\mathbf b'}</M> has no solution, one, or infinitely many. Next we solve such systems by elimination, meet the inverse matrix, and
-        see the determinant as the area that tells the cases apart.
+      <Callout label="Where this leads">
+        Rank and null space decide whether <M>{'A\\vx = \\mathbf b'}</M> has no solution, one, or infinitely many. The lesson on linear systems solves them by elimination, introduces the inverse matrix, and
+        shows the determinant as the area that tells the cases apart.
       </Callout>
     </>
   )

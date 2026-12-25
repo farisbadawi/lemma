@@ -308,7 +308,7 @@ export default function PCA() {
           <MB>{'C = \\tfrac1n VSU^\\top USV^\\top = V\\Big(\\tfrac{S^2}{n}\\Big)V^\\top'}</MB>
           <p>
             That is the eigen-decomposition: the columns of <M>V</M> are the principal directions and <M>{'\\lambda_i = s_i^2/n'}</M>. The coordinates along the components are{' '}
-            <M>{'\\tilde XV = US'}</M>. Libraries such as scikit-learn use the SVD because forming <M>{'\\tilde X^\\top\\tilde X'}</M> squares every number, which loses precision in the small
+            <M>{'\\tilde XV = US'}</M>. Libraries often use the SVD (scikit-learn does, except when examples far outnumber features) because forming <M>{'\\tilde X^\\top\\tilde X'}</M> squares the singular values, which loses precision in the small
             components, and because truncated SVD finds the top <M>k</M> without computing all <M>d</M>.
           </p>
         </Deeper>
@@ -346,7 +346,7 @@ export default function PCA() {
         <Mistakes
           items={[
             <>
-              <strong>Forgetting to center.</strong> Without subtracting <M>{'\\boldsymbol\\mu'}</M>, the matrix <M>{'\\frac1n\\sum\\vx_i\\vx_i^\\top'}</M> mixes in the offset, and its top eigenvector
+              <strong>Forgetting to center.</strong> Without subtracting <M>{'\\boldsymbol\\mu'}</M>, the matrix <M>{'\\frac1n\\sum\\vx_i\\vx_i^\\top'}</M> mixes in the offset. When the mean is far from the origin, the top eigenvector
               points from the origin toward the mean instead of along the spread. scikit-learn centers for you; a hand-written SVD does not.
             </>,
             <>
@@ -355,7 +355,7 @@ export default function PCA() {
             </>,
             <>
               <strong>Expecting PCA to find curved or multiple structures.</strong> PCA is linear: it only finds straight directions through the mean. Try the Cross dataset: every point lies on one of
-              two clean lines, yet PC1 explains only about half the variance and matches neither line well.
+              two clean lines, yet one straight direction can follow only one of them. PC1 misses a large share of the variance (often around 40%) and says nothing about the second line.
             </>,
             <>
               <strong>Reading meaning into the sign.</strong> If <M>{'\\vv'}</M> is a unit eigenvector, so is <M>{'-\\vv'}</M>, with the same eigenvalue. Two libraries, or two runs, can flip a
@@ -412,12 +412,12 @@ export default function PCA() {
           prompt="On a round cloud, λ₁ ≈ λ₂. What does PC1 tell you?"
           choices={[
             { t: 'The single most important direction in the data', why: 'With equal eigenvalues the bound in §3 is a tie: every direction captures about the same variance.' },
-            { t: 'Very little: its direction is set by sampling noise', ok: true, why: 'Pick the Round dataset and press New data a few times. PC1 swings around while the explained variance stays near 50%.' },
+            { t: 'Very little: its direction is set by sampling noise', ok: true, why: 'Pick the Round dataset and press New data a few times. PC1 swings around. With only 20 points it often explains 55% to 75% by chance, although the true share is 50%.' },
             { t: 'That the data needs centering again', why: 'Centering moves the mean, not the shape. The eigenvalues stay equal.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         PCA summarizes data with a few directions, without labels. k-means is the other classic unsupervised tool: instead of directions, it summarizes data with a few representative points.
       </Callout>
     </>

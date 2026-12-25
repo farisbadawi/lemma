@@ -295,7 +295,7 @@ export default function CLT() {
         </p>
         <p>
           The reason is cancellation. Inside an average, an unusually long wait is usually offset by some short ones. An extreme average needs many extremes at once, which is rare. So
-          averages pile up near the true mean, and the pile always takes the same bell shape, whatever the population looked like. That fact is the central limit theorem.
+          averages pile up near the true mean, and for large samples the pile takes the same bell shape for almost any population (its spread only has to be finite). That fact is the central limit theorem.
         </p>
       </Section>
 
@@ -393,7 +393,7 @@ export default function CLT() {
         <Deeper title="When the theorem fails">
           <p style={{ margin: 0 }}>
             It needs a finite <M>{'\\sigma'}</M> and independent draws. Heavy-tailed data (the Cauchy distribution has no finite variance) never settles: one huge draw can dominate any
-            average. Correlated draws (consecutive days of stock prices, frames of one video) cancel less, so the true SE is larger than <M>{'\\sigma/\\sqrt n'}</M>. And with strong skew,
+            average. Positively correlated draws (consecutive days of stock prices, frames of one video) cancel less, so the true SE is larger than <M>{'\\sigma/\\sqrt n'}</M>. And with strong skew,
             “large enough <M>n</M>” can mean hundreds, not 30.
           </p>
         </Deeper>
@@ -411,7 +411,7 @@ export default function CLT() {
           </p>
           <p>
             <strong>Weight initialization.</strong> A neuron sums many weight-times-input terms, so its input is close to Normal with variance proportional to the number of inputs. Xavier
-            and He initialization scale weights by <M>{'1/\\sqrt{\\text{fan-in}}'}</M> to keep that variance near 1.
+            and He initialization shrink the weights as layers get wider (He uses standard deviation <M>{'\\sqrt{2/\\text{fan-in}}'}</M>) so that this variance stays about the same from layer to layer.
           </p>
           <p style={{ margin: 0 }}>
             <strong>Monte Carlo estimates.</strong> Any expectation estimated by averaging <M>N</M> random samples (a reinforcement learning return, a variational bound) has error
@@ -462,7 +462,7 @@ export default function CLT() {
             </>
           }
           answer={0.015}
-          tol={0.02}
+          tol={0.0005}
           hint="p(1 − p) = 0.9 × 0.1 = 0.09. Divide by 400, then take the square root."
           solution={
             <>
@@ -490,8 +490,8 @@ export default function CLT() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Here we knew the population and asked how samples behave. Next we turn that around: given the data, which parameter values make it most probable? That question, maximum likelihood,
+      <Callout label="Where this leads">
+        Here we knew the population and asked how samples behave. Maximum likelihood turns that around: given the data, which parameter values make it most probable? That question
         is where squared error and cross-entropy losses come from.
       </Callout>
     </>

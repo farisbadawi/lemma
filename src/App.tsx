@@ -11,22 +11,30 @@ import Glossary from './pages/Glossary'
 import { Lab, LabIndex } from './pages/Lab'
 import MapPage from './pages/Map'
 import Play from './pages/Play'
-import { DAILY_GOAL, dayKey, streakOf, useProgress } from './lib/store'
+import { dayKey, streakOf, useProgress } from './lib/store'
+import { useFit } from './ui/fit'
+import { Settings, usePrefs } from './ui/Settings'
+import Start from './pages/Start'
+import Test from './pages/Test'
+import Live from './pages/Live'
 import { celebrate, chime, soundOn } from './ui/motion'
 
-/** Streak and daily ring: solve DAILY_GOAL checks to close the ring; consecutive days build the streak. */
+const PAGES = [['/', 'Learn'], ['/study', 'Practise'], ['/live', 'Machines'], ['/play', 'Play'], ['/map', 'Map']]
+
+/** Streak and daily ring: solve your daily goal of checks to close the ring; consecutive days build the streak. */
 function Daily() {
   const days = useProgress((p) => p.days)
+  const goal = useProgress((p) => p.goal)
   const today = days[dayKey()] ?? 0
   const streak = streakOf(days)
   const prev = useRef(today)
   useEffect(() => {
-    if (prev.current < DAILY_GOAL && today >= DAILY_GOAL) (celebrate(), chime('done'))
+    if (prev.current < goal && today >= goal) (celebrate(), chime('done'))
     prev.current = today
-  }, [today])
-  const f = Math.min(1, today / DAILY_GOAL)
+  }, [today, goal])
+  const f = Math.min(1, today / goal)
   return (
-    <div className={'daily' + (f >= 1 ? ' full' : '')} title={`${streak} day streak. ${Math.min(today, DAILY_GOAL)} of ${DAILY_GOAL} checks solved today.`} aria-label={`${streak} day streak, ${today} of ${DAILY_GOAL} checks today`}>
+    <div className={'daily' + (f >= 1 ? ' full' : '')} title={`${streak} day streak. ${Math.min(today, goal)} of ${goal} checks solved today.`} aria-label={`${streak} day streak, ${today} of ${goal} checks today`}>
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
         <circle cx="13" cy="13" r="10" fill="none" stroke="var(--paper-3)" strokeWidth="3.4" />
         <circle cx="13" cy="13" r="10" fill="none" stroke="var(--ring)" strokeWidth="3.4" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - f} transform="rotate(-90 13 13)" />
@@ -56,6 +64,9 @@ export function Mark({ size = 26 }: { size?: number }) {
 
 export default function App() {
   const [search, setSearch] = useState(false)
+  const [tune, setTune] = useState(false)
+  useFit()
+  usePrefs()
   const [sound, setSound] = useState(soundOn)
   const theme = useTheme()
   const loc = useLocation()
@@ -97,6 +108,9 @@ export default function App() {
   }, [])
   useEffect(() => {
     if (!loc.pathname.startsWith('/learn/')) window.scrollTo(0, 0)
+    const [, page, id] = loc.pathname.split('/')
+    const name = page === 'learn' || page === 'lab' ? TOPICS.find((t) => t.id === id)?.title : ({ study: 'Practise', live: 'Machines', play: 'Play', map: 'Map', glossary: 'Glossary', start: 'Choose your path', test: 'Final test', lab: 'Lab' } as Record<string, string>)[page]
+    document.title = name ? `${name} · Lemma` : 'Lemma · The mathematics of machine learning'
   }, [loc.pathname])
   return (
     <>
@@ -106,14 +120,9 @@ export default function App() {
           <span className="brand-name">Lemma</span>
         </Link>
         <nav className="nav" aria-label="Primary">
-          <NavLink viewTransition to="/" end>
-            Curriculum
-          </NavLink>
-          <NavLink viewTransition to="/study">Study</NavLink>
-          <NavLink viewTransition to="/map">Map</NavLink>
-          <NavLink viewTransition to="/play">Play</NavLink>
-          <NavLink viewTransition to="/lab">Lab</NavLink>
-          <NavLink viewTransition to="/glossary">Glossary</NavLink>
+          {PAGES.map(([to, name]) => (
+            <NavLink viewTransition key={to} to={to} end={to === '/'}>{name}</NavLink>
+          ))}
         </nav>
         <div className="spacer" />
         <button className="searchbtn" onClick={() => setSearch(true)} aria-label="Search lessons and terms">
@@ -122,7 +131,10 @@ export default function App() {
           <kbd>⌘K</kbd>
         </button>
         <Daily />
-        <button className="iconbtn" aria-pressed={sound} aria-label={sound ? 'Mute sounds' : 'Turn sounds on'} onClick={() => (localStorage.setItem('lemma:sound', sound ? 'off' : 'on'), setSound(!sound))}>
+        <button className="iconbtn" aria-label="Make it yours: path, level and display" title="Path, level and display" onClick={() => setTune(true)}>
+          <Icon name="tune" />
+        </button>
+        <button className="iconbtn hide-s" aria-pressed={sound} aria-label={sound ? 'Mute sounds' : 'Turn sounds on'} onClick={() => (localStorage.setItem('lemma:sound', sound ? 'off' : 'on'), setSound(!sound))}>
           <Icon name={sound ? 'sound' : 'mute'} />
         </button>
         <button
@@ -145,8 +157,18 @@ export default function App() {
         <Route path="/study" element={<Study />} />
         <Route path="/map" element={<MapPage />} />
         <Route path="/play" element={<Play />} />
+        <Route path="/start" element={<Start />} />
+        <Route path="/test/:path" element={<Test />} />
+        <Route path="/live" element={<Live />} />
+        <Route path="/live/:id" element={<Live />} />
         <Route path="*" element={<Home />} />
       </Routes>
+      <nav className="tabbar" aria-label="Primary">
+        {PAGES.map(([to, name]) => (
+          <NavLink viewTransition key={to} to={to} end={to === '/'}>{name}</NavLink>
+        ))}
+      </nav>
+      {tune && <Settings onClose={() => setTune(false)} />}
       {search && <Search onClose={() => setSearch(false)} />}
     </>
   )

@@ -1,17 +1,21 @@
 import { Guided } from "../ui/Guided"
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Journal, usePlan } from "./Study"
-import { CORE_PATH, TOPICS, TRACKS, byId, unlocks } from '../content/curriculum'
+import { Journal } from './Study'
+import { usePlan } from '../lib/plan'
+import { LEVELS, type Level } from '../content/levels'
+import { TOPICS, TRACKS, byId, unlocks } from '../content/curriculum'
+import { Mastery, Sources, useExtra } from '../ui/Mastery'
+import { Rich } from '../ui/Tex'
 import { LESSONS } from '../lessons'
 import { progress, registry, useProgress } from '../lib/store'
-import { Icon } from '../ui/controls'
-import { LessonCtx, useVisit } from '../ui/lesson'
+import { Icon, Seg } from '../ui/controls'
+import { LessonCtx, useVisit, withOrder } from '../ui/lesson'
 import { celebrate, chime, drawIn } from '../ui/motion'
 import { StatusGlyph } from '../ui/Status'
 
 const cache: Record<string, ComponentType> = {}
-const lessonComp = (id: string) => (cache[id] ??= lazy(LESSONS[id]))
+const lessonComp = (id: string) => (cache[id] ??= lazy(() => LESSONS[id]().then((m) => ({ default: withOrder(m.default as () => React.ReactNode) }))))
 
 export default function LessonPage() {
   const { id = 'vectors' } = useParams()
@@ -25,8 +29,17 @@ function LessonView({ id }: { id: string }) {
   const track = TRACKS.find((x) => x.id === t.track)!
   const ready = !!t.ready && !!LESSONS[id]
   const Comp = ready ? lessonComp(id) : null
+  const level = useProgress((p) => p.level)
+  const setLevel = (l: Level) => {
+    progress.saveScroll(id, window.scrollY)
+    registry[id] = new Set()
+    setLoaded(false)
+    progress.update({ level: l })
+  }
+  const known = useProgress((p) => !!p.known[id])
+  const extra = useExtra(id)
   const bookmarked = useProgress((p) => p.bookmarks.includes(id))
-  const passed = useProgress((p) => p.passed[id]?.length ?? 0)
+  const passed = useProgress((p) => (p.passed[id] ?? []).filter((c) => registry[id]?.has(c) ?? true).length)
   const done = useProgress((p) => !!p.done[id])
   const [total, setTotal] = useState(0)
   const [toc, setToc] = useState<{ id: string; title: string }[]>([])
@@ -63,7 +76,7 @@ function LessonView({ id }: { id: string }) {
       io.disconnect()
       window.removeEventListener('scroll', onScroll)
     }
-  }, [loaded, id])
+  }, [loaded, id, level])
   useEffect(() => {
     if (!ready) window.scrollTo(0, 0)
   }, [ready])
@@ -92,12 +105,13 @@ function LessonView({ id }: { id: string }) {
     wasDone.current = done
   }, [done])
 
-  const {order}=usePlan()
-  const i = order.indexOf(id)
-  const prev = i > 0 ? byId[order[i - 1]] : null
-  const completed=useProgress(p=>p.done)
-  const nextId=[...order.slice(i+1),...order.slice(0,i)].find(x=>!completed[x])
-  const next=nextId?byId[nextId]:null
+  const { route, title: pathTitle, after } = usePlan()
+  const at = route.indexOf(id)
+  const prev = at > 0 ? byId[route[at - 1]] : null
+  const nextId = after(id)
+  const next = nextId ? byId[nextId] : null
+  // A window of your path around this lesson; the rest is one click away on the home page.
+  const near = at < 0 ? route.slice(0, 6) : route.slice(Math.max(0, at - 3), Math.max(0, at - 3) + 8)
   const siblings = useMemo(() => TOPICS.filter((x) => x.track === t.track), [t.track])
 
   return (
@@ -106,9 +120,9 @@ function LessonView({ id }: { id: string }) {
         <i ref={bar} />
       </div>
       <aside className="rail" aria-label="Lessons">
-        <h4 className="eyebrow">Core path</h4>
+        <h4 className="eyebrow">{pathTitle}</h4>
         <ul className="rail-list">
-          {CORE_PATH.map((c) => (
+          {near.map((c) => (
             <li key={c}>
               <Link viewTransition to={`/learn/${c}`} className={c === id ? 'active' : ''}>
                 <StatusGlyph id={c} />
@@ -117,6 +131,9 @@ function LessonView({ id }: { id: string }) {
             </li>
           ))}
         </ul>
+        <Link viewTransition className="rail-more" to="/start">
+          {at < 0 ? 'Not on your path' : `Lesson ${at + 1} of ${route.length}`} · Change
+        </Link>
         <h4 className="eyebrow">{track.title}</h4>
         <ul className="rail-list">
           {siblings.map((c) => (
@@ -133,7 +150,10 @@ function LessonView({ id }: { id: string }) {
       <main className="lesson">
         <div className="eyebrow" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <span style={{ color: 'var(--ca)' }}>{track.no}</span> {track.title}
-          {!t.essential && <span className="badge">Optional</span>}
+          {!t.essential && <span>Optional</span>}
+          <button className="iconbtn mark" aria-pressed={bookmarked} onClick={() => progress.toggleBookmark(id)} aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark this lesson'} title="Bookmark">
+            <Icon name={bookmarked ? 'bookmarkFill' : 'bookmark'} />
+          </button>
         </div>
         <h1>{t.title}</h1>
         <p className="dek">{t.summary}</p>
@@ -150,19 +170,24 @@ function LessonView({ id }: { id: string }) {
                 ))
               : 'nothing beyond arithmetic'}
           </span>
-          <span style={{ marginLeft: 'auto', display: 'flex', gap: 4 }}>
-            <button className="iconbtn" aria-pressed={bookmarked} onClick={() => progress.toggleBookmark(id)} aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark this lesson'} title="Bookmark">
-              <Icon name={bookmarked ? 'bookmarkFill' : 'bookmark'} />
-            </button>
+          <span className="lvl">
+            <Seg bare label="Level" value={level} options={LEVELS.map((l) => ({ v: l.id, l: l.name }))} onChange={setLevel} />
           </span>
         </div>
 
         {Comp ? (
           <LessonCtx.Provider value={{ id }}>
             <Suspense fallback={<div className="empty-state" style={{ marginTop: 40 }}>Loading lesson…</div>}>
-              <Loaded onReady={() => setLoaded(true)}>
+              <Loaded key={level} onReady={() => setLoaded(true)}>
                 <Comp />
-                <Guided id={id}/>
+                {extra?.idea && (
+                  <p className="idea">
+                    <span>The idea to keep</span>
+                    <Rich>{extra.idea}</Rich>
+                  </p>
+                )}
+                {level > 0 && <Guided id={id} />}
+                <Mastery key={id} id={id} />
               </Loaded>
             </Suspense>
           </LessonCtx.Provider>
@@ -180,7 +205,7 @@ function LessonView({ id }: { id: string }) {
                 </svg>
                 <div>
                   <b>Lesson complete</b>
-                  <span>It now shows as done on the map and the home page.</span>
+                  <span>{Math.max(0, total - passed) ? `${total - passed} more ${total - passed === 1 ? 'question' : 'questions'} at this level.` : 'The first review is ready on the Practise page.'}</span>
                 </div>
                 <Link viewTransition className="btn primary lg" to={next ? `/learn/${next.id}` : '/'}>
                   {next ? `Next: ${next.title}` : 'Back to the curriculum'}
@@ -200,14 +225,15 @@ function LessonView({ id }: { id: string }) {
                 <button className="btn primary lg" onClick={() => document.querySelector('.lesson .check:not(.correct):not(.practice)')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
                   Go to the next check
                 </button>
-                <button className="btn ghost" onClick={() => progress.complete(id)}>
-                  I already know this: mark complete
+                <button className="btn ghost" aria-pressed={known} onClick={() => progress.know([id], !known)}>
+                  {known ? 'Skipped. Put it back on my path' : 'I already know this: skip it'}
                 </button>
               </>
             )}
           </div>
         )}
-        <Journal id={id}/>
+        <Journal id={id} />
+        <Sources id={id} />
         <div className="next">
           {prev ? (
             <Link viewTransition to={`/learn/${prev.id}`}>

@@ -325,7 +325,7 @@ export default function Gmm() {
         <p>
           Read it as “e to the minus half a squared distance, scaled so the hill has volume 1”. The quantity <M>{'(\\vx-\\boldsymbol\\mu)^{\\top}\\boldsymbol\\Sigma^{-1}(\\vx-\\boldsymbol\\mu)'}</M> is the
           squared distance from the centre measured in units of the cloud’s own spread (the Mahalanobis distance). With <M>{'\\boldsymbol\\Sigma = I'}</M> it is the ordinary <M>{'\\|\\vx-\\boldsymbol\\mu\\|^2'}</M>.{' '}
-          <M>{'|\\boldsymbol\\Sigma|'}</M> is the determinant, which measures the cloud’s area. The solid ellipses in the figure are the points at distance 1, the dashed ones at distance 2.
+          <M>{'|\\boldsymbol\\Sigma|'}</M> is the determinant; its square root is proportional to the cloud’s area. The solid ellipses in the figure are the points at distance 1, the dashed ones at distance 2.
         </p>
         <p>A mixture adds <M>K</M> such hills, each scaled by its weight <M>{'\\pi_k'}</M>:</p>
         <MB>{'p(\\vx) = \\sum_{k=1}^{K} \\pi_k\\,\\mathcal N(\\vx\\mid\\boldsymbol\\mu_k,\\boldsymbol\\Sigma_k), \\qquad \\pi_k \\ge 0,\\;\\; \\sum_k \\pi_k = 1'}</MB>
@@ -374,7 +374,7 @@ export default function Gmm() {
           </ol>
           <p style={{ margin: 0 }}>
             Notice that <M>{'\\tfrac{1}{2\\pi}'}</M> and <M>{'\\tfrac13'}</M> cancel in the division because they are the same for every cloud. Only the exponents matter here. Once the clouds have different
-            shapes and weights, they stop cancelling.
+            shapes and weights, <M>{'\\tfrac{1}{2\\pi}'}</M> still cancels, but the weights and the factors <M>{'1/\\sqrt{|\\boldsymbol\\Sigma_k|}'}</M> do not.
           </p>
         </Worked>
       </Section>
@@ -411,7 +411,7 @@ export default function Gmm() {
               ['\\ell(\\theta_{\\text{new}}) \\ge B(\\ce{r}, \\theta_{\\text{new}}) \\ge B(\\ce{r}, \\theta_{\\text{old}}) = \\ell(\\theta_{\\text{old}})', 'The M step maximizes B over θ with r frozen, so B cannot drop, and ℓ sits above B.'],
             ]}
           />
-          <p>So each full iteration moves ℓ up or leaves it unchanged, which is what the chart in Figure 1 shows. It converges to a peak, but not necessarily the highest peak.</p>
+          <p>So each full iteration moves ℓ up or leaves it unchanged, which is what the chart in Figure 1 shows. It usually settles at a local peak, not necessarily the best one. (In rare cases, such as two identical starting clouds, it can also stall at a flat point that is no peak.)</p>
         </Deeper>
         <Deeper title="Why the weight update is N_k / n">
           <p>
@@ -457,7 +457,7 @@ export default function Gmm() {
               <strong>Throwing the responsibilities away.</strong> Taking only the largest <M>{'\\ce{r_{ik}}'}</M> turns a GMM back into hard clustering and discards the information that a point is 55/45.
             </>,
             <>
-              <strong>Expecting the global best.</strong> EM climbs to the nearest peak of <M>\ell</M>. Different starts can give different answers (try Random start). Run several and keep the highest{' '}
+              <strong>Expecting the global best.</strong> EM climbs to some local peak of <M>\ell</M>. Different starts can give different answers (try Random start). Run several and keep the highest{' '}
               <M>\ell</M>.
             </>,
             <>
@@ -513,12 +513,12 @@ export default function Gmm() {
           prompt="On the same data, K = 5 reaches ℓ = −210 and K = 3 reaches ℓ = −228. What can you conclude?"
           choices={[
             { t: 'There are 5 real clusters', why: 'Extra clouds can always cover the same points at least as well, so a higher training ℓ is expected even when only 3 clusters exist.' },
-            { t: 'Nothing about the true K yet: more components fit training data at least as well', ok: true, why: 'Compare on held-out data, or penalize the number of parameters (as BIC does), before choosing K.' },
+            { t: 'Nothing about the true K yet', ok: true, why: 'Compare on held-out data, or penalize the number of parameters (as BIC does), before choosing K.' },
             { t: 'K = 3 is better because its ℓ is closer to 0', why: '−210 is closer to 0 than −228, and higher ℓ means a better fit to these points, not a better model.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         A GMM is a distribution over points built from a few Gaussians. A Gaussian process goes one level up: a Gaussian distribution over whole functions, with a kernel deciding which functions are
         likely.
       </Callout>

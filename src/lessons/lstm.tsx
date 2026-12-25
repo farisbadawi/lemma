@@ -331,10 +331,10 @@ export function FlowFigure({ no }: { no?: string }) {
         <path d={cG.map((v, t) => `${t ? 'L' : 'M'}${x(t)} ${MID - 1 - hy(v)}`).join('')} fill="none" stroke="var(--ce)" strokeWidth={1.3} strokeDasharray="4 3" opacity={ph === null ? 1 : 0} style={FADE} />
         <line x1={X0} x2={W - 16} y1={MID} y2={MID} stroke="var(--ink-3)" />
         <text x={X0 + 4} y={MID - R - 8} style={{ font: '600 12px var(--sans)', fill: 'var(--cc)' }}>
-          LSTM cell state: ∂c₃₀/∂cₜ
+          LSTM: gradient reaching each step
         </text>
         <text x={X0 + 4} y={MID + R + 20} style={{ font: '600 12px var(--sans)', fill: 'var(--cc)' }}>
-          plain RNN: ∂h₃₀/∂hₜ
+          plain RNN: gradient reaching each step
         </text>
         <text x={W - 18} y={MID - R - 8} textAnchor="end" style={{ font: 'italic 11.5px var(--serif)', fill: 'var(--ce)' }}>
           dashed: the forget gates alone
@@ -475,7 +475,7 @@ export default function LSTM() {
         <Deeper title="Why the forget bias is initialised high">
           <p>
             At the start of training the weights are small, so <M>{'f_k \\approx \\sigma(b_f)'}</M>. With <M>{'b_f = 0'}</M> that is 0.5, and 30 steps keep <M>{'0.5^{30} \\approx 10^{-9}'}</M>:
-            exactly the vanishing problem. Initialising <M>{'b_f'}</M> to 1 or more (Gers et al. 2000; Jozefowicz et al. 2015) starts the belt nearly frictionless. Try{' '}
+            exactly the vanishing problem. Initialising <M>{'b_f'}</M> to 1 or more (Gers et al. 2000; Jozefowicz et al. 2015) starts the belt with far less friction: a bias of 1 keeps <M>{'\\sigma(1) \\approx 0.73'}</M> of the memory at each step, a bias of 3 keeps <M>{'\\sigma(3) \\approx 0.95'}</M>. Try{' '}
             <M>{'b_f = 0'}</M> in Figure 2. The original 1997 LSTM had no forget gate at all, which is the same as <M>{'f_k = 1'}</M>: the “constant error carousel”.
           </p>
         </Deeper>
@@ -521,10 +521,10 @@ export default function LSTM() {
         <InML>
           <p>
             <strong>The workhorse of 2014 to 2018.</strong> Google Translate’s neural system, speech recognisers and handwriting recognisers were stacks of LSTMs. The encoder-decoder models in
-            the next lesson were built from them.
+            the encoder-decoder lesson were built from them.
           </p>
           <p>
-            <strong>Residual connections are the same trick.</strong> A ResNet layer computes <M>{'x + F(x)'}</M>: an addition with a path whose derivative is 1, exactly like the belt. The
+            <strong>Residual connections are the same trick.</strong> A ResNet layer computes <M>{'x + F(x)'}</M>: an addition with a path whose derivative is 1, like the belt with its forget gate fully open. The
             transformer’s residual stream is a conveyor belt through depth instead of time.
           </p>
           <p style={{ margin: 0 }}>
@@ -575,7 +575,7 @@ export default function LSTM() {
             </>
           }
           answer={0.545}
-          tol={0.02}
+          tol={0.006}
           hint="There are 30 steps between them, each multiplying by one forget gate."
           solution={
             <>
@@ -588,7 +588,7 @@ export default function LSTM() {
           prompt="What is the main reason gradients survive longer along an LSTM’s cell state than through an RNN’s hidden state?"
           choices={[
             { t: 'The LSTM has more parameters', why: 'Size is not the mechanism. A huge plain RNN still multiplies by squashing slopes at every step.' },
-            { t: 'The belt update is additive, so each step back multiplies only by a forget gate the network can hold near 1', ok: true, why: 'Exactly: ∂c_k/∂c_{k−1} = f_k, with no tanh slope and no fixed weight forced on it.' },
+            { t: 'Each step back multiplies only by the forget gate', ok: true, why: 'Exactly: ∂c_k/∂c_{k−1} = f_k, with no tanh slope and no fixed weight forced on it.' },
             { t: 'The sigmoid gates have larger derivatives than tanh', why: 'The sigmoid’s slope is at most 0.25, smaller than tanh’s. The gate value, not its slope, is what multiplies the gradient.' },
             { t: 'The output gate amplifies gradients', why: 'The output gate appears once at the end, not at every step along the belt.' },
           ]}
@@ -607,8 +607,8 @@ export default function LSTM() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        An LSTM can carry information across a long sentence. Next we use two of them as an encoder and a decoder to translate one sequence into another, hit a new bottleneck, and see
+      <Callout label="Where this leads">
+        An LSTM can carry information across a long sentence. The encoder-decoder lesson uses two of them as an encoder and a decoder to translate one sequence into another, hit a new bottleneck, and see
         how attention was invented to remove it.
       </Callout>
     </>

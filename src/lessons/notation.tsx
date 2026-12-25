@@ -591,7 +591,7 @@ export default function Notation() {
         <MB>{'\\sum_i c\\,a_i = c\\sum_i a_i \\qquad \\sum_i (a_i + b_i) = \\sum_i a_i + \\sum_i b_i \\qquad \\sum_{i=1}^{n} c = n\\,c'}</MB>
         <p>
           Read them as: a constant factor can move outside the sum; a sum of two things splits into two sums; adding the same <M>c</M> <M>n</M> times gives <M>{'nc'}</M>. One thing does{' '}
-          <em>not</em> work: <M>{'\\sum_i a_i b_i \\ne \\left(\\sum_i a_i\\right)\\left(\\sum_i b_i\\right)'}</M>. Try <M>{'a = b = (1, 1)'}</M>: the left side is 2, the right side is 4.
+          <em>not</em> work in general: <M>{'\\sum_i a_i b_i'}</M> is usually different from <M>{'\\left(\\sum_i a_i\\right)\\left(\\sum_i b_i\\right)'}</M>. Try <M>{'a = b = (1, 1)'}</M>: the left side is 2, the right side is 4.
         </p>
       </Section>
 
@@ -680,10 +680,10 @@ export default function Notation() {
             <M>{'y_i'}</M> and prediction <M>{'\\hat y_i'}</M>. You can now read the opening question.
           </p>
           <p>
-            <strong>Models are sums.</strong> A linear model computes <M>{'\\hat y = \\sum_j w_j x_j + b'}</M>, a <Term t="dot">dot product</Term> of weights and features.
+            <strong>Models are sums.</strong> A linear model computes <M>{'\\hat y = \\sum_j w_j x_j + b'}</M>, a <Term t="dot">dot product</Term> of weights and features, plus a constant <M>b</M> called the bias.
           </p>
           <p>
-            <strong>Likelihoods are products.</strong> The probability of a whole dataset is <M>{'\\prod_i p(y_i \\mid x_i)'}</M>. Products of many small numbers vanish, so ML takes logs and
+            <strong>Likelihoods are products.</strong> If the examples are independent, the probability a model gives to all the labels in a dataset is <M>{'\\prod_i p(y_i \\mid x_i)'}</M>, the product of the probabilities of each label <M>{'y_i'}</M> given its input <M>{'x_i'}</M>. Products of many small numbers vanish, so ML takes logs and
             gets a sum instead (the exponents and logarithms lesson).
           </p>
           <p style={{ margin: 0 }}>
@@ -699,7 +699,7 @@ export default function Notation() {
               <strong>Off-by-one counts.</strong> <M>{'\\sum_{i=3}^{7}'}</M> has <M>{'7 - 3 + 1 = 5'}</M> terms, not 4.
             </>,
             <>
-              <strong>Swapping row and column.</strong> <M>{'A_{32}'}</M> is row 3, column 2. In code it is also shifted by one: <code>A[2][1]</code>.
+              <strong>Swapping row and column.</strong> <M>{'A_{32}'}</M> is row 3, column 2. In Python, which counts from 0, it is also shifted by one: <code>A[2][1]</code>.
             </>,
             <>
               <strong>Squaring the sum instead of summing squares.</strong> <M>{'\\sum_i x_i^2'}</M> squares each entry, then adds. <M>{'(\\sum_i x_i)^2'}</M> adds first, then squares. For{' '}
@@ -764,8 +764,8 @@ export default function Notation() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        You can now read the symbols. Next we look at what they describe: variables, equations, and functions as machines that turn an input into an output.
+      <Callout label="Where this leads">
+        You can now read the symbols. The functions lesson looks at what they describe: variables, equations, and functions as machines that turn an input into an output.
       </Callout>
     </>
   )

@@ -116,7 +116,7 @@ export function ForwardFigure({ no }: { no?: string }) {
             <Arrow s={s} from={sig} to={xg} color="var(--ce)" width={2} />
             <circle cx={s.x(xg[0])} cy={s.y(xg[1])} r={6} fill="var(--cd)" stroke="var(--sheet)" strokeWidth={2} />
             <text x={s.x(xg[0]) + 9} y={s.y(xg[1]) - 8} style={lbl('var(--cd)', 14)}>
-              x_t
+              noisy point
             </text>
             <text x={s.x(st.x0[0]) + 10} y={s.y(st.x0[1]) + 16} style={lbl('var(--cb)', 14)}>
               x₀
@@ -141,10 +141,10 @@ export function ForwardFigure({ no }: { no?: string }) {
               <line x1={s.x(st.t)} x2={s.x(st.t)} y1={s.y(0)} y2={s.y(1.04)} stroke="var(--ink-2)" strokeWidth={1} style={{ pointerEvents: 'none' }} />
               <circle cx={s.x(st.t)} cy={s.y(ab)} r={4} fill="var(--cd)" style={{ pointerEvents: 'none' }} />
               <text x={s.x(T * 0.16)} y={s.y(0.88)} style={lbl('var(--cd)', 13)}>
-                ᾱ_t
+                signal left
               </text>
               <text x={s.x(T * 0.62)} y={s.y(0.16)} style={lbl('var(--ca)', 13)}>
-                β_t
+                noise added
               </text>
               <text x={s.x(T * 0.99)} y={s.y(0.92)} textAnchor="end" style={small}>
                 dashed: the other schedule's ᾱ
@@ -392,7 +392,7 @@ export default function Diffusion() {
         </p>
         <Steps
           rows={[
-            ['q_t(\\mathbf x) = \\frac1N\\sum_{i=1}^{N} N\\big(\\mathbf x;\\ \\sqrt{\\bar\\alpha_t}\\,\\mathbf x_i,\\ (1-\\bar\\alpha_t)I\\big)', 'Noising each of the N training points gives one Gaussian bump per point. The noisy data are a mixture of them.'],
+            ['q_t(\\mathbf x) = \\frac1n\\sum_{i=1}^{n} N\\big(\\mathbf x;\\ \\sqrt{\\bar\\alpha_t}\\,\\mathbf x_i,\\ (1-\\bar\\alpha_t)I\\big)', 'N(x; mean, variance) is the height at x of the bell curve with that mean and variance. Noising each of the n training points gives one such bump per point. The noisy data are a mixture of them.'],
             ['w_i(\\mathbf x) = \\frac{N(\\mathbf x;\\ \\sqrt{\\bar\\alpha_t}\\mathbf x_i,\\ (1-\\bar\\alpha_t)I)}{\\sum_j N(\\mathbf x;\\ \\sqrt{\\bar\\alpha_t}\\mathbf x_j,\\ (1-\\bar\\alpha_t)I)}', 'Bayes\u2019 rule: how likely each training point is to be the origin of x. This is a softmax of negative squared distances.'],
             ['\\cd{\\hat{\\mathbf x}_0} = \\sum_i w_i\\,\\mathbf x_i', 'The best guess of the clean point: a weighted average of the training points.'],
             ['\\cc{\\hat{\\boldsymbol\\varepsilon}} = \\frac{\\mathbf x - \\sqrt{\\bar\\alpha_t}\\,\\cd{\\hat{\\mathbf x}_0}}{\\sqrt{1-\\bar\\alpha_t}}', 'Rearrange the closed form for ε and plug in the best guess of x₀.'],
@@ -416,7 +416,7 @@ export default function Diffusion() {
         <Deeper title="Why every sample copies a training point, and why real models do not">
           <p>
             The readout says nearly all samples end within 0.05 of a training point. That is the exact optimum for a finite training set: the perfect denoiser knows only those 200
-            points, so the reverse process can only rebuild them. A trained network cannot represent this spiky function; it learns a smoother approximation, and that smoothing is what
+            points, so the reverse process can only rebuild them. A trained network usually does not fit this spiky function exactly. It learns a smoother approximation, and that smoothing is what
             fills the gaps and produces genuinely new samples. Large models that memorise training images are, in this sense, fitting the objective too well.
           </p>
         </Deeper>
@@ -425,7 +425,7 @@ export default function Diffusion() {
       <Section id="ml" no="§6" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Image and video generation.</strong> Stable Diffusion, DALL-E, Imagen and video models are diffusion models whose <M>{'\\boldsymbol\\varepsilon_\\theta'}</M> is a large
+            <strong>Image and video generation.</strong> Stable Diffusion, DALL-E 2, Imagen and many video models are diffusion models whose <M>{'\\boldsymbol\\varepsilon_\\theta'}</M> is a large
             U-Net or transformer. Stable Diffusion runs the whole process inside a VAE's latent space to save compute.
           </p>
           <p>
@@ -491,7 +491,7 @@ export default function Diffusion() {
           prompt="What does the denoising objective ask the network to do?"
           choices={[
             { t: 'Output the previous step x_{t−1} exactly', why: 'x_{t−1} involves fresh randomness, so no network can predict it exactly. The target is the noise that was added.' },
-            { t: 'Predict the noise ε that was mixed into a training point at a random time t, with squared error', ok: true, why: 'Yes. The noisy input is built with the closed form, so each training example costs one network call, no simulation of the chain.' },
+            { t: 'Predict the noise ε that was mixed into a training point', ok: true, why: 'Yes. The noisy input is built with the closed form, so each training example costs one network call, no simulation of the chain.' },
             { t: 'Tell real samples from generated ones', why: 'That is the GAN discriminator. Diffusion training has no adversary, only regression.' },
             { t: 'Maximise the exact log-likelihood through invertible layers', why: 'That is a normalizing flow. A diffusion network need not be invertible.' },
           ]}
@@ -501,12 +501,12 @@ export default function Diffusion() {
           prompt="Figure 2 uses the exact optimal denoiser for its 200 training points. Why do its samples land on training points?"
           choices={[
             { t: 'Because the sampler has a bug', why: 'The sampler is standard. The behaviour comes from the denoiser being exact.' },
-            { t: 'The exact optimum of the objective only knows the training points, so the reverse process can only rebuild them', ok: true, why: 'Right. Generalisation in real diffusion models comes from the network failing to fit this spiky optimum exactly and smoothing between examples.' },
+            { t: 'Because its target only knows the training points', ok: true, why: 'Right. Generalisation in real diffusion models comes from the network failing to fit this spiky optimum exactly and smoothing between examples.' },
             { t: 'Because there were not enough reverse steps', why: 'More steps make the samples land even more precisely on the training points.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Diffusion generates a whole sample by refining it many times. Autoregressive language models take the opposite route: they generate text one token at a time, each chosen from a
         probability distribution conditioned on everything before it.
       </Callout>

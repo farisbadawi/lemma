@@ -221,7 +221,7 @@ export default function GradCheck() {
           </>
         }
         options={['Keep falling all the way', 'Fall, then rise again', 'Stay flat']}
-        reveal="Watch the green dot. The shape it traces is why every gradient-checking tool picks h near 10⁻⁵ or 10⁻⁶ rather than as small as possible."
+        reveal="Watch the green dot. The shape it traces is why gradient-checking tools use a moderate h, such as 10⁻⁴ in JAX or 10⁻⁶ in PyTorch, rather than one as small as possible."
       />
       <GradCheckFigure no="1" />
 
@@ -237,8 +237,8 @@ export default function GradCheck() {
         </p>
         <MB>{'\\cc{\\frac{dL}{dw}} = \\underbrace{(\\sigma - y)}_{dL/d\\sigma}\\;\\underbrace{\\sigma(1-\\sigma)}_{d\\sigma/dz}\\;\\underbrace{\\cb{x}}_{dz/dw}'}</MB>
         <p>
-          The five buttons in the figure swap in this formula with a classic mistake. In the top plot the ochre line uses the hand formula as its slope: when the formula is wrong, the line visibly
-          stops touching the curve.
+          One of the five buttons in the figure is this formula. The other four each contain a classic mistake. In the top plot the ochre line uses the hand formula as its slope: when the formula is wrong, the line
+          cuts across the curve instead of just touching it. Some mistakes are too small to see, which is why we measure.
         </p>
       </Section>
 
@@ -272,7 +272,7 @@ export default function GradCheck() {
         </p>
         <MB>{'\\text{rel. err} = \\frac{|\\cc{g_{\\text{hand}}} - \\cd{g_{\\text{num}}}|}{\\max(|\\cc{g_{\\text{hand}}}|, |\\cd{g_{\\text{num}}}|)}'}</MB>
         <p>
-          A common rule for float64 checks: below <M>{'10^{-7}'}</M> passes; above <M>{'10^{-4}'}</M> almost certainly means a bug; in between deserves a closer look (or the function has a kink
+          A common rule for float64 checks: below <M>{'10^{-7}'}</M> passes; above <M>{'10^{-4}'}</M> fails and usually means a bug, provided <M>h</M> is well chosen; in between deserves a closer look (or the function has a kink
           nearby).
         </p>
       </Section>
@@ -288,14 +288,14 @@ export default function GradCheck() {
               Hand gradient: <M>{'(0.6225-1)(0.6225)(0.3775)(3) = -0.26617'}</M>.
             </li>
             <li>
-              Central difference: <M>{'L(0.6) = 0.04806'}</M>, <M>{'L(0.4) = 0.10132'}</M>, so <M>{'D_0 = (0.04806 - 0.10132)/0.2 = -0.26634'}</M>. Relative error{' '}
-              <M>{'0.00017/0.26634 \\approx 6.2\\times10^{-4}'}</M>: a fail, but only because <M>h</M> is too big.
+              Central difference: <M>{'L(0.6) = 0.04806'}</M>, <M>{'L(0.4) = 0.10132'}</M>, so <M>{'D_0 = (0.04806 - 0.10132)/0.2 \\approx -0.26633'}</M>. Relative error{' '}
+              <M>{'0.0001635/0.26633 \\approx 6.1\\times10^{-4}'}</M>: a fail, but only because <M>h</M> is too big.
             </li>
             <li>
               Forward difference: <M>{'(0.04806 - 0.07127)/0.1 = -0.2321'}</M>, relative error 0.13. Much worse at the same <M>h</M>.
             </li>
             <li>
-              Drag <M>{'\\log_{10}h'}</M> to <M>-5</M>: the central error drops to about <M>{'10^{-11}'}</M>, a clear pass. Now pick “Forgot the ½”: the error jumps to exactly 0.5 at every{' '}
+              Drag <M>{'\\log_{10}h'}</M> to <M>-5</M>: the central error drops to about <M>{'10^{-11}'}</M>, a clear pass. Now pick “Forgot the ½”: the error stays close to 0.5 however small you make{' '}
               <M>h</M>, because <M>{'|2g - g|/|2g| = 1/2'}</M>.
             </li>
           </ol>
@@ -329,8 +329,8 @@ export default function GradCheck() {
             fastest way to find which layer’s formula is wrong: check each layer’s parameters separately.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Floating-point awareness.</strong> The V shape is the same trade-off that limits low-precision training: in float16 or bfloat16 even the best step leaves only a couple of
-            correct digits, which is why such training keeps master weights and loss scaling in higher precision.
+            <strong>Floating-point awareness.</strong> The right-hand side of the V is cancellation: subtracting two nearly equal losses wipes out most of the correct digits. That is why gradient checks are run in
+            float64. In float16 or bfloat16 even the best step leaves only a couple of correct digits.
           </p>
         </InML>
       </Section>
@@ -339,7 +339,7 @@ export default function GradCheck() {
         <Mistakes
           items={[
             <>
-              <strong>Making h as small as possible.</strong> Below about <M>{'10^{-8}'}</M> rounding error dominates and the check gets worse, not better. Use <M>{'h \\approx 10^{-5}'}</M> to{' '}
+              <strong>Making h as small as possible.</strong> With central differences, rounding error takes over below about <M>{'10^{-5}'}</M> and the check gets worse, not better. Use <M>{'h \\approx 10^{-5}'}</M> to{' '}
               <M>{'10^{-6}'}</M> with central differences.
             </>,
             <>
@@ -398,7 +398,7 @@ export default function GradCheck() {
           }
           choices={[
             { t: 'The gradient formula has a bug', why: 'A bug would give a large error at every h, including 10⁻⁵, where this check passes.' },
-            { t: 'Rounding error: at tiny h the two loss values share most of their digits', ok: true, why: 'This is the right arm of the V. Subtracting nearly equal numbers keeps only a few correct digits, and dividing by a tiny h magnifies the noise.' },
+            { t: 'Rounding error in the two loss values', ok: true, why: 'This is the right arm of the V. Subtracting nearly equal numbers keeps only a few correct digits, and dividing by a tiny h magnifies the noise.' },
             { t: 'Truncation error from the Taylor expansion', why: 'Truncation error shrinks as h shrinks, so it cannot explain an error that grows at small h.' },
           ]}
         />
@@ -412,7 +412,7 @@ export default function GradCheck() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         The rounding arm of the V is one face of floating-point arithmetic. The rest of the numerical track looks at overflow in softmax, the log-sum-exp trick and what low-precision training changes.
       </Callout>
     </>

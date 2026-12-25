@@ -270,7 +270,7 @@ export default function Lagrange() {
       <Section id="math" no="§2" title="The Lagrange conditions">
         <p>
           The problem: minimize <M>{'f(x, y)'}</M> while staying on the curve <M>{'g(x, y) = c'}</M>. Here <M>f</M> is what we care about (a loss), <M>g</M> describes the constraint and{' '}
-          <M>c</M> is a fixed number. At the best point:
+          <M>c</M> is a fixed number. At the best point, provided <M>{'\\nabla g'}</M> is not zero there:
         </p>
         <MB>{'\\cc{\\nabla f(x, y)} = \\lambda\\,\\ce{\\nabla g(x, y)} \\qquad\\text{and}\\qquad g(x, y) = c'}</MB>
         <p>
@@ -283,7 +283,7 @@ export default function Lagrange() {
             ['\\mathbf p(t)\\ \\text{on the curve},\\ \\ \\mathbf p(0) = \\mathbf p^\\star', 'Walk along the constraint through the best point p*; t is time along the walk.'],
             ['g(\\mathbf p(t)) = c \\;\\Rightarrow\\; \\ce{\\nabla g}\\cdot\\mathbf p\'(0) = 0', 'g stays constant along the walk, so its rate of change is zero (chain rule). The walking direction is perpendicular to ∇g.'],
             ['\\tfrac{d}{dt} f(\\mathbf p(t))\\big|_{t=0} = \\cc{\\nabla f}\\cdot\\mathbf p\'(0) = 0', 'At the lowest point of the walk, f has zero slope along it (1-D calculus). So ∇f is also perpendicular to the walking direction.'],
-            ['\\cc{\\nabla f} = \\lambda\\,\\ce{\\nabla g}', 'In the plane, all vectors perpendicular to one direction lie on a single line. Both gradients are on it, so one is a multiple of the other.'],
+            ['\\cc{\\nabla f} = \\lambda\\,\\ce{\\nabla g}', 'In the plane, all vectors perpendicular to one direction lie on a single line. Both gradients are on it and ∇g is not zero, so ∇f is a multiple of ∇g.'],
           ]}
         />
         <p>
@@ -318,7 +318,7 @@ export default function Lagrange() {
 
       <Section id="price" no="§3" title="What λ means: the price of the constraint">
         <p>
-          <M>\lambda</M> is not just a helper. It says how much the best value <M>{'f^\\star'}</M> would change if you relaxed the constraint level <M>c</M> by one unit. Move the slider in
+          <M>\lambda</M> is not just a helper. It says how fast the best value <M>{'f^\\star'}</M> changes, per unit of <M>c</M>, when you move the constraint level <M>c</M> only a little. Move the slider in
           Figure 1 and compare the last two readouts: the measured slope <M>{'\\Delta f^\\star/\\Delta c'}</M> matches <M>\lambda</M>.
         </p>
         <Steps
@@ -338,8 +338,8 @@ export default function Lagrange() {
       <Section id="regularization" no="§4" title="Inequality fences and regularization">
         <p>
           Often the constraint is a budget, <M>{'h(\\mathbf w) \\le r'}</M>, rather than an equation. There are two cases. If the unconstrained best already fits inside, the fence does nothing
-          and its multiplier is 0 (the fence is <em>inactive</em>). Otherwise the best point sits on the fence and the parallel-gradient condition holds there, with a multiplier that must be
-          positive. Both cases are summed up as <M>{'\\mu\\,(h(\\mathbf w) - r) = 0'}</M>: either the multiplier or the slack is zero.
+          and its multiplier is 0 (the fence is <em>inactive</em>). Otherwise the best point sits on the fence, and there the two gradients point in opposite directions: <M>{'-\\nabla L = \\mu\\,\\nabla h'}</M>, where <M>L</M> is the loss and the multiplier <M>\mu</M> (mu) is
+          positive. (It is minus the <M>\lambda</M> used above.) Both cases are summed up as <M>{'\\mu\\,(h(\\mathbf w) - r) = 0'}</M>: either the multiplier or the slack is zero.
         </p>
         <p>
           Regularization is exactly this. Ridge regression keeps the weights inside a disc <M>{'\\|\\mathbf w\\|_2 \\le r'}</M>; the lasso keeps them inside a diamond{' '}
@@ -348,12 +348,12 @@ export default function Lagrange() {
         <BallFigure no="2" />
         <p>
           With the diamond and any budget below about 1.79, the solution sits on a corner and <M>{'w_2'}</M> is exactly zero: the loss ellipses first touch the diamond at its point. The disc has
-          no points, so ridge shrinks both weights but almost never zeroes one. This is why the lasso selects features and ridge does not.
+          no points, so ridge shrinks the weights overall but almost never zeroes one. This is why the lasso selects features and ridge does not.
         </p>
         <Deeper title="From the fence to the penalty">
           <p>
             For the disc, write the fence as <M>{'h(\\mathbf w) = \\|\\mathbf w\\|^2 \\le r^2'}</M>. On the fence the condition is <M>{'-\\nabla L = \\mu\\,\\nabla h = 2\\mu\\,\\mathbf w'}</M>, that
-            is <M>{'\\nabla L + 2\\mu\\mathbf w = \\mathbf 0'}</M>. That is precisely the condition for the minimum of <M>{'L(\\mathbf w) + \\mu\\|\\mathbf w\\|^2'}</M> with no fence. So every
+            is <M>{'\\nabla L + 2\\mu\\mathbf w = \\mathbf 0'}</M>. For a convex loss such as squared error, that is precisely the condition for the minimum of <M>{'L(\\mathbf w) + \\mu\\|\\mathbf w\\|^2'}</M> with no fence. So every
             budget <M>r</M> corresponds to a penalty weight <M>\mu</M>, and a tighter budget means a larger <M>\mu</M>. Figure 2 reports this <M>\mu</M>.
           </p>
         </Deeper>
@@ -362,7 +362,7 @@ export default function Lagrange() {
       <Section id="ml" no="§5" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Support vector machines.</strong> An SVM maximizes the margin subject to one constraint per training point: <M>{'y_i(\\mathbf w\\cdot\\mathbf x_i + b) \\ge 1'}</M>. Each
+            <strong>Support vector machines.</strong> A hard-margin SVM (for two classes that can be separated perfectly) maximizes the margin subject to one constraint per training point: <M>{'y_i(\\mathbf w\\cdot\\mathbf x_i + b) \\ge 1'}</M>. Each
             gets a multiplier <M>{'\\alpha_i'}</M>. Points safely beyond the margin have inactive constraints and <M>{'\\alpha_i = 0'}</M>; only the points on the margin, the support vectors,
             have <M>{'\\alpha_i > 0'}</M> and shape the solution.
           </p>
@@ -433,10 +433,10 @@ export default function Lagrange() {
         />
         <MCQ
           id="svm"
-          prompt="In a trained SVM, which training points have a non-zero Lagrange multiplier?"
+          prompt="In a trained hard-margin SVM (perfectly separable classes, no violations allowed), which training points can have a non-zero Lagrange multiplier?"
           choices={[
             { t: 'All of them', why: 'Points far beyond the margin have inactive constraints, and inactive constraints get multiplier 0.' },
-            { t: 'Only the points exactly on the margin (the support vectors)', ok: true, why: 'Their constraints are active, the only case where a multiplier can be positive. Delete any other point and the solution does not change.' },
+            { t: 'Only the points exactly on the margin', ok: true, why: 'Their constraints are active, the only case where a multiplier can be positive. Delete any other point and the solution does not change.' },
             { t: 'Only the misclassified points', why: 'In the basic (hard-margin) SVM nothing is misclassified; the multipliers sit on the margin points.' },
           ]}
         />
@@ -445,13 +445,13 @@ export default function Lagrange() {
           prompt="Why does an L1 budget tend to give weights that are exactly zero, while an L2 budget does not?"
           choices={[
             { t: 'The L1 penalty is larger', why: 'Size is not the point; both can be tuned to any strength. Shape is.' },
-            { t: 'The diamond has corners on the axes, and loss contours usually first touch it at a corner', ok: true, why: 'At a corner one coordinate is exactly 0. The disc is smooth, so the touching point is almost never on an axis.' },
+            { t: 'The diamond has corners on the axes', ok: true, why: 'At a corner one coordinate is exactly 0. The disc is smooth, so the touching point is almost never on an axis.' },
             { t: 'L1 makes the loss convex', why: 'Both penalties keep a convex loss convex; that does not explain the zeros.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Figure 2 turned budgets into penalties. Next, regularization in its own right: how penalties and early stopping trade training fit for better generalization.
+      <Callout label="Where this leads">
+        Figure 2 turned budgets into penalties. The regularization lesson looks at penalties in their own right: how penalties and early stopping trade training fit for better generalization.
       </Callout>
     </>
   )

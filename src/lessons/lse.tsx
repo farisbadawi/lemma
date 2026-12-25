@@ -177,10 +177,10 @@ function ShiftFigure({ no }: { no?: string }) {
         <rect x={bx(L.over)} y={14} width={bx(D) - bx(L.over)} height={86} fill="var(--neg)" fillOpacity={0.09} />
         <rect x={bx(-D)} y={14} width={bx(L.under) - bx(-D)} height={86} fill="var(--ink-3)" fillOpacity={0.09} />
         <text x={bx(D) - 6} y={28} textAnchor="end" style={{ font: '500 11px var(--sans)', fill: 'var(--neg)' }}>
-          e^x overflows to ∞
+          eˣ overflows to ∞
         </text>
         <text x={bx(-D) + 6} y={28} style={{ font: '500 11px var(--sans)', fill: 'var(--ink-3)' }}>
-          e^x underflows to 0
+          eˣ underflows to 0
         </text>
         <line x1={bx(-D)} x2={bx(D)} y1={70} y2={70} stroke="var(--ink-4)" />
         {[-1000, -500, 0, 500, 1000].map((t) => (
@@ -491,12 +491,12 @@ export default function Lse() {
           prompt="Your classifier ends in softmax, and you compute the loss as −log(p_y). Training occasionally produces inf. What is the right fix?"
           choices={[
             { t: 'Clip p_y to at least 1e-12 before the log', why: 'That avoids the inf, but caps the loss and kills the gradient signal for confidently wrong predictions.' },
-            { t: 'Remove the softmax and compute LSE(z) − z_y from the logits', ok: true, why: 'This is the cross-entropy from logits: finite for any logits, and exact.' },
+            { t: 'Remove the softmax and compute LSE(z) − z_y from the logits', ok: true, why: 'This is the cross-entropy from logits: finite for any logits the format can hold, and accurate up to ordinary rounding.' },
             { t: 'Switch to float16 to save memory', why: 'float16 overflows at e^11.1 already, so this makes things worse.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         The pattern generalizes: rewrite the formula so large and small numbers never meet, then let the computer do the rest. The next numerical lessons apply it to conditioning and to checking gradients.
       </Callout>
     </>

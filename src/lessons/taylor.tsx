@@ -290,7 +290,7 @@ export default function Taylor() {
           terms evaluated at <M>{'\\cb{x}'}</M>, stacked into a running total.
         </p>
         <p>
-          How big is the error? For a smooth <M>f</M> it behaves like the first term you left out, which contains <M>{'(x-a)^{n+1}'}</M>. So halving the distance to <M>a</M> divides the error of{' '}
+          How big is the error? For a smooth <M>f</M> it behaves like the first nonzero term you left out, which is usually the one with <M>{'(x-a)^{n+1}'}</M>. So halving the distance to <M>a</M> divides the error of{' '}
           <M>{'P_n'}</M> by about <M>{'2^{n+1}'}</M>. Close to <M>a</M>, higher order wins fast; far away, the powers grow and the polynomial can fly off.
         </p>
       </Section>
@@ -325,7 +325,7 @@ export default function Taylor() {
         />
         <Deeper title="When more terms make things worse">
           <p>
-            Choose ln(1 + x) with a = 0 and move x past 1. Raising n now <em>widens</em> the error: the series only converges within distance 1 + a of a, because the function blows up at x = −1. The
+            Choose ln(1 + x) with a = 0 and move x past 1. Raising n far enough now <em>widens</em> the error: the series only converges within distance 1 + a of a, because the function blows up at x = −1. The
             sigmoid has a similar hidden limit at distance π from 0 (it comes from complex numbers where its denominator is zero). Taylor polynomials are local tools.
           </p>
         </Deeper>
@@ -370,12 +370,12 @@ export default function Taylor() {
             Hessian eigenvalue. Learning-rate warm-up and schedules are ways of living with curvature you cannot compute.
           </p>
           <p>
-            <strong>Adaptive optimizers guess the curvature.</strong> A full Hessian for a million weights has <M>{'10^{12}'}</M> entries. RMSProp and Adam divide each coordinate's step by a running
-            size of its gradient, a cheap diagonal stand-in for <M>{'H^{-1}'}</M>; L-BFGS builds a low-rank approximation.
+            <strong>Large models need cheap substitutes for the Hessian.</strong> A full Hessian for a million weights has <M>{'10^{12}'}</M> entries. RMSProp and Adam divide each coordinate's step by a running
+            size of its gradient, a cheap way to rescale each coordinate without measuring <M>H</M>; L-BFGS builds a low-rank approximation.
           </p>
           <p style={{ margin: 0 }}>
             <strong>Local polynomial approximations are everywhere.</strong> <M>{'\\ln(1+x) \\approx x'}</M> for small <M>x</M>, <M>{'\\sigma(x) \\approx \\tfrac12 + \\tfrac x4'}</M> near 0, and
-            the fast tanh form of GELU are all first few Taylor terms.
+            <M>{'e^x \\approx 1 + x'}</M> for small <M>x</M> are all first-order Taylor polynomials.
           </p>
         </InML>
       </Section>
@@ -451,8 +451,8 @@ export default function Taylor() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        Every method here needed derivatives: gradients, Hessians, Taylor coefficients. Next we see how frameworks compute exact derivatives of huge expressions mechanically, by running the chain rule
+      <Callout label="Where this leads">
+        Every method here needed derivatives: gradients, Hessians, Taylor coefficients. The autodiff lesson shows how frameworks compute exact derivatives of huge expressions mechanically, by running the chain rule
         over a computational graph.
       </Callout>
     </>

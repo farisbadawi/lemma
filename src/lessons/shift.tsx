@@ -880,7 +880,7 @@ export default function Shift() {
             to October and testing on November, or holding out a whole hospital, gives the honest number.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Reweighting in practice.</strong> scikit-learn estimators accept <code>sample_weight</code>, which is where importance weights go. Models trained on a rebalanced
+            <strong>Reweighting in practice.</strong> Many scikit-learn estimators accept <code>sample_weight</code>, which is where importance weights go. Models trained on a rebalanced
             dataset, such as half fraud and half not, use the prior correction to state believable probabilities in a world where fraud is rare.
           </p>
         </InML>
@@ -961,8 +961,8 @@ export default function Shift() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        The mixture view returns in the next lesson with higher stakes. Fairness asks what happens when a model's errors are not shared equally between groups of people.
+      <Callout label="Where this leads">
+        The mixture view returns in the fairness lesson with higher stakes. Fairness asks what happens when a model's errors are not shared equally between groups of people.
       </Callout>
     </>
   )

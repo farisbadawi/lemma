@@ -48,7 +48,7 @@ export function MatrixView({ A, color = 'var(--ca)', rows, cols, digits = 2, cel
                     cursor: onCell ? 'pointer' : undefined,
                   }}
                 >
-                  {Number.isFinite(v) ? fmt(v, digits) : v > 0 ? '∞' : v < 0 ? '−∞' : '–'}
+                  {Number.isFinite(v) ? fmt(v, digits) : v > 0 ? '∞' : v < 0 ? '−∞' : '…'}
                 </span>
               )
             })}

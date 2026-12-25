@@ -35,7 +35,7 @@ export function RegressionFigure({ no }: { no?: string }) {
   return (
     <Figure
       no={no}
-      title="Least squares: the loss is the total area of the squares"
+      title="Least squares: the loss is the average area of the squares"
       actions={
         <button className="btn ghost" onClick={reset}>
           <Icon name="reset" size={13} /> Reset
@@ -147,7 +147,7 @@ export default function LinearRegression() {
         </p>
         <MB>{'\\frac{\\partial L}{\\partial w} = \\frac{2}{n}\\sum_i(\\hat y_i-y_i)\\,x_i,\\qquad \\frac{\\partial L}{\\partial b} = \\frac{2}{n}\\sum_i(\\hat y_i-y_i)'}</MB>
         <p>
-          At the minimum both are zero. Check this in the figure: press “Jump to least-squares solution” and both gradient readouts drop to 0.000.
+          At the minimum both are zero. Check this in the figure: press “Jump to least-squares solution” and both gradient readouts drop almost to zero. (The button rounds the slope and intercept to three decimals, so a tiny remainder is left.)
         </p>
       </Section>
 
@@ -158,7 +158,7 @@ export default function LinearRegression() {
             ['\\frac{\\partial}{\\partial w}(wx_i+b-y_i)^2 = 2(wx_i+b-y_i)\\cdot x_i', 'Same, but the inside changes at rate xᵢ when w changes.'],
             ['\\frac{\\partial L}{\\partial b} = 0 \\Rightarrow \\sum_i (wx_i + b - y_i) = 0 \\Rightarrow b = \\bar y - w\\bar x', 'Average over i, set to zero, divide by n. x̄ and ȳ are the means. The best line passes through (x̄, ȳ).'],
             ['\\frac{\\partial L}{\\partial w} = 0 \\Rightarrow \\sum_i (w(x_i-\\bar x) - (y_i - \\bar y))\\,x_i = 0', 'Substitute b = ȳ − w x̄ into the w-equation.'],
-            ['w = \\frac{\\sum_i (x_i-\\bar x)(y_i-\\bar y)}{\\sum_i (x_i-\\bar x)^2}', 'Solve for w. Replacing xᵢ by (xᵢ − x̄) in the last factor is allowed because Σ(…)·x̄ = 0. The ratio is covariance over variance.'],
+            ['w = \\frac{\\sum_i (x_i-\\bar x)(y_i-\\bar y)}{\\sum_i (x_i-\\bar x)^2}', 'Solve for w. Replacing xᵢ by (xᵢ − x̄) in the last factor is allowed because Σ(…)·x̄ = 0. The ratio is covariance over variance. It needs at least two different x values, otherwise the bottom is zero.'],
           ]}
         />
         <Deeper title="The matrix form: the normal equation">
@@ -168,7 +168,7 @@ export default function LinearRegression() {
           </p>
           <MB>{'X^\\top X\\,\\theta = X^\\top y'}</MB>
           <p>
-            The name comes from geometry: the residual <M>{'y - X\\theta'}</M> ends up orthogonal (normal) to every column of <M>X</M>, exactly like the projection in the vectors lesson. The
+            Geometry gives an easy way to remember the name (its true origin is uncertain): the residual <M>{'y - X\\theta'}</M> ends up orthogonal (normal) to every column of <M>X</M>, exactly like the projection in the vectors lesson. The
             polynomial fits in the figure solve this same equation with columns <M>{'1, x, x^2, \\dots'}</M>.
           </p>
         </Deeper>
@@ -193,11 +193,11 @@ export default function LinearRegression() {
             nonlinearities between.
           </p>
           <p>
-            <strong>MSE is the default regression loss</strong>, and it is not arbitrary: if the noise around the true line is Gaussian, minimizing MSE is the same as maximizing the likelihood
+            <strong>MSE is the default regression loss</strong>, and it is not arbitrary: if the noise around the true line is Gaussian, independent for each point and equally spread everywhere, minimizing MSE is the same as maximizing the likelihood
             of the data.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>The loss surface is what optimizers explore.</strong> Here it is a perfect bowl. In deep learning it is a far stranger landscape, which is the subject of the next lesson.
+            <strong>The loss surface is what optimizers explore.</strong> Here it is a perfect bowl. In deep learning it is a far stranger landscape, which is where gradient descent comes in.
           </p>
         </InML>
       </Section>
@@ -212,7 +212,7 @@ export default function LinearRegression() {
               <strong>Ignoring outliers.</strong> Squaring makes one far point dominate. Press “Add outlier” and watch the best line swing toward it.
             </>,
             <>
-              <strong>Reading lower training loss as a better model.</strong> A degree-6 polynomial fits these points more closely than a line, but wiggles wildly between them. That is{' '}
+              <strong>Reading lower training loss as a better model.</strong> A degree-6 polynomial fits these points more closely than a line, but it bends to chase the noise and shoots off just outside the data. That is{' '}
               <Term t="overfit">overfitting</Term>.
             </>,
             <>
@@ -229,13 +229,13 @@ export default function LinearRegression() {
           id="gb"
           prompt={<>At the current line, <M>{'\\partial L/\\partial b'}</M> is positive. What does that tell you?</>}
           choices={[
-            { t: 'The line is mostly below the points; increase b', why: 'A positive ∂L/∂b means increasing b would increase the loss, so the line is mostly above the data.' },
-            { t: 'The line is mostly above the points; decrease b', ok: true, why: '∂L/∂b = (2/n)Σ(ŷᵢ − yᵢ) > 0 means predictions are too high on average. Lowering b reduces the loss.' },
+            { t: 'The line is too low on average; increase b', why: 'A positive ∂L/∂b means increasing b would increase the loss, so the predictions are too high on average, not too low.' },
+            { t: 'The line is too high on average; decrease b', ok: true, why: '∂L/∂b = (2/n)Σ(ŷᵢ − yᵢ) > 0 means predictions are too high on average. Lowering b reduces the loss.' },
             { t: 'The slope is wrong', why: 'This partial is about the intercept. The slope is diagnosed by ∂L/∂w.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">Here we could solve for the minimum in closed form. Most models do not allow that. Next: finding the bottom of a loss surface by walking downhill.</Callout>
+      <Callout label="Where this leads">Here we could solve for the minimum in closed form. Most models do not allow that. Gradient descent is the way out: finding the bottom of a loss surface by walking downhill.</Callout>
     </>
   )
 }

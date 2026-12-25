@@ -1,351 +1,305 @@
-import { usePlan, Plan } from './Study'
-import { Link } from 'react-router-dom'
-import { CORE_PATH, READY, TOPICS, TRACKS, byId } from '../content/curriculum'
-import { streakOf, useProgress } from '../lib/store'
-import { Icon } from '../ui/controls'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { TOPICS, TRACKS, byId } from '../content/curriculum'
+import { PATHS, hours, routeFor } from '../content/paths'
+import { usePlan } from '../lib/plan'
+import { progress, streakOf, useProgress } from '../lib/store'
+import { initOpt, numGrad, optStep, type OptKind, type OptState } from '../math/optim'
+import { contours, segPath } from '../ui/contour'
+import { Icon, Slider } from '../ui/controls'
+import { REDUCED } from '../ui/motion'
+import type { Scale } from '../ui/Plot'
 import { StatusGlyph } from '../ui/Status'
 import { Thumb } from '../ui/thumbs'
-import { useEffect, useMemo, useRef } from 'react'
-import { SURFACES, optimize, type OptKind } from '../math/optim'
-import { REDUCED, easeOut, useCountUp } from '../ui/motion'
+import { MACHINES, MachineSketch } from './Live'
 
-/** Ambient hero: three real optimizers descending the same landscape, redrawn every few seconds. */
-const RUNS: { k: OptKind; lr: number; h: string; l: string }[] = [
-  { k: 'gd', lr: 0.04, h: '#ff6b4f', l: 'Gradient descent' },
-  { k: 'momentum', lr: 0.02, h: '#f3b94d', l: 'Momentum' },
-  { k: 'adam', lr: 0.06, h: '#f5f5f7', l: 'Adam' },
+/* ---------- The hero: a topographic map of a loss, which you can drop optimizers on ---------- */
+const bump = (x: number, y: number, cx: number, cy: number, r: number) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / r)
+const land = (x: number, y: number) =>
+  1.75 + 0.03 * x * x + 0.1 * y * y - 1.55 * bump(x, y, 2.75, -0.55, 1.5) - 0.95 * bump(x, y, 0.35, 1.15, 0.9) - 0.75 * bump(x, y, -2.7, -1.2, 1.1) + 0.6 * bump(x, y, 1.05, -1.25, 0.7) + 0.55 * bump(x, y, 3.9, 1.35, 0.9) + 0.35 * bump(x, y, -1.2, 0.5, 0.8)
+const slope = (p: number[]) => numGrad((v) => land(v[0], v[1]), p)
+const LOWEST = (() => {
+  let p = [2.75, -0.55]
+  for (let i = 0; i < 400; i++) p = p.map((v, k) => v - 0.1 * slope(p)[k])
+  return land(p[0], p[1])
+})()
+const RUN: { k: OptKind; name: string; c: string }[] = [
+  { k: 'gd', name: 'Gradient descent', c: 'var(--ca)' },
+  { k: 'momentum', name: 'Momentum', c: 'var(--cc)' },
+  { k: 'adam', name: 'Adam', c: 'var(--cb)' },
 ]
-function Cascade() {
-  const ref = useRef<HTMLDivElement>(null)
-  return (
-    <div
-      ref={ref}
-      className="cascade"
-      onPointerMove={(e) => {
-        if (REDUCED || !ref.current) return
-        const r = ref.current.getBoundingClientRect()
-        ref.current.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3))
-        ref.current.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3))
-      }}
-      onPointerLeave={() => (ref.current?.style.setProperty('--mx', '0'), ref.current?.style.setProperty('--my', '0'))}
-    >
-      <HeroField />
-      <Link viewTransition to="/learn/backprop" className="float-card a">
-        <div>
-          <span className="thumb">
-            <Thumb id="backprop" />
-          </span>
-          <b>Backpropagation</b>
-          <span>Every gradient, edge by edge</span>
-        </div>
-      </Link>
-      <Link viewTransition to="/learn/attention" className="float-card b">
-        <div>
-          <span className="thumb">
-            <Thumb id="attention" />
-          </span>
-          <b>Attention</b>
-          <span>Q, K, V and the weights</span>
-        </div>
-      </Link>
-    </div>
-  )
-}
+const YR = 2.35
+const STEPS = 320
+type Runner = { st: OptState; path: number[][]; out: boolean }
 
-function HeroField() {
-  const S = SURFACES.find((x) => x.id === 'twomin')!
-  const ref = useRef<HTMLCanvasElement>(null)
-  const geo = useMemo(() => {
-    const N = 46
-    const h = (f: number) => 0.5 * Math.log1p((f + 0.35) * 1.2) // smooth compression, no clipped ledges
-    const V: number[][] = []
-    for (let j = 0; j <= N; j++)
-      for (let i = 0; i <= N; i++) {
-        const x = -1.9 + (3.8 * i) / N
-        const y = -1.9 + (3.8 * j) / N
-        V.push([x, y, h(S.f([x, y]))])
-      }
-    const runs = RUNS.map((r) => {
-      const pts = optimize(S, [1.7, 1.45], { kind: r.k, lr: r.lr }, 260).map(([x, y]) => [x, y, h(S.f([x, y])) + 0.03])
-      const cum = [0]
-      for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]))
-      return { ...r, pts, cum }
-    })
-    return { N, V, runs }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+function Hero({ children }: { children: React.ReactNode }) {
+  const box = useRef<SVGSVGElement>(null)
+  const [size, setSize] = useState({ w: 1280, h: 660 })
+  const [rate, setRate] = useState(0.05)
+  const [runs, setRuns] = useState<Runner[]>([])
+  const [step, setStep] = useState(0)
+  const [touched, setTouched] = useState(false)
+  const from = useRef([4.35, 0.35])
   useEffect(() => {
-    const c = ref.current!
-    const ctx = c.getContext('2d')!
-    const { N, V, runs } = geo
-    const mouse = { x: 0, tx: 0 }
-    const onMove = (e: PointerEvent) => {
-      const r = c.getBoundingClientRect()
-      mouse.tx = ((e.clientX - r.left) / r.width) * 2 - 1
-    }
-    const onLeave = () => (mouse.tx = 0)
-    c.addEventListener('pointermove', onMove)
-    c.addEventListener('pointerleave', onLeave)
-    const ramp = (t: number) => {
-      const A = t < 0.5 ? [58, 215, 154] : [92, 157, 255]
-      const B = t < 0.5 ? [92, 157, 255] : [169, 139, 255]
-      const k = t < 0.5 ? t * 2 : (t - 0.5) * 2
-      return A.map((v, i) => Math.round(v + (B[i] - v) * k))
-    }
-    const quads = Array.from({ length: N * N }, (_, q) => q)
-    let raf = 0
-    const t0 = performance.now()
-    const frame = (now: number) => {
-      const dpr = Math.min(2, devicePixelRatio || 1)
-      const W = c.clientWidth
-      const H = c.clientHeight
-      if (c.width !== Math.round(W * dpr)) (c.width = Math.round(W * dpr)), (c.height = Math.round(H * dpr))
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.clearRect(0, 0, W, H)
-      const t = now - t0
-      mouse.x += (mouse.tx - mouse.x) * 0.06
-      const yaw = 0.3 + (REDUCED ? 0 : 0.14 * Math.sin(t * 0.00028)) + mouse.x * 0.28 // valleys read left to right
-      const ca = Math.cos(yaw)
-      const sa = Math.sin(yaw)
-      const sc = W / 5.35
-      const P = (p: number[]) => {
-        const xr = p[0] * ca - p[1] * sa
-        const yr = p[0] * sa + p[1] * ca
-        return [W / 2 + sc * xr, H * 0.62 + sc * (yr * 0.5 - p[2] * 0.8), yr]
-      }
-      const S2 = V.map(P)
-      const depth = (q: number) => S2[Math.floor(q / N) * (N + 1) + (q % N)][2]
-      quads.sort((a, b) => depth(a) - depth(b))
-      ctx.lineWidth = 1
-      for (const q of quads) {
-        const i = q % N
-        const j = Math.floor(q / N)
-        const a = j * (N + 1) + i
-        const idx = [a, a + 1, a + N + 2, a + N + 1]
-        const z = (V[idx[0]][2] + V[idx[2]][2]) / 3
-        const tt = Math.min(1, z)
-        const [r, g, b] = ramp(tt)
-        const near = 0.45 + 0.55 * Math.min(1, Math.max(0, (S2[a][2] + 2.6) / 5.2))
-        ctx.beginPath()
-        idx.forEach((v, k) => (k ? ctx.lineTo(S2[v][0], S2[v][1]) : ctx.moveTo(S2[v][0], S2[v][1])))
-        ctx.closePath()
-        ctx.fillStyle = `rgb(${10 + r * 0.07 * near},${10 + g * 0.07 * near},${14 + b * 0.09 * near})`
-        ctx.fill()
-        ctx.strokeStyle = `rgba(${r},${g},${b},${(0.3 + 0.5 * (1 - tt)) * near})`
-        ctx.stroke()
-      }
-      runs.forEach((r, i) => {
-        const T = REDUCED ? 5.2 : (t / 1000 - i * 0.35 + 100) % 8
-        const p = T < 5.2 ? easeOut(T / 5.2) : 1
-        const fade = T < 6.8 ? 1 : Math.max(0, 1 - (T - 6.8) / 1)
-        const L = r.cum[r.cum.length - 1] * p
-        let j = r.cum.findIndex((v) => v >= L)
-        if (j < 1) j = 1
-        const f = (L - r.cum[j - 1]) / Math.max(1e-9, r.cum[j] - r.cum[j - 1])
-        const head = P(r.pts[j - 1].map((v, k) => v + (r.pts[j][k] - v) * f))
-        ctx.globalAlpha = fade
-        ctx.shadowColor = r.h
-        ctx.shadowBlur = 16
-        ctx.strokeStyle = r.h
-        ctx.lineWidth = 2.6
-        ctx.lineJoin = ctx.lineCap = 'round'
-        ctx.beginPath()
-        for (let k = 0; k < j; k++) {
-          const q = P(r.pts[k])
-          k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])
-        }
-        ctx.lineTo(head[0], head[1])
-        ctx.stroke()
-        ctx.fillStyle = '#fff'
-        ctx.beginPath()
-        ctx.arc(head[0], head[1], 4.6, 0, 7)
-        ctx.fill()
-        ctx.shadowBlur = 0
-        ctx.globalAlpha = 1
-      })
-      if (!REDUCED && !document.hidden) raf = requestAnimationFrame(frame)
-      else if (!REDUCED) raf = window.setTimeout(() => requestAnimationFrame(frame), 400)
-    }
-    raf = requestAnimationFrame(frame)
-    return () => {
-      cancelAnimationFrame(raf)
-      clearTimeout(raf)
-      c.removeEventListener('pointermove', onMove)
-      c.removeEventListener('pointerleave', onLeave)
-    }
-  }, [geo])
+    const ro = new ResizeObserver(([e]) => setSize({ w: Math.round(e.contentRect.width), h: Math.round(e.contentRect.height) }))
+    ro.observe(box.current!)
+    return () => ro.disconnect()
+  }, [])
+  const { w, h } = size
+  const narrow = w < 900
+  // On wide screens the map runs behind the headline; on phones it sits below it and shows only the valleys.
+  const xr = narrow ? [2.35 - (YR * w) / h, 2.35 + (YR * w) / h] : [5.1 - (2 * YR * w) / h, 5.1]
+  const s = useMemo(() => {
+    const x = (v: number) => ((v - xr[0]) / (xr[1] - xr[0])) * w
+    const y = (v: number) => (1 - (v + YR) / (2 * YR)) * h
+    return { x, y, ix: (p: number) => xr[0] + (p / w) * (xr[1] - xr[0]), iy: (p: number) => (1 - p / h) * 2 * YR - YR } as unknown as Scale
+  }, [w, h]) // eslint-disable-line react-hooks/exhaustive-deps
+  const lines = useMemo(() => {
+    const levels = Array.from({ length: 34 }, (_, i) => 0.1 + i * 0.1)
+    return contours(land, [xr[0], xr[1], -YR, YR], levels, narrow ? 90 : 170).map((c, i) => {
+      const major = i % 5 === 4
+      const at = major ? c.segs.filter(([a, b]) => a > (narrow ? xr[0] + 0.3 : 0.2) && a < xr[1] - 0.4 && Math.abs(b) < YR - 0.3) : []
+      const mid = at[Math.floor(at.length * 0.37)]
+      return { d: segPath(s, c.segs), major, label: mid ? { x: s.x(mid[0]), y: s.y(mid[1]), t: c.level.toFixed(1) } : null }
+    })
+  }, [s]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const drop = useCallback((p: number[]) => {
+    from.current = p
+    setRuns(RUN.map(() => ({ st: initOpt(p), path: [p], out: false })))
+    setStep(0)
+  }, [])
+  useEffect(() => drop([narrow ? 3.9 : 4.35, 0.35]), [drop, narrow])
+  const live = step < STEPS && runs.length > 0
+  useEffect(() => {
+    if (!live) return
+    const id = requestAnimationFrame(() => {
+      const n = REDUCED ? STEPS - step : 2
+      setRuns((rs) =>
+        rs.map((r, i) => {
+          let { st, out } = r
+          const path = [...r.path]
+          for (let k = 0; k < n && !out; k++) {
+            st = optStep(st, slope(st.x), { kind: RUN[i].k, lr: rate })
+            out = !st.x.every((v) => Number.isFinite(v) && Math.abs(v) < 12)
+            if (!out) path.push(st.x)
+          }
+          return { st, path, out }
+        }),
+      )
+      setStep((v) => v + n)
+    })
+    return () => cancelAnimationFrame(id)
+  }, [live, step, rate])
+
+  const loss = runs.map((r) => (r.out ? Infinity : land(r.st.x[0], r.st.x[1])))
+  const verdict = () => {
+    if (live) return touched ? `Step ${step} of ${STEPS}. Same start, same learning rate.` : 'Click anywhere on the map to drop them somewhere else.'
+    const left = RUN.filter((_, i) => runs[i]?.out).map((r) => r.name)
+    if (left.length) return `${left.join(' and ')} overshot and left the map. Lower the learning rate.`
+    const deep = RUN.filter((_, i) => loss[i] - LOWEST < 0.03).map((r) => r.name)
+    if (deep.length === 3) return 'All three reached the deepest valley. Try a start further left.'
+    if (deep.length) return `${deep.join(' and ')} reached the deepest valley. The rest stopped short of it.`
+    return 'None of them found the deepest valley from there. Where you start matters.'
+  }
   return (
-    <figure className="hero-fig hero-dark" aria-label="Three optimizers descending a three-dimensional loss landscape">
-      <div className="hero-core">
-        <canvas ref={ref} role="img" aria-label="Rotating loss surface with glowing optimizer paths" />
-        <figcaption className="cap">
-          {RUNS.map((r) => (
-            <span key={r.k}>
-              <i className="swatch" style={{ background: r.h }} />
-              {r.l}
-            </span>
+    <section className="hero">
+      <svg
+        ref={box}
+        className="hero-map"
+        viewBox={`0 0 ${w} ${h}`}
+        role="img"
+        aria-label="Contour map of a loss surface with several valleys. Three optimizers run downhill from the point you choose."
+        onPointerDown={(e) => {
+          const r = e.currentTarget.getBoundingClientRect()
+          setTouched(true)
+          drop([s.ix(e.clientX - r.left), s.iy(e.clientY - r.top)])
+        }}
+      >
+        <g className="contours">
+          {lines.map((l, i) => (
+            <path key={i} d={l.d} className={l.major ? 'major' : ''} />
           ))}
-          <Link viewTransition to="/lab/gradient-descent" style={{ marginLeft: 'auto', color: 'var(--ink-2)' }}>
-            Open in the Lab →
-          </Link>
-        </figcaption>
+          {lines.map((l, i) => l.label && <text key={i} x={l.label.x} y={l.label.y} textAnchor="middle" dominantBaseline="central">{l.label.t}</text>)}
+        </g>
+        {!narrow && (
+          <>
+            <linearGradient id="hero-fade">
+              <stop offset="0.3" stopColor="var(--paper)" stopOpacity={0.86} />
+              <stop offset="0.56" stopColor="var(--paper)" stopOpacity={0} />
+            </linearGradient>
+            <rect width={w} height={h} fill="url(#hero-fade)" />
+          </>
+        )}
+        {runs.map((r, i) => {
+          const end = r.path[r.path.length - 1]
+          return (
+            <g key={RUN[i].k} style={{ color: RUN[i].c }}>
+              <polyline className="trail" points={r.path.map((p) => `${s.x(p[0]).toFixed(1)},${s.y(p[1]).toFixed(1)}`).join(' ')} />
+              {!r.out && <circle cx={s.x(end[0])} cy={s.y(end[1])} r={7} className="ball" />}
+            </g>
+          )
+        })}
+        {runs[0] && <path className="flag" d={`M${s.x(from.current[0]) - 6} ${s.y(from.current[1])}h12M${s.x(from.current[0])} ${s.y(from.current[1]) - 6}v12`} />}
+      </svg>
+      <div className="hero-text">{children}</div>
+      <div className="hero-bar">
+        <ul>
+          {RUN.map((r, i) => (
+            <li key={r.k}>
+              <i style={{ background: r.c }} />
+              {r.name}
+              <b>{Number.isFinite(loss[i]) ? `loss ${loss[i].toFixed(2)}` : 'left the map'}</b>
+            </li>
+          ))}
+        </ul>
+        <Slider label="learning rate" tex={false} log min={0.005} max={1.5} digits={3} value={rate} onChange={(v) => (setRate(v), setTouched(true), drop(from.current))} />
+        <p role="status">{verdict()}</p>
       </div>
-    </figure>
+    </section>
   )
 }
 
 export default function Home() {
-  const last = useProgress((p) => p.last)
-  const done = useProgress((p) => p.done)
-  const nDone = READY.filter((t) => done[t.id]).length
-  const solved = useProgress((p) => Object.values(p.passed).reduce((s, a) => s + a.length, 0))
-  const bookmarks = useProgress((p) => p.bookmarks)
-  const {next:nextCore}=usePlan()
-  const cDone = useCountUp(nDone)
-  const cSolved = useCountUp(solved)
-  const cStreak = useCountUp(useProgress((p) => streakOf(p.days)))
-  const resume = last && byId[last]?.ready && !done[last] ? last : nextCore
+  const { p, route, title, next, due, finished } = usePlan()
+  const nav = useNavigate()
+  const last = p.last && byId[p.last]?.ready && !finished(p.last) ? p.last : undefined
+  const go = last ?? next
+  const doneHere = route.filter((id) => p.done[id]).length
+  const fresh = !p.set && Object.keys(p.done).length === 0 && !p.last
+  const bookmarks = useProgress((x) => x.bookmarks).filter((b) => byId[b])
   return (
-    <main className="page">
-      <section className="intro">
-        <div className="stagger">
-          <span className="pill-tag">
-            <i />
-            {READY.length} interactive lessons · runs in your browser
-          </span>
-          <h1>
-            {'Learn the maths behind models by'.split(' ').map((w, i) => (
-              <span key={i} className="word" style={{ animationDelay: `${80 + i * 55}ms` }}>
-                {w}&nbsp;
-              </span>
-            ))}
-            <span className="word" style={{ animationDelay: '480ms' }}>
-              <em className="grad">moving</em>&nbsp;
-            </span>
-            <span className="word" style={{ animationDelay: '535ms' }}>
-              <span className="grad">it.</span>
-            </span>
-          </h1>
-          <p style={{ marginTop: 22 }}>
-            Each lesson starts from a question, lets you manipulate the idea directly, then writes down the equation that describes what you just saw. Everything runs in your browser,
-            computed live. Assumes arithmetic; rebuilds the rest.
-          </p>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <Link viewTransition className="btn primary lg" to={resume?`/learn/${resume}`:'/study'}>
-              {resume ? (last?'Continue':'Start')+' · '+byId[resume].title : 'Review your learning'}
-              <span className="ico">
-                <Icon name="arrow" size={14} />
-              </span>
-            </Link>
-            <Link viewTransition className="btn lg" to="/map">
-              View the map
-            </Link>
-          </div>
-          <div className="stats" aria-label="Your progress">
-            <div>
-              <b className="num">
-                {cDone}
-                <span className="muted">/{READY.length}</span>
-              </b>
-              <span className="eyebrow">Lessons complete</span>
-            </div>
-            <div>
-              <b className="num">{cSolved}</b>
-              <span className="eyebrow">Checks solved</span>
-            </div>
-            <div>
-              <b className="num">{cStreak}</b>
-              <span className="eyebrow">Day streak</span>
-            </div>
-          </div>
-        </div>
-        <Cascade />
-      </section>
-
-      <Plan home />
-      <div className="section-head">
-        <h2>The core path</h2>
-        <p>Six lessons that take you from a vector to a trained neural network.</p>
-      </div>
-      <nav className="route stagger" aria-label="Core learning path">
-        {CORE_PATH.map((id, i) => (
-          <Link viewTransition key={id} to={`/learn/${id}`} className="spot">
-            <span className="step">
-              <StatusGlyph id={id} />
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <span className="t">{byId[id].title}</span>
-            <span className="d">{byId[id].summary}</span>
-            <span className="thumb">
-              <Thumb id={id} />
+    <main className="home">
+      <Hero>
+        <h1>Learn the maths behind AI by moving it.</h1>
+        <p>{TOPICS.length} lessons, from adding a list of numbers to diffusion models. Every figure is a working model you can push around, and every number in it is computed as you watch.</p>
+        <div className="hero-go">
+          <Link viewTransition className="btn primary lg" to={fresh ? '/start' : go ? `/learn/${go}` : '/study'}>
+            {fresh ? 'Choose your path' : go ? `${last ? 'Continue' : 'Next'}: ${byId[go].title}` : 'Review what you know'}
+            <span className="ico">
+              <Icon name="arrow" size={14} />
             </span>
           </Link>
-        ))}
-      </nav>
+          {fresh && (
+            <Link viewTransition className="btn lg" to="/live">
+              Play first
+            </Link>
+          )}
+        </div>
+      </Hero>
 
-      {bookmarks.length > 0 && (
-        <>
-          <div className="section-head">
-            <h2>Bookmarked</h2>
-          </div>
-          <ul className="rows" style={{ maxWidth: 560 }}>
-            {bookmarks.filter((b) => byId[b]).map((b) => (
-              <li key={b}>
-                <Link viewTransition to={`/learn/${b}`}>
-                  <Icon name="bookmarkFill" size={14} />
-                  <span className="ttl">{byId[b].title}</span>
-                  <span className="tagline">{TRACKS.find((t) => t.id === byId[b].track)!.title}</span>
-                </Link>
-              </li>
-            ))}
+      <div className="home-body">
+        {!fresh && (
+          <section className="now" aria-label="Where you are">
+            <div>
+              <span>Your path</span>
+              <b>{title}</b>
+              <Link viewTransition to="/start">Change</Link>
+            </div>
+            <div>
+              <span>Completed</span>
+              <b>{doneHere} of {route.length} lessons</b>
+              <div className="meter"><i style={{ width: `${(100 * doneHere) / route.length}%` }} /></div>
+            </div>
+            <div>
+              <span>Ready to review</span>
+              <b>{due.length || 'Nothing yet'}</b>
+              <Link viewTransition to="/study">Practise</Link>
+            </div>
+            <div>
+              <span>Streak</span>
+              <b>{streakOf(p.days)} {streakOf(p.days) === 1 ? 'day' : 'days'}</b>
+            </div>
+          </section>
+        )}
+
+        <section>
+          <header className="home-head">
+            <h2>Where do you want to end up?</h2>
+            <p>Pick a destination. Lemma works out every lesson you need on the way, in order, and leaves out the rest.</p>
+          </header>
+          <ul className="paths">
+            {PATHS.map((x) => {
+              const r = routeFor(x.id)
+              const n = r.filter((id) => p.done[id]).length
+              return (
+                <li key={x.id}>
+                  <button aria-pressed={p.set && p.path === x.id} onClick={() => (progress.update({ path: x.id, set: true, last: undefined }), nav('/start', { viewTransition: true }))}>
+                    <span className="thumb"><Thumb id={x.goals[x.goals.length - 1]} /></span>
+                    <b>{x.title}</b>
+                    <span className="g">{x.goal}</span>
+                    <span className="n">{n ? `${n} of ${r.length} done` : `${r.length} lessons`}<small>{hours(r)}</small></span>
+                    <Icon name="arrow" size={16} />
+                  </button>
+                </li>
+              )
+            })}
+            <li>
+              <button aria-pressed={p.set && p.path === 'custom'} onClick={() => nav('/start?own=1', { viewTransition: true })}>
+                <span className="thumb plus"><Icon name="plus" size={22} /></span>
+                <b>Build your own</b>
+                <span className="g">Tick the topics you care about. The prerequisites are added for you.</span>
+                <span className="n">Any length</span>
+                <Icon name="arrow" size={16} />
+              </button>
+            </li>
           </ul>
-        </>
-      )}
+        </section>
 
-      <div className="section-head">
-        <h2>Curriculum</h2>
-        <p>
-          {READY.length} full lessons, {TOPICS.length - READY.length} more mapped with prerequisites.
-        </p>
-        <Link viewTransition className="btn ghost right" to="/map">
-          Prerequisite map <Icon name="arrow" size={14} />
-        </Link>
-      </div>
-      <div className="tracks">
-        {TRACKS.map((tr) => {
-          const items = TOPICS.filter((t) => t.track === tr.id)
-          return (
-            <section className="track" key={tr.id} aria-labelledby={'tr-' + tr.id}>
-              <div className="inner">
-              <div className="track-head">
-                <span className="no">{tr.no}</span>
-                <h3 id={'tr-' + tr.id}>{tr.title}</h3>
-                <span className="count">
-                  {items.filter((t) => t.ready).length}/{items.length} ready
-                </span>
-              </div>
-              <p className="blurb">{tr.blurb}</p>
-              <div className="meter" title="Lessons completed in this track">
-                <i style={{ width: `${(items.filter((t) => done[t.id]).length / items.length) * 100}%` }} />
-              </div>
-              <ul className="rows">
-                {items.map((t) => (
-                  <li key={t.id}>
-                    <Link viewTransition to={`/learn/${t.id}`} className={t.ready ? '' : 'planned'}>
-                      <StatusGlyph id={t.id} />
-                      <span className="ttl">
-                        {t.title}
-                        {!t.essential && <span className="opt">Optional</span>}
-                      </span>
-                      <span className="tagline">{t.ready ? `${t.minutes} min` : 'Planned'}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              </div>
+        <section>
+          <header className="home-head">
+            <h2>Three machines, running for real</h2>
+            <p>Small networks trained for Lemma and running inside this page. Nothing you type or draw leaves your device.</p>
+          </header>
+          <div className="machines">
+            {MACHINES.map((m) => (
+              <Link viewTransition key={m.id} to={`/live/${m.id}`}>
+                <MachineSketch id={m.id} />
+                <b>{m.title}</b>
+                <span>{m.line}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {bookmarks.length > 0 && (
+          <section className="subject">
+            <header><h3>Bookmarked</h3></header>
+            <Lessons ids={bookmarks} />
+          </section>
+        )}
+
+        <section>
+          <header className="home-head">
+            <h2>The whole book</h2>
+            <p>
+              {TRACKS.length} subjects. Open any lesson at any time: nothing is locked. There is also a <Link viewTransition to="/glossary">glossary</Link>, and a <Link viewTransition to="/lab">lab</Link> with every figure on its own.
+            </p>
+          </header>
+          {TRACKS.map((tr) => (
+            <section className="subject" key={tr.id}>
+              <header>
+                <h3>{tr.title}</h3>
+                <p>{tr.blurb}</p>
+              </header>
+              <Lessons ids={TOPICS.filter((t) => t.track === tr.id).map((t) => t.id)} />
             </section>
-          )
-        })}
+          ))}
+        </section>
       </div>
     </main>
   )
 }
+
+const Lessons = ({ ids }: { ids: string[] }) => (
+  <ul className="lessons">
+    {ids.map((id) => (
+      <li key={id}>
+        <Link viewTransition to={`/learn/${id}`}>
+          <StatusGlyph id={id} />
+          {byId[id].title}
+        </Link>
+      </li>
+    ))}
+  </ul>
+)

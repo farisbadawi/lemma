@@ -281,7 +281,7 @@ export default function Entropy() {
 
       <Section id="cross" no="§3" title="Cross-entropy and KL divergence">
         <p>
-          Entropy has a concrete meaning: it is the shortest possible average length, in bits, of a code that records outcomes. The ideal code gives outcome <M>i</M> a codeword of{' '}
+          Entropy has a concrete meaning: no code that can be decoded exactly uses fewer bits per outcome, on average, over a long stream of outcomes, and coding long runs together gets as close to it as you like. The ideal code gives outcome <M>i</M> a codeword of{' '}
           <M>{'-\\log_2 p_i'}</M> bits, so frequent outcomes get short codewords. For <M>{'p = (\\tfrac12, \\tfrac14, \\tfrac14)'}</M> the codewords <code>0</code>, <code>10</code>,{' '}
           <code>11</code> do exactly this, and their average length is 1.5 bits, which is <M>{'H(p)'}</M>.
         </p>
@@ -342,7 +342,7 @@ export default function Entropy() {
         <h3>Not a distance: the two directions differ</h3>
         <p>
           <M>{'D_{KL}(\\cb p\\|\\ca q)'}</M> weights the log-ratio by <M>p</M>. It is large when <M>q</M> puts tiny probability where <M>p</M> has mass: the model is blindsided by things that
-          actually happen. <M>{'D_{KL}(\\ca q\\|\\cb p)'}</M> weights by <M>q</M> and instead punishes <M>q</M> for putting mass where <M>p</M> has little. In Figure 10.2 the too-confident{' '}
+          actually happen. <M>{'D_{KL}(\\ca q\\|\\cb p)'}</M> weights by <M>q</M> and instead punishes <M>q</M> for putting mass where <M>p</M> has little. In Figure 2 the too-confident{' '}
           <M>q</M> gives 0.84 bits one way and 0.64 the other; the too-uncertain <M>q</M> flips the order, 0.15 against 0.18.
         </p>
       </Section>
@@ -392,7 +392,7 @@ export default function Entropy() {
             <M>{'\\text{softmax}(z_{\\text{student}}/T)'}</M>. A temperature <M>{'T > 1'}</M> lifts the small probabilities on wrong classes, which encode what the teacher thinks looks alike.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Decision trees</strong> pick the split with the highest information gain: entropy of the labels minus the size-weighted entropy within each branch. That is the mutual information
+            <strong>Decision trees</strong> often pick the split with the highest information gain (others use a similar score called Gini): entropy of the labels minus the size-weighted entropy within each branch. That is the mutual information
             between the split and the label.
           </p>
         </InML>
@@ -455,7 +455,7 @@ export default function Entropy() {
           ]}
         />
       </Section>
-      <Callout label="Up next">Attention uses softmax to turn similarity scores into weights. The entropy of those weights tells you whether a head focuses on one token or spreads its attention out.</Callout>
+      <Callout label="Where this leads">Attention uses softmax to turn similarity scores into weights. The entropy of those weights tells you whether a head focuses on one token or spreads its attention out.</Callout>
     </>
   )
 }

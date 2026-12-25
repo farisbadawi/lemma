@@ -245,15 +245,15 @@ export default function GradientDescent() {
         <h3>Momentum, RMSProp and Adam</h3>
         <MB>{'\\begin{aligned} &\\textbf{Momentum:} && \\mathbf v_{t} = \\beta\\mathbf v_{t-1} + \\mathbf g_t, && \\theta_{t+1} = \\theta_t - \\eta\\,\\mathbf v_t \\\\ &\\textbf{RMSProp:} && \\mathbf s_{t} = \\beta_2\\mathbf s_{t-1} + (1-\\beta_2)\\mathbf g_t^2, && \\theta_{t+1} = \\theta_t - \\eta\\,\\mathbf g_t / (\\sqrt{\\mathbf s_t} + \\epsilon) \\\\ &\\textbf{Adam:} && \\text{both, with bias correction} && \\theta_{t+1} = \\theta_t - \\eta\\,\\hat{\\mathbf m}_t / (\\sqrt{\\hat{\\mathbf s}_t} + \\epsilon) \\end{aligned}'}</MB>
         <p>
-          Here <M>{'\\mathbf g_t'}</M> is the gradient at step <M>t</M>, squares and square roots act on each coordinate separately, and <M>{'\\beta, \\beta_2'}</M> (typically 0.9 and 0.999)
-          control how long the running averages remember.
+          Here <M>{'\\mathbf g_t'}</M> is the gradient at step <M>t</M>, squares and square roots act on each coordinate separately, and <M>{'\\beta, \\beta_2'}</M> (typically 0.9 and 0.999 in Adam; RMSProp usually takes <M>{'\\beta_2'}</M> between 0.9 and 0.99)
+          control how long the running averages remember. The tiny number <M>\epsilon</M> (epsilon), such as <M>{'10^{-8}'}</M>, prevents division by zero, and a hat marks an average after bias correction (explained below).
         </p>
         <ul>
           <li>
             <strong>
               <Term t="momentum">Momentum</Term>
             </strong>{' '}
-            keeps a velocity. Zig-zag components alternate sign and cancel in the running sum; the consistent downhill component accumulates. Try it on the narrow valley.
+            keeps a velocity. Zig-zag components alternate sign and cancel in the running sum; the consistent downhill component accumulates. Try it on the narrow valley with a small learning rate such as 0.01: plain gradient descent needs about 290 steps to bring the loss below 0.01, momentum about 50. At the default 0.18 momentum overshoots and is the slower of the two.
           </li>
           <li>
             <strong>RMSProp</strong> divides each coordinate's step by the recent size of that coordinate's gradient. Steep directions get smaller steps, shallow ones larger: a cheap fix for
@@ -282,7 +282,7 @@ export default function GradientDescent() {
       <Section id="ml" no="§4" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Every deep network is trained by a descendant of this loop.</strong> The gradient comes from backpropagation; the update is usually Adam or SGD with momentum.
+            <strong>Almost every deep network is trained by a descendant of this loop.</strong> The gradient comes from backpropagation; the update is usually Adam or SGD with momentum.
           </p>
           <p style={{ margin: 0 }}>
             <strong>Data enters through the gradient.</strong> The loss is an average over training examples, so its gradient is an average too. Stochastic gradient descent estimates it from a
@@ -301,7 +301,7 @@ export default function GradientDescent() {
               <strong>Expecting a fixed step length.</strong> The step is <M>{'\\eta\\,\\nabla L'}</M>, so it shrinks automatically as the gradient shrinks near a minimum.
             </>,
             <>
-              <strong>Blaming local minima for every stall.</strong> Plateaus and saddle points cause most slowdowns in high dimensions.
+              <strong>Blaming local minima for every stall.</strong> In high dimensions, badly conditioned valleys, plateaus and saddle points are often the real cause.
             </>,
             <>
               <strong>Ignoring feature scales.</strong> If one input is measured in thousands and another in fractions, the loss surface becomes a narrow valley. Standardizing features rounds
@@ -313,7 +313,7 @@ export default function GradientDescent() {
 
       <Section id="check" no="§6" title="Check your understanding">
         <NumQ id="onestep" prompt={<>Gradient descent on <M>{'f(x) = x^2'}</M> from <M>{'x_0 = 2'}</M> with <M>{'\\eta = 0.25'}</M>. What is <M>{'x_1'}</M>?</>} answer={1} tol={0} hint="f′(2) = 4. Subtract η times that from 2." solution={<M>{'x_1 = 2 - 0.25\\cdot 4 = 1'}</M>} />
-        <NumQ id="maxlr" prompt={<>For <M>{'f(x) = 3x^2'}</M>, what is the largest learning rate for which gradient descent still converges? (Strictly below it converges.)</>} answer={1 / 3} tol={0.01} hint="The curvature is c = f″(x) = 6. Use η < 2/c." solution={<M>{'\\eta < 2/6 = 1/3 \\approx 0.333'}</M>} />
+        <NumQ id="maxlr" prompt={<>For <M>{'f(x) = 3x^2'}</M>, what is the limit below which every positive learning rate converges? (At the limit itself, gradient descent bounces forever.)</>} answer={1 / 3} tol={0.01} hint="The curvature is c = f″(x) = 6. Use η < 2/c." solution={<M>{'\\eta < 2/6 = 1/3 \\approx 0.333'}</M>} />
         <MCQ
           id="zigzag"
           prompt="On the narrow valley, plain gradient descent zig-zags across the valley. What is the underlying cause?"
@@ -328,12 +328,12 @@ export default function GradientDescent() {
           prompt="Why does momentum reduce zig-zagging?"
           choices={[
             { t: 'It uses a smaller learning rate', why: 'Momentum keeps the same η; it changes the direction of the step.' },
-            { t: 'Oscillating gradient components cancel in the running sum while consistent ones accumulate', ok: true, why: 'Across the valley the gradient flips sign every step, so those components cancel in v. Along the valley they agree and add up.' },
+            { t: 'Zig-zag components cancel, consistent ones add up', ok: true, why: 'Across the valley the gradient flips sign every step, so those components cancel in v. Along the valley they agree and add up.' },
             { t: 'It computes the exact minimum along each direction', why: 'That would be a line search. Momentum only averages past gradients.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">With a loss and a way to minimize it, we can train a classifier. Next: turning a dot product into a probability.</Callout>
+      <Callout label="Where this leads">With a loss and a way to minimize it, we can train a classifier. Logistic regression does that by turning a dot product into a probability.</Callout>
     </>
   )
 }

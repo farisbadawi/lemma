@@ -120,7 +120,7 @@ export function RFFigure({ no }: { no?: string }) {
               ['Layer widths', n.join(' → ')],
               [<>Receptive field after each layer <M>{'r_0, r_1, r_2, r_3'}</M></>, r.join(', ')],
               [<>Stride product after each layer <M>{'J_0, J_1, J_2, J_3'}</M></>, J.join(', ')],
-              ['Pixels actually wired in', sel ? `${connected} of ${span}` : '–'],
+              ['Pixels actually wired in', sel ? `${connected} of ${span}` : '…'],
             ]}
           />
           {sel && connected < span && <span className="badge warn">Holes: dilation skips some pixels</span>}
@@ -558,7 +558,7 @@ export default function CNN() {
             curve. Measured in trained networks, the region that really matters is often much smaller than the theoretical <M>r</M>.
           </p>
           <p style={{ margin: 0 }}>
-            The Dilated preset shows the opposite risk: with a dilation larger than the field below, some pixels have zero routes (the holes), so fine detail between taps is invisible.
+            Dilation carries the opposite risk: with a dilation larger than the field below, some pixels have zero routes (the holes), so fine detail between taps is invisible. The Dilated preset (1, 2, 4) avoids this, because no dilation is larger than the field below it. Raise layer 2’s dilation to 4 and the holes appear.
           </p>
         </Deeper>
       </Section>
@@ -573,7 +573,7 @@ export default function CNN() {
         <p>
           A 3×3 conv from an RGB 224×224 image to 64 feature maps has 1,792 <Term t="parameter">parameters</Term>. A dense layer producing the same 224×224×64 output needs about{' '}
           <M>{'4.8\\times10^{11}'}</M>, roughly 2 TB of memory. Sharing is not just a trick to save memory: an edge looks like an edge wherever it appears, so one detector that works in
-          one place works everywhere. If the input shifts, the output shifts with it (translation equivariance).
+          one place works everywhere. If the input shifts, the output shifts with it (translation equivariance; exact for stride 1 and away from the borders).
         </p>
       </Section>
 
@@ -594,19 +594,19 @@ export default function CNN() {
       <Section id="ml" no="§7" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Stacks of 3×3 filters.</strong> VGG and most later networks use only 3×3 kernels. Two of them see 5×5 pixels with 18 weights per channel pair instead of 25, and get an
+            <strong>Stacks of 3×3 filters.</strong> VGG is built from 3×3 kernels, and many later networks rely on them too. Two of them see 5×5 pixels with 18 weights per channel pair instead of 25, and get an
             extra nonlinearity in between.
           </p>
           <p>
             <strong>Downsample early.</strong> ResNets start with a stride-2 convolution and a stride-2 pool, so <M>{'J = 4'}</M> before the main stack. Every later 3×3 layer then grows the
-            field by 8 pixels instead of 2.
+            field by at least 8 pixels instead of 2.
           </p>
           <p>
-            <strong>Dilation keeps resolution.</strong> WaveNet (audio) and DeepLab (segmentation) double the dilation each layer, reaching huge fields while keeping one output per input
+            <strong>Dilation keeps resolution.</strong> DeepLab (segmentation) uses dilation in its last stages so that it does not shrink the image any further. WaveNet (audio) doubles the dilation each layer, up to 512, reaching huge fields while keeping one output per input
             position. Compare the Strided and Dilated presets: both reach <M>{'r = 15'}</M>, but only one keeps 26 cells.
           </p>
           <p style={{ margin: 0 }}>
-            <strong>Detection needs coverage.</strong> A unit cannot recognise an object larger than its receptive field, which is why detectors read big objects from deep layers.
+            <strong>Detection needs coverage.</strong> A unit cannot see the whole of an object larger than its receptive field, which is why detectors read big objects from deep layers.
           </p>
         </InML>
       </Section>
@@ -619,7 +619,7 @@ export default function CNN() {
               pixels.
             </>,
             <>
-              <strong>Adding strides instead of multiplying.</strong> The jump is <M>{'s_1 s_2\\cdots'}</M>. Two stride-2 layers put cells 4 pixels apart, not 3.
+              <strong>Adding strides instead of multiplying.</strong> The jump is <M>{'s_1 s_2\\cdots'}</M>. Three stride-2 layers put cells 8 pixels apart, not 6.
             </>,
             <>
               <strong>Assuming a dilated field is solid.</strong> Dilation spreads taps out. Unless the layer below already covers the gaps, some pixels inside the span are never read.
@@ -653,7 +653,7 @@ export default function CNN() {
           prompt="Start from three 3×3 layers with stride 1 (field 7). Which single change to layer 1 grows the layer-3 field the most?"
           choices={[
             { t: 'Kernel 3 → 5', why: 'Layer 1 now adds 4 instead of 2, so the field is 1 + 4 + 2 + 2 = 9. Only layer 1’s own term changes.' },
-            { t: 'Dilation 1 → 2', why: 'Same as a bigger kernel for layer 1: 1 + 4 + 2 + 2 = 9, with holes.' },
+            { t: 'Dilation 1 → 2', why: 'Same width as a bigger kernel for layer 1: 1 + 4 + 2 + 2 = 9. Layer 1’s own field has holes, but the layers above fill them.' },
             { t: 'Stride 1 → 2', ok: true, why: 'Stride doubles the jump for every later layer, so layers 2 and 3 each add 4: 1 + 2 + 4 + 4 = 11.' },
             { t: 'They are all equal', why: 'Kernel and dilation change only layer 1’s own term. Stride multiplies every later term.' },
           ]}
@@ -663,13 +663,13 @@ export default function CNN() {
           prompt="Why is it reasonable for a conv layer to use the same filter at every position?"
           choices={[
             { t: 'Backpropagation only works when weights are shared', why: 'Dense layers have no sharing and train with backprop just fine.' },
-            { t: 'A useful pattern such as an edge looks the same wherever it appears, so one detector serves every position', ok: true, why: 'That is translation equivariance. It also cuts parameters from about 10¹¹ to a few thousand.' },
+            { t: 'A useful pattern looks the same wherever it appears', ok: true, why: 'That is translation equivariance. It also cuts parameters from about 10¹¹ to a few thousand.' },
             { t: 'Sharing makes the receptive field larger', why: 'The field depends on k, s and d, not on whether weights are shared.' },
             { t: 'Images are always square', why: 'Shape has nothing to do with it; convolutions work on any width and height.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Stacking more layers grows the receptive field, so why not stack a hundred? Plain networks that deep train worse, not better. Residual networks fix that with one extra addition per
         block.
       </Callout>

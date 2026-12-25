@@ -17,6 +17,7 @@ for (const id of ids) {
         const texs = [...c.querySelectorAll('annotation')].map((a) => a.textContent)
         c.querySelectorAll('.katex').forEach((k) => k.remove())
         const plain = c.textContent.trim()
+        if (!plain && !texs.length) return // corner cell of a small table
         if (/[A-Za-z]{3,}/.test(plain)) return
         if (texs.some((t) => /\\text\w*\{[^}]*[A-Za-z]{3,}/.test(t))) return
         bare.push(texs.join(' ') || plain)

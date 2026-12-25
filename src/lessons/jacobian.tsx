@@ -302,7 +302,7 @@ export default function Jacobian() {
         </p>
         <p>
           Its two columns are easy to see. The <span className="c-a">vermilion</span> edge of the square is a small step along <M>x</M>; the first column of <M>J</M> says where that step goes. The{' '}
-          <span className="c-b">blue</span> edge is a step along <M>y</M>; the second column says where it goes. And the area of the parallelogram compared with the square is the determinant,{' '}
+          <span className="c-b">blue</span> edge is a step along <M>y</M>; the second column says where it goes. And the area of the parallelogram compared with the square is the size, ignoring the sign, of the determinant,{' '}
           <M>{'\\det J'}</M>.
         </p>
       </Section>
@@ -373,7 +373,7 @@ export default function Jacobian() {
         </p>
         <MB>{'H = \\begin{pmatrix} \\partial^2 f/\\partial x^2 & \\partial^2 f/\\partial x\\,\\partial y \\\\ \\partial^2 f/\\partial y\\,\\partial x & \\partial^2 f/\\partial y^2\\end{pmatrix}'}</MB>
         <p>
-          Read <M>{'\\partial^2 f/\\partial x\\,\\partial y'}</M> as “how the slope in <M>x</M> changes when you move in <M>y</M>”. For smooth functions the two off-diagonal entries are equal, so{' '}
+          Read <M>{'\\partial^2 f/\\partial x\\,\\partial y'}</M> as “how the slope in <M>y</M> changes when you move in <M>x</M>”. For smooth functions the two off-diagonal entries are equal, so{' '}
           <M>H</M> is symmetric. In fact <M>H</M> is the Jacobian of the gradient. With it, the best quadratic model of <M>f</M> near <M>{'\\mathbf p'}</M> is:
         </p>
         <MB>{'f(\\mathbf p + \\mathbf d) \\approx f(\\mathbf p) + \\nabla f\\cdot\\mathbf d + \\tfrac12\\,\\mathbf d^\\top H\\,\\mathbf d'}</MB>
@@ -402,7 +402,7 @@ export default function Jacobian() {
       <Section id="ml" no="§5" title="Where this appears in ML">
         <InML>
           <p>
-            <strong>Backprop multiplies Jacobians.</strong> Each layer has a Jacobian with respect to its input; the chain rule multiplies them. A softplus or sigmoid layer has Jacobian{' '}
+            <strong>Backprop multiplies Jacobians.</strong> Each layer has a Jacobian with respect to its input; the chain rule multiplies them. Write <M>{'\\mathbf z = A\\vx + \\mathbf b'}</M>. A sigmoid layer has Jacobian <M>{'\\operatorname{diag}\\big(\\sigma(\\mathbf z)(1-\\sigma(\\mathbf z))\\big)\\,A'}</M>, and a softplus layer has{' '}
             <M>{'\\operatorname{diag}(\\sigma(\\mathbf z))\\,A'}</M>, which is how saturated units squash gradients.
           </p>
           <p>
@@ -411,7 +411,7 @@ export default function Jacobian() {
           </p>
           <p style={{ margin: 0 }}>
             <strong>The Hessian sets the learning rate.</strong> Gradient descent on a direction with curvature <M>{'\\lambda'}</M> diverges if the step size exceeds <M>{'2/\\lambda'}</M>, so the largest
-            eigenvalue of the loss Hessian caps the usable learning rate. In high dimensions most stationary points are saddles, not minima.
+            eigenvalue of the loss Hessian caps the usable learning rate. In high dimensions most stationary points of neural network losses are thought to be saddles, not minima.
           </p>
         </InML>
       </Section>
@@ -482,13 +482,13 @@ export default function Jacobian() {
           prompt="At some point a warp has det J = 0. What does it do to a tiny square there?"
           choices={[
             { t: 'Leaves it unchanged', why: 'Unchanged area means det J = 1 (or −1), not 0.' },
-            { t: 'Flattens it onto a segment or a point, so the map cannot be undone there', ok: true, why: 'Zero area means the columns of J are parallel (or zero). Information about one direction is lost, so no local inverse exists.' },
+            { t: 'Flattens it, to first order', ok: true, why: 'Zero area means the columns of J are parallel (or zero). To first order, information about one direction is lost, so there is no differentiable inverse around that point.' },
             { t: 'Flips it over', why: 'A flip is a negative determinant. Zero sits exactly between flipped and unflipped.' },
           ]}
         />
       </Section>
-      <Callout label="Up next">
-        The Jacobian is a first-order model of a map, and the Hessian adds the second-order term. Next we keep going: Taylor polynomials add as many terms as we like, and the quadratic model turns
+      <Callout label="Where this leads">
+        The Jacobian is a first-order model of a map, and the Hessian adds the second-order term. Taylor polynomials keep going: they add as many terms as we like, and the quadratic model turns
         into an algorithm, Newton's method.
       </Callout>
     </>

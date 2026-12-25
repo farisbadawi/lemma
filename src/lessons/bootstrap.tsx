@@ -781,7 +781,7 @@ export default function Bootstrap() {
         </p>
         <p>
           What the 95% promises: if you reran the whole study many times and built an interval each time, roughly 95% of those intervals would contain the true value. For a mean there is also
-          a textbook shortcut, <M>{'\\bar x \\pm z \\cdot s/\\sqrt n'}</M>, with <M>s</M> the sample standard deviation and <M>{'z = 1.96'}</M> for 95%. For a median there is no simple
+          a textbook shortcut, <M>{'\\bar x \\pm z \\cdot s/\\sqrt n'}</M>, with <M>s</M> the sample standard deviation and <M>{'z = 1.96'}</M> for 95%. For a median there is no equally simple
           formula. The bootstrap does not need one, as Figure 2 shows.
         </p>
         <IntervalFigure no="2" />
@@ -857,7 +857,7 @@ export default function Bootstrap() {
         <Deeper title="When the percentile interval struggles">
           <p style={{ margin: 0 }}>
             A resample can only reuse values that are already in your sample. For a statistic that lives at the edge, such as the maximum, this fails: the resample’s maximum equals the sample
-            maximum whenever that one point is picked, which happens 63% of the time, so the pile is a single spike. Skewed statistics and small samples also make the cut points less
+            maximum whenever that one point is picked, which happens 63% of the time, so most of the pile is a single spike. Skewed statistics and small samples also make the cut points less
             trustworthy. Refinements such as the BCa interval (bias-corrected and accelerated) shift the cut points to compensate. The plain percentile version is the place to start.
           </p>
         </Deeper>
@@ -901,7 +901,7 @@ export default function Bootstrap() {
         <InML>
           <p>
             <strong>Error bars on benchmark scores.</strong> A leaderboard number is a statistic of a finite test set. Resample the test examples a thousand times, recompute the metric each
-            time and report the percentile interval. It works for metrics that have no standard error formula: F1, AUC, BLEU, median latency.
+            time and report the percentile interval. It works even for metrics whose standard error formula is missing or awkward: F1, BLEU, median latency.
           </p>
           <p>
             <strong>Comparing models.</strong> The paired bootstrap of Figure 3 is the standard way to ask whether one system beats another on a shared test set. It is common in machine
@@ -909,7 +909,7 @@ export default function Bootstrap() {
           </p>
           <p style={{ margin: 0 }}>
             <strong>Bagging.</strong> Short for bootstrap aggregating: train each model of an ensemble on its own resample of the training set, then average their predictions. A random
-            forest is bagged decision trees. Each tree sees about 63% of the distinct rows, and the 37% it never saw (its out-of-bag rows) give a free validation set.
+            forest is bagged decision trees that also choose each split from a random subset of the features. Each tree sees about 63% of the distinct rows, and the 37% it never saw (its out-of-bag rows) give a free validation set.
           </p>
         </InML>
       </Section>
@@ -1011,7 +1011,7 @@ export default function Bootstrap() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         The bootstrap assumes your rows are a fair, independent picture of the world. The lessons on messy data and distribution shift look at what happens when they are not. And the
         ensembles lesson turns the same resampling trick into better models: bagging trains one model per resample and averages them.
       </Callout>

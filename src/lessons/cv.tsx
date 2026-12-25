@@ -392,7 +392,7 @@ export default function CrossValidation() {
         <KFoldFigure no="2" />
         <p>
           The spread of the fold scores matters too. Their standard deviation divided by <M>{'\\sqrt{k}'}</M> is the <strong>standard error</strong> of the CV mean: a rough size for how
-          far the average could be off. Two models whose CV scores differ by less than that are not reliably different.
+          far the average could be off. To compare two models, score both on the same folds and look at the fold by fold differences: a small gap that shows up in every fold can be real.
         </p>
       </Section>
 
@@ -424,7 +424,7 @@ export default function CrossValidation() {
         </p>
         <CurveFigure no="3" />
         <p>
-          Reveal the actual error and two things stand out. CV tracks the U shape of the real error well. And it is a little pessimistic for flexible models, because each CV model trains on
+          Reveal the actual error and two things stand out. CV follows the real error down and its lowest point lands close to the real best degree. But it is pessimistic for flexible models, badly so at degree 10. A wiggly fit goes far wrong at a held-out point near the edge of the data, and each CV model trains on
           only <M>{'(k-1)/k'}</M> of the data. Try k = 2: half-size training sets make high degrees look much worse than they are.
         </p>
         <p>
@@ -491,7 +491,7 @@ export default function CrossValidation() {
               the split.
             </>,
             <>
-              <strong>Treating the CV score as exact.</strong> It has a standard error. A difference smaller than that between two models is noise, not a reason to prefer one.
+              <strong>Treating the CV score as exact.</strong> It has a standard error. A small difference between two models may be noise, so check whether it holds up fold by fold before you prefer one.
             </>,
           ]}
         />
@@ -534,7 +534,7 @@ export default function CrossValidation() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Cross-validation tells you how to estimate a score honestly. The next question is which score: for classifiers, accuracy can mislead, and metrics, thresholds, ROC curves and
         calibration each tell a different part of the story.
       </Callout>

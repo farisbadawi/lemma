@@ -8,19 +8,27 @@ try {
   p.setDefaultTimeout(7000)
   const errors = []
   p.on('pageerror', (e) => errors.push(e.message))
-  if (!process.argv.includes('--review-only'))
-    for (const file of readdirSync('src/lessons').filter((f) => f.endsWith('.tsx'))) {
-      const id = file.slice(0, -4)
-      await p.goto(url + '/learn/' + id)
-      const area = p.locator('#guided-practice')
-      await area.locator('summary').click()
-      await area.getByText('Show all steps').click()
-      assert.equal(await area.locator('.katex-error').count(), 0, id)
-      assert.equal(await area.locator('input').count(), 2, id)
-      const before = await area.locator('.prompt').allTextContents()
-      await area.getByText('New numbers').click()
-      assert.notDeepEqual(await area.locator('.prompt').allTextContents(), before, id)
-    }
+  if (!process.argv.includes('--review-only')) {
+    const queue = readdirSync('src/lessons').filter((f) => f.endsWith('.tsx')).map((f) => f.slice(0, -4))
+    await Promise.all(
+      Array.from({ length: 6 }, async () => {
+        const q = await b.newPage({ viewport: { width: 390, height: 844 } })
+        q.setDefaultTimeout(9000)
+        q.on('pageerror', (e) => errors.push(e.message))
+        for (let id; (id = queue.shift()); ) {
+          await q.goto(url + '/learn/' + id)
+          const area = q.locator('#guided-practice')
+          await area.locator('summary').click()
+          await area.getByText('Show all steps').click()
+          assert.equal(await area.locator('.katex-error').count(), 0, id)
+          assert.equal(await area.locator('input').count(), 2, id)
+          const before = await area.locator('.prompt').allTextContents()
+          await area.getByText('New numbers').click()
+          assert.notDeepEqual(await area.locator('.prompt').allTextContents(), before, id)
+        }
+      }),
+    )
+  }
   await p.goto(url + '/learn/vectors')
   await p.getByLabel('Build the idea').fill('9999')
   await p.locator('#guided-practice').getByRole('button', { name: 'Check', exact: true }).first().click()
@@ -37,7 +45,7 @@ try {
     await p.getByText('New attempt').click()
   }
   await p.goto(url + '/study')
-  await p.getByRole('group', { name: 'Practice track' }).getByRole('button', { name: 'Linear algebra' }).click()
+  await p.getByRole('group', { name: 'What to practise' }).getByRole('button', { name: 'Linear algebra' }).click()
   await p.getByText(/1 of 6 lessons/).waitFor()
   await p.getByText(/Start \d+ questions/).click()
   await p.getByLabel('Practice answer').waitFor()

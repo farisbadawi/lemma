@@ -366,19 +366,19 @@ export default function ResNet() {
         </p>
         <p>
           A residual block changes one thing. Instead of replacing its input, it <em>adds a correction</em> to it: <M>{'y = x + F(x)'}</M>. The input now has a direct route to the
-          output, and so does the gradient on the way back. Each block’s slope becomes “1 plus something”, and a product of numbers near 1 stays near 1.
+          output, and so does the gradient on the way back. Each block’s slope becomes “1 plus something”, and if those somethings are small enough for the depth, the product stays near 1.
         </p>
       </Section>
 
       <Predict
         prompt="A plain 30-layer ReLU network with ordinary small random weights. What fraction of the output's gradient reaches layer 0?"
         options={['About the same (within 10×)', 'About 1/100', 'Less than 1/10,000']}
-        reveal="The default settings answer it: about 2.6 × 10⁻⁵ for the plain net. The residual net, with the same weights, keeps nearly all of it. Replay the backward pass to watch the signal travel."
+        reveal="The default settings answer it: about 2.6 × 10⁻⁵ for the plain net. The residual net, with the same weights, loses none of it: about 1.8 times the output’s gradient arrives. Replay the backward pass to watch the signal travel."
       />
       <GradFlowFigure no="1" />
       <p>
         On a log scale an exponential decay is a straight ramp, which is exactly what the vermilion bars show. Moving <M>{'\\ca{g}'}</M> tilts the ramp up or down; only one value
-        flattens it. The green bars hardly move whatever you do.
+        flattens it. The green bars move far less: at <M>{'\\ca{g} = 4'}</M> with 30 layers the residual gradient grows about 180 times, the plain one about 10¹⁴ times.
       </p>
 
       <Section id="math" no="§2" title="The mathematics">
@@ -519,7 +519,7 @@ export default function ResNet() {
           id="decay"
           prompt="In a plain network every layer multiplies the gradient's size by 0.8. What fraction of the output gradient reaches the input of a 20-layer network? Give 4 decimals."
           answer={0.0115}
-          tol={0.02}
+          tol={0.0006}
           hint="Twenty factors of 0.8 multiply together."
           solution={<M>{'0.8^{20} \\approx 0.0115'}</M>}
         />
@@ -528,7 +528,7 @@ export default function ResNet() {
           prompt="What must a residual block y = x + F(x) learn in order to pass its input through unchanged?"
           choices={[
             { t: 'Its branch weights must make F(x) = x', why: 'That would give y = 2x. The shortcut already supplies the x.' },
-            { t: 'F(x) = 0, for example by setting the branch’s last weights to zero', ok: true, why: 'Then y = x exactly. Zero is easy to reach, which is why extra residual blocks do no harm.' },
+            { t: 'F(x) = 0, for example by setting the branch’s last weights to zero', ok: true, why: 'Then y = x exactly. Zero is easy to reach, which is why extra residual blocks rarely make training harder.' },
             { t: 'Nothing is possible: the block always changes its input', why: 'Setting the branch to zero gives exactly y = x.' },
             { t: 'Very large weights in the branch', why: 'Large branch weights move y further from x, not closer.' },
           ]}
@@ -543,7 +543,7 @@ export default function ResNet() {
           ]}
         />
       </Section>
-      <Callout label="Up next">
+      <Callout label="Where this leads">
         Recurrent networks apply the same layer again and again through time, so their gradients face the same product of many factors. LSTMs solve it with a path that adds rather than
         multiplies, the same idea as the shortcut here.
       </Callout>

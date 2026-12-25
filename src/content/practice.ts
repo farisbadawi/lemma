@@ -10,7 +10,7 @@ export function challenge(id: string, seed: number): [string, number, string] {
     explog: [`What is log₂(${2 ** a})?`, a, 'Count the doublings from one.'],
     vectors: [`Dot (1, −${a}) with (${c}, ${b}).`, c - a * b, 'Multiply matching entries and add, keeping the minus sign.'],
     matrices: [`First output of a matrix with first row [${b}, 1] applied to [${a}, 2]ᵀ?`, a * b + 2, 'Dot the first row with the input.'],
-    span: [`A matrix has ${c} columns and rank ${a}. Nullity?`, b, 'Each pivot removes one free coordinate.'],
+    span: [`A matrix has ${c} columns and rank ${a}. Nullity?`, b, 'Rank plus nullity equals the number of columns.'],
     systems: [`Determinant of [[${a},1],[2,${b}]]?`, a * b - 2, 'Multiply the main diagonal and subtract the other product.'],
     eigen: [`Largest eigenvalue of diag(${a},${c})?`, c, 'Coordinate axes are eigenvectors with the diagonal entries as scales.'],
     svd: [`Largest singular value of diag(−${c},${a})?`, c, 'For a diagonal map, stretch is absolute scale.'],
@@ -79,7 +79,7 @@ export function challenge(id: string, seed: number): [string, number, string] {
     gnn: [`Neighbours send ${a} and ${c}. Mean message?`, (a + c) / 2, 'Sum then divide by degree.'],
     moe: [`Top-2 routing for ${a} tokens without drops. Expert assignments?`, 2 * a, 'Two assignments per token.'],
     contrastive: [
-      `In a batch of ${a} pairs each anchor has one positive. Other negatives per anchor excluding itself?`,
+      `SimCLR puts both views of ${a} pairs into one pool. An anchor skips itself and its one positive, and every other item is a negative. How many negatives?`,
       2 * a - 2,
       'Remove the anchor and its partner.',
     ],
