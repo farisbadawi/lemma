@@ -17,7 +17,7 @@ try {
   await p.locator('form button').click()
   await p.goto(url + '/study')
   await p.reload()
-  await p.getByText('Review 1 now', { exact: true }).click()
+  await p.getByRole('button', { name: 'Start the review' }).click()
   const nums = (await p.locator('form h3').innerText()).match(/\d+/g).map(Number)
   await p.getByLabel('Practice answer').fill(String(nums[0] / nums[1]))
   await p.locator('form button').click()

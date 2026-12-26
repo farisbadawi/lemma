@@ -19,31 +19,6 @@ const asset = (f: string) => import.meta.env.BASE_URL + 'models/' + f
 /** A percentage that never claims certainty: 99.97% shows as "over 99.9%". */
 const pct = (v: number) => (v > 0.999 ? '>99.9' : v < 0.001 ? '<0.1' : (v * 100).toFixed(1)) + '%'
 
-export function MachineSketch({ id }: { id: string }) {
-  return (
-    <svg viewBox="0 0 320 170" className="sketch" aria-hidden="true">
-      {id === 'words' && (
-        <g>
-          {[[40, .2], [104, .75], [168, .35]].map(([x, o]) => <path key={x} d={`M264 104C264 ${104 - (264 - x) * .42} ${x} ${104 - (264 - x) * .42} ${x} 104`} fill="none" stroke="var(--ce)" strokeWidth={1 + o * 6} opacity={.25 + o * .7} strokeLinecap="round" />)}
-          {['the', 'dog', 'was', 'very'].map((w, i) => <text key={w} x={[40, 104, 168, 264][i]} y="130" textAnchor="middle">{w}</text>)}
-        </g>
-      )}
-      {id === 'digits' && (
-        <g>
-          <path d="M62 34C112 22 118 74 80 80C128 82 122 144 58 132" fill="none" stroke="var(--ink)" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
-          {[4, 8, 6, 118, 3, 22, 4, 9, 14, 6].map((w, i) => <rect key={i} x="176" y={16 + i * 14} width={w} height="8" rx="1.5" fill={i === 3 ? 'var(--ca)' : 'var(--ink-4)'} />)}
-        </g>
-      )}
-      {id === 'teach' && (
-        <g>
-          <ellipse cx="160" cy="86" rx="62" ry="46" fill="none" stroke="var(--ink)" strokeWidth="2" strokeDasharray="5 5" />
-          {[[150, 70], [172, 98], [138, 100], [182, 74], [160, 88], [158, 112]].map(([x, y]) => <circle key={x + y * 9} cx={x} cy={y} r="6" fill="var(--ca)" />)}
-          {[[60, 40], [92, 128], [250, 48], [262, 116], [160, 18], [72, 88], [214, 146], [240, 84], [106, 26]].map(([x, y]) => <rect key={x + y * 9} x={x - 5.5} y={y - 5.5} width="11" height="11" rx="2" fill="var(--cb)" />)}
-        </g>
-      )}
-    </svg>
-  )
-}
 
 export default function Live() {
   const { id = 'words' } = useParams()
@@ -65,7 +40,7 @@ export default function Live() {
 
 /* ---------- 1. Finish my sentence ---------- */
 let lmLoad: Promise<LM> | null = null
-const loadLM = () =>
+export const loadLM = () =>
   (lmLoad ??= Promise.all([fetch(asset('lm.json')).then((r) => r.json() as Promise<LMInfo>), fetch(asset('lm.bin')).then((r) => r.arrayBuffer())]).then(([i, b]) => decode(i, b)).catch((e) => ((lmLoad = null), Promise.reject(e))))
 const SHOWN = 14
 
@@ -190,8 +165,8 @@ function Words() {
 
 /* ---------- 2. Read my handwriting ---------- */
 let digitLoad: Promise<DigitNet> | null = null
-const loadDigits = () => (digitLoad ??= fetch(asset('digits.json')).then((r) => r.json() as Promise<DigitFile>).then(open).catch((e) => ((digitLoad = null), Promise.reject(e))))
-const PAD = 112
+export const loadDigits = () => (digitLoad ??= fetch(asset('digits.json')).then((r) => r.json() as Promise<DigitFile>).then(open).catch((e) => ((digitLoad = null), Promise.reject(e))))
+export const PAD = 112
 
 /** A grid of numbers as pixels. Every map is scaled by the same maximum, so brightness can be compared. */
 function Pixels({ data, at = 0, n, max, color, label }: { data: Float32Array; at?: number; n: number; max: number; color: string; label: string }) {

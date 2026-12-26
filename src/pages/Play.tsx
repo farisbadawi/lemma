@@ -44,7 +44,7 @@ function FeedCard({ id, title, desc, n, total }: { id: string; title: string; de
     <section ref={ref} className="feed-card">
       <header>
         <span className="eyebrow">
-          {TRACKS.find((t) => t.id === byId[id].track)!.title} · {n} of {total}
+          {n === 1 ? 'Every figure in the book, in random order. Scroll for the next one.' : `${TRACKS.find((t) => t.id === byId[id].track)!.title}. ${n} of ${total}`}
         </span>
         <h2>{title}</h2>
         <p>{desc}</p>

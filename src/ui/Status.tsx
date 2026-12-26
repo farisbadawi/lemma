@@ -9,7 +9,7 @@ export function useStatus(id: string): St {
 
 /** Status glyph: filled tick = complete, plain tick = already known, half disc = started, ring = available, dashed ring = planned. */
 export function Glyph({ s }: { s: St }) {
-  const label = { done: 'Complete', known: 'Skipped, already known', started: 'In progress', ready: 'Not started', planned: 'Planned' }[s]
+  const label = { done: 'Finished', known: 'Skipped, already known', started: 'Started', ready: 'Not started', planned: 'Planned' }[s]
   return (
     <svg className="glyph" viewBox="0 0 14 14" role="img" aria-label={label}>
       {s === 'done' && (

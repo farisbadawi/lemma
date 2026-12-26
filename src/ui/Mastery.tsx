@@ -1,16 +1,16 @@
 // The mastery tasks at the end of every lesson: explain it, rebuild the derivation, find the mistake, write the code.
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { CODE } from '../content/code'
 import { byId } from '../content/curriculum'
 import { EXTRAS, loadExtras, type Extra } from '../content/extras'
 import { MASTERY_REVIEWS, derivations, masteryOf, progress, useProgress, type Task } from '../lib/store'
+import { TASKS, tasksFor } from '../lib/mastery'
 import { CodeLab } from './CodeLab'
 import { Icon } from './controls'
 import { chime } from './motion'
 import { proofRows } from './Proof'
 import { Rich, tex } from './Tex'
-
-export const tasksFor = (id: string): Task[] => (CODE[id] ? ['explain', 'derive', 'mistake', 'code'] : ['explain', 'derive', 'mistake'])
 
 export function useExtra(id: string): Extra | undefined {
   const [, force] = useState(0)
@@ -163,24 +163,20 @@ export function Mistake({ data, onPass, onFail, tries = 2 }: { data: Extra['mist
 }
 
 /* ---------- The section ---------- */
-const NAMES: Record<Task, [string, string]> = {
-  explain: ['Explain it', 'Answer the opening question in your own words'],
-  derive: ['Rebuild the derivation', 'Put the argument back together, line by line'],
-  mistake: ['Find the mistake', 'One line of a worked argument is wrong'],
-  code: ['Write the code', 'Real Python, checked by tests'],
-}
 export function Mastery({ id }: { id: string }) {
   const p = useProgress((x) => x)
   const extra = useExtra(id)
   const tasks = tasksFor(id)
   const { passed, reviews, mastered } = masteryOf(p, id, tasks)
-  const [open, setOpen] = useState<Task | null>(p.level === 2 ? 'explain' : null)
+  const [q] = useSearchParams()
+  const asked = q.get('do') as Task | null // a link from the Practise page can open one task
+  const [open, setOpen] = useState<Task | null>(asked && tasks.includes(asked) ? asked : p.level === 2 ? 'explain' : null)
   const pass = (t: Task) => (!p.mastery[id]?.[t] && chime('ok'), progress.master(id, t))
   return (
     <section id="mastery" data-toc="Master it" className="mastery">
       <h2>{mastered ? 'You have mastered this' : 'Master it'}</h2>
       <p>
-        Solving the checks shows you followed along. Mastery asks for more: every task below, and the right answer again in {MASTERY_REVIEWS} reviews spread over at least four days.
+        Answering the questions shows that you followed along. Mastering the lesson takes the tasks below, in any order, and three reviews spread over at least four days.
       </p>
       <ul className="tasklist">
         {tasks.map((t) => {
@@ -191,8 +187,8 @@ export function Mastery({ id }: { id: string }) {
               <button className="taskhead" aria-expanded={on} onClick={() => setOpen(on ? null : t)}>
                 <i className={'tick' + (ok ? ' ok' : '')}>{ok && <Icon name="check" size={13} />}</i>
                 <span>
-                  <b>{t === 'code' ? CODE[id].title : NAMES[t][0]}</b>
-                  <small>{NAMES[t][1]}</small>
+                  <b>{t === 'code' ? CODE[id].title : TASKS[t].name}</b>
+                  <small>{TASKS[t].line}</small>
                 </span>
                 <Icon name="chev" size={15} />
               </button>
@@ -219,7 +215,7 @@ export function Mastery({ id }: { id: string }) {
             <i className={'tick' + (reviews >= MASTERY_REVIEWS ? ' ok' : '')}>{reviews >= MASTERY_REVIEWS && <Icon name="check" size={13} />}</i>
             <span>
               <b>Remember it later</b>
-              <small>{reviews} of {MASTERY_REVIEWS} spaced reviews right. They come up on the Study page after 1, 3 and 7 days.</small>
+              <small>{reviews} of {MASTERY_REVIEWS} reviews right. The first is ready when you finish the lesson, the next a day later, the last three days after that. A wrong answer starts the count again. <Link viewTransition to="/study">Review on the Practise page</Link></small>
             </span>
           </div>
         </li>

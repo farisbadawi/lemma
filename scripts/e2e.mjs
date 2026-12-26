@@ -28,13 +28,13 @@ await num.nth(0).locator('button:has-text("Check")').click()
 ok(await num.nth(0).locator('.feedback.ok').isVisible(), 'correct numeric answer is accepted')
 await num.nth(1).locator('input').fill('0.707')
 await num.nth(1).locator('button:has-text("Check")').click()
-ok(!(await text('.toc-col')).includes('Complete'), 'lesson not complete after 2 of 4 checks')
+ok(!(await text('.toc-col')).includes('Finished'), 'lesson not finished after 2 of 4 checks')
 await p.locator('.choice:has-text("Both double")').click()
 ok(await p.locator('.feedback.no').first().isVisible(), 'wrong choice explains why')
 await p.locator('.choice:has-text("cosine similarity is unchanged")').click()
 for (const c of await p.locator('.check:has(.choice)').last().locator('.choice').all()) if (await c.isEnabled()) await c.click() // answers are shuffled, so try each until one is right
 await p.waitForTimeout(200)
-ok((await text('.toc-col')).includes('Complete'), 'lesson marked complete after all checks')
+ok((await text('.toc-col')).includes('Finished'), 'lesson marked finished after all questions')
 
 // 2. Progress and bookmarks persist across reloads.
 await p.locator('button[aria-label="Bookmark this lesson"]').click()
@@ -43,6 +43,14 @@ await p.reload()
 await p.waitForTimeout(600)
 ok(/1 of \d+ lessons/.test(await text('.now')), 'home shows progress on the path after reload')
 ok(await p.evaluate(() => JSON.parse(localStorage['lemma:progress:v1']).bookmarks.includes('vectors')), 'bookmark survives a reload')
+
+ok(await p.locator('.hero-land canvas').isVisible(), 'the landscape draws on the home page')
+await p.goto(base + '/study')
+ok((await p.locator('.road tbody tr').count()) >= 6, 'Practise shows every step of the path')
+ok((await text('.todo h2')).startsWith('Review'), 'a finished lesson is the next review')
+ok(await p.locator('.road a[aria-label="Its questions: done"]').first().isVisible(), 'the finished lesson is ticked')
+await p.goto(base + '/learn/vectors?do=derive')
+ok(await p.locator('#mastery .nextline').waitFor({ timeout: 9000 }).then(() => true, () => false), 'a link from Practise opens the right task')
 
 // 3. Search navigates to lessons.
 await p.keyboard.press('Meta+k')
@@ -63,8 +71,7 @@ await fig.locator('button[aria-label="Reset"]').click()
 ok((await fig.locator('.counter').textContent()).includes('step 0'), 'reset returns to step 0')
 await fig.locator('button:has-text("Diverge")').click()
 await fig.locator('button:has-text("Play")').click()
-await p.waitForTimeout(5000)
-ok(await fig.locator('.badge.warn:has-text("Diverged")').isVisible(), 'η = 1.05 visibly diverges')
+ok(await fig.locator('.badge.warn:has-text("Diverged")').waitFor({ timeout: 15000 }).then(() => true, () => false), 'η = 1.05 visibly diverges')
 
 // 5. Levels, mastery tasks and the final test.
 const fresh = async (path, store) => {

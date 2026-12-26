@@ -113,7 +113,7 @@ export function Plot({ dom, aspect = 1.6, equal, maxH = 520, xlabel, ylabel, axe
             {three ? '2D' : '3D'}
           </button>
         )}
-        {heat && three && <span className="plot-3d-hint">Drag to rotate</span>}
+        {heat && three && <span className="plot-3d-hint">Height and colour show the same value. Drag to turn it.</span>}
         <svg
           ref={svg}
           className="plot"

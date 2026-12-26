@@ -77,7 +77,7 @@ export function NetFigure({ no }: { no?: string }) {
       return nn
     })
   }
-  useLoop(step, playing, 25)
+  useLoop(step, playing, 15)
   const sel = Math.min(st.sel, data.X.length - 1)
   const x = data.X[sel]
   const y = data.Y[sel]

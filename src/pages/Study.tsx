@@ -1,6 +1,6 @@
 import { isAnswer } from '../lib/grade'
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { investigate } from '../content/depth'
 import { byId, TRACKS } from '../content/curriculum'
 import { BOOK, pathById } from '../content/paths'
@@ -8,6 +8,8 @@ import { usePlan } from '../lib/plan'
 import { dayKey, progress, streakOf, upgrade, type Progress } from '../lib/store'
 import { challenge } from '../content/practice'
 import Projects from './Projects'
+import { TASKS, nextStep, stepsOf } from '../lib/mastery'
+import { Block, type Shape } from '../ui/Block'
 import { Icon } from '../ui/controls'
 
 const labels = ['Recall', 'Reasoning', 'Application']
@@ -88,7 +90,7 @@ function Practice({ ids, exam = false }: { ids: string[]; exam?: boolean }) {
           type="number"
           step="any"
           aria-label="Practice answer"
-          placeholder="Round to 3 decimals"
+          placeholder="Your answer, to 3 decimals"
           value={value}
           disabled={result !== undefined}
           onChange={(e) => input(e.target.value)}
@@ -121,9 +123,9 @@ export function Journal({ id, lab = false }: { id: string; lab?: boolean }) {
     : r
       ? ['due', 'Due for review']
       : p.assisted[id]
-        ? ['', 'Practised with feedback']
+        ? ['', 'Practised with help']
         : p.done[id]
-          ? ['due', 'Complete. First review is ready']
+          ? ['due', 'Finished. The first review is ready']
           : ['', 'Not reviewed yet']
   return (
     <div className="studybox journal">
@@ -273,103 +275,157 @@ function Backup({ p }: { p: Progress }) {
     </div>
   )
 }
+/** The lessons of a path laid out as squares of land. Each rises with every step you finish. */
+function Ground({ ids, p }: { ids: string[]; p: Progress }) {
+  const nav = useNavigate()
+  const [on, setOn] = useState<string>()
+  const cols = Math.ceil(Math.sqrt(ids.length))
+  const rows = Math.ceil(ids.length / cols)
+  const shares = ids.map((id) => ((s) => s.n / s.of)(stepsOf(p, id)))
+  // Lessons run left to right, starting at the back. The gaps between them are drawn as paths.
+  const cell = (x: number, y: number): [number, number, number] => {
+    const [u, v] = [((x + 1) / 2) * cols, ((1 - y) / 2) * rows]
+    const [c, w] = [Math.min(cols - 1, Math.floor(u)), Math.min(rows - 1, Math.floor(v))]
+    return [w * cols + c, Math.abs(u - c - 0.5), Math.abs(v - w - 0.5)]
+  }
+  const shape = useMemo<Shape>(
+    () => ({
+      key: ids.join() + shares.join(),
+      what: 'Your path as land. Each square is a lesson, and its height is how close you are to mastering it.',
+      yaw: 0.5,
+      tilt: 0.78,
+      f: (x, y) => {
+        const [k, dx, dy] = cell(x, y)
+        return k < ids.length && dx < 0.44 && dy < 0.44 ? 0.07 + 0.93 * shares[k] : 0
+      },
+    }),
+    [ids.join(), shares.join()], // eslint-disable-line react-hooks/exhaustive-deps
+  )
+  const s = on ? stepsOf(p, on) : undefined
+  return (
+    <div className="ground">
+      <Block shape={shape} onPoint={(at) => setOn(at ? ids[cell(...at)[0]] : undefined)} onChoose={(at) => ((id) => id && nav(`/learn/${id}`, { viewTransition: true }))(ids[cell(...at)[0]])} />
+      <p>{on && s ? <><b>{byId[on].title}.</b> {s.mastered ? 'Mastered.' : `${s.n} of ${s.of} steps to mastery.`} Click to open it.</> : 'Each square is a lesson on your path. It rises with every step you finish, and the pale peaks are mastered.'}</p>
+    </div>
+  )
+}
+
+/** Every lesson on the path against every step it takes to master it. */
+function Road({ ids, p }: { ids: string[]; p: Progress }) {
+  const [all, setAll] = useState(false)
+  const first = Math.max(0, ids.findIndex((id) => !stepsOf(p, id).mastered) - 2)
+  const shown = all || ids.length <= 12 ? ids : ids.slice(first, first + 10)
+  const day = (t: number) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
+  const Mark = ({ ok, to, name }: { ok: boolean; to: string; name: string }) => (
+    <Link viewTransition to={to} className={'mark-ok' + (ok ? ' ok' : '')} aria-label={`${name}: ${ok ? 'done' : 'not done'}`} title={`${name}: ${ok ? 'done' : 'not done'}`}>
+      {ok && <Icon name="check" size={12} />}
+    </Link>
+  )
+  return (
+    <div className="road">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Lesson</th>
+            <th scope="col">Answer its questions</th>
+            {(['explain', 'derive', 'mistake', 'code'] as const).map((t) => <th scope="col" key={t}>{TASKS[t].name}</th>)}
+            <th scope="col">Three reviews</th>
+          </tr>
+        </thead>
+        <tbody>
+          {shown.map((id) => {
+            const s = stepsOf(p, id)
+            const r = p.reviews[id]
+            return (
+              <tr key={id} className={s.mastered ? 'all' : ''}>
+                <th scope="row"><Link viewTransition to={`/learn/${id}`}>{byId[id].title}</Link></th>
+                <td data-l="Questions"><Mark ok={s.learned} to={`/learn/${id}`} name="Its questions" /></td>
+                {(['explain', 'derive', 'mistake', 'code'] as const).map((t) => (
+                  <td key={t} data-l={TASKS[t].name}>{s.tasks.includes(t) ? <Mark ok={s.passed.includes(t)} to={`/learn/${id}?do=${t}`} name={TASKS[t].name} /> : <span className="none" title="This lesson has no code task">none</span>}</td>
+                ))}
+                <td data-l="Reviews">
+                  <span className="pips" aria-label={`${s.reviews} of 3 reviews`}>{[0, 1, 2].map((k) => <i key={k} className={k < s.reviews ? 'ok' : ''} />)}</span>
+                  <small>{r && r.due > Date.now() ? (s.reviews >= 3 ? 'kept fresh' : day(r.due)) : s.learned || r ? 'ready now' : ''}</small>
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+      {ids.length > shown.length && <button className="btn" onClick={() => setAll(true)}>Show all {ids.length} lessons</button>}
+    </div>
+  )
+}
+
 export default function Study() {
   const { p, due, route, title } = usePlan()
   const [session, start] = useState<{ ids: string[]; exam?: boolean }>()
   const [track, select] = useState('path')
   const pool = track === 'path' ? route : BOOK.filter((id) => track === 'all' || byId[id].track === track)
   const covered = (id: string) => p.reviews[id]?.skills === 7
-  const records = BOOK.filter((id) => p.notes[id] || p.reviews[id] || p.snapshots[id] || p.done[id])
+  const records = BOOK.filter((id) => p.notes[id] || p.snapshots[id])
   const nCovered = pool.filter(covered).length
-  const week = [6, 5, 4, 3, 2, 1, 0].map((back) => {
-    const d = new Date()
-    d.setDate(d.getDate() - back)
-    return { k: dayKey(d), n: p.days[dayKey(d)] ?? 0, l: d.toLocaleDateString(undefined, { weekday: 'narrow' }) }
-  })
-  const day = (t: number) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
+  const mine = route.filter((id) => !p.known[id])
+  const step = nextStep(p, route, due)
+  const other = step.kind === 'review' || step.kind === 'task' ? nextStep({ ...p, mastery: Object.fromEntries(BOOK.map((id) => [id, { explain: 1, derive: 1, mistake: 1, code: 1 }])) }, route, []) : undefined
+  const mastered = mine.filter((id) => stepsOf(p, id).mastered).length
+  const streak = streakOf(p.days)
   return (
     <main className="page study">
-      <header className="study-head">
-        <h1>Practise</h1>
-        <p>Short reviews, spaced out, so what you learn stays learned.</p>
-      </header>
-      <div className="study-stats">
-        <div className={due.length ? 'hot' : ''}>
-          <b>{due.length}</b>
-          <span>due today</span>
-        </div>
-        <div>
-          <b>{Object.keys(p.done).length}</b>
-          <span>lessons complete</span>
-        </div>
-        <div>
-          <b>{BOOK.filter(covered).length}</b>
-          <span>fully reviewed</span>
-        </div>
-      </div>
-      <section className="review hero-dark" id="practice-session">
+      <section className="study-top" id="practice-session">
         {session ? (
-          <>
+          <div className="session">
             <div className="box-head">
-              <span className="eyebrow">{session.exam ? 'Mixed practice' : 'Review'}</span>
-              <button className="btn ghost" onClick={() => start(undefined)}>
-                End session
+              <h1>{session.exam ? 'Mixed practice' : 'Review'}</h1>
+              <button className="btn" onClick={() => start(undefined)}>
+                Leave
               </button>
             </div>
             <Practice exam={session.exam} ids={session.ids} />
-          </>
+          </div>
         ) : (
-          <div className="review-grid">
-            <div>
-            <span className="eyebrow">Review today</span>
-            <h2>{due.length ? `${due.length} ${due.length === 1 ? 'lesson is' : 'lessons are'} ready to review` : 'Nothing is due. Practise ahead.'}</h2>
-            <p>A finished lesson comes back after 1, 3, 7, 14 and then 30 days. Miss a question and it stays due until you get it right.</p>
+          <div className="todo">
+            <h1>Practise</h1>
+            <p className="todo-k">Do this next</p>
+            <h2>{step.title}</h2>
+            <p>{step.why}</p>
             <div className="studyrow">
-              <button className="btn primary lg" onClick={() => start({ ids: (due.length ? due : route).slice(0, 5) })}>
-                {due.length ? 'Review ' + Math.min(5, due.length) + ' now' : 'Practise five'}
-              </button>
-              <Link viewTransition className="btn ghost" to={`/test/${p.path}`}>
-                Take the final test
-              </Link>
-            </div>
-            <div className="ladder" aria-hidden="true">
-              {[0, 1, 3, 7, 14, 30].map((d) => (
-                <span key={d} style={{ left: Math.sqrt(d / 30) * 100 + '%' }}>
-                  <i />
-                  {d === 0 ? 'today' : d === 1 ? '1 day' : d === 30 ? '30 days' : d}
-                </span>
-              ))}
-            </div>
-            </div>
-            <div className="week">
-              <span>Last 7 days</span>
-              <div className="week-bars" aria-hidden="true">
-                {week.map((d) => (
-                  <span key={d.k} className={d.n ? 'on' : ''}>
-                    <i style={{ height: 8 + 46 * Math.min(1, d.n / p.goal) }} />
-                    {d.l}
-                  </span>
-                ))}
-              </div>
-              <b>
-                {streakOf(p.days)} day streak
-              </b>
-              <span>
-                {p.days[dayKey()] ?? 0} of {p.goal} solved today
-              </span>
+              {step.ids ? (
+                <button className="btn primary lg" onClick={() => start({ ids: step.ids! })}>{step.go}</button>
+              ) : (
+                <Link viewTransition className="btn primary lg" to={step.to!}>{step.go}</Link>
+              )}
+              {step.kind === 'learn' && !Object.keys(p.done).length && <Link viewTransition className="btn lg" to="/start">Change my path</Link>}
+              {other?.to && other.kind === 'learn' && <Link viewTransition className="btn lg" to={other.to}>{step.kind === 'review' ? 'Read a new lesson instead' : 'Skip to the next lesson'}</Link>}
             </div>
           </div>
         )}
+        <Ground ids={mine.length ? mine : route} p={p} />
+      </section>
+      <dl className="tally">
+        <div><dt>Finished</dt><dd>{mine.filter((id) => p.done[id]).length} of {mine.length} lessons</dd></div>
+        <div><dt>Mastered</dt><dd>{mastered} of {mine.length} lessons</dd></div>
+        <div><dt>Reviews ready</dt><dd>{due.length || 'None'}</dd></div>
+        <div><dt>Answered today</dt><dd>{p.days[dayKey()] ?? 0} of {p.goal} questions</dd></div>
+        <div><dt>In a row</dt><dd>{streak} {streak === 1 ? 'day' : 'days'}</dd></div>
+      </dl>
+
+      <section>
+        <h2 className="study-sec">Your road to mastery</h2>
+        <p className="study-sub">
+          A lesson is mastered when its whole row is filled in. The first review is ready as soon as you finish the lesson, the second a day later, and the third three days after that. A wrong answer in a review starts the count again, because it means the lesson has begun to fade. Your path is <Link viewTransition to="/start">{title}</Link>; when every row is full, take the <Link viewTransition to={`/test/${p.path}`}>final test</Link>.
+        </p>
+        <Road ids={mine.length ? mine : route} p={p} />
       </section>
       {!session && (
         <section className="studybox">
           <div className="box-head">
             <h2>Mixed practice</h2>
             <span className="muted">
-              {nCovered} of {pool.length} lessons fully covered
+              {nCovered} of {pool.length} lessons covered
             </span>
           </div>
-          <p>Ten questions with no hints, drawn from the lessons you pick. A lesson is covered once you pass its recall, reasoning and application questions.</p>
+          <p>Ten questions with no hints, in random order, from the lessons you pick. Mixing subjects is harder than one at a time, and you remember more. A lesson counts as covered once you have answered all three kinds of question on it: recall, reasoning and application.</p>
           <div className="chips" role="group" aria-label="What to practise">
             <button className="chip" aria-pressed={track === 'path'} onClick={() => select('path')}>
               {title}
@@ -404,30 +460,26 @@ export default function Study() {
         </section>
       )}
       <Projects />
-      <h2 className="study-sec">My record</h2>
-      <p className="study-sub">Every lesson you have finished, reviewed or written notes on.</p>
-      {records.length ? (
-        <div className="studybox records">
-          {records.map((id) => (
-            <div key={id} className="record">
-              <Link className="t" to={'/learn/' + id}>
-                {byId[id].title}
-              </Link>
-              {p.notes[id] && <span className="n">{p.notes[id]}</span>}
-              <span className="m">
+      {records.length > 0 && (
+        <>
+          <h2 className="study-sec">Your notes</h2>
+          <p className="study-sub">What you wrote in the notes box at the end of a lesson, and experiments you saved.</p>
+          <div className="records">
+            {records.map((id) => (
+              <div key={id} className="record">
+                <Link className="t" to={'/learn/' + id}>
+                  {byId[id].title}
+                </Link>
+                {p.notes[id] && <span className="n">{p.notes[id]}</span>}
                 {p.snapshots[id] && (
-                  <Link className="chip" to={'/lab/' + id}>
-                    Saved experiment
+                  <Link className="chip m" to={'/lab/' + id}>
+                    Open the saved experiment
                   </Link>
                 )}
-                {due.includes(id) ? <span className="badge warn">Due today</span> : p.reviews[id] ? 'Next review ' + day(p.reviews[id].due) : 'Notes'}
-                {(p.reviews[id]?.misses ?? 0) > 0 && <span>{p.reviews[id].misses} missed</span>}
-              </span>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="empty">Nothing here yet. Finish a lesson and it appears here with its next review date.</div>
+              </div>
+            ))}
+          </div>
+        </>
       )}
       <Backup p={p} />
     </main>

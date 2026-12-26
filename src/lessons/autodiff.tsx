@@ -53,7 +53,7 @@ function FlowDot({ p, back, color }: { p: Pt[]; back: boolean; color: string }) 
     let raf = 0
     const t0 = performance.now()
     const tick = (t: number) => {
-      const u = Math.min(1, (t - t0) / 700)
+      const u = Math.min(1, Math.max(0, t - t0) / 700)
       setK(u)
       if (u < 1) raf = requestAnimationFrame(tick)
     }

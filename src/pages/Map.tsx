@@ -5,7 +5,7 @@ import { TOPICS, TRACKS, byId, unlocks } from '../content/curriculum'
 import { hours, routeTo } from '../content/paths'
 import { usePlan } from '../lib/plan'
 import { Icon } from '../ui/controls'
-import { StatusGlyph } from '../ui/Status'
+import { Glyph, StatusGlyph } from '../ui/Status'
 
 export default function MapPage() {
   const { p, route } = usePlan()
@@ -49,6 +49,12 @@ export default function MapPage() {
     <main className="page mappage">
       <h1>How it all connects</h1>
       <p className="lead">Choose a lesson. <span className="k-need">Blue</span> lessons are what it needs first. <span className="k-opens">Red</span> ones are what it opens up.</p>
+      <ul className="legend" aria-label="What the marks mean">
+        <li><Glyph s="ready" /> Not started</li>
+        <li><Glyph s="started" /> Started</li>
+        <li><Glyph s="done" /> Finished</li>
+        <li><Glyph s="known" /> Skipped, already known</li>
+      </ul>
       <aside className="mapnote" aria-live="polite">
         <div>
           <b>{t.title}</b>

@@ -19,7 +19,7 @@ export default function Start() {
   return (
     <main className="page start">
       <h1>Choose your path</h1>
-      <p className="lead">You can change any of this later from the slider icon at the top. Your progress always stays.</p>
+      <p className="lead">You can change any of this later in Settings, the sliders icon at the top of every page. Your progress always stays.</p>
 
       <section>
         <h2>Where do you want to end up?</h2>
@@ -44,14 +44,25 @@ export default function Start() {
       </section>
 
       <section>
-        <h2>Skip what you already know</h2>
+        <h2>Skip what you already know <small>optional</small></h2>
         <Check key={p.path + p.custom.join()} route={route} />
+      </section>
+
+      <section>
+        <h2>How you get to mastery</h2>
+        <ol className="how">
+          <li><b>Read and move things.</b> Every lesson explains one idea with figures you can drag. Guess what will happen before you try it.</li>
+          <li><b>Answer its questions.</b> They sit between the paragraphs. When all are right, the lesson is finished.</li>
+          <li><b>Do its tasks.</b> Explain the idea in your own words, rebuild the derivation, and find the mistake in a worked argument. Some lessons also have you write the code.</li>
+          <li><b>Review it three times.</b> Right after the lesson, a day later, and three days after that. Get all three right and the lesson is mastered.</li>
+        </ol>
+        <p>You never have to keep track. The <Link viewTransition to="/study">Practise page</Link> always shows the one thing to do next.</p>
       </section>
 
       <section>
         <h2>Your route: {title}</h2>
         <p>
-          {route.length} lessons, about {hours(route)}. {left.length < route.length && `${left.length} left. `}Untick a lesson to skip it. Skipped lessons are never counted as completed.
+          {route.length} lessons, about {hours(route)}. {left.length < route.length && `${left.length} left. `}Untick a lesson to skip it. A skipped lesson is never counted as finished.
         </p>
         <ol className="routelist">
           {route.map((id) => (

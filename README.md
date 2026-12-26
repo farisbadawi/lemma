@@ -19,8 +19,9 @@ Lemma is an interactive textbook for the maths behind machine learning and deep 
 - **Instruments, not illustrations.** Every figure runs the real algorithm live in your browser: real gradients, real eigenvectors, real backpropagation. Nothing is a canned animation.
 - **Equations that match the picture.** Colours are shared between diagrams and formulas, so the vermilion arrow is the vermilion symbol.
 - **Derivations with reasons.** Each step of a derivation sits next to the sentence explaining why it follows. No “it can be shown”.
-- **Checks that teach.** Numeric and multiple-choice questions with hints, worked solutions and an explanation for every wrong answer. A lesson is complete when every check is solved.
+- **Checks that teach.** Numeric and multiple-choice questions with hints, worked solutions and an explanation for every wrong answer. A lesson is finished when every question is right.
 - **Mastery tasks.** Each lesson ends with an explanation to write in your own words, a wrong argument to find the bad line in, and fresh problems. Sixteen lessons also have Python to write, run in the page and test.
+- **One road to mastery.** The Practise page shows every step of every lesson on your path, and the one thing to do next. A lesson is mastered after its questions, its tasks and three spaced reviews.
 - **Sources you can open.** Each lesson lists where its claims come from.
 
 <p align="center"><img src="docs/lesson.png" alt="A lesson page" width="100%" /></p>
@@ -75,17 +76,17 @@ Three small models run in the page with no server. A word-level transformer trai
 
 ## Study
 
-Independent practice cycles through recall, reasoning and application. Study offers scheduled reviews or a shuffled set from the subject you choose. A first independent success schedules another review in one day, followed by intervals of 3, 7, 14 and 30 days. A miss resets the interval. A review pass measures one skill, not mastery of an entire lesson.
+Independent practice cycles through recall, reasoning and application. The Practise page offers scheduled reviews or a shuffled set from the subject you choose. A first independent success schedules another review in one day, followed by intervals of 3, 7, 14 and 30 days. A miss resets the interval. A review pass measures one skill, not mastery of an entire lesson.
 
-Three projects include editable NumPy notebooks for use with Jupyter. Notes, progress and lab snapshots stay in this browser. Export a backup from Study to move them to another browser. Restoring a lab snapshot replaces persistent lab settings across lessons. Live simulations restart.
+Three projects include editable NumPy notebooks for use with Jupyter. Notes, progress and lab snapshots stay in this browser. Export a backup from Practise to move them to another browser. Restoring a lab snapshot replaces persistent lab settings across lessons. Live simulations restart.
 
 ## Also included
 
 - **Search** across lessons, planned topics and notation (<kbd>⌘K</kbd> or <kbd>/</kbd>).
 - **Glossary** of 54 terms with notation, linked from dotted-underlined terms in every lesson.
 - **Progress tracking** for lesson completion and independent review, plus bookmarks and saved reading position.
-- **A habit loop that serves learning**: a daily ring (solve 5 checks to close it), a streak counter, a soft chime and confetti for real progress, and **Play**, a vertical one-per-screen feed of every instrument, shuffled fresh each visit.
-- **3D where it helps**: every loss landscape and probability field flips into a drag-to-rotate 3D surface, with optimizer trails glowing on it or a network's decision surface reshaping as it trains.
+- **A habit loop that serves learning**: a daily ring (answer 5 questions to close it, or set your own goal), a streak counter, a soft chime and confetti for real progress, and **Play**, a vertical one-per-screen feed of every instrument, shuffled fresh each visit.
+- **3D where it helps**: every loss landscape and probability field turns into a sunlit 3D block you can rotate, with real shadows, contour lines, and the optimizer's path lying on it. The renderer is hand-written WebGL2 (`src/ui/relief.ts`), with no 3D library; without WebGL the flat map stays.
 - **Liquid figures**: every mark eases to its new state, curves draw themselves in, and readout numbers roll.
 - **Motion with purpose**: values glide to new states, controls slide, content rises in as you read, answers pop or shake, and switching between light and dark spreads as a wave from the toggle.
 - **Light and dark themes**, keyboard-draggable handles, visible focus states and reduced-motion support.

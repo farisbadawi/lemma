@@ -36,7 +36,7 @@ export function GD1Figure({ no }: { no?: string }) {
   const F = F1[st.fn]
   const [path, setPath] = useState<number[]>([st.x0])
   const [playing, setPlaying] = useState(false)
-  const [speed, setSpeed] = useState(6)
+  const [speed, setSpeed] = useState(4)
   const x = path[path.length - 1]
   const diverged = !isFinite(x) || Math.abs(x) > 20
   const restart = (x0 = st.x0) => (setPlaying(false), setPath([x0]))
@@ -96,7 +96,7 @@ export function GD2Figure({ no }: { no?: string }) {
   const init = () => Object.fromEntries(OPTS.map((o) => [o.k, { st: initOpt(st.start), path: [st.start] }])) as Record<OptKind, { st: OptState; path: number[][] }>
   const [runs, setRuns] = useState(init)
   const [playing, setPlaying] = useState(false)
-  const [speed, setSpeed] = useState(12)
+  const [speed, setSpeed] = useState(6)
   const restart = (start = st.start) => {
     setPlaying(false)
     setRuns(Object.fromEntries(OPTS.map((o) => [o.k, { st: initOpt(start), path: [start] }])) as typeof runs)

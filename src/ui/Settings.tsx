@@ -49,9 +49,9 @@ export function Settings({ onClose }: { onClose: () => void }) {
   }, [onClose])
   return (
     <div className="scrim side" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="drawer" role="dialog" aria-modal="true" aria-label="Make it yours" ref={box}>
+      <div className="drawer" role="dialog" aria-modal="true" aria-label="Settings" ref={box}>
         <header>
-          <h2>Make it yours</h2>
+          <h2>Settings</h2>
           <button className="iconbtn" onClick={onClose} aria-label="Close">
             <Icon name="cross" />
           </button>
@@ -63,24 +63,24 @@ export function Settings({ onClose }: { onClose: () => void }) {
         </Row>
         <div className="setrow tall">
           <div>
-            <b>Level</b>
-            <span>Applies to every lesson. You can change it at any time without losing progress.</span>
+            <b>Depth</b>
+            <span>How much of the maths every lesson shows. You can change it at any time without losing progress.</span>
           </div>
           <LevelPicker />
         </div>
-        <Row name="Lessons open with" hint="The figure first means you predict and experiment before anything is explained.">
+        <Row name="Lessons open with" hint="Words explains first, then you try it. The figure lets you experiment before anything is explained.">
           <Seg bare label="Lesson order" value={p.prefs.first} options={[{ v: 'read', l: 'Words' }, { v: 'try', l: 'The figure' }]} onChange={(first) => progress.prefer({ first })} />
         </Row>
-        <Row name="Figures" hint="Dark screens stand out. Light ones are easier to print and to read in the sun.">
+        <Row name="Figures" hint="The background behind each interactive figure.">
           <Seg bare label="Figure style" value={p.prefs.figures} options={[{ v: 'dark', l: 'Dark' }, { v: 'light', l: 'Light' }]} onChange={(figures) => progress.prefer({ figures })} />
         </Row>
         <Row name="Text size" hint="Lesson text and equations.">
           <Seg bare label="Text size" value={p.prefs.text} options={[{ v: 0, l: 'Small' }, { v: 1, l: 'Medium' }, { v: 2, l: 'Large' }]} onChange={(text) => progress.prefer({ text })} />
         </Row>
-        <Row name="Motion" hint="Calm turns off drawing-in, page transitions and confetti.">
+        <Row name="Motion" hint="Calm turns off page transitions, confetti and lines that draw themselves.">
           <Seg bare label="Motion" value={p.prefs.calm ? 1 : 0} options={[{ v: 0, l: 'Full' }, { v: 1, l: 'Calm' }]} onChange={(c) => progress.prefer({ calm: !!c })} />
         </Row>
-        <Row name="Daily goal" hint="Questions a day to close the ring.">
+        <Row name="Daily goal" hint="How many questions fill the ring at the top of the page each day.">
           <Seg bare label="Daily goal" value={p.goal} options={[3, 5, 10, 20].map((v) => ({ v, l: String(v) }))} onChange={(goal) => progress.update({ goal })} />
         </Row>
       </div>

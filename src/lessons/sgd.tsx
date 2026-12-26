@@ -114,7 +114,7 @@ export function RaceFigure({ no }: { no?: string }) {
   const [st, set, reset] = usePersistent('sgd-race', { B: 10, lr: 0.1, decay: false, start: [-1.5, 3], axis: 'epoch' as 'epoch' | 'update' })
   const [clock, setClock] = useState(0)
   const [playing, setPlaying] = useState(false)
-  const [speed, setSpeed] = useState(30)
+  const [speed, setSpeed] = useState(12)
   const MAX = N * EPOCHS
   const recs = useMemo(
     () => Object.fromEntries(METHODS.map((m) => [m.k, train(DATA, st.start, { B: sizeOf(m.k, st.B), lr: st.lr, epochs: EPOCHS, seed: m.seed, decay: st.decay })])) as Record<MK, Rec[]>,

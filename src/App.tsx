@@ -19,7 +19,7 @@ import Test from './pages/Test'
 import Live from './pages/Live'
 import { celebrate, chime, soundOn } from './ui/motion'
 
-const PAGES = [['/', 'Learn'], ['/study', 'Practise'], ['/live', 'Machines'], ['/play', 'Play'], ['/map', 'Map']]
+const PAGES = [['/', 'Learn', 'Your path and every lesson'], ['/study', 'Practise', 'What to do next, reviews, and your road to mastery'], ['/live', 'Live AI', 'Three small AI models running on your device'], ['/play', 'Play', 'Every interactive figure, one after another'], ['/map', 'Map', 'How the lessons depend on each other']]
 
 /** Streak and daily ring: solve your daily goal of checks to close the ring; consecutive days build the streak. */
 function Daily() {
@@ -33,15 +33,16 @@ function Daily() {
     prev.current = today
   }, [today, goal])
   const f = Math.min(1, today / goal)
+  const say = `Today: ${today} of ${goal} questions answered, which fills the ring. ${streak} ${streak === 1 ? 'day' : 'days'} in a row.`
   return (
-    <div className={'daily' + (f >= 1 ? ' full' : '')} title={`${streak} day streak. ${Math.min(today, goal)} of ${goal} checks solved today.`} aria-label={`${streak} day streak, ${today} of ${goal} checks today`}>
+    <Link viewTransition to="/study" className={'daily' + (f >= 1 ? ' full' : '')} title={say} aria-label={say}>
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
         <circle cx="13" cy="13" r="10" fill="none" stroke="var(--paper-3)" strokeWidth="3.4" />
         <circle cx="13" cy="13" r="10" fill="none" stroke="var(--ring)" strokeWidth="3.4" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - f} transform="rotate(-90 13 13)" />
       </svg>
       <Icon name="flame" size={15} />
       <b>{streak}</b>
-    </div>
+    </Link>
   )
 }
 
@@ -120,8 +121,8 @@ export default function App() {
           <span className="brand-name">Lemma</span>
         </Link>
         <nav className="nav" aria-label="Primary">
-          {PAGES.map(([to, name]) => (
-            <NavLink viewTransition key={to} to={to} end={to === '/'}>{name}</NavLink>
+          {PAGES.map(([to, name, what]) => (
+            <NavLink viewTransition key={to} to={to} end={to === '/'} title={what}>{name}</NavLink>
           ))}
         </nav>
         <div className="spacer" />
@@ -131,7 +132,7 @@ export default function App() {
           <kbd>⌘K</kbd>
         </button>
         <Daily />
-        <button className="iconbtn" aria-label="Make it yours: path, level and display" title="Path, level and display" onClick={() => setTune(true)}>
+        <button className="iconbtn" aria-label="Settings" title="Settings: path, depth, text size, motion" onClick={() => setTune(true)}>
           <Icon name="tune" />
         </button>
         <button className="iconbtn hide-s" aria-pressed={sound} aria-label={sound ? 'Mute sounds' : 'Turn sounds on'} onClick={() => (localStorage.setItem('lemma:sound', sound ? 'off' : 'on'), setSound(!sound))}>
@@ -164,8 +165,8 @@ export default function App() {
         <Route path="*" element={<Home />} />
       </Routes>
       <nav className="tabbar" aria-label="Primary">
-        {PAGES.map(([to, name]) => (
-          <NavLink viewTransition key={to} to={to} end={to === '/'}>{name}</NavLink>
+        {PAGES.map(([to, name, what]) => (
+          <NavLink viewTransition key={to} to={to} end={to === '/'} title={what}>{name}</NavLink>
         ))}
       </nav>
       {tune && <Settings onClose={() => setTune(false)} />}

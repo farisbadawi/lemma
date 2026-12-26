@@ -235,7 +235,7 @@ export function LossFigure({ no }: { no?: string }) {
   const shown = k === null ? path.length - 1 : Math.min(k, path.length - 1)
   const f = (a: number, b: number) => 0.5 * (H[0][0] * a * a + 2 * H[0][1] * a * b + H[1][1] * b * b)
   const iso = contours(f, [-3, 3, -3, 3], geoLevels(0.002, Math.max(f(3, 3), f(-3, 3), f(3, -3)), 13), 60)
-  useLoop(() => setK((q) => (q === null || q >= path.length - 1 ? (setPlaying(false), path.length - 1) : q + 1)), playing, 40)
+  useLoop(() => setK((q) => (q === null || q >= path.length - 1 ? (setPlaying(false), path.length - 1) : q + 1)), playing, 14)
   const cur = path[shown]
   const change = (patch: Partial<typeof st>) => (setK(null), setPlaying(false), set((q) => ({ ...q, ...patch })))
   return (

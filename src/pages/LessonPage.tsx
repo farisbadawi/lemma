@@ -1,6 +1,7 @@
 import { Guided } from "../ui/Guided"
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { TASKS, stepsOf } from '../lib/mastery'
 import { Journal } from './Study'
 import { usePlan } from '../lib/plan'
 import { LEVELS, type Level } from '../content/levels'
@@ -37,6 +38,10 @@ function LessonView({ id }: { id: string }) {
     progress.update({ level: l })
   }
   const known = useProgress((p) => !!p.known[id])
+  const jump = useSearchParams()[0].has('do')
+  const all = useProgress((p) => p)
+  const road = stepsOf(all, id)
+  const task = road.tasks.find((x) => !road.passed.includes(x))
   const extra = useExtra(id)
   const bookmarked = useProgress((p) => p.bookmarks.includes(id))
   const passed = useProgress((p) => (p.passed[id] ?? []).filter((c) => registry[id]?.has(c) ?? true).length)
@@ -54,7 +59,8 @@ function LessonView({ id }: { id: string }) {
     setToc(secs.map((s) => ({ id: s.id, title: s.dataset.toc! })))
     setTotal(registry[id]?.size ?? 0)
     const y = progress.scrollOf(id)
-    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior }))
+    // A link to one mastery task lands on it; otherwise you return to where you stopped reading.
+    requestAnimationFrame(() => (jump ? document.getElementById('mastery')?.scrollIntoView({ behavior: 'instant' as ScrollBehavior }) : window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior })))
     // Blocks rise in as they enter the viewport.
     const blocks = [...document.querySelectorAll<HTMLElement>('.lesson .question, .lesson h2, .lesson .figure, .lesson .predict, .lesson .check, .lesson .worked, .lesson details.deeper, .lesson .callout, .lesson .deriv, .lesson .inml, .lesson .mistakes, .lesson .mb')]
     const rv = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), e.target.classList.contains('figure') && drawIn(e.target), rv.unobserve(e.target))), { rootMargin: '0px 0px -6% 0px' })
@@ -132,7 +138,7 @@ function LessonView({ id }: { id: string }) {
           ))}
         </ul>
         <Link viewTransition className="rail-more" to="/start">
-          {at < 0 ? 'Not on your path' : `Lesson ${at + 1} of ${route.length}`} · Change
+          {at < 0 ? 'Not on your path.' : `Lesson ${at + 1} of ${route.length}.`} Change path
         </Link>
         <h4 className="eyebrow">{track.title}</h4>
         <ul className="rail-list">
@@ -170,7 +176,8 @@ function LessonView({ id }: { id: string }) {
                 ))
               : 'nothing beyond arithmetic'}
           </span>
-          <span className="lvl">
+          <span className="lvl" title="How deep this and every other lesson goes. You can switch at any time and keep your progress.">
+            <span aria-hidden="true">Depth</span>
             <Seg bare label="Level" value={level} options={LEVELS.map((l) => ({ v: l.id, l: l.name }))} onChange={setLevel} />
           </span>
         </div>
@@ -204,11 +211,14 @@ function LessonView({ id }: { id: string }) {
                   <path d="M10.5 17.5l4.5 4.5 8.5-9.5" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
                 <div>
-                  <b>Lesson complete</b>
-                  <span>{Math.max(0, total - passed) ? `${total - passed} more ${total - passed === 1 ? 'question' : 'questions'} at this level.` : 'The first review is ready on the Practise page.'}</span>
+                  <b>{road.mastered ? 'Lesson mastered' : 'Lesson finished'}</b>
+                  <span>
+                    {road.mastered ? 'Every step done.' : `${road.n} of ${road.of} steps to mastery done. ${task ? `Next: ${TASKS[task].name.toLowerCase()}, just above.` : 'Only reviews are left. They come up on the Practise page.'}`}
+                    {total > passed && ` ${total - passed} more ${total - passed === 1 ? 'question' : 'questions'} at this depth.`}
+                  </span>
                 </div>
-                <Link viewTransition className="btn primary lg" to={next ? `/learn/${next.id}` : '/'}>
-                  {next ? `Next: ${next.title}` : 'Back to the curriculum'}
+                <Link viewTransition className="btn primary lg" to={next ? `/learn/${next.id}` : '/study'}>
+                  {next ? `Next: ${next.title}` : 'Go to Practise'}
                   <span className="ico">
                     <Icon name="arrow" size={14} />
                   </span>
@@ -219,11 +229,11 @@ function LessonView({ id }: { id: string }) {
                 <div>
                   <b>Finish this lesson</b>
                   <span>
-                    {Math.max(0, total - passed)} of {total} checks left. Solve them to complete it.
+                    {Math.max(0, total - passed)} of {total} questions left. Answer them all to finish it.
                   </span>
                 </div>
                 <button className="btn primary lg" onClick={() => document.querySelector('.lesson .check:not(.correct):not(.practice)')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
-                  Go to the next check
+                  Go to the next question
                 </button>
                 <button className="btn ghost" aria-pressed={known} onClick={() => progress.know([id], !known)}>
                   {known ? 'Skipped. Put it back on my path' : 'I already know this: skip it'}
@@ -257,7 +267,7 @@ function LessonView({ id }: { id: string }) {
           <>
             <h4 className="eyebrow">Progress</h4>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: 'var(--ink-2)', marginBottom: 8 }}>
-              <span>{done ? 'Complete' : 'Checks solved'}</span>
+              <span>{done ? 'Finished' : 'Questions answered'}</span>
               <span className="num">
                 {Math.min(passed, total)}/{total}
               </span>
@@ -291,8 +301,8 @@ function LessonView({ id }: { id: string }) {
             <path d="M10.5 17.5l4.5 4.5 8.5-9.5" stroke="var(--cd)" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
           </svg>
           <div>
-            <b>Lesson complete</b>
-            <span>{next ? <>Up next: <Link viewTransition to={`/learn/${next.id}`}>{next.title}</Link></> : 'Every check solved.'}</span>
+            <b>Lesson finished</b>
+            <span>{next ? <>Up next: <Link viewTransition to={`/learn/${next.id}`}>{next.title}</Link></> : 'Every question answered.'}</span>
           </div>
         </div>
       )}

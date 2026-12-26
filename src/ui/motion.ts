@@ -42,7 +42,7 @@ export function useCountUp(value: number, ms = 900) {
     const t0 = performance.now()
     const from = 0
     const tick = (t: number) => {
-      const k = Math.min(1, (t - t0) / ms)
+      const k = Math.min(1, Math.max(0, t - t0) / ms)
       setV(Math.round(from + (value - from) * easeOut(k)))
       if (k < 1) raf = requestAnimationFrame(tick)
     }
@@ -82,7 +82,7 @@ export function useRollingText(text: string, ms = 380): string {
     let raf = 0
     const t0 = performance.now()
     const tick = (t: number) => {
-      const k = Math.min(1, (t - t0) / ms)
+      const k = Math.min(1, Math.max(0, t - t0) / ms)
       let i = 0
       set(k >= 1 ? text : text.replace(NUM, () => (A[i] + (B[i] - A[i]) * easeOut(k)).toFixed(dec[i++])))
       if (k < 1) raf = requestAnimationFrame(tick)

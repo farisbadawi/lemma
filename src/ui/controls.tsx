@@ -235,7 +235,8 @@ export function PlayBar({ playing, onPlay, onStep, onReset, speed, onSpeed, coun
       {onSpeed && speed !== undefined && (
         <label className="speed">
           Speed
-          <input type="range" min={1} max={60} value={speed} style={{ ['--fill' as string]: `${((speed - 1) / 59) * 100}%` }} onChange={(e) => onSpeed(+e.target.value)} aria-label="Playback speed" />
+          <input type="range" min={1} max={60} value={speed} style={{ ['--fill' as string]: `${((speed - 1) / 59) * 100}%` }} onChange={(e) => onSpeed(+e.target.value)} aria-label="Playback speed, in steps a second" />
+          <output>{speed} a second</output>
         </label>
       )}
       {counter !== undefined && <span className="counter">{counter}</span>}
