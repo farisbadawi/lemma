@@ -220,6 +220,8 @@ export default function GradCheck() {
             Press Play in Figure 1 to shrink <M>{'\\ca{h}'}</M> from 1 to <M>{'10^{-12}'}</M>. What will the green error curve do?
           </>
         }
+        answer={1}
+        why="At first a smaller h helps, because a curve looks straighter up close. Then h gets so small that the computer's rounding errors take over, and the error climbs again."
         options={['Keep falling all the way', 'Fall, then rise again', 'Stay flat']}
         reveal="Watch the green dot. The shape it traces is why gradient-checking tools use a moderate h, such as 10⁻⁴ in JAX or 10⁻⁶ in PyTorch, rather than one as small as possible."
       />
@@ -237,7 +239,7 @@ export default function GradCheck() {
         </p>
         <MB>{'\\cc{\\frac{dL}{dw}} = \\underbrace{(\\sigma - y)}_{dL/d\\sigma}\\;\\underbrace{\\sigma(1-\\sigma)}_{d\\sigma/dz}\\;\\underbrace{\\cb{x}}_{dz/dw}'}</MB>
         <p>
-          One of the five buttons in the figure is this formula. The other four each contain a classic mistake. In the top plot the ochre line uses the hand formula as its slope: when the formula is wrong, the line
+          One of the five buttons in the figure is this formula. The other four each contain a classic mistake. In the top plot the gold line uses the hand formula as its slope: when the formula is wrong, the line
           cuts across the curve instead of just touching it. Some mistakes are too small to see, which is why we measure.
         </p>
       </Section>

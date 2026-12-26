@@ -252,6 +252,8 @@ export default function Contrastive() {
 
       <Predict
         prompt="Figure 1 starts from random embeddings. Press Play. Where will the six coloured pairs end up on the circle?"
+        answer={1}
+        why="The loss pulls the two halves of a pair together and pushes different pairs apart. On a circle, the way to be far from everyone at once is to spread out evenly."
         options={['All twelve points bunched together', 'Each pair together, the pairs spread evenly around the circle', 'Each pair together, all pairs crowded on one side']}
         reveal="Watch the coloured chords shrink (positives pulled together) while the pairs drift apart (negatives pushed away). The diagonal of the similarity matrix turns dark as it trains."
       />

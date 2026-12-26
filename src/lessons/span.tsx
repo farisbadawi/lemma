@@ -382,6 +382,8 @@ export default function Span() {
             <M>{'c_1\\vv_1 + c_2\\vv_2'}</M> reach now?
           </>
         }
+        answer={1}
+        why="Both arrows now point along one line. However much of each you take, you only ever move along that line."
         options={['Still every point in the plane', 'Only points on one line', 'Only the two arrow tips']}
         reveal="Try to hit the violet target with the sliders, then press Solve for me. With parallel arrows the green span shrinks to a line and the best you can do is the closest point on it."
       />

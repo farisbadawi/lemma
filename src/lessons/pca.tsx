@@ -189,6 +189,8 @@ export default function PCA() {
             line doing?
           </>
         }
+        answer={0}
+        why="Each point's distance from the centre is fixed. Whatever is not used up by the gap has to lie along the line. So the shortest gaps come with the largest spread along the line."
         options={['It is at its largest', 'It is at its smallest', 'No particular relation']}
         reveal="Watch the last violet readout row: variance plus error never changes, so when one is smallest the other is largest. Snap to PC1 lands on that angle."
       />

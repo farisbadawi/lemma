@@ -388,6 +388,7 @@ export default function MoE() {
 
       <Predict
         prompt="In Figure 1, Expert 1 attracts 6 of the 16 tokens but has room for only 4. What happens to the other two?"
+        answer={1}
         options={['They wait for the next batch', 'They skip the expert and continue unchanged', 'They move to their second-choice expert']}
         reveal="Look above the dashed rim of Expert 1. With top-1 routing the late arrivals get no expert output at all; the residual connection carries them past the layer unchanged."
       />

@@ -296,7 +296,7 @@ export default function Gmm() {
         <p>
           A <strong>Gaussian mixture model</strong> (GMM) says: the data came from <M>K</M> bell-shaped clouds. Each cloud has its own centre, its own shape and tilt (its{' '}
           <Term t="covariance">covariance</Term>), and its own share of the points (its weight). Instead of a label, each point gets a probability for each cloud, called its <em>responsibility</em>.
-          In the figure, a point that is 70% vermilion and 30% blue is drawn in exactly that blend of colours.
+          In the figure, a point that is 70% red and 30% blue is drawn in exactly that blend of colours.
         </p>
         <p>
           The fitting method, <strong>expectation maximization</strong> (EM), alternates two steps like k-means does. <strong>E step</strong>: with the clouds fixed, compute every point’s
@@ -307,10 +307,11 @@ export default function Gmm() {
       <Predict
         prompt={
           <>
-            Every component starts as a unit circle (the solid ellipse marks one standard deviation). The vermilion one sits near the tilted cluster on the left. After EM converges, what will its
+            Every component starts as a unit circle (the solid ellipse marks one standard deviation). The red one sits near the tilted cluster on the left. After EM converges, what will its
             ellipse look like?
           </>
         }
+        answer={1}
         options={['The same circle, just moved', 'Stretched and tilted along the cluster', 'Shrunk to a dot on one point']}
         reveal="Press Play. Each M step refits the covariance from the points the component is responsible for, so the ellipse takes on the cluster’s shape. Try Random start a few times too, and watch the ℓ chart."
       />
@@ -363,7 +364,7 @@ export default function Gmm() {
               Squared distances from the probe: <M>{'\\ca{4}'}</M>, <M>{'\\cb{4}'}</M> and <M>{'\\cd{2.5^2 = 6.25}'}</M>. With <M>{'\\boldsymbol\\Sigma = I'}</M>, <M>{'|\\boldsymbol\\Sigma| = 1'}</M>.
             </li>
             <li>
-              Densities: <M>{'\\tfrac{1}{2\\pi}e^{-4/2} = 0.159 \\times 0.135 = 0.0215'}</M> for vermilion and blue, <M>{'\\tfrac{1}{2\\pi}e^{-6.25/2} = 0.159 \\times 0.0439 = 0.0070'}</M> for green.
+              Densities: <M>{'\\tfrac{1}{2\\pi}e^{-4/2} = 0.159 \\times 0.135 = 0.0215'}</M> for red and blue, <M>{'\\tfrac{1}{2\\pi}e^{-6.25/2} = 0.159 \\times 0.0439 = 0.0070'}</M> for green.
             </li>
             <li>
               Times <M>{'\\pi_k = \\tfrac13'}</M>: <M>{'\\ca{0.0072}, \\cb{0.0072}, \\cd{0.0023}'}</M>, which sum to <M>{'0.0167'}</M>. This is the first line of the live box.

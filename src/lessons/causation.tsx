@@ -435,6 +435,8 @@ export default function Causation() {
 
       <Predict
         prompt="Figure 1 shows 150 days. If you look only at days within the same narrow temperature band, what happens to the correlation between ice cream sales and drownings?"
+        answer={1}
+        why="Heat drives both. Once you compare only days with about the same temperature, the thing that linked ice cream and drownings is gone, so almost no link is left."
         options={['Stays strongly positive', 'Drops to about zero', 'Becomes strongly negative']}
         reveal="Turn on “Split days by temperature” and add bands. Then give ice cream a real effect with β and split again."
       />

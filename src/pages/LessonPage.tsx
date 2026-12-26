@@ -14,9 +14,20 @@ import { Icon, Seg } from '../ui/controls'
 import { LessonCtx, useVisit, withOrder } from '../ui/lesson'
 import { celebrate, chime, drawIn } from '../ui/motion'
 import { StatusGlyph } from '../ui/Status'
+import { loadPlain } from '../content/plain'
+import { PlainWords, SymbolsButton } from '../ui/Plain'
 
 const cache: Record<string, ComponentType> = {}
-const lessonComp = (id: string) => (cache[id] ??= lazy(() => LESSONS[id]().then((m) => ({ default: withOrder(m.default as () => React.ReactNode) }))))
+const lessonComp = (id: string) => (cache[id] ??= lazy(() => Promise.all([LESSONS[id](), loadPlain()]).then(([m]) => ({ default: withOrder(m.default as () => React.ReactNode) }))))
+
+/** The plain-words opening needs no figures, so it is readable while they are being prepared. */
+function Opening({ id }: { id: string }) {
+  return (
+    <div style={{ minHeight: '100dvh' }} aria-busy="true">
+      <PlainWords id={id} />
+    </div>
+  )
+}
 
 export default function LessonPage() {
   const { id = 'vectors' } = useParams()
@@ -62,7 +73,7 @@ function LessonView({ id }: { id: string }) {
     // A link to one mastery task lands on it; otherwise you return to where you stopped reading.
     requestAnimationFrame(() => (jump ? document.getElementById('mastery')?.scrollIntoView({ behavior: 'instant' as ScrollBehavior }) : window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior })))
     // Blocks rise in as they enter the viewport.
-    const blocks = [...document.querySelectorAll<HTMLElement>('.lesson .question, .lesson h2, .lesson .figure, .lesson .predict, .lesson .check, .lesson .worked, .lesson details.deeper, .lesson .callout, .lesson .deriv, .lesson .inml, .lesson .mistakes, .lesson .mb')]
+    const blocks = [...document.querySelectorAll<HTMLElement>('.lesson .question, .lesson h2, .lesson .figure, .lesson .predict, .lesson .check, .lesson .worked, .lesson details.deeper, .lesson .callout, .lesson .deriv, .lesson .inml, .lesson .mistakes, .lesson .mb')].filter((b) => !b.closest('.plain'))
     const rv = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), e.target.classList.contains('figure') && drawIn(e.target), rv.unobserve(e.target))), { rootMargin: '0px 0px -6% 0px' })
     blocks.forEach((b) => (b.classList.add('rv'), rv.observe(b)))
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-30% 0px -60% 0px' })
@@ -184,8 +195,9 @@ function LessonView({ id }: { id: string }) {
 
         {Comp ? (
           <LessonCtx.Provider value={{ id }}>
-            <Suspense fallback={<div className="empty-state" style={{ marginTop: 40 }}>Loading lesson…</div>}>
+            <Suspense fallback={<Opening id={id} />}>
               <Loaded key={level} onReady={() => setLoaded(true)}>
+                <PlainWords id={id} />
                 <Comp />
                 {extra?.idea && (
                   <p className="idea">
@@ -294,6 +306,7 @@ function LessonView({ id }: { id: string }) {
           </>
         )}
       </aside>
+      {loaded && <SymbolsButton id={id} />}
       {toast && (
         <div className={'toast' + (toast === 'out' ? ' out' : '')} role="status">
           <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">

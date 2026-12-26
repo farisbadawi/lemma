@@ -227,7 +227,7 @@ function GraphView({ mu, sigma, eps, z, g, direct }: { mu: number; sigma: number
     </g>
   )
   const edge = (a: number[], b: number[]) => <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="var(--ink-4)" strokeWidth={1.2} />
-  /** Backward flow: an ochre arrow drawn just above the edge, pointing from b back to a. */
+  /** Backward flow: a gold arrow drawn just above the edge, pointing from b back to a. */
   const back = (a: number[], b: number[], text: string, dy = -10) => {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1])
     const ux = (b[0] - a[0]) / L
@@ -511,6 +511,8 @@ export default function VAE() {
             For point A, drag <M>{'\\ca{\\sigma_1}'}</M> down toward 0.05. What happens to the two parts of the ELBO?
           </>
         }
+        answer={0}
+        why="A narrower cloud makes the code more exact, so rebuilding gets easier. But the cloud now looks less like the standard round one, and the KL part charges for that."
         options={['Reconstruction improves, KL penalty grows', 'Both improve', 'Both get worse']}
         reveal="Then press Play with β = 1, β = 0 and β = 4 and compare the shapes of the clouds and the shading."
       />
@@ -622,11 +624,11 @@ export default function VAE() {
             ['\\frac{\\partial \\mathrm{KL}}{\\partial \\mu} = \\mu, \\qquad \\frac{\\partial \\mathrm{KL}}{\\partial \\sigma} = \\sigma - \\frac1\\sigma', 'Differentiate the closed form; no sampling needed.'],
           ]}
         />
-        <Predict prompt="Switch Figure 2 to 'Draw z directly' and press Play. Where will μ and σ end up?" options={['At the data (μ ≈ 1.2, small σ)', 'At the prior (μ ≈ 0, σ ≈ 1)', 'They will not move']} reveal="Only the KL gradient survives the sampling step, so the encoder ignores the data." />
+        <Predict prompt="Switch Figure 2 to 'Draw z directly' and press Play. Where will μ and σ end up?" answer={1} options={['At the data (μ ≈ 1.2, small σ)', 'At the prior (μ ≈ 0, σ ≈ 1)', 'They will not move']} reveal="Only the KL gradient survives the sampling step, so the encoder ignores the data." />
         <ReparamFigure no="2" />
         <p>
-          The blue curve is the reconstruction loss for each possible code, the ochre tangent its slope at the current draw. Each Gradient step uses one draw, so the path is noisy, yet on
-          average it heads to the right place. With direct sampling, the ochre gradient reaches <M>z</M> and stops; the encoder only feels the KL pull and settles on the prior.
+          The blue curve is the reconstruction loss for each possible code, the gold tangent its slope at the current draw. Each Gradient step uses one draw, so the path is noisy, yet on
+          average it heads to the right place. With direct sampling, the gold gradient reaches <M>z</M> and stops; the encoder only feels the KL pull and settles on the prior.
         </p>
       </Section>
 

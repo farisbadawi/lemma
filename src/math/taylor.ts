@@ -29,7 +29,7 @@ export const TFNS: TFn[] = [
     label: 'sin x',
     tex: '\\sin x',
     f: Math.sin,
-    d: (k, x) => Math.sin(x + (k * Math.PI) / 2),
+    d: (k, x) => [Math.sin(x), Math.cos(x), -Math.sin(x), -Math.cos(x)][k % 4], // exact zeros at x = 0
     dom: [-7, 7, -2.6, 2.6],
     a0: 0,
     x0: 2,

@@ -543,6 +543,7 @@ export default function ExpLog() {
 
       <Predict
         prompt={<>Before touching the figure: <M>{'2^3 \\cdot 2^4 = 2^{\\,?}'}</M></>}
+        answer={0}
         options={['7', '12', '64']}
         reveal="Count factors: three 2s next to four 2s make seven 2s, so the exponents add. Set a = 3, c = 4 in Figure 1."
       />
@@ -585,7 +586,7 @@ export default function ExpLog() {
               <M>{'10^5 / 10^2 = 10^{5-2} = 1000'}</M>. In Figure 1 choose the quotient rule, base 10, a = 5, c = 2: two pairs cancel.
             </li>
             <li>
-              <M>{'\\log_2 4 = 2'}</M>, because <M>{'2^2 = 4'}</M>. In Figure 2 with base 2, drag the vermilion point to x = 2: its green mirror image reads <M>{'(4, 2)'}</M>.
+              <M>{'\\log_2 4 = 2'}</M>, because <M>{'2^2 = 4'}</M>. In Figure 2 with base 2, drag the red point to x = 2: its green mirror image reads <M>{'(4, 2)'}</M>.
             </li>
           </ol>
         </Worked>

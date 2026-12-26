@@ -84,7 +84,7 @@ export function MarginFigure({ no }: { no?: string }) {
             ]}
           />
           <div className="hint">
-            Drag any point. Ringed points are the support vectors: move an unringed one (on its own side, without entering the band) and the line does not budge. Ochre dashes show slack{' '}
+            Drag any point. Ringed points are the support vectors: move an unringed one (on its own side, without entering the band) and the line does not budge. Gold dashes show slack{' '}
             <M>{'\\cc{\\xi_i}'}</M>, how far a point sits on the wrong side of its edge of the street.
           </div>
         </>
@@ -286,8 +286,9 @@ export default function Svm() {
 
       <Predict
         prompt="In Figure 1, drag an unringed point around (keep it on its own side and out of the violet band). What happens to the line?"
+        answer={1}
         options={['It shifts a little toward the point', 'Nothing at all', 'It rotates to stay equally far from every point']}
-        reveal="Nothing. Only the ringed support vectors touch the street, so only they enter the solution. Now drag a ringed point: the street pivots and narrows or widens immediately."
+        reveal="Only the ringed support vectors touch the street, so only they enter the solution. Now drag a ringed point: the street pivots and narrows or widens immediately."
       />
       <MarginFigure no="1" />
 

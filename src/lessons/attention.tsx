@@ -221,7 +221,7 @@ export function AttentionFigure({ no }: { no?: string }) {
           </div>
           <div className="hint">
             Drag a word. Violet arrows run from the <span className="c-a">query</span> to every key, thicker for larger weight. The <span className="c-d">green arrow</span> is its output: a weighted
-            average of the <span className="c-c">ochre value points</span>, so it always lands inside their hull. Hover or tab through <M>A</M> to see any cell worked out; click to make that row the query.
+            average of the <span className="c-c">gold value points</span>, so it always lands inside their hull. Hover or tab through <M>A</M> to see any cell worked out; click to make that row the query.
           </div>
         </div>
       </div>
@@ -381,6 +381,7 @@ export default function Attention() {
       </Section>
       <Predict
         prompt="Turn on the causal mask, which stops each word from looking at later words. What will the first row of A (the query “the”) become?"
+        answer={1}
         options={['Four equal weights of 0.25', 'A single 1 on “the” itself', 'All zeros']}
         reveal="“the” may only look at positions up to its own, which is just itself. Softmax over a single finite score returns 1, whatever the score is."
       />

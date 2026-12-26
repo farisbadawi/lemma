@@ -415,6 +415,7 @@ export default function LanguageModels() {
 
       <Predict
         prompt="Choose the Cold preset (temperature 0.3) and press Play. What will the generated text look like?"
+        answer={1}
         options={['Like the story, only more varied', 'The same few words over and over', 'Random letters']}
         reveal="Low temperature piles almost all probability onto the single most likely next character, so the model keeps retracing its favourite path. Then try Hot."
       />

@@ -292,6 +292,7 @@ export default function Graphs() {
 
       <Predict
         prompt={<>Q starts above and to the right of P. Keep Q at the same height but drag it further to the right. What happens to the slope?</>}
+        answer={1}
         options={['It gets bigger', 'It gets smaller', 'It stays the same']}
         reveal="The rise stays the same while the run grows, so rise ÷ run shrinks and the line flattens. Try it with Q in Figure 1."
       />

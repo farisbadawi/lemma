@@ -556,7 +556,7 @@ export default function Notation() {
         </p>
         <MB>{'\\sum_{i=\\ca{1}}^{\\ca{4}} \\cb{i^2} = \\cb{1^2} + \\cb{2^2} + \\cb{3^2} + \\cb{4^2} = 1 + 4 + 9 + 16 = \\cd{30}'}</MB>
         <p>
-          Read it as “the sum, for <M>i</M> from 1 to 4, of <M>i</M> squared”. There are three parts. The <span className="c-a">vermilion numbers</span> under and over the sigma are where
+          Read it as “the sum, for <M>i</M> from 1 to 4, of <M>i</M> squared”. There are three parts. The <span className="c-a">red numbers</span> under and over the sigma are where
           the counter <M>i</M> starts and stops. The <span className="c-b">blue term</span> says what to add, written in terms of <M>i</M>. The <span className="c-d">green result</span> is
           a single number.
         </p>
@@ -568,6 +568,7 @@ export default function Notation() {
             Before touching the figure: what is <M>{'\\sum_{i=1}^{4} 2^i'}</M>?
           </>
         }
+        answer={1}
         options={['16', '30', '31']}
         reveal="Pick the term 2^i with bounds 1 to 4 and read the expansion: 2 + 4 + 8 + 16 = 30. Then move the start to 0 and it becomes 31, because 2⁰ = 1 joins the sum."
       />

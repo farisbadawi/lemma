@@ -285,7 +285,7 @@ export function FanFigure({ no }: { no?: string }) {
             {Math.hypot(g[0], g[1]) < 1e-6
               ? 'You are at the minimum: the full gradient is zero, yet every batch still points somewhere. This is why constant-rate SGD never sits still.'
               : B === Nn
-                ? 'B = N: every batch is the whole dataset, so all arrows coincide with the ochre one.'
+                ? 'B = N: every batch is the whole dataset, so all arrows coincide with the gold one.'
                 : 'The dashed circle has the predicted typical scatter as its radius. Quadruple B and it roughly halves.'}
           </div>
         </>
@@ -335,7 +335,7 @@ export function FanFigure({ no }: { no?: string }) {
         }}
       </Plot>
       <div className="hint" style={{ marginTop: 6 }}>
-        Arrows show the step direction <M>{'-g'}</M>, all drawn to one scale. Ochre: the full gradient. Violet: one arrow per batch. Green dashes: the average of the violet arrows.
+        Arrows show the step direction <M>{'-g'}</M>, all drawn to one scale. Gold: the full gradient. Violet: one arrow per batch. Green dashes: the average of the violet arrows.
       </div>
     </Figure>
   )
@@ -372,6 +372,8 @@ export default function Sgd() {
             which has the lowest loss?
           </>
         }
+        answer={1}
+        why="In one epoch, full batch takes a single step. The others take many slightly noisy steps for the same amount of reading, so they get much further."
         options={['Full batch: its gradient is exact', 'SGD or mini-batch: they have stepped many times', 'All three tie']}
         reveal="Press Play and pause at epoch 1. Then flip the chart to 'Loss per update' and compare again."
       />
@@ -422,8 +424,8 @@ export default function Sgd() {
         </p>
         <FanFigure no="2" />
         <p>
-          The arrows scatter, but around the ochre arrow, never off to one side. Statisticians call an estimate like this <strong>unbiased</strong>: wrong on any single draw, right on
-          average. Press Play to draw more batches and watch the green average settle onto the ochre arrow.
+          The arrows scatter, but around the gold arrow, never off to one side. Statisticians call an estimate like this <strong>unbiased</strong>: wrong on any single draw, right on
+          average. Press Play to draw more batches and watch the green average settle onto the gold arrow.
         </p>
         <Worked>
           <p style={{ margin: 0 }}>
@@ -440,7 +442,7 @@ export default function Sgd() {
               Full gradient (average of all four): <M>{'(-44/4,\\ -22/4) = (-11,\\ -5.5)'}</M>.
             </li>
             <li>
-              Batch <M>{'\\{1, 2\\}'}</M>: <M>{'\\big((0-6)/2,\\ (-2-6)/2\\big) = (-3, -4)'}</M>. The other five batches give <M>{'(-4,-3),\\ (-15,-6),\\ (-7,-5),\\ (-18,-8),\\ (-19,-7)'}</M>.
+              Batch <M>{'\\{1, 2\\}'}</M>: <M>{'\\big((0-6)/2,\\ (-2-6)/2\\big) = (-3, -4)'}</M>. The other five batches give <M>{'(-4,-3)'}</M>, <M>{'(-15,-6)'}</M>, <M>{'(-7,-5)'}</M>, <M>{'(-18,-8)'}</M> and <M>{'(-19,-7)'}</M>.
             </li>
             <li>
               Average of the six batch gradients: <M>{'(-66/6,\\ -33/6) = (-11,\\ -5.5)'}</M>. Exactly the full gradient.
@@ -481,7 +483,7 @@ export default function Sgd() {
 
       <Section id="settle" no="§4" title="Why SGD never quite stops">
         <p>
-          At the minimum the full gradient is zero, but unless the model fits every example exactly, the individual example gradients are not: they only cancel on average. Go to the minimum in Figure 2 and the ochre arrow vanishes
+          At the minimum the full gradient is zero, but unless the model fits every example exactly, the individual example gradients are not: they only cancel on average. Go to the minimum in Figure 2 and the gold arrow vanishes
           while the violet ones keep pointing everywhere.
         </p>
         <MB>{'\\cc{\\nabla L(\\theta^\\star)} = \\frac1N\\sum_i \\nabla\\ell_i(\\theta^\\star) = \\mathbf 0 \\qquad\\text{but}\\qquad \\nabla\\ell_i(\\theta^\\star) \\neq \\mathbf 0'}</MB>

@@ -142,8 +142,8 @@ export function CoinFigure({ no }: { no?: string }) {
             {!n
               ? 'With no data every θ is equally likely: L(θ) = 1.'
               : Math.abs(theta - mle) < 0.006
-                ? 'At the peak. The ochre tangent on ℓ is flat: no small move of θ makes the data more probable.'
-                : `The ochre slope is ${score > 0 ? 'positive, so moving θ right' : 'negative, so moving θ left'} makes the data more probable.`}
+                ? 'At the peak. The gold tangent on ℓ is flat: no small move of θ makes the data more probable.'
+                : `The gold slope is ${score > 0 ? 'positive, so moving θ right' : 'negative, so moving θ left'} makes the data more probable.`}
           </div>
         </>
       }
@@ -386,7 +386,7 @@ export function GaussFigure({ no }: { no?: string }) {
           <div className="hint">
             {Math.abs(mu - fit.mu) < 0.02
               ? 'μ = x̄: the top of ℓ and the bottom of the squared error, at the same place. Now change σ: the peak gets sharper or flatter but never moves.'
-              : 'Drag μ (or a data point) and watch the vermilion line: as ℓ climbs, squared error falls, and they turn around at the same μ.'}
+              : 'Drag μ (or a data point) and watch the red line: as ℓ climbs, squared error falls, and they turn around at the same μ.'}
           </div>
         </>
       }
@@ -473,6 +473,8 @@ export default function MLE() {
             The 10 flips below contain 7 heads. Which <M>{'\\ca{\\theta}'}</M> makes the product of all the bars as large as possible?
           </>
         }
+        answer={1}
+        why="The best explanation of 7 heads in 10 flips is a coin that lands heads 7 times in 10. Any higher and the 3 tails become too unlikely. Any lower and the 7 heads do."
         options={['θ = 0.5, a fair coin', 'θ = 0.7', 'θ close to 1']}
         reveal="Drag θ across. Raising it lengthens 7 bars but shortens 3; watch where the trade-off balances."
       />
@@ -526,7 +528,7 @@ export default function MLE() {
 
       <Section id="derivation" no="§4" title="Deriving the MLE: set the slope to zero">
         <p>
-          At the top of a smooth hill the slope is zero. That is the flat ochre tangent in Figure 1. So differentiate <M>{'\\ell'}</M> and solve for where the derivative vanishes.
+          At the top of a smooth hill the slope is zero. That is the flat gold tangent in Figure 1. So differentiate <M>{'\\ell'}</M> and solve for where the derivative vanishes.
         </p>
         <Steps
           rows={[

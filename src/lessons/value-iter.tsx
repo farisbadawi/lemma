@@ -18,7 +18,7 @@ const cellsOf = (id: WorldId) => {
 const mkWorld = (cells: Cell[], start: number, slip: number, stepR = -0.04): World => ({ w: 6, h: 4, cells, start, slip, stepR, goalR: 1, pitR: -1 })
 const worldSeg = (v: WorldId, on: (w: WorldId) => void) => <Seg value={v} label="World" options={(Object.keys(WORLDS) as WorldId[]).map((k) => ({ v: k, l: WORLDS[k].l }))} onChange={on} />
 
-/** The four one-step lookaheads Q(s,a) as bars; the winner (the max) is vermilion. */
+/** The four one-step lookaheads Q(s,a) as bars; the winner (the max) is red. */
 function QBars({ q }: { q: number[] }) {
   const g = useGlide(q, 1e-4, 300)
   const best = bestActions(q, 1e-6)
@@ -107,7 +107,7 @@ export function ValueIterationFigure({ no }: { no?: string }) {
           {focus !== null ? (
             <>
               <div className="hint">
-                Backup for the outlined cell. Each bar is one arrow’s lookahead <M>{'Q_k(s,a)'}</M>; the new value is the largest, in vermilion.
+                Backup for the outlined cell. Each bar is one arrow’s lookahead <M>{'Q_k(s,a)'}</M>; the new value is the largest, in red.
               </div>
               <QBars q={qValues(W, run.V, focus, st.gamma)} />
               <div className="live" dangerouslySetInnerHTML={{ __html: tex(backupTex(W, run.V, focus, st.gamma, k), true) }} />
@@ -336,6 +336,8 @@ export default function ValueIter() {
 
       <Predict
         prompt={<>All values start at 0. Press Sweep once. Which tiles turn green (positive)?</>}
+        answer={0}
+        why="One sweep looks only one step ahead. So only tiles that can reach the goal in one move see its reward. The others still see zeros and the small cost of a step."
         options={['Only the tiles next to the goal', 'Every tile on the best route', 'All tiles equally']}
         reveal="Then keep pressing Sweep and watch the green front advance one tile per sweep."
       />
@@ -357,7 +359,7 @@ export default function ValueIter() {
         <MB>{"\\cd{V_{k+1}(s)} \\leftarrow \\max_{\\ca{a}} \\sum_{s'} \\cb{P(s' \\mid s, \\ca{a})}\\,\\big[\\cb{R(s')} + \\ce{\\gamma}\\,\\cd{V_k(s')}\\big]"}</MB>
         <p>
           Once values settle, the best policy is to point each arrow at the largest lookahead, <M>{'\\ca{\\pi^*(s)} = \\arg\\max_a Q(s,a)'}</M> (“arg max” means the action that wins, not
-          its score). The vermilion arrows in Figure 1 are exactly this, recomputed after every sweep.
+          its score). The red arrows in Figure 1 are exactly this, recomputed after every sweep.
         </p>
       </Section>
 

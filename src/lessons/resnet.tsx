@@ -372,12 +372,13 @@ export default function ResNet() {
 
       <Predict
         prompt="A plain 30-layer ReLU network with ordinary small random weights. What fraction of the output's gradient reaches layer 0?"
+        answer={2}
         options={['About the same (within 10×)', 'About 1/100', 'Less than 1/10,000']}
         reveal="The default settings answer it: about 2.6 × 10⁻⁵ for the plain net. The residual net, with the same weights, loses none of it: about 1.8 times the output’s gradient arrives. Replay the backward pass to watch the signal travel."
       />
       <GradFlowFigure no="1" />
       <p>
-        On a log scale an exponential decay is a straight ramp, which is exactly what the vermilion bars show. Moving <M>{'\\ca{g}'}</M> tilts the ramp up or down; only one value
+        On a log scale an exponential decay is a straight ramp, which is exactly what the red bars show. Moving <M>{'\\ca{g}'}</M> tilts the ramp up or down; only one value
         flattens it. The green bars move far less: at <M>{'\\ca{g} = 4'}</M> with 30 layers the residual gradient grows about 180 times, the plain one about 10¹⁴ times.
       </p>
 

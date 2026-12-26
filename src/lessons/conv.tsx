@@ -358,6 +358,8 @@ export default function Conv() {
             Figure 2 starts with the “Edge x” kernel. Where in the output will the numbers be far from zero?
           </>
         }
+        answer={1}
+        why="This kernel compares the pixels on the left with those on the right, so it gives 0 wherever the picture does not change from left to right. Only left and right edges light up."
         options={['Everywhere inside the square', 'Along the left and right sides of the square, and more weakly at the two ends of the bar', 'Along the top and bottom of the square and the bar']}
         reveal="Press Fill all. Then switch to “Edge y” and compare: that kernel subtracts the row above from the row below."
       />

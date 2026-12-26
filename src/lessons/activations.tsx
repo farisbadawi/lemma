@@ -354,7 +354,7 @@ export function BendFigure({ no }: { no?: string }) {
           <Readout
             rows={[
               ['Probe point', `(${fmt(st.p[0])}, ${fmt(st.p[1])})`],
-              ['Predicted side', <span style={{ color: cls ? 'var(--ca)' : 'var(--cb)' }}>{cls ? 'vermilion (g > 0)' : 'blue (g < 0)'}</span>],
+              ['Predicted side', <span style={{ color: cls ? 'var(--ca)' : 'var(--cb)' }}>{cls ? 'red (g > 0)' : 'blue (g < 0)'}</span>],
             ]}
           />
           <div className="hint">
@@ -438,8 +438,10 @@ export default function Activations() {
             Pick tanh and drag <M>{'\\ca{z}'}</M> to 4. What share of the incoming gradient does the neuron pass back?
           </>
         }
+        answer={2}
+        why="At z = 4 the tanh curve is almost flat, and a flat curve passes back almost nothing."
         options={['Almost all of it', 'About half', 'Less than 1%']}
-        reveal="Use the z = 4 button. The ochre slope is 0.0013, so 0.13% gets through. The grey bands mark every z where less than 5% does."
+        reveal="Use the z = 4 button. The gold slope is 0.0013, so 0.13% gets through. The grey bands mark every z where less than 5% does."
       />
       <CurveFigure no="1" />
 
@@ -604,7 +606,7 @@ export default function Activations() {
         </p>
         <ol>
           <li>
-            Full ReLU (<M>{'t = 1'}</M>): <M>{'z_1 = 1.5,\\ h_1 = 1.5'}</M>; <M>{'z_2 = -0.5,\\ h_2 = 0'}</M>. So <M>{'g = 1.5 + 0 - 1.2 = 0.3 > 0'}</M>: vermilion.
+            Full ReLU (<M>{'t = 1'}</M>): <M>{'z_1 = 1.5,\\ h_1 = 1.5'}</M>; <M>{'z_2 = -0.5,\\ h_2 = 0'}</M>. So <M>{'g = 1.5 + 0 - 1.2 = 0.3 > 0'}</M>: red.
           </li>
           <li>
             Linear (<M>{'t = 0'}</M>): <M>{'h_2 = -0.5'}</M> now counts. <M>{'g = 1.5 - 0.5 - 1.2 = -0.2 < 0'}</M>: blue.

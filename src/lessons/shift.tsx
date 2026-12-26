@@ -266,9 +266,9 @@ export function CovariateFigure({ no, sh }: { no?: string; sh: CovShared }) {
             ]}
           />
           <div className="hint">
-            Error is the squared gap between the <span className="c-d">green line</span> and the white curve, averaged over the inputs. The <span className="c-a">coral sticks</span> show that gap
-            where deployment inputs fall, brighter where they are more common. Drag the <span className="c-a">coral diamond</span> under the plot to move them and the{' '}
-            <span className="c-a">coral dot</span> to spread them.
+            Error is the squared gap between the <span className="c-d">green line</span> and the white curve, averaged over the inputs. The <span className="c-a">red sticks</span> show that gap
+            where deployment inputs fall, brighter where they are more common. Drag the <span className="c-a">red diamond</span> under the plot to move them and the{' '}
+            <span className="c-a">red dot</span> to spread them.
           </div>
         </>
       }
@@ -367,7 +367,7 @@ export function WeightsFigure({ no, sh }: { no?: string; sh: CovShared }) {
           {on && md.ess < 5 && <span className="badge warn">Refit rests on about {fmt(md.ess, 1)} examples</span>}
           {on && md.ess >= 10 && <span className="badge ok">Weight is spread over many examples</span>}
           <div className="hint">
-            A dot's size is its weight: how much it counts in the refit. When the faint <span className="c-c">amber lines</span> fan out, press New sample and watch the refit jump. Past the
+            A dot's size is its weight: how much it counts in the refit. When the faint <span className="c-c">gold lines</span> fan out, press New sample and watch the refit jump. Past the
             hatched edge there are no examples for the weights to re-use.
           </div>
         </>
@@ -576,11 +576,11 @@ export function LabelFigure({ no }: { no?: string }) {
           </Plot>
           <div style={cap}>
             Across: the probability the model states. Up: how often such cases really are positive. <span style={{ color: 'var(--cd)' }}>Green</span>: as trained.{' '}
-            <span style={{ color: 'var(--cc)' }}>Amber</span>: after the correction. Dashed diagonal: the two agree. Drag the <span style={{ color: 'var(--ca)' }}>coral dot</span> to pick a case.
+            <span style={{ color: 'var(--cc)' }}>Gold</span>: after the correction. Dashed diagonal: the two agree. Drag the <span style={{ color: 'var(--ca)' }}>red dot</span> to pick a case.
           </div>
         </div>
       </div>
-      <div style={{ ...cap, textAlign: 'left' as const, marginTop: 16 }}>The prior correction for the coral dot's case. The mix factor is the deployment class odds over the training class odds.</div>
+      <div style={{ ...cap, textAlign: 'left' as const, marginTop: 16 }}>The prior correction for the red dot's case. The mix factor is the deployment class odds over the training class odds.</div>
       <div
         className="live"
         style={{ marginTop: 6 }}
@@ -650,7 +650,8 @@ export default function Shift() {
       </Section>
 
       <Predict
-        prompt="In Figure 1 the green line was fitted to the blue training dots, whose inputs are centred at 4. The deployment inputs (coral) are centred at 6, two units away. Slide them to 8, twice as far. The white true curve stays put. What happens to the model's average error on deployment inputs?"
+        prompt="In Figure 1 the green line was fitted to the blue training dots, whose inputs are centred at 4. The deployment inputs (red) are centred at 6, two units away. Slide them to 8, twice as far. The white true curve stays put. What happens to the model's average error on deployment inputs?"
+        answer={2}
         options={['It stays about the same', 'It roughly doubles', 'It grows more than ten times']}
         reveal={
           <>
@@ -664,12 +665,12 @@ export default function Shift() {
       <Section id="math" no="§2" title="The mathematics of covariate shift">
         <p>
           Write <M>x</M> for an input and <M>{'\\ell(x)'}</M> for the model's <Term t="loss">loss</Term> at that input: here, the squared gap between the green line and the white curve.
-          Two densities say how common each input is: <M>{'\\cb{p_{\\text{train}}(x)}'}</M>, the blue hump, and <M>{'\\ca{p_{\\text{deploy}}(x)}'}</M>, the coral hump.
+          Two densities say how common each input is: <M>{'\\cb{p_{\\text{train}}(x)}'}</M>, the blue hump, and <M>{'\\ca{p_{\\text{deploy}}(x)}'}</M>, the red hump.
         </p>
         <MB>{'\\text{error at deployment} = \\sum_x \\ca{p_{\\text{deploy}}(x)}\\;\\ell(x)'}</MB>
         <p>
           In words: visit every possible input, take the model's loss there, and count it by how often that input turns up at deployment. (For a continuous input the sum becomes an
-          integral. The idea is the same.) The training error is the same formula with the blue hump in place of the coral one.
+          integral. The idea is the same.) The training error is the same formula with the blue hump in place of the red one.
         </p>
         <p>Covariate shift is the case where only the humps differ:</p>
         <MB>{'\\cb{p_{\\text{train}}(x)} \\neq \\ca{p_{\\text{deploy}}(x)}, \\qquad p_{\\text{train}}(y \\mid x) = p_{\\text{deploy}}(y \\mid x)'}</MB>
@@ -678,7 +679,7 @@ export default function Shift() {
           rule. The second equation says both worlds share it, so <M>{'\\ell(x)'}</M> is the same function in both.
         </p>
         <p>
-          Training made the blue-weighted sum small. Nothing made the loss small where the blue hump is flat, and that is exactly where the coral sticks in Figure 1 grow long.
+          Training made the blue-weighted sum small. Nothing made the loss small where the blue hump is flat, and that is exactly where the red sticks in Figure 1 grow long.
         </p>
       </Section>
 
@@ -801,7 +802,7 @@ export default function Shift() {
           ]}
         />
         <p>
-          In words: the average loss at deployment equals a <em>weighted</em> average loss over the training examples. The weight <M>{'\\cc{w(x)}'}</M> is the height of the coral hump
+          In words: the average loss at deployment equals a <em>weighted</em> average loss over the training examples. The weight <M>{'\\cc{w(x)}'}</M> is the height of the red hump
           over the height of the blue hump at that input. Inputs deployment sends more often than training did get weights above 1. Inputs it rarely sends get weights near 0.
         </p>
         <Worked title="Worked example: weights by hand">
@@ -839,12 +840,13 @@ export default function Shift() {
         </p>
         <Predict
           prompt="Figure 3 is Figure 1 with the weights switched on. Drag the deployment inputs far to the right, past the last blue dot. What happens to the weights?"
+          answer={1}
           options={['They grow until the fit is right', 'One or two dots take almost all', 'They even out']}
           reveal="One or two dots at the right edge take almost all the weight, and the effective sample size falls toward 1. The refit becomes a line through one or two noisy points. Press New sample a few times and it swings wildly, sometimes better than the plain fit and sometimes far worse."
         />
         <WeightsFigure no="3" sh={sh} />
         <p>
-          With the deployment centre at 6 the humps overlap, the weight is shared by a dozen examples, and the amber line tilts to hug the curve where deployment needs it. Slide to 8
+          With the deployment centre at 6 the humps overlap, the weight is shared by a dozen examples, and the gold line tilts to hug the curve where deployment needs it. Slide to 8
           and the picture falls apart, even though the formula is the same.
         </p>
         <p>

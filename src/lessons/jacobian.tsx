@@ -157,7 +157,7 @@ export function WarpFigure({ no }: { no?: string }) {
             ]}
           />
           <div className="hint" style={{ marginTop: 8 }}>
-            The green patch {growth}. {Wp.note} Tint: ochre cells grew, blue cells shrank.
+            The green patch {growth}. {Wp.note} Tint: gold cells grew, blue cells shrank.
           </div>
         </div>
       </div>
@@ -301,7 +301,7 @@ export default function Jacobian() {
           disappears: a tiny square comes out as a tiny parallelogram. Locally, the warp <em>is</em> a matrix. That matrix is the <strong>Jacobian</strong>, <M>J</M>.
         </p>
         <p>
-          Its two columns are easy to see. The <span className="c-a">vermilion</span> edge of the square is a small step along <M>x</M>; the first column of <M>J</M> says where that step goes. The{' '}
+          Its two columns are easy to see. The <span className="c-a">red</span> edge of the square is a small step along <M>x</M>; the first column of <M>J</M> says where that step goes. The{' '}
           <span className="c-b">blue</span> edge is a step along <M>y</M>; the second column says where it goes. And the area of the parallelogram compared with the square is the size, ignoring the sign, of the determinant,{' '}
           <M>{'\\det J'}</M>.
         </p>
@@ -309,6 +309,8 @@ export default function Jacobian() {
 
       <Predict
         prompt="Pick the Swirl warp and press Play. The green square gets twisted and sheared. What happens to its area?"
+        answer={2}
+        why="A swirl turns each ring of points by its own angle. Pieces slide past each other, but nothing is squeezed or spread out overall, so the area stays the same."
         options={['It grows', 'It shrinks', 'It stays exactly the same']}
         reveal="Compare the green area ratio with det J as you drag the square around the swirl."
       />

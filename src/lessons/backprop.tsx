@@ -189,7 +189,7 @@ export default function Backprop() {
           <Term t="chain">chain rule</Term>, reusing each intermediate result instead of recomputing it.
         </p>
       </Section>
-      <Predict prompt="On XOR with 4 tanh hidden units, press Play. Will the network reach 100% accuracy?" options={['Yes, within about a thousand epochs', 'No, XOR is not linearly separable', 'Only with ReLU']} reveal="Then switch to 2 hidden units and try several initializations: it stalls short of 100% every time. Two units are too few to carve out four whole quadrants, so the limit here is capacity, not bad luck." />
+      <Predict prompt="On XOR with 4 tanh hidden units, press Play. Will the network reach 100% accuracy?" answer={0} why="One straight line cannot separate XOR, but this network is not limited to one. Four hidden units give it four bends, which is enough to fence off the opposite corners." options={['Yes, within about a thousand epochs', 'No, XOR is not linearly separable', 'Only with ReLU']} reveal="Then switch to 2 hidden units and try several initializations: it stalls short of 100% every time. Two units are too few to carve out four whole quadrants, so the limit here is capacity, not bad luck." />
       <NetFigure no="1" />
 
       <Section id="forward" no="§2" title="The forward pass">

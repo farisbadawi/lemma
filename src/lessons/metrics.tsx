@@ -212,7 +212,7 @@ export function CurvesFigure({ no, sh }: { no?: string; sh: Shared }) {
             ]}
           />
           <div className="hint">
-            Drag either <span className="c-a">vermilion dot</span> along its curve: it is the same threshold as in Figure 1. Now move <M>{'\\pi'}</M>: the ROC curve does not budge, the PR curve
+            Drag either <span className="c-a">red dot</span> along its curve: it is the same threshold as in Figure 1. Now move <M>{'\\pi'}</M>: the ROC curve does not budge, the PR curve
             sinks.
           </div>
         </>
@@ -315,7 +315,7 @@ export function CalibrationFigure({ no }: { no?: string }) {
               ) : null,
             )}
             <text x={s.x(0.97)} y={s.y(0.06)} textAnchor="end" style={{ font: '11px var(--sans)', fill: 'var(--ink-2)' }}>
-              bar: how often it happened · line: what the model claimed · ochre: the gap
+              bar: how often it happened · line: what the model claimed · gold: the gap
             </text>
           </>
         )}
@@ -364,6 +364,7 @@ export default function Metrics() {
 
       <Predict
         prompt="In Figure 1, keep the threshold where it is and drag π (the share of positives) from 10% down to 2%. Which number stays high and hides the trouble?"
+        answer={0}
         options={['Accuracy', 'Precision', 'Recall']}
         reveal="Accuracy stays near 95%, yet it is now below the 98% you would get by always saying “negative”. Precision collapses from 65% to 25%: the false alarms from the huge negative pile swamp the few real positives. Recall does not move at all, because it only looks at actual positives. Switch on “Areas to scale” to see it: the solid blue false-alarm area dwarfs the solid violet caught area."
       />

@@ -124,6 +124,8 @@ export default function Vectors() {
             Drag <span className="c-b">v</span> until it is at a right angle to <span className="c-a">u</span>. What will <M>{'\\vu\\cdot\\vv'}</M> be?
           </>
         }
+        answer={1}
+        why="The dot product scores how much two arrows agree. At a right angle, neither has any part pointing the other's way, so the score is 0."
         options={['Large and positive', 'Exactly zero', 'Negative']}
         reveal="Try the Perpendicular preset, then nudge v either side of it and watch the sign flip."
       />

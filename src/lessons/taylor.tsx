@@ -277,6 +277,8 @@ export default function Taylor() {
 
       <Predict
         prompt="With sin x centred at a = 0, the order goes from 1 to 3 to 5. Where does the green polynomial improve?"
+        answer={1}
+        why="The copy is built to match at a. Each extra term matches more of the bend there, so the good region grows outward from a. Far away, the polynomial still runs off."
         options={['Everywhere at once', 'In a window around a that widens', 'Only exactly at a']}
         reveal="Watch where the violet error band is thin, and where the green curve still flies off."
       />

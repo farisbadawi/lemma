@@ -46,6 +46,7 @@ ok(await p.evaluate(() => JSON.parse(localStorage['lemma:progress:v1']).bookmark
 
 ok(await p.locator('.hero-land canvas').isVisible(), 'the landscape draws on the home page')
 await p.goto(base + '/study')
+await p.locator('.road tbody tr').first().waitFor()
 ok((await p.locator('.road tbody tr').count()) >= 6, 'Practise shows every step of the path')
 ok((await text('.todo h2')).startsWith('Review'), 'a finished lesson is the next review')
 ok(await p.locator('.road a[aria-label="Its questions: done"]').first().isVisible(), 'the finished lesson is ticked')
@@ -140,11 +141,23 @@ const flows = [
     }
     ok(seen.size === 1 && /px/.test([...seen][0]), 'labels moved apart stay where they were put')
   },
+  async () => {
+    const page = await fresh('/learn/eigen')
+    await page.locator('#plain').waitFor()
+    const dock = page.locator('.symdock')
+    ok(!(await dock.evaluate((d) => d.classList.contains('on'))), 'symbols button waits while the list itself is on screen')
+    await page.evaluate(() => scrollTo(0, 2600))
+    await page.locator('.symdock.on .btn').click()
+    ok((await page.locator('.sympanel dt').count()) > 4, 'symbols panel lists every symbol')
+    await page.keyboard.press('Escape')
+    ok((await page.locator('.sympanel').count()) === 0, 'Escape closes the symbols panel')
+  },
 ]
 await Promise.all(flows.map((f) => f().catch((e) => ok(false, e.message.split('\n')[0]))))
 
 // 6. Every lesson and lab renders without runtime errors. Six pages share the work.
-const queue = process.argv.includes('--quick') ? [] : [...IDS] // --quick skips the sweep
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',')
+const queue = process.argv.includes('--quick') ? [] : (only ?? [...IDS]) // --quick skips the sweep, --only=svd,pca limits it
 await Promise.all(
   Array.from({ length: 6 }, async () => {
     const page = await fresh('/')
@@ -157,6 +170,24 @@ await Promise.all(
       const texErr = await page.locator('.katex-error').count()
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
       ok(figs > 0 && checks >= 3 && sources > 0 && texErr === 0 && wide <= 0, `lesson ${id}: ${figs} figures, ${checks} checks, ${sources} sources, ${texErr} TeX errors`)
+      // Every prediction, whatever you pick, shows the right option and a reason. Checked again at phone width.
+      const asked = await page.locator('.predict').count()
+      await page.evaluate(() => document.querySelectorAll('.predict').forEach((p) => p.querySelector('.opts .btn').click()))
+      await page.waitForTimeout(60)
+      const told = await page.evaluate(() => [...document.querySelectorAll('.predict')].filter((p) => p.querySelectorAll('.opts .right').length === 1 && p.querySelector('.feedback')?.innerText.length > 40).length)
+      ok(asked > 0 && told === asked, `lesson ${id}: ${told} of ${asked} predictions answered and explained`)
+      const plain = () =>
+        page.evaluate(() => {
+          const spill = [...document.querySelectorAll('.plain p, .plain .mb, .plain dt, .plain dd, .predict p')].filter((e) => e.clientWidth && e.scrollWidth > e.clientWidth + 2).map((e) => e.innerText.slice(0, 40))
+          return { rows: document.querySelectorAll('.plain .symbols > div').length, spill, wide: document.documentElement.scrollWidth - innerWidth }
+        })
+      const was = page.viewportSize()
+      const big = await plain()
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.waitForTimeout(80)
+      const small = await plain()
+      await page.setViewportSize(was)
+      ok(big.rows > 4 && !big.spill.length && !small.spill.length && small.wide <= 0, `lesson ${id}: plain words fit on both sizes ${[...big.spill, ...small.spill].slice(0, 3).join(' / ')}`)
       await page.goto(base + '/lab/' + id)
       ok(await page.locator('.figure').first().waitFor({ timeout: 5000 }).then(() => true, () => false), `lab ${id} renders`)
     }

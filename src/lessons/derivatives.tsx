@@ -38,7 +38,7 @@ export function SecantFigure({ no }: { no?: string }) {
               ['Gap', fmt(Math.abs(sec - tan), 4)],
             ]}
           />
-          <div className="hint">{st.fn === 'abs' && Math.abs(st.x) < 0.25 ? 'Near x = 0 the slopes from the left (−1) and right (+1) disagree: |x| has no derivative at 0.' : 'Shrink h and the blue secant rotates onto the ochre tangent. The gap shrinks roughly in proportion to h.'}</div>
+          <div className="hint">{st.fn === 'abs' && Math.abs(st.x) < 0.25 ? 'Near x = 0 the slopes from the left (−1) and right (+1) disagree: |x| has no derivative at 0.' : 'Shrink h and the blue secant rotates onto the gold tangent. The gap shrinks roughly in proportion to h.'}</div>
         </>
       }
       foot={<PlayBar playing={playing} onPlay={setPlaying} onReset={() => (setPlaying(false), reset())} counter={`h = ${fmt(st.h, 4)}`} />}
@@ -106,7 +106,7 @@ export function GradientFigure({ no }: { no?: string }) {
           />
           <Slider label="\text{direction of }\mathbf u\text{ (rad)}" value={st.dir} min={-Math.PI} max={Math.PI} color="var(--ce)" onChange={(dir) => set((q) => ({ ...q, dir }))} />
           <div className="hint">
-            Drag the point. The ochre arrow is <M>{'\\nabla f'}</M>, always perpendicular to the contour line through the point. Turn <M>{'\\mathbf u'}</M>: the rate of change peaks when{' '}
+            Drag the point. The gold arrow is <M>{'\\nabla f'}</M>, always perpendicular to the contour line through the point. Turn <M>{'\\mathbf u'}</M>: the rate of change peaks when{' '}
             <M>{'\\mathbf u'}</M> lines up with the gradient and is zero along the contour.
           </div>
         </>
@@ -149,7 +149,7 @@ export default function Derivatives() {
           both (a <em>secant</em>), and watch what happens as <M>h</M> shrinks.
         </p>
       </Section>
-      <Predict prompt="On the Cubic, put x at 1.5 and press Play to shrink h. Will the secant slope settle on a value, or keep changing?" options={['Settles on a value', 'Keeps changing']} reveal="Notice the gap column: it shrinks steadily as h shrinks. The value it settles on is f′(x)." />
+      <Predict prompt="On the Cubic, put x at 1.5 and press Play to shrink h. Will the secant slope settle on a value, or keep changing?" answer={0} why="Zoom in far enough on a smooth curve and it looks like a straight line. So as h shrinks, the slope between the two points settles on the slope of that line." options={['Settles on a value', 'Keeps changing']} reveal="Notice the gap column: it shrinks steadily as h shrinks. The value it settles on is f′(x)." />
       <SecantFigure no="1" />
 
       <Section id="math" no="§2" title="The mathematics">

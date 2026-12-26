@@ -425,8 +425,10 @@ export default function Matrices() {
             Take <M>{'A = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}'}</M>. Where does <M>{'\\mathbf e_1 = (1, 0)'}</M> land?
           </>
         }
+        answer={0}
+        why={"The first column of a matrix is where the arrow \"1 right\" lands. Here that column is (0, 1)."}
         options={['(0, 1)', '(1, 0)', '(0, −1)', '(−1, 0)']}
-        reveal="Pick the Rotate 90° preset. The vermilion arrow is column 1, (0, 1): the whole plane turned a quarter turn counterclockwise."
+        reveal="Pick the Rotate 90° preset. The red arrow is column 1, (0, 1): the whole plane turned a quarter turn counterclockwise."
       />
       <MapFigure no="1" />
       <p>
@@ -440,7 +442,7 @@ export default function Matrices() {
         </p>
         <MB>{'A = \\begin{bmatrix} \\ca{a_{11}} & \\cb{a_{12}} \\\\ \\ca{a_{21}} & \\cb{a_{22}} \\end{bmatrix} = \\begin{bmatrix} \\ca{\\mathbf a_1} & \\cb{\\mathbf a_2} \\end{bmatrix}'}</MB>
         <p>
-          In words: the vermilion first column <M>{'\\ca{\\mathbf a_1}'}</M> is where <M>{'\\mathbf e_1'}</M> lands, and the blue second column <M>{'\\cb{\\mathbf a_2}'}</M> is where{' '}
+          In words: the red first column <M>{'\\ca{\\mathbf a_1}'}</M> is where <M>{'\\mathbf e_1'}</M> lands, and the blue second column <M>{'\\cb{\\mathbf a_2}'}</M> is where{' '}
           <M>{'\\mathbf e_2'}</M> lands. Multiplying <M>A</M> by a vector <M>{'\\ce{\\vx} = (\\ce{x_1}, \\ce{x_2})'}</M> applies the old recipe to the new ingredients:
         </p>
         <MB>{'A\\ce{\\vx} = \\ce{x_1}\\,\\ca{\\mathbf a_1} + \\ce{x_2}\\,\\cb{\\mathbf a_2}'}</MB>
@@ -480,7 +482,7 @@ export default function Matrices() {
               Both views give <M>{'A\\vx = (0, 3)'}</M>.
             </li>
           </ol>
-          <p style={{ margin: 0 }}>Reset Figure 2: the green arrow ends at (0, 3), and the vermilion leg (one copy of column 1) turns the corner at (2, 1).</p>
+          <p style={{ margin: 0 }}>Reset Figure 2: the green arrow ends at (0, 3), and the red leg (one copy of column 1) turns the corner at (2, 1).</p>
         </Worked>
       </Section>
 

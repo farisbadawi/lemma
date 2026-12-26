@@ -132,7 +132,7 @@ export default function LinearRegression() {
           squared residual, so the loss is literally the average shaded area.
         </p>
       </Section>
-      <Predict prompt="Drag the red point in the loss panel (bottom right) to the green dot. What happens to the line on the left?" options={['It becomes the dashed green line', 'Nothing visible', 'It passes through every point']} reveal="Each point on the loss surface is a whole line. The lowest point of that surface is the least-squares line." />
+      <Predict prompt="Drag the red point in the loss panel (bottom right) to the green dot. What happens to the line on the left?" answer={0} options={['It becomes the dashed green line', 'Nothing visible', 'It passes through every point']} reveal="Each point on the loss surface is a whole line. The lowest point of that surface is the least-squares line." />
       <RegressionFigure no="1" />
 
       <Section id="math" no="§2" title="The mathematics">

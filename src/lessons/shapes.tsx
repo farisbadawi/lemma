@@ -574,6 +574,7 @@ export default function Shapes() {
             <M>{'\\cb{X}'}</M> has shape <M>{'(32, 784)'}</M> and <M>{'\\ca{W}'}</M> has shape <M>{'(784, 128)'}</M>. What is the shape of <M>{'XW'}</M>?
           </>
         }
+        answer={0}
         options={['(32, 128)', '(784, 784)', '(32, 784)', 'It is an error']}
         reveal="The two 784s meet and cancel; 32 and 128 survive. Figure 1 is the same thing at toy size, (3 × 4)·(4 × 3)."
       />

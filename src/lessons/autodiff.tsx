@@ -368,6 +368,8 @@ export default function Autodiff() {
 
       <Predict
         prompt="In the graph below, x feeds two nodes (a and b). In the backward pass, x receives one contribution from each. How should they combine?"
+        answer={1}
+        why="x affects the output along two roads, so a nudge to x sends a change down both. The total change is the two added together."
         options={['Multiply them', 'Add them', 'Keep the larger one']}
         reveal="Step through the backward pass and watch the line that appears under the x node."
       />

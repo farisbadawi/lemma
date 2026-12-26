@@ -110,7 +110,7 @@ export function MorphFigure({ no }: { no?: string }) {
             <div className="eyebrow" style={{ marginBottom: 4 }}>Steps needed (log scale)</div>
             <StepsRuler current={steps} />
           </div>
-          <div className="hint">x₁ is size in m², x₂ is rooms. The vermilion line marks the current setting.</div>
+          <div className="hint">x₁ is size in m², x₂ is rooms. The red line marks the current setting.</div>
         </>
       }
       foot={
@@ -298,6 +298,8 @@ export default function Scaling() {
 
       <Predict
         prompt={<>With the raw features and the largest learning rate that never overshoots, roughly how many steps does gradient descent need to get within 0.1% of the best loss?</>}
+        answer={2}
+        why="The raw features have very different sizes, so the loss is a long thin valley. A step small enough not to overshoot across it is far too small to get along it, so progress is painfully slow."
         options={['About 20', 'About 1,000', 'Tens of thousands']}
         reveal="Read the step counter for Raw, then press Standardize and watch the valley inflate."
       />

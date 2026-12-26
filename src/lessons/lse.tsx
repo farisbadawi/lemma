@@ -7,7 +7,7 @@ import { Plot, pathOf } from '../ui/Plot'
 import { M, MB, fmt, tex } from '../ui/Tex'
 import { useGlide } from '../ui/motion'
 
-/* Colours: logits vermilion (you control), the shift c and max m violet, probabilities green, failures red (--neg). */
+/* Colours: logits red (you control), the shift c and max m violet, probabilities green, failures red (--neg). */
 const SUB = ['₁', '₂', '₃', '₄']
 
 function num(v: number, d = 4): ReactNode {
@@ -306,6 +306,7 @@ export default function Lse() {
             Choose the Large preset in Figure 1: logits <M>{'(1000, 999, 998, -1000)'}</M>. What does the naive formula return for <M>{'p_1'}</M>?
           </>
         }
+        answer={2}
         options={['About 0.67, correct', 'Infinity', 'NaN']}
         reveal="e^1000 overflows to ∞, so the sum is ∞ and p₁ = ∞/∞, which is NaN. Then switch to float32 and find the smallest logit that breaks it."
       />

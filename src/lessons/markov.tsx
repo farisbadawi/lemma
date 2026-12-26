@@ -408,6 +408,8 @@ export default function Markov() {
 
       <Predict
         prompt="Start the chain certain that today is Rainy and press Step about 15 times. What will the probabilities look like?"
+        answer={1}
+        why="Every step blends the chances a bit more, and the starting day matters less and less. After about 15 steps the mix is practically the same from any start."
         options={['Still mostly Rainy', 'The same mix as from any other start', 'Swinging back and forth forever']}
         reveal="Then click Sunny or Cloudy to restart from there and compare where the bars end up."
       />

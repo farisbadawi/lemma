@@ -206,7 +206,7 @@ export default function GradientDescent() {
           landing on the opposite wall, possibly higher than where you started.
         </p>
       </Section>
-      <Predict prompt={<>On the parabola, choose the Diverge preset (<M>{'\\eta = 1.05'}</M>) and press Play. Where do the iterates go?</>} options={['To the minimum, slowly', 'They bounce side to side forever at the same height', 'They bounce side to side, climbing higher']} reveal="Compare all three presets. The derivation below predicts the exact thresholds: 0.5 for oscillation, 1 for divergence." />
+      <Predict prompt={<>On the parabola, choose the Diverge preset (<M>{'\\eta = 1.05'}</M>) and press Play. Where do the iterates go?</>} answer={2} why="The step is too big. Each jump lands on the other side of the valley and a little higher than before, so the loss keeps growing." options={['To the minimum, slowly', 'They bounce side to side forever at the same height', 'They bounce side to side, climbing higher']} reveal="Compare all three presets. The derivation below predicts the exact thresholds: 0.5 for oscillation, 1 for divergence." />
       <GD1Figure no="1" />
 
       <Section id="math" no="§2" title="The update rule">

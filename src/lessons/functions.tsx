@@ -244,7 +244,7 @@ export function BalanceFigure({ no }: { no?: string }) {
         }}
       />
       <div className="hint" style={{ textAlign: 'center', marginBottom: 4 }}>
-        {next ? `Next: ${moveWords(moves[k]).toLowerCase()}. The blocks outlined in vermilion will come off both pans.` : `x is alone on one side, so x = ${n2(cur.a ? cur.d : cur.b)}. Try that value with the slider.`}
+        {next ? `Next: ${moveWords(moves[k]).toLowerCase()}. The blocks outlined in red will come off both pans.` : `x is alone on one side, so x = ${n2(cur.a ? cur.d : cur.b)}. Try that value with the slider.`}
       </div>
       <svg viewBox="0 0 520 292" width="100%" role="img" aria-label={`Balance: left ${n2(L)}, right ${n2(Rt)} at x = ${n2(st.guess)}`} style={{ display: 'block', maxWidth: 560, margin: '0 auto' }}>
         <style>{`@media (prefers-reduced-motion: no-preference) { .lm-leave { animation: lm-leave 650ms cubic-bezier(.2,.7,.2,1) forwards } }
@@ -505,7 +505,7 @@ export default function Functions() {
         </p>
       </Section>
 
-      <Predict prompt={<>For <M>{'f(x) = x^2'}</M>, how many different inputs produce the output 4?</>} options={['Exactly one', 'Exactly two', 'None']} reveal="Pick x², then set the input to 2 and to −2. Both arrows land on 4. A function may share outputs; what it may never do is give one input two outputs." />
+      <Predict prompt={<>For <M>{'f(x) = x^2'}</M>, how many different inputs produce the output 4?</>} answer={1} options={['Exactly one', 'Exactly two', 'None']} reveal="Pick x², then set the input to 2 and to −2. Both arrows land on 4. A function may share outputs; what it may never do is give one input two outputs." />
       <MachineFigure no="1" />
 
       <Section id="math" no="§2" title="The mathematics">

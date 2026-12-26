@@ -245,7 +245,7 @@ export default function KMeans() {
         </p>
       </Section>
 
-      <Predict prompt={<>Press Play in Figure 1 and watch the inertia chart (the total squared distance from points to their centroids). Will it ever go up?</>} options={['Yes, when a centroid jumps far', 'Yes, but only on assign steps', 'Never']} reveal="Try every preset, both inits and several values of k. Section 3 proves what you see. (Dragging or adding points starts a fresh chart, because that is you moving things, not the algorithm.)" />
+      <Predict prompt={<>Press Play in Figure 1 and watch the inertia chart (the total squared distance from points to their centroids). Will it ever go up?</>} answer={2} why="Both steps can only help. Joining a nearer centroid never makes a point's distance bigger, and the middle of a group is the spot with the smallest total squared distance to its points." options={['Yes, when a centroid jumps far', 'Yes, but only on assign steps', 'Never']} reveal="Try every preset, both inits and several values of k. Section 3 proves what you see. (Dragging or adding points starts a fresh chart, because that is you moving things, not the algorithm.)" />
       <KMeansFigure no="1" />
 
       <Section id="objective" no="§2" title="The objective">

@@ -5,7 +5,7 @@ import { mulberry32 } from '../math/prob'
 import { centre, read, type DigitNet } from '../math/digits'
 import { accuracy, dataset, forward as netForward, initNet, trainStep, type Net } from '../math/nn'
 import { END, UNKNOWN, append, encode, forward, nextWord, type LM } from '../math/tinylm'
-import { MACHINES, PAD, loadDigits, loadLM } from '../pages/Live'
+import { MACHINES, PAD, loadDigits, loadLM } from '../content/machines'
 import { REDUCED } from './motion'
 
 /** True once the element has come near the screen, and whether it is on screen now. */

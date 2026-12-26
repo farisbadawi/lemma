@@ -168,7 +168,7 @@ export function QFigure({ q, no }: { q: QL; no?: string }) {
         label="Q-values as four triangles per cell, with the agent and its recent path"
       />
       <div className="hint" style={{ textAlign: 'center', marginTop: 6 }}>
-        Each triangle is one <M>{'Q(s,a)'}</M>, on the side the action points to. Vermilion outline: the value just updated. Green outline: the best next value its target used.
+        Each triangle is one <M>{'Q(s,a)'}</M>, on the side the action points to. Red outline: the value just updated. Green outline: the best next value its target used.
       </div>
     </Figure>
   )
@@ -314,6 +314,8 @@ export default function QLearning() {
 
       <Predict
         prompt={<>The agent reaches the goal for the first time. How many Q-values learn about the +1 at that moment?</>}
+        answer={1}
+        why="Only the move just made gets updated. Earlier moves find out later, when the agent passes through again and sees that the next tile has become valuable."
         options={['Every one along its path', 'Only one: the move into the goal', 'None until the episode ends']}
         reveal="Press Step until the agent first reaches the goal and count the triangles that turned green. Then watch later episodes pull the green backwards, one tile at a time."
       />

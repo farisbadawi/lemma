@@ -2,19 +2,14 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPE } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { byId } from '../content/curriculum'
-import { centre, open, read, type DigitFile, type DigitNet } from '../math/digits'
+import { MACHINES, PAD, loadDigits, loadLM } from '../content/machines'
+import { centre, read, type DigitNet } from '../math/digits'
 import { accuracy, forward as netForward, initNet, loss as netLoss, trainStep, type Act, type Net } from '../math/nn'
-import { END, UNKNOWN, append, decode, encode, forward, nextWord, sample, words, type LM, type LMInfo } from '../math/tinylm'
+import { END, UNKNOWN, append, encode, forward, nextWord, sample, words, type LM } from '../math/tinylm'
 import { cssRGB, useTheme } from '../lib/theme'
 import { Icon, Readout, Seg, Slider } from '../ui/controls'
 import { Figure } from '../ui/lesson'
 
-export const MACHINES = [
-  { id: 'words', title: 'Finish my sentence', line: 'Type a few words. A small transformer predicts the next one, and shows you which words it looked at.', lessons: ['attention', 'transformer', 'lm'] },
-  { id: 'digits', title: 'Read my handwriting', line: 'Draw a digit. Watch it pass through two layers of filters and come out as ten probabilities.', lessons: ['conv', 'cnn', 'logistic-regression'] },
-  { id: 'teach', title: 'Teach a network', line: 'Place your own points in two colours, press Train, and watch each neuron find its job.', lessons: ['backprop', 'activations', 'gradient-descent'] },
-]
-const asset = (f: string) => import.meta.env.BASE_URL + 'models/' + f
 
 /** A percentage that never claims certainty: 99.97% shows as "over 99.9%". */
 const pct = (v: number) => (v > 0.999 ? '>99.9' : v < 0.001 ? '<0.1' : (v * 100).toFixed(1)) + '%'
@@ -39,9 +34,6 @@ export default function Live() {
 }
 
 /* ---------- 1. Finish my sentence ---------- */
-let lmLoad: Promise<LM> | null = null
-export const loadLM = () =>
-  (lmLoad ??= Promise.all([fetch(asset('lm.json')).then((r) => r.json() as Promise<LMInfo>), fetch(asset('lm.bin')).then((r) => r.arrayBuffer())]).then(([i, b]) => decode(i, b)).catch((e) => ((lmLoad = null), Promise.reject(e))))
 const SHOWN = 14
 
 function Words() {
@@ -164,9 +156,6 @@ function Words() {
 }
 
 /* ---------- 2. Read my handwriting ---------- */
-let digitLoad: Promise<DigitNet> | null = null
-export const loadDigits = () => (digitLoad ??= fetch(asset('digits.json')).then((r) => r.json() as Promise<DigitFile>).then(open).catch((e) => ((digitLoad = null), Promise.reject(e))))
-export const PAD = 112
 
 /** A grid of numbers as pixels. Every map is scaled by the same maximum, so brightness can be compared. */
 function Pixels({ data, at = 0, n, max, color, label }: { data: Float32Array; at?: number; n: number; max: number; color: string; label: string }) {
@@ -323,7 +312,7 @@ function Field({ f, v, points, onDraw, label, res }: { f: (x: number, y: number)
     const B = cssRGB('--cb')
     for (let j = 0; j < res; j++)
       for (let i = 0; i < res; i++) {
-        const t = f(-LIM + (2 * LIM * (i + 0.5)) / res, LIM - (2 * LIM * (j + 0.5)) / res) // 0 is blue, 1 is vermilion
+        const t = f(-LIM + (2 * LIM * (i + 0.5)) / res, LIM - (2 * LIM * (j + 0.5)) / res) // 0 is blue, 1 is red
         const c = t > 0.5 ? A : B
         im.data.set([c[0], c[1], c[2], Math.round(225 * Math.min(1, Math.abs(t - 0.5) * 2) ** 0.8)], (j * res + i) * 4)
       }

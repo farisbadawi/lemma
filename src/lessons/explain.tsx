@@ -585,6 +585,8 @@ export default function Explain() {
             do with distance, the loss now rises:
           </>
         }
+        answer={1}
+        why="Commute holds almost the same information as distance, so the model can lean on either. Scramble one and the other still carries much of the signal. The bar looks small even though distance really matters."
         options={['Just as much: distance sets the price', 'Much less: commute covers for it', 'More: two columns break at once']}
         reveal={
           <>

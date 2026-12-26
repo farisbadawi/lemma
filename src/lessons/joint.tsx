@@ -363,6 +363,7 @@ export default function Joint() {
 
       <Predict
         prompt={<>In the default table, 20 of the 100 days were rainy with an umbrella. Click the Rain row. On rainy days, how often is an umbrella carried?</>}
+        answer={2}
         options={['20%', '35%', '80%']}
         reveal="20% is the share of all days. Rainy days are only 25 of them, and 20 of those 25 had umbrellas: 80%. Watch the slice stretch by 1/0.25 = 4."
       />
@@ -428,6 +429,7 @@ export default function Joint() {
 
       <Predict
         prompt={<>In Figure 2, the slice sits at x = 1.2 with correlation 0.7. If you set ρ = 0, where will the green curve’s centre go?</>}
+        answer={1}
         options={['It stays at 0.84', 'It moves to 0', 'It moves to 1.2']}
         reveal="With no correlation, x carries no information about y, so the conditional mean falls back to the overall mean, 0."
       />

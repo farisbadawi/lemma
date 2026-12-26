@@ -31,7 +31,7 @@ function bAdvance(s: BSim, alpha: number, baseline: boolean, offset: number, k: 
   return { theta, mean, n, last, hist: hist.slice(-3000), seed: seedNext(r) }
 }
 
-/** Three arms: preference bars θ (vermilion) with the last push (ochre), and the policy π as one bar split three ways (green). */
+/** Three arms: preference bars θ (red) with the last push (gold), and the policy π as one bar split three ways (green). */
 function BanditBoard({ theta, last, offset }: { theta: number[]; last: BanditStep | null; offset: number }) {
   const th = useGlide(theta, 1e-4, 260)
   const pi = useGlide(softmax(theta), 1e-4, 260)
@@ -221,7 +221,7 @@ export function VarianceFigure({ no }: { no?: string }) {
             <Icon name="shuffle" size={13} /> New random seeds
           </button>
           <div className="hint">
-            Each dot is one single-pull estimate of the gradient for arm B, at the uniform starting policy. The ochre line is their true average, identical in both rows. Raise the reward
+            Each dot is one single-pull estimate of the gradient for arm B, at the uniform starting policy. The gold line is their true average, identical in both rows. Raise the reward
             offset: only the top row widens.
           </div>
         </>
@@ -413,7 +413,7 @@ export function CorridorFigure({ no }: { no?: string }) {
           <button className="btn" onClick={() => (setPlaying(false), run(100))}>
             +100 episodes
           </button>
-          <span>Drag the vermilion dot to choose a starting policy.</span>
+          <span>Drag the red dot to choose a starting policy.</span>
         </>
       }
     >
@@ -448,7 +448,7 @@ export function CorridorFigure({ no }: { no?: string }) {
         )}
       </Plot>
       <div className="hint" style={{ textAlign: 'center' }}>
-        Green curve: the exact expected return for every <M>p</M>. Ochre: its slope at the current policy, the true gradient that each episode only estimates.
+        Green curve: the exact expected return for every <M>p</M>. Gold: its slope at the current policy, the true gradient that each episode only estimates.
       </div>
     </Figure>
   )
@@ -488,8 +488,10 @@ export default function PolicyGrad() {
             Every arm pays a positive reward on average. With the baseline switched off, the agent pulls the <em>worst</em> arm A and gets +0.8. Does A’s preference go up or down?
           </>
         }
+        answer={0}
+        why="The agent only sees that the reward was positive, so it pushes A up, even though A is the worst arm. Without a baseline it cannot tell that 0.8 is a poor result here."
         options={['Up', 'Down', 'It stays the same']}
-        reveal="Step until arm A is pulled and look at its ochre push arrow. Then switch the baseline on and compare."
+        reveal="Step until arm A is pulled and look at its gold push arrow. Then switch the baseline on and compare."
       />
       <BanditFigure no="1" />
 
@@ -556,6 +558,8 @@ export default function PolicyGrad() {
 
       <Predict
         prompt={<>In Figure 2, raise “add to every reward” from 0 to 8. What happens to the no-baseline row?</>}
+        answer={1}
+        why="The average push stays the same, but every single push now carries that extra 8, so the pushes jump around much more."
         options={['Its average moves right', 'It spreads out, average unchanged', 'Nothing changes']}
         reveal="Adding a constant to every reward does not change which arm is best, so the true gradient cannot change."
       />

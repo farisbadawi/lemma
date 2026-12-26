@@ -2741,3 +2741,46 @@ details.studybox.fold[open] { padding-bottom: 30px; }
 .playbar .speed output { min-width: 9ch; font-variant-numeric: tabular-nums; }
 .how { counter-reset: how; margin: 0 0 18px; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; font: 16px/1.55 var(--sans); color: var(--ink-2); } .how li { counter-increment: how; position: relative; padding-left: 36px; } .how li::before { content: counter(how); position: absolute; left: 0; top: 0; font-weight: 600; color: var(--ink-3); } .how b { display: block; color: var(--ink); font-weight: 600; }
 @media (max-width: 767px) { .how { grid-template-columns: 1fr; gap: 18px; } }
+
+/* ================= In plain words: how every lesson opens ================= */
+.plain { margin-top: 44px; }
+.lesson .plain h2 { margin: 0 0 18px; }
+.lesson .plain > p { max-width: 42em; margin: 0 0 14px; font-size: 21px; line-height: 1.5; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; }
+.plain-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 28px; padding: 24px 0; border-top: 1px solid var(--rule); }
+.plain > p + .plain-row { margin-top: 30px; }
+.plain-row:last-child { padding-bottom: 0; }
+.lesson .plain-row h3 { margin: 3px 0 0; font-size: 15px; line-height: 1.4; color: var(--ink-3); font-weight: 500; letter-spacing: -0.01em; }
+.lesson .plain-row p { margin: 0; font-size: 18px; line-height: 1.6; }
+.lesson .plain-row .mb { margin: 0 0 10px; font-size: 1.12em; text-align: left; } .plain-row .katex-display { margin: 0; text-align: left; } .plain-row .katex-display > .katex { text-align: left; }
+.plain-row .read span { color: var(--ink-3); }
+.symbols { display: grid; grid-template-columns: fit-content(150px) fit-content(190px) minmax(0, 1fr); column-gap: 26px; margin: -9px 0 0; font: 16px/1.5 var(--sans); color: var(--body); }
+.symbols > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule-2); }
+.symbols > div:last-child { border-bottom: 0; }
+.symbols dt { color: var(--ink); font-weight: 600; letter-spacing: -0.01em; } .symbols dt .katex { font-size: 1.16em; font-weight: 400; }
+.symbols dd { margin: 0; } .symbols .aloud { color: var(--ink-3); }
+.symbols .word dt { grid-column: 1 / 3; }
+/* The same list, within reach while you read */
+.symdock { position: fixed; z-index: 40; right: 24px; bottom: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 260ms var(--ease), transform 420ms var(--out); }
+.symdock.on { opacity: 1; transform: none; pointer-events: auto; }
+.symdock > .btn { height: 42px; padding: 0 20px; font-size: 14.5px; background: var(--ink); color: var(--paper); border-color: transparent; box-shadow: var(--shadow); }
+.sympanel { width: min(560px, calc(100vw - 32px)); max-height: min(60vh, 560px); overflow: auto; overscroll-behavior: contain; padding: 16px 24px; border-radius: 22px; background: var(--sheet); box-shadow: var(--shadow), 0 0 0 1px var(--rule); transform-origin: 100% 100%; animation: symin 320ms var(--out) both; }
+.sympanel .symbols { margin: 0; font-size: 15px; grid-template-columns: fit-content(120px) fit-content(140px) minmax(0, 1fr); column-gap: 18px; }
+@keyframes symin { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+/* Predictions: the right option lights up, then the reason */
+.predict .opts .btn { transition: background var(--t) var(--ease), color var(--t) var(--ease), opacity var(--t) var(--ease), transform 300ms var(--out); }
+.predict .opts .btn:disabled { opacity: 0.45; cursor: default; }
+.predict .opts .btn.right { opacity: 1; background: var(--pos); color: #fff; animation: settle 480ms var(--spring); }
+.predict .opts .btn.wrong { opacity: 1; background: color-mix(in oklab, var(--neg) 16%, var(--paper-2)); color: var(--ink); }
+:root[data-theme='dark'] .predict .opts .btn.right { color: #06130d; }
+@keyframes settle { 40% { transform: scale(1.045); } }
+.lesson .predict .feedback p { margin: 0; font-size: 17px; line-height: 1.55; } .lesson .predict .feedback p + p { margin-top: 10px; color: var(--ink-2); }
+@media (max-width: 767px) {
+  .lesson .plain > p { font-size: 19px; }
+  .plain-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 0; }
+  .lesson .plain-row p { font-size: 17px; }
+  .symbols, .sympanel .symbols { grid-template-columns: fit-content(110px) minmax(0, 1fr); column-gap: 18px; }
+  .symbols dt { grid-row: span 2; } .symbols .aloud { font-size: 14px; } .symbols .word dt { grid-column: 1 / -1; grid-row: auto; } .symbols .word dd { grid-column: 1 / -1; }
+  .lesson :not(pre) > code { overflow-wrap: anywhere; } .lesson table:not(.readout) { display: block; overflow-x: auto; scrollbar-width: thin; }
+  .symdock { right: 16px; bottom: calc(66px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .symdock, .sympanel, .predict .opts .btn.right { transition: none; animation: none; } }

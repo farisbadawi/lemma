@@ -7,7 +7,7 @@ import { Callout, Deeper, Figure, InML, Key, MCQ, Mistakes, NumQ, Predict, Quest
 import { useGlide } from '../ui/motion'
 import { Arrow, Plot, pathOf, type Scale } from '../ui/Plot'
 import { BarChart } from '../ui/viz'
-import { M, MB, fmt, tex } from '../ui/Tex'
+import { M, MB, clean, fmt, tex } from '../ui/Tex'
 
 const DEG = 180 / Math.PI
 const pm = (A: Mat, c: string, d = 2) => `\\${c}{\\begin{pmatrix} ${fmt(A[0][0], d)} & ${fmt(A[0][1], d)} \\\\ ${fmt(A[1][0], d)} & ${fmt(A[1][1], d)} \\end{pmatrix}}`
@@ -208,7 +208,7 @@ export function ImageFigure({ no }: { no?: string }) {
   const d = useMemo(() => svd(st.img), [st.img])
   const k = Math.max(1, Math.min(IMG, Math.round(st.k)))
   const Ak = lowRank(d, k, IMG, IMG)
-  const err = diffFrob(Ak, st.img)
+  const err = clean(diffFrob(Ak, st.img))
   const total = frob(st.img)
   const tail = Math.sqrt(d.S.slice(k).reduce((a, x) => a + x * x, 0))
   const kept = total > 0 ? d.S.slice(0, k).reduce((a, x) => a + x * x, 0) / (total * total) : 1
@@ -320,6 +320,8 @@ export default function SVDLesson() {
             The shear <M>{'\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}'}</M> slides the top of the plane sideways. What does it do to the unit circle?
           </>
         }
+        answer={1}
+        why="A matrix always turns a circle into an ellipse, or a flat line if it squashes one direction away. It is the square that turns into a parallelogram."
         options={['Keeps it a circle', 'Makes an ellipse', 'Makes a parallelogram']}
         reveal="Press Play and watch the three stages. The violet arrows stay perpendicular throughout; only their lengths and directions change."
       />

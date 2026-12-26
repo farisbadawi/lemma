@@ -1,23 +1,76 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, Route, Routes, useLocation, useNavigate, Link } from 'react-router-dom'
 import { Icon } from './ui/controls'
 import { setTheme, useTheme } from './lib/theme'
-import { TOPICS, TRACKS } from './content/curriculum'
+import { TOPICS, TRACKS, byId } from './content/curriculum'
 import { GLOSSARY } from './content/glossary'
-import Study from './pages/Study'
-import Home from './pages/Home'
-import LessonPage from './pages/LessonPage'
-import Glossary from './pages/Glossary'
-import { Lab, LabIndex } from './pages/Lab'
-import MapPage from './pages/Map'
-import Play from './pages/Play'
 import { dayKey, streakOf, useProgress } from './lib/store'
 import { useFit } from './ui/fit'
 import { Settings, usePrefs } from './ui/Settings'
-import Start from './pages/Start'
-import Test from './pages/Test'
-import Live from './pages/Live'
+import { loadPlain } from './content/plain'
+import { LESSONS } from './lessons'
 import { celebrate, chime, soundOn } from './ui/motion'
+
+// Every page is its own file. The one in the address bar loads first; the rest are fetched quietly once it is idle, so clicks stay instant.
+const load = {
+  '': () => import('./pages/Home'),
+  learn: () => import('./pages/LessonPage'),
+  study: () => import('./pages/Study'),
+  start: () => import('./pages/Start'),
+  live: () => import('./pages/Live'),
+  play: () => import('./pages/Play'),
+  map: () => import('./pages/Map'),
+  lab: () => import('./pages/Lab'),
+  glossary: () => import('./pages/Glossary'),
+  test: () => import('./pages/Test'),
+}
+const Home = lazy(load[''])
+const LessonPage = lazy(load.learn)
+const Study = lazy(load.study)
+const Start = lazy(load.start)
+const Live = lazy(load.live)
+const Play = lazy(load.play)
+const MapPage = lazy(load.map)
+const LabIndex = lazy(() => load.lab().then((m) => ({ default: m.LabIndex })))
+const Lab = lazy(() => load.lab().then((m) => ({ default: m.Lab })))
+const Glossary = lazy(load.glossary)
+const Test = lazy(load.test)
+
+/** Shown only on a first visit, while the page's own file arrives. A lesson already shows its title, in its final place. */
+function Waiting() {
+  const [, page, id] = useLocation().pathname.split('/')
+  const t = page === 'learn' ? byId[id] : undefined
+  if (!t) return <main className="page" style={{ minHeight: '100dvh' }} aria-busy="true" />
+  return (
+    <div className="lesson-wrap" aria-busy="true">
+      <aside className="rail" />
+      <main className="lesson" style={{ minHeight: '100dvh' }}>
+        <div className="eyebrow" style={{ display: 'flex', gap: 10, alignItems: 'center', minHeight: 'var(--mark, 34px)' }}>
+          <span style={{ color: 'var(--ca)' }}>{TRACKS.find((x) => x.id === t.track)?.no}</span> {TRACKS.find((x) => x.id === t.track)?.title}
+        </div>
+        <h1>{t.title}</h1>
+        <p className="dek">{t.summary}</p>
+      </main>
+      <aside className="rail toc-col" />
+    </div>
+  )
+}
+
+/** Fetch what a link needs before it is clicked. A failed warm-up is ignored: the click itself will report it. */
+const warm = (hash: string) => {
+  const [, page = '', id] = hash.replace(/^#/, '').split('?')[0].split('/')
+  const quiet = () => {}
+  load[page as keyof typeof load]?.().catch(quiet)
+  if (page === 'learn' || page === 'lab') LESSONS[id]?.().catch(quiet)
+  if (page === 'learn') loadPlain().catch(quiet)
+}
+/** Once the page is idle: every other page, and the maths fonts, so the first equations appear finished instead of swapping fonts. */
+const warmAll = () => {
+  Object.values(load).forEach((f) => f().catch(() => {}))
+  loadPlain().catch(() => {})
+  for (const f of ['KaTeX_Main', 'italic 1em KaTeX_Math', 'bold 1em KaTeX_Main', 'KaTeX_Size1', 'KaTeX_Size2', 'KaTeX_AMS']) document.fonts?.load(f.includes(' ') ? f : '1em ' + f).catch(() => {})
+}
+warm(location.hash)
 
 const PAGES = [['/', 'Learn', 'Your path and every lesson'], ['/study', 'Practise', 'What to do next, reviews, and your road to mastery'], ['/live', 'Live AI', 'Three small AI models running on your device'], ['/play', 'Play', 'Every interactive figure, one after another'], ['/map', 'Map', 'How the lessons depend on each other']]
 
@@ -107,10 +160,24 @@ export default function App() {
       window.removeEventListener('pointercancel', up, true)
     }
   }, [])
+  // Pointing at a link, touching it or tabbing to it starts its download, usually before the click lands.
+  useEffect(() => {
+    const seen = new Set<string>()
+    const near = (e: Event) => {
+      const h = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="#/"]')?.hash
+      if (h && !seen.has(h)) (seen.add(h), warm(h))
+    }
+    const kinds = ['pointerover', 'touchstart', 'focusin']
+    kinds.forEach((k) => document.addEventListener(k, near, { passive: true }))
+    const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
+    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1))
+    const t = saving ? 0 : window.setTimeout(() => idle(warmAll), 1800)
+    return () => (clearTimeout(t), kinds.forEach((k) => document.removeEventListener(k, near)))
+  }, [])
   useEffect(() => {
     if (!loc.pathname.startsWith('/learn/')) window.scrollTo(0, 0)
     const [, page, id] = loc.pathname.split('/')
-    const name = page === 'learn' || page === 'lab' ? TOPICS.find((t) => t.id === id)?.title : ({ study: 'Practise', live: 'Machines', play: 'Play', map: 'Map', glossary: 'Glossary', start: 'Choose your path', test: 'Final test', lab: 'Lab' } as Record<string, string>)[page]
+    const name = page === 'learn' || page === 'lab' ? TOPICS.find((t) => t.id === id)?.title : ({ study: 'Practise', live: 'Live AI', play: 'Play', map: 'Map', glossary: 'Glossary', start: 'Choose your path', test: 'Final test', lab: 'Lab' } as Record<string, string>)[page]
     document.title = name ? `${name} · Lemma` : 'Lemma · The mathematics of machine learning'
   }, [loc.pathname])
   return (
@@ -149,6 +216,7 @@ export default function App() {
           </span>
         </button>
       </header>
+      <Suspense fallback={<Waiting />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/learn/:id" element={<LessonPage />} />
@@ -164,6 +232,7 @@ export default function App() {
         <Route path="/live/:id" element={<Live />} />
         <Route path="*" element={<Home />} />
       </Routes>
+      </Suspense>
       <nav className="tabbar" aria-label="Primary">
         {PAGES.map(([to, name, what]) => (
           <NavLink viewTransition key={to} to={to} end={to === '/'} title={what}>{name}</NavLink>

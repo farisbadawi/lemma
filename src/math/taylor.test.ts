@@ -5,6 +5,12 @@ import { numDeriv, numGrad } from './optim'
 const close = (a: number, b: number, tol = 1e-6) => expect(Math.abs(a - b)).toBeLessThan(tol)
 
 describe('Taylor polynomials', () => {
+  it('gives sin x exact zeros for its even terms at 0, not rounding noise', () => {
+    const sin = TFNS.find((f) => f.id === 'sin')!
+    for (const k of [0, 2, 4, 6, 8]) expect(Math.abs(sin.d(k, 0))).toBe(0)
+    for (const k of [1, 2, 3, 4, 5]) expect(sin.d(k, 0.7)).toBeCloseTo(Math.sin(0.7 + (k * Math.PI) / 2), 12)
+  })
+
   it('each listed derivative is the derivative of the one before', () => {
     for (const fn of TFNS)
       for (const x of [-0.4, 0.3, 1.2])

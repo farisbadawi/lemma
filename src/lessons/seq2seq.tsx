@@ -368,6 +368,8 @@ export default function Seq2Seq() {
             With a fixed vector of <M>{'d = 32'}</M> numbers, grow the input from 2 to 16 letters. What happens to the share of letters each design gets right?
           </>
         }
+        answer={2}
+        why="A fixed list of 32 numbers has to hold more and more letters, so they blur into each other. With attention every letter keeps its own notes, and the model looks up the one it needs."
         options={['Both stay near 100%', 'Both fall together', 'The fixed vector falls, attention stays near 100%']}
         reveal="Press “Grow the sequence” and watch the red letters appear on the left while the heatmap on the right stays a crisp diagonal."
       />

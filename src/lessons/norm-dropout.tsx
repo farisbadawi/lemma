@@ -412,6 +412,8 @@ export default function NormDropout() {
             Switch Figure 1 from batch norm to layer norm. After layer norm, which means will all equal <M>{'\\ca{\\beta}'}</M>?
           </>
         }
+        answer={1}
+        why="Layer norm works on one example at a time, and each example is a row. So it resets the average of every row to β. Batch norm does the same for every column."
         options={['Each column’s mean', 'Each row’s mean', 'Both']}
         reveal="Watch the two lists of means under the equation. Only one list turns into copies of β."
       />
@@ -567,7 +569,7 @@ export default function NormDropout() {
       </Section>
       <ResidualFigure no="3" />
       <p>
-        With small weights (<M>{'\\sigma = 0.5'}</M>) the violet plain curve dives towards <M>{'10^{-10}'}</M> while the ochre residual curve stays within a factor of 10 of <M>{'10^0 = 1'}</M>. Push{' '}
+        With small weights (<M>{'\\sigma = 0.5'}</M>) the violet plain curve dives towards <M>{'10^{-10}'}</M> while the gold residual curve stays within a factor of 10 of <M>{'10^0 = 1'}</M>. Push{' '}
         <M>{'\\sigma'}</M> and <M>L</M> up and the residual gradient grows instead, because every block adds a little. Choosing <M>{'F(x)/\\sqrt L'}</M> shrinks each branch and keeps it
         near 1 at any depth. Real networks do the same job by putting normalization inside each branch or starting each branch’s last <M>{'\\gamma'}</M> at zero.
       </p>

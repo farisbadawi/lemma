@@ -56,6 +56,17 @@ function load(): Progress {
 
 let state = typeof localStorage === 'undefined' ? empty : load()
 const subs = new Set<() => void>()
+const keep = () => {
+  clearTimeout(resting)
+  resting = 0
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state))
+  } catch {
+    /* ignore */
+  }
+}
+let resting = 0
+if (typeof window !== 'undefined') window.addEventListener('pagehide', () => resting && keep())
 function set(next: Partial<Progress>) {
   state = { ...state, ...next }
   try {
@@ -145,11 +156,8 @@ export const progress = {
   },
   saveScroll(id: string, y: number) {
     state = { ...state, scroll: { ...state.scroll, [id]: y } }
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state))
-    } catch {
-      /* ignore */
-    }
+    // Writing to disk on every frame makes scrolling stutter, so it happens a couple of times a second at most.
+    resting ||= window.setTimeout(keep, 400)
   },
   scrollOf: (id: string) => state.scroll[id] ?? 0,
   resetLesson(id: string) {

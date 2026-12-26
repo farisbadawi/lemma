@@ -198,7 +198,7 @@ export function NullFigure({ no }: { no?: string }) {
       }
     >
       <div style={CAP}>
-        <span className="c-b">Blue curve</span>: the gaps that luck alone produces between two equally good models. <span className="c-a">Coral tails</span>: gaps at least as far from zero as
+        <span className="c-b">Blue curve</span>: the gaps that luck alone produces between two equally good models. <span className="c-a">Red tails</span>: gaps at least as far from zero as
         yours. Their area is the p-value. Blue bars: simulated experiments, with the latest one brighter.
       </div>
       <Plot dom={[-X1, X1, -0.11 * top, top]} aspect={NARROW ? 1.2 : 1.55} maxH={320} label="Null distribution of the accuracy gain with the tails beyond the observed gain shaded" xlabel="gain in accuracy (points)" ylabel="density">
@@ -332,7 +332,7 @@ export function PowerFigure({ no }: { no?: string }) {
       }
     >
       <div style={CAP}>
-        <span className="c-a">Coral</span>: false alarms, the no-effect curve beyond a cutoff (area α, split over two tails). <span className="c-c">Amber</span>: misses, the real-effect curve
+        <span className="c-a">Red</span>: false alarms, the no-effect curve beyond a cutoff (area α, split over two tails). <span className="c-c">Gold</span>: misses, the real-effect curve
         that stays inside the cutoffs (area β). <span className="c-d">Green shading</span>: detections (area = power).
       </div>
       <Plot dom={[X2[0], X2[1], -0.11 * top, top]} aspect={NARROW ? 1.2 : 1.5} maxH={330} label="Sampling distributions of the measured gain with no effect and with a real effect" xlabel="measured gain (points)" ylabel="density">
@@ -489,12 +489,12 @@ export function ManyFigure({ no }: { no?: string }) {
           <div className="hint">
             {real === 0
               ? rule === 'none'
-                ? `Nothing here is real, yet coral squares keep appearing. With ${m} tests you expect ${m} × ${alpha.toFixed(2)} = ${(m * alpha).toFixed(1)} false alarms per run.`
+                ? `Nothing here is real, yet red squares keep appearing. With ${m} tests you expect ${m} × ${alpha.toFixed(2)} = ${(m * alpha).toFixed(1)} false alarms per run.`
                 : 'With a correction, a run with any false alarm becomes about as rare as α. Now plant some real effects to see what the correction costs.'
               : rule === 'none'
                 ? 'No correction finds the most real effects and pays for it in false alarms. Compare the three rows of the scorecard.'
                 : rule === 'bonferroni'
-                  ? 'Bonferroni almost never raises a false alarm, but its strict cutoff leaves real effects unfound (amber outlines).'
+                  ? 'Bonferroni almost never raises a false alarm, but its strict cutoff leaves real effects unfound (gold outlines).'
                   : 'BH tolerates a few false alarms, about α of its discoveries on average, and finds more real effects than Bonferroni.'}
           </div>
         </>
@@ -560,7 +560,7 @@ export function ManyFigure({ no }: { no?: string }) {
         </tbody>
       </table>
       <div style={{ ...CAP, marginTop: 14 }}>
-        Chance of at least one false alarm. <span className="c-a">Coral curve</span>: theory with no correction, open circle at your settings. White dot: the share of your runs that had one
+        Chance of at least one false alarm. <span className="c-a">Red curve</span>: theory with no correction, open circle at your settings. White dot: the share of your runs that had one
         under the chosen rule{enough ? ` (${pct(seen)})` : ', shown after 20 runs'}. <span className="c-e">Dashed violet</span>: α.
       </div>
       <Plot dom={[0, 41, -0.16, 1.05]} aspect={NARROW ? 1.7 : 2.2} maxH={220} label="Chance of at least one false alarm against the number of tests with no real effect" xlabel="tests with no real effect">
@@ -657,6 +657,8 @@ export default function Testing() {
             result is stronger evidence that the new model is really better?
           </>
         }
+        answer={1}
+        why="Luck matters less with more questions. With 4 times as many, a typical lucky gap is half as big, so the same 2 points are much harder to explain away as luck."
         options={['Same evidence: the gain is 2 points in both', 'Lab B, with 4000 questions', 'Lab A, with 1000 questions']}
         reveal="In Figure 1, keep the gain at 2.0 and move the sample size from 1000 to 4000. Watch the blue curve pull in around zero while your gain stays where it is."
       />
@@ -725,7 +727,7 @@ export default function Testing() {
           </ol>
           <p style={{ margin: 0 }}>
             Same gain, four times the data, half the standard error, and the p-value drops tenfold. In Figure 1, set the gain to 2.0 and <M>n</M> to 1000, then to 4000, and read both
-            p-values off the coral readout.
+            p-values off the red readout.
           </p>
         </Worked>
         <Deeper title="One tail or two?">
@@ -822,7 +824,7 @@ export default function Testing() {
         </Worked>
         <ManyFigure no="3" />
         <p>
-          Start with no planted effects and press Run a few times: coral squares come and go although nothing is real. Add 200 runs and the white dot settles on the coral curve. Then plant
+          Start with no planted effects and press Run a few times: red squares come and go although nothing is real. Add 200 runs and the white dot settles on the red curve. Then plant
           5 real effects, add 200 runs again, and read the scorecard averages row by row.
         </p>
         <Deeper title="Two different promises">

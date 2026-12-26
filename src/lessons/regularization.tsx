@@ -341,6 +341,7 @@ export default function Regularization() {
             Drag <M>{'\\ca{\\lambda}'}</M> from tiny to huge. What will the <span className="c-e">violet validation error</span> (error on points the fit never saw) do?
           </>
         }
+        answer={2}
         options={['Fall steadily', 'Rise steadily', 'Fall, then rise again']}
         reveal="It falls, then rises: a U. Tiny λ lets the curve chase noise (overfit). Huge λ flattens it (underfit). The bottom of the U is the λ worth keeping. Meanwhile the blue training error only ever rises."
       />

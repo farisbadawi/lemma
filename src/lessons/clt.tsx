@@ -305,6 +305,8 @@ export default function CLT() {
             The population below is lopsided (exponential). Set <span className="c-a">n = 30</span> and draw many samples. What shape will the green histogram of sample means take?
           </>
         }
+        answer={1}
+        why="Each mean mixes 30 draws, so unusually high and low values mostly cancel. The means bunch up around the true average in a nearly symmetric bell, even though single values are lopsided."
         options={['Lopsided, like the population', 'A narrow, symmetric bell', 'Flat']}
         reveal="Start at n = 1, where each “mean” is a single draw and the histogram copies the population. Then raise n a step at a time and redraw."
       />

@@ -397,6 +397,7 @@ export default function LSTM() {
             Choose <b>Store then hold</b>: the cell writes about 0.92 at step 1, then sees five quiet inputs. With forget bias 3, how much is left on the belt at step 6?
           </>
         }
+        answer={1}
         options={['All of it', 'About 80%', 'Almost none']}
         reveal="Each quiet step multiplies by f ≈ 0.955, so five steps keep about 0.955⁵ ≈ 0.79. Now raise the forget bias to 6 and watch the belt stay almost perfectly level."
       />

@@ -189,7 +189,7 @@ export default function Logistic() {
           <M>{'\\vw'}</M>: the <Term t="boundary">decision boundary</Term>.
         </p>
       </Section>
-      <Predict prompt="Press Play to train. Afterwards, double w₁, w₂ and b by hand. What happens to the boundary line?" options={['It moves', 'It stays put but the shading sharpens', 'It rotates']} reveal="Scaling every parameter by the same factor leaves the set z = 0 unchanged but makes probabilities more extreme. That is why unregularized logistic regression on separable data drives weights to infinity." />
+      <Predict prompt="Press Play to train. Afterwards, double w₁, w₂ and b by hand. What happens to the boundary line?" answer={1} options={['It moves', 'It stays put but the shading sharpens', 'It rotates']} reveal="Scaling every parameter by the same factor leaves the set z = 0 unchanged but makes probabilities more extreme. That is why unregularized logistic regression on separable data drives weights to infinity." />
       <LogisticFigure no="1" />
 
       <Section id="math" no="§2" title="The mathematics">

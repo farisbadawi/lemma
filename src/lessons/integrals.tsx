@@ -176,7 +176,7 @@ export function SweepFigure({ no }: { no?: string }) {
           <div className="hint">
             {st.interval
               ? 'The green area on top equals the rise of the CDF between a and b below. Probability of an interval = a difference of two CDF values.'
-              : 'Sweep across the peak: the CDF below climbs fastest exactly where the curve above is tallest. Its ochre tangent always has slope equal to the ochre height.'}
+              : 'Sweep across the peak: the CDF below climbs fastest exactly where the curve above is tallest. Its gold tangent always has slope equal to the gold height.'}
           </div>
         </>
       }
@@ -274,6 +274,7 @@ export default function Integrals() {
 
       <Predict
         prompt={<>Four left-end rectangles under <M>{'x^2'}</M> on <M>{'[0, 2]'}</M>. Is their total too small, too big, or exact?</>}
+        answer={0}
         options={['Too small', 'Too big', 'Exact']}
         reveal="x² rises, so the left end of each strip is its lowest point: every rectangle sits under the curve. The sum is 1.75 against the true 2.667."
       />
@@ -327,6 +328,7 @@ export default function Integrals() {
         </p>
         <Predict
           prompt={<>As the sweep line in Figure 2 crosses the peak of the Gaussian, what does the CDF below do?</>}
+          answer={0}
           options={['Climbs fastest', 'Levels off', 'Starts to fall']}
           reveal="Each step adds a strip as tall as the curve, so the climb is steepest at the peak. A CDF never falls: area is never negative."
         />
@@ -338,7 +340,7 @@ export default function Integrals() {
         <Steps
           rows={[
             ['A(x + h) - A(x) = \\int_x^{x+h} f(t)\\,dt', 'Moving the sweep line from x to x + h adds just the thin strip between them.'],
-            ['\\approx f(x)\\cdot h', 'For small h the strip is nearly a rectangle: height f(x), width h (the ochre bar in Figure 2).'],
+            ['\\approx f(x)\\cdot h', 'For small h the strip is nearly a rectangle: height f(x), width h (the gold bar in Figure 2).'],
             ['\\frac{A(x+h) - A(x)}{h} \\approx f(x)', 'Divide by h. The left side is the rise over run of A, its slope over the step.'],
             ['A\'(x) = f(x)', 'As h shrinks the approximation becomes exact (for continuous f). The derivative of accumulated area is the height.'],
           ]}

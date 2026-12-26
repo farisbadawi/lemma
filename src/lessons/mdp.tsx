@@ -258,6 +258,8 @@ export default function MDP() {
             Find the tile just left of the pit. Its arrow points up, away from the pit. Raise <b>slip</b> from 0.2 to 0.5. What happens to that tile’s value?
           </>
         }
+        answer={2}
+        why="More slipping means a bigger chance of sliding into the pit, even though the arrow points away from it. The value is an average over everything that can happen, so it falls."
         options={['It goes up', 'It barely changes', 'It drops, maybe below zero']}
         reveal="Hover the tile: one of its blue outcome lines lands in the pit, and that line thickens as slip grows."
       />
@@ -283,7 +285,7 @@ export default function MDP() {
         </ul>
         <p>
           “Markov” means the probabilities depend only on where you are now and what you do now, not on the path that got you here. A <strong>policy</strong>{' '}
-          <M>{'\\ca{\\pi(s)}'}</M> picks the action in each state (the vermilion arrows).
+          <M>{'\\ca{\\pi(s)}'}</M> picks the action in each state (the red arrows).
         </p>
         <p>An episode produces rewards <M>{'r_0, r_1, r_2, \\dots'}</M>, one per move. Their <strong>discounted return</strong> is</p>
         <MB>{'\\cd{G} = \\cb{r_0} + \\ce{\\gamma}\\,\\cb{r_1} + \\ce{\\gamma}^2\\cb{r_2} + \\dots = \\sum_{t \\ge 0} \\ce{\\gamma}^t\\,\\cb{r_t}'}</MB>
@@ -295,6 +297,7 @@ export default function MDP() {
 
       <Predict
         prompt={<>Sample several episodes in Figure 2. Will the return G be the same every time?</>}
+        answer={1}
         options={['Yes, the policy is fixed', 'No, it varies from episode to episode']}
         reveal="Slips change the path, so G changes. Then press Average 1,000 episodes."
       />

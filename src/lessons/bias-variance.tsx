@@ -7,8 +7,8 @@ import { Handle, Plot, fnPath, pathOf } from '../ui/Plot'
 import { M, MB, fmt, tex } from '../ui/Tex'
 import { useGlide } from '../ui/motion'
 
-/* Colour key for this lesson: ochre = bias (and the average fit), violet = variance (and the individual fits),
-   grey = noise, green = total test error, blue = training data and training error, vermilion = what you control. */
+/* Colour key for this lesson: gold = bias (and the average fit), violet = variance (and the individual fits),
+   grey = noise, green = total test error, blue = training data and training error, red = what you control. */
 const N = 15
 const SIGMA = 0.3
 const MAXSETS = 60
@@ -109,7 +109,7 @@ export function DecompFigure({ no }: { no?: string }) {
               ['Best degree', best.deg],
             ]}
           />
-          <div className="hint">Click a bar to inspect a degree. Bars stack noise (grey), bias² (ochre) and variance (violet); the green line is error measured on fresh test data.</div>
+          <div className="hint">Click a bar to inspect a degree. Bars stack noise (grey), bias² (gold) and variance (violet); the green line is error measured on fresh test data.</div>
         </>
       }
     >
@@ -184,13 +184,14 @@ export default function BiasVariance() {
       </Section>
 
       <Predict
-        prompt={<>Before moving the slider: with degree 9, will the ochre <em>average</em> of many fits be close to the true curve?</>}
+        prompt={<>Before moving the slider: with degree 9, will the gold <em>average</em> of many fits be close to the true curve?</>}
+        answer={1}
         options={['No: high-degree fits are wiggly, so their average is wiggly too', 'Yes: the average is close, but each single fit scatters widely', 'Yes, and every single fit is close as well']}
-        reveal="The average lands almost on the true curve (low bias), while individual violet fits swing wildly (high variance). Their wiggles go in different directions for different datasets, so they cancel in the average. Press Too flexible and watch the probe's violet bracket grow while the ochre bias bar shrinks."
+        reveal="The average lands almost on the true curve (low bias), while individual violet fits swing wildly (high variance). Their wiggles go in different directions for different datasets, so they cancel in the average. Press Too flexible and watch the probe's violet bracket grow while the gold bias bar shrinks."
       />
       <FanFigure no="1" />
       <p>
-        At the probe, the <span className="c-c">ochre bar</span> is the bias, the gap between the average prediction and the truth. The <span className="c-e">violet bracket</span> spans one
+        At the probe, the <span className="c-c">gold bar</span> is the bias, the gap between the average prediction and the truth. The <span className="c-e">violet bracket</span> spans one
         standard deviation either side of the average; the variance is its square. Press Play to draw training sets one at a time: the newest fit is highlighted and its 15 points shown in blue. Drag the probe toward an edge at degree 9 to see variance at its worst.
       </p>
 
@@ -272,7 +273,7 @@ export default function BiasVariance() {
             along the U of Figure 2, and each is tuned on held-out data.
           </p>
           <p>
-            <strong>Ensembles attack variance.</strong> The ochre curve is an average of many fits, and it is much steadier than any one of them. Averaging <M>k</M> independent fits
+            <strong>Ensembles attack variance.</strong> The gold curve is an average of many fits, and it is much steadier than any one of them. Averaging <M>k</M> independent fits
             divides the variance by <M>k</M> without adding bias. Bagging and random forests approximate this by training on resampled copies of one dataset.
           </p>
           <p style={{ margin: 0 }}>

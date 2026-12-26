@@ -7,7 +7,7 @@ import { Callout, Deeper, Figure, InML, Key, MCQ, Mistakes, NumQ, Predict, Quest
 import { Handle, Plot, pathOf, ticks } from '../ui/Plot'
 import { M, MB, fmt, tex } from '../ui/Tex'
 
-/* L1 things are violet, L2 things are dark grey, optima (results) are green, what you move is vermilion. */
+/* L1 things are violet, L2 things are dark grey, optima (results) are green, what you move is red. */
 const L1C = 'var(--ce)'
 const L2C = 'var(--ink-2)'
 
@@ -365,6 +365,7 @@ export default function L1L2() {
 
       <Predict
         prompt={<>With the budget smaller than the distance to <M>{'\\ca{\\hat\\vw}'}</M>, where on the violet diamond will the best L1 weights usually land?</>}
+        answer={1}
         options={['Somewhere along a flat edge', 'On a corner, where one weight is exactly 0', 'At the centre, where both weights are 0']}
         reveal="Usually a corner. Press Inflate the loss: the growing green ellipse hits the diamond's tip first. The shaded wedges show every position of ŵ that ends on a corner. Drag ŵ out of them and the answer slides onto an edge instead."
       />

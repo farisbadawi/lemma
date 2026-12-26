@@ -483,6 +483,7 @@ export default function Transformer() {
 
       <Predict
         prompt="The input to Figure 1 is 4 tokens with 4 numbers each. It passes through attention, an MLP that widens to 16 numbers, and two layer norms. What shape comes out?"
+        answer={1}
         options={['4 × 16', '4 × 4', '1 × 4, one summary vector']}
         reveal="Press Play and watch the shape readout at every stage. The block always returns the shape it was given, which is exactly what lets the next block take its output as input."
       />
@@ -576,6 +577,8 @@ export default function Transformer() {
         </p>
         <Predict
           prompt="GPT-2 small has d = 768. Roughly what share of its 124 million parameters sits in the MLPs?"
+          answer={1}
+          why="Each of the 12 blocks has an MLP with about 4.7 million numbers. Together that is about 57 million of the 124 million."
           options={['About 10%', 'About 45%', 'About 90%']}
           reveal="Pick the GPT-2 small preset and read the bar under the squares. The token table is large too, because the vocabulary has 50,257 rows."
         />

@@ -227,7 +227,7 @@ export function GroupsFigure({ no }: { no?: string }) {
           />
           <div className="hint">
             In each panel the <span className="c-e">violet</span> hump is applicants who would repay and the <span className="c-b">blue</span> hump is those who would not. A hump's area is its
-            number of applicants. The bright part, right of the <span className="c-a">coral</span> threshold, is approved. Bars: <span className="c-c">amber</span> is group A,{' '}
+            number of applicants. The bright part, right of the <span className="c-a">red</span> threshold, is approved. Bars: <span className="c-c">gold</span> is group A,{' '}
             <span className="c-d">green</span> is group B.
           </div>
         </>
@@ -617,8 +617,9 @@ export default function Fairness() {
 
       <Predict
         prompt="Figure 1 applies one model and one threshold of 0.5 to both groups, then compares four rates: the share approved, the share of repayers approved, the share of non-repayers approved, and the share of approvals that get repaid. How many of the four come out equal for group A and group B?"
+        answer={2}
         options={['All four', 'Two of them', 'None']}
-        reveal="None. The same threshold cuts two different pairs of humps. Group B's humps overlap more, so more of its repayers fall below the line (true positive rate 0.78 against 0.89) and more of its non-repayers land above it (false positive rate 0.23 against 0.11). Fewer of group B would repay to begin with, so its approvals are right less often: precision 0.46 against 0.89. One rule for everyone does not give one set of rates for everyone."
+        reveal="The same threshold cuts two different pairs of humps. Group B's humps overlap more, so more of its repayers fall below the line (true positive rate 0.78 against 0.89) and more of its non-repayers land above it (false positive rate 0.23 against 0.11). Fewer of group B would repay to begin with, so its approvals are right less often: precision 0.46 against 0.89. One rule for everyone does not give one set of rates for everyone."
       />
       <GroupsFigure no="1" />
       <p>

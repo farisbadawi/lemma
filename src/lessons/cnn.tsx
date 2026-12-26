@@ -487,6 +487,7 @@ export default function CNN() {
             Three 3×3 layers with stride 1 give a layer-3 cell a receptive field of 7 pixels. Change only layer 1 to stride 2. What does the layer-3 field become?
           </>
         }
+        answer={2}
         options={['Still 7', '8', '11']}
         reveal="Press + under s for layer 1. Layers 2 and 3 now have their taps 2 input pixels apart, so each adds 4 instead of 2: 1 + 2 + 4 + 4 = 11."
       />
@@ -498,7 +499,7 @@ export default function CNN() {
 
       <Section id="math" no="§2" title="The mathematics">
         <p>
-          Number the layers <M>{'l = 1, 2, 3'}</M>, with the input as layer 0. Each layer has three settings, shown in vermilion: kernel size <M>{'\\ca{k_l}'}</M> (taps per filter),
+          Number the layers <M>{'l = 1, 2, 3'}</M>, with the input as layer 0. Each layer has three settings, shown in red: kernel size <M>{'\\ca{k_l}'}</M> (taps per filter),
           stride <M>{'\\ca{s_l}'}</M> (how far the filter moves between outputs) and dilation <M>{'\\ca{d_l}'}</M> (the spacing between taps; <M>{'d = 1'}</M> means adjacent). Without
           padding, a layer with <M>{'n_{l-1}'}</M> cells below it has
         </p>

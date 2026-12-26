@@ -312,6 +312,8 @@ export default function Diffusion() {
 
       <Predict
         prompt="Drag the time slider t from 0 to 100. What does the spiral turn into?"
+        answer={1}
+        why="Each step fades the original a little and adds random noise. After enough steps the spiral is gone and only the noise is left, which is a round blob."
         options={['A larger, blurrier spiral', 'A round blob centred on the origin', 'The points stay where they are']}
         reveal="Turn on Paths to see the route each point takes. Each route is a quarter of an ellipse; §2 explains why."
       />
@@ -406,12 +408,12 @@ export default function Diffusion() {
           Read aloud: "subtract a small slice of the predicted noise, undo the shrinking, then add back a little fresh noise of size <M>{'\\sigma_t'}</M>". The fresh noise keeps samples
           diverse; the deterministic DDIM sampler drops it and jumps along the predicted path instead.
         </p>
-        <Predict prompt="Press Play in Figure 2. Early on (t near 100), where does the green guess x̂₀ of the tracked particle sit?" options={['On one specific training point', 'Near the centre of the whole data set', 'Exactly at the particle']} reveal="Watch it commit to one arm of the spiral as t falls: at high noise every training point is an equally likely origin, so the best guess is their average." />
+        <Predict prompt="Press Play in Figure 2. Early on (t near 100), where does the green guess x̂₀ of the tracked particle sit?" answer={1} options={['On one specific training point', 'Near the centre of the whole data set', 'Exactly at the particle']} reveal="Watch it commit to one arm of the spiral as t falls: at high noise every training point is an equally likely origin, so the best guess is their average." />
         <ReverseFigure no="2" />
         <p>
-          The ochre arrows show <M>{'-\\hat{\\boldsymbol\\varepsilon}'}</M>, the direction the model would move a point at the current time; up to a scale this is the{' '}
+          The gold arrows show <M>{'-\\hat{\\boldsymbol\\varepsilon}'}</M>, the direction the model would move a point at the current time; up to a scale this is the{' '}
           <em>score</em> <M>{'\\nabla \\log q_t(\\mathbf x)'}</M>, the uphill direction of the noisy data density (blue shading). Early on it points at the centre; later it points at
-          the nearest arm. Each vermilion trail is one sample's journey.
+          the nearest arm. Each red trail is one sample's journey.
         </p>
         <Deeper title="Why every sample copies a training point, and why real models do not">
           <p>

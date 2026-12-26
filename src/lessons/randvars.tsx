@@ -332,6 +332,7 @@ export default function RandVars() {
             will the tallest blue bar end up?
           </>
         }
+        answer={0}
         options={['At 3', 'At 5, the middle', 'At 10']}
         reveal="With 30% success, 10 tries give about 3 successes on average. The histogram converges to the outlined PMF, which peaks at 3."
       />
@@ -365,6 +366,7 @@ export default function RandVars() {
 
       <Predict
         prompt={<>In Figure 2, switch to the Gaussian and drag the two diamonds together until they meet. What happens to the probability?</>}
+        answer={0}
         options={['It shrinks to 0', 'It becomes the curve height there', 'It stays the same']}
         reveal="Probability is area, and a strip of zero width has zero area, however tall the curve is."
       />

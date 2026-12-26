@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { M } from './Tex'
+import { flushSync } from 'react-dom'
+import { slot } from './mathslot'
 import { useRollingText } from './motion'
 
 function Roll({ text }: { text: string }) {
@@ -95,7 +96,7 @@ export function Slider({ label, tex = true, value, min, max, step = 0.01, digits
   return (
     <div className="ctl">
       <div className="ctl-head">
-        <label htmlFor={id}>{typeof label === 'string' && tex ? <M>{label}</M> : label}</label>
+        <label htmlFor={id}>{typeof label === 'string' && tex && slot.M ? <slot.M>{label}</slot.M> : label}</label>
         <input
           className="numin"
           aria-label={typeof label === 'string' ? `${label} value` : 'value'}
@@ -126,29 +127,52 @@ export function Slider({ label, tex = true, value, min, max, step = 0.01, digits
 }
 
 /* ---------- Segmented control ---------- */
+// One observer for every control on the page. It reads all sizes first and only then changes anything, so opening a lesson lays the page out once, not once per control.
+const sized = new Map<Element, () => () => void>()
+const watcher = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver((es) => {
+  const changes = es.map((e) => sized.get(e.target)?.())
+  flushSync(() => changes.forEach((c) => c?.()))
+})
 export function Seg<T extends string | number>({ value, options, onChange, label, bare }: { value: T; options: { v: T; l: ReactNode }[]; onChange: (v: T) => void; label?: string; bare?: boolean }) {
   // A pill slides under the selected option. Measured from the DOM so labels of any width work.
   const ref = useRef<HTMLDivElement>(null)
   const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null)
-  useLayoutEffect(() => {
+  const more = () => {
     const el = ref.current
-    if (!el) return
-    const measure = () => {
-      const b = el.querySelector<HTMLElement>('button[aria-pressed="true"]')
-      setPill(b ? { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight } : null)
-      // Keep the chosen option on screen when the row scrolls sideways.
-      if (b && b.offsetLeft < el.scrollLeft) el.scrollLeft = b.offsetLeft - 8
-      else if (b && b.offsetLeft + b.offsetWidth > el.scrollLeft + el.clientWidth) el.scrollLeft = b.offsetLeft + b.offsetWidth - el.clientWidth + 8
-      more()
-    }
+    if (!el) return () => {}
     // Fade the right edge while options are hidden past it, so nobody misses them.
-    const more = () => el.toggleAttribute('data-more', el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
-    measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    el.addEventListener('scroll', more, { passive: true })
-    return () => (ro.disconnect(), el.removeEventListener('scroll', more))
-  }, [value, options.length])
+    const cut = el.scrollLeft + el.clientWidth < el.scrollWidth - 2
+    return () => void el.toggleAttribute('data-more', cut)
+  }
+  const measure = () => {
+    const el = ref.current
+    const b = el?.querySelector<HTMLElement>('button[aria-pressed="true"]')
+    if (!el || !b) return () => setPill(null)
+    const p = { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight }
+    const [from, room] = [el.scrollLeft, el.clientWidth]
+    const edge = more()
+    return () => {
+      setPill((q) => (q && q.x === p.x && q.y === p.y && q.w === p.w && q.h === p.h ? q : p))
+      // Keep the chosen option on screen when the row scrolls sideways. Scrolling updates the edge itself.
+      if (p.x < from) el.scrollLeft = p.x - 8
+      else if (p.x + p.w > from + room) el.scrollLeft = p.x + p.w - room + 8
+      edge()
+    }
+  }
+  useLayoutEffect(() => {
+    const el = ref.current!
+    const onScroll = () => more()()
+    sized.set(el, measure)
+    watcher?.observe(el)
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => (sized.delete(el), watcher?.unobserve(el), el.removeEventListener('scroll', onScroll))
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  // The first measurement comes from the observer, before anything is painted.
+  const shown = useRef(false)
+  useLayoutEffect(() => {
+    if (shown.current) measure()()
+    shown.current = true
+  }, [value, options.length]) // eslint-disable-line react-hooks/exhaustive-deps
   const seg = (
     <div className="seg" role="group" aria-label={label} ref={ref}>
       {pill && <span className="seg-pill" aria-hidden="true" style={{ transform: `translate(${pill.x}px, ${pill.y}px)`, width: pill.w, height: pill.h }} />}

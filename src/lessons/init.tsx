@@ -295,13 +295,15 @@ export default function Init() {
             A 20-layer tanh network has weights with standard deviation <M>{'0.5/\\sqrt{n}'}</M>. What do the last layer’s activations look like?
           </>
         }
+        answer={1}
+        why="The starting weights are too small. Each layer shrinks the signal by about half, and after 20 layers almost nothing is left."
         options={['Spread between −1 and 1, like the first layer', 'Squashed to almost exactly 0', 'Piled up at −1 and +1']}
         reveal="Figure 1 starts there. Look at the right end of the blue violins, then try the Too large preset and finally Xavier."
       />
       <DeepFigure no="1" />
       <p>
         Read the figure top to bottom. Each blue violin is the distribution of one layer’s activations over a batch of 32 random inputs. The middle panel tracks their spread on a log scale,
-        where steady shrinking shows up as a straight downward line. The ochre bars are the gradient that reaches each layer on the way back. Press Play to watch the forward pass, then the
+        where steady shrinking shows up as a straight downward line. The gold bars are the gradient that reaches each layer on the way back. Press Play to watch the forward pass, then the
         backward pass.
       </p>
 

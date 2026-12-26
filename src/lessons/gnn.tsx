@@ -366,6 +366,8 @@ export default function GNN() {
 
       <Predict
         prompt="Only node A starts with a feature of 1; the rest hold 0. After two layers, which nodes hold a non-zero value?"
+        answer={2}
+        why="Each layer passes values one step along the links. After two layers the signal from A has travelled at most two steps."
         options={['Only A', 'A and its direct neighbours', 'Every node within two edges of A', 'Every node']}
         reveal="Press One layer twice and watch the dashed violet rings: they mark nodes within k hops of A, and exactly those nodes turn blue."
       />

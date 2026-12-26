@@ -343,6 +343,8 @@ export default function Knn() {
             Each data set has a lone red point sitting inside blue territory. With <M>{'k = 1'}</M>, what will the shading look like around it?
           </>
         }
+        answer={0}
+        why="With k = 1 only the single nearest point votes. Close to the red point, that is the red point itself, so a small red patch appears around it."
         options={['A small red island around it', 'Still blue: one point cannot outvote its neighbours', 'The whole plane turns red']}
         reveal="Set k = 1 and look for red islands inside blue areas. Then raise k to 7 and watch them disappear."
       />

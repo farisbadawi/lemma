@@ -231,4 +231,9 @@ describe('prior correction', () => {
     close(calibrationGap(2, 0.3, 0.1, true), 0, 1e-12)
     close(calibrationGap(0, 0.3, 0.1), 0.2, 1e-9)
   })
+  it('moving deployment twice as far away makes the average error more than ten times larger, as the prediction says', () => {
+    const { x, y } = sampleTraining(N_TRAIN, 12)
+    const err = (mu: number) => avgSqError(fitLineW(x, y), { mu, sigma: 0.8 })
+    expect(err(8) / err(6)).toBeGreaterThan(10)
+  })
 })

@@ -380,9 +380,11 @@ export default function Systems() {
       <Predict
         prompt={
           <>
-            Tilt the <span className="c-b">blue line</span> slowly towards being parallel with the <span className="c-a">vermilion</span> one. What happens to the crossing point?
+            Tilt the <span className="c-b">blue line</span> slowly towards being parallel with the <span className="c-a">red</span> one. What happens to the crossing point?
           </>
         }
+        answer={1}
+        why="The closer two lines are to parallel, the further you must travel before they meet. They stop meeting only when they are exactly parallel."
         options={['It stays near the middle', 'It runs off further and further away', 'It disappears the moment the lines start to turn']}
         reveal="Try the Nearly parallel preset: the crossing is off the chart. At exactly parallel it is gone, and det A reads 0."
       />

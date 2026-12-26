@@ -108,3 +108,12 @@ describe('quadratic forms and definiteness', () => {
     expect(definiteness(0, 0)).toBe('zero')
   })
 })
+
+describe('the opening question of the eigenvector lesson', () => {
+  it('meets four angles in a full turn, which are two lines', () => {
+    const A = [[2, 1], [1, 2]]
+    const hits = Array.from({ length: 360 }, (_, d) => d).filter((d) => Math.abs(probe(A, (d * Math.PI) / 180).side) < 1e-9)
+    expect(hits).toEqual([45, 135, 225, 315])
+    expect(new Set(hits.map((d) => d % 180)).size).toBe(2)
+  })
+})

@@ -6,24 +6,28 @@ import { useEffect } from 'react'
 const MIN_SCALE = 0.58
 const MIN_TEXT = 9.5
 
-function fitMath(el: HTMLElement) {
-  const box = el.clientWidth
-  if (!box) return
-  if (+(el.dataset.box ?? 0) !== box) {
-    el.style.fontSize = ''
-    el.dataset.box = String(box)
-    el.dataset.k = '1'
-  }
-  const parts = [el, ...el.querySelectorAll<HTMLElement>('.katex-display')]
-  const over = Math.max(...parts.map((p) => (p.clientWidth ? p.scrollWidth / p.clientWidth : 1)))
-  const was = +(el.dataset.k ?? 1)
-  if (over > 1.004 && was > MIN_SCALE) {
+/** All sizes are read together and all changes made together. Mixing them would lay the whole page out again for every equation. */
+function fitMath(els: Iterable<HTMLElement>) {
+  const list = [...els].map((el) => ({ el, box: el.clientWidth, parts: [el, ...el.querySelectorAll<HTMLElement>('.katex-display')] })).filter((q) => q.box)
+  for (const { el, box } of list)
+    if (+(el.dataset.box ?? 0) !== box) {
+      if (el.style.fontSize) el.style.fontSize = ''
+      el.dataset.box = String(box)
+      el.dataset.k = '1'
+    }
+  const tight = list.flatMap(({ el, parts }) => {
+    const over = Math.max(...parts.map((p) => (p.clientWidth ? p.scrollWidth / p.clientWidth : 1)))
+    const was = +(el.dataset.k ?? 1)
+    if (over <= 1.004 || was <= MIN_SCALE) return []
     const k = Math.max(MIN_SCALE, was / over - 0.005) // only ever shrinks, so text never jitters while dragging
-    el.style.fontSize = ''
-    el.style.fontSize = `${parseFloat(getComputedStyle(el).fontSize) * k}px`
+    return [{ el, k, px: (parseFloat(getComputedStyle(el).fontSize) / (el.style.fontSize ? was : 1)) * k }]
+  })
+  for (const { el, k, px } of tight) {
+    el.style.fontSize = `${px}px`
     el.dataset.k = String(k)
   }
-  parts.forEach((p) => p.classList.toggle('scrolls', p.scrollWidth > p.clientWidth + 3))
+  const cut = list.flatMap(({ parts }) => parts.map((p) => [p, p.scrollWidth > p.clientWidth + 3] as const))
+  cut.forEach(([p, yes]) => p.classList.contains('scrolls') !== yes && p.classList.toggle('scrolls', yes))
 }
 
 function fitDiagram(svg: SVGSVGElement) {
@@ -146,7 +150,7 @@ export function useFit() {
         if (up) maths.add(outer(up))
         n.querySelectorAll<HTMLElement>(SEL).forEach((e) => maths.add(outer(e)))
       }
-      maths.forEach(fitMath) // before the next paint, so a new equation never flashes at the wrong size
+      fitMath(maths) // before the next paint, so a new equation never flashes at the wrong size
       clearTimeout(timer)
       timer = window.setTimeout(settle, 140)
     }

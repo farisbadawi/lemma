@@ -63,4 +63,12 @@ describe('ill-conditioned loss surfaces', () => {
     expect(steps(1, 0.9)).toBeGreaterThan(50)
     close(cond2(featureHessian(1, 0.9)), 19, 1e-9)
   })
+  it('a 0.35% nudge moves the nearly parallel solution by 100% of its size, as the prediction says', () => {
+    const [b, db] = [[2, 2.01], [0, 0.01]]
+    const A = nearlyParallel(0.01)
+    const x = solve(A, b)!
+    const moved = solve(A, [b[0] + db[0], b[1] + db[1]])!.map((v, i) => v - x[i])
+    close(norm(db) / norm(b), 0.0035, 1e-4)
+    close(norm(moved) / norm(x), 1, 1e-6)
+  })
 })

@@ -290,7 +290,7 @@ export function UsesFigure({ no }: { no?: string }) {
         )}
       </Plot>
       <p className="hint" style={{ margin: '6px 4px 0' }}>
-        Green background: the autoencoder rebuilds points there with error below τ. Vermilion: error above τ. Drag the blue square around.
+        Green background: the autoencoder rebuilds points there with error below τ. Red: error above τ. Drag the blue square around.
       </p>
     </Figure>
   )
@@ -321,6 +321,7 @@ export default function Autoencoder() {
 
       <Predict
         prompt="Choose the Linear model on the Arc data and press Play. Where will the green reconstructions end up?"
+        answer={1}
         options={['On the arc, like the data', 'All on one straight line', 'Exactly on top of the blue points']}
         reveal="A linear decoder can only output points on a line, so the best it can do is the dashed PCA line. Switch to Nonlinear and watch the green curve bend onto the arc."
       />

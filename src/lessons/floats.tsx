@@ -7,7 +7,7 @@ import { Handle, Plot, pathOf } from '../ui/Plot'
 import { M, MB, tex } from '../ui/Tex'
 import { useGlide } from '../ui/motion'
 
-/* Field colours, used in prose, bit strips and equations alike: sign violet (\ce), exponent ochre (\cc), mantissa blue (\cb). Your number is vermilion, the stored value green. */
+/* Field colours, used in prose, bit strips and equations alike: sign violet (\ce), exponent gold (\cc), mantissa blue (\cb). Your number is red, the stored value green. */
 const FC = { s: 'var(--ce)', e: 'var(--cc)', m: 'var(--cb)' }
 const fieldOf = (i: number, f: Fmt) => (i === 0 ? 's' : i <= f.e ? 'e' : 'm')
 
@@ -266,7 +266,7 @@ function LineFigure({ no }: { no?: string }) {
               ['Gap ÷ value', near > 0 ? sci(gap / near, 3) : '…'],
             ]}
           />
-          <div className="hint">Drag the vermilion probe. On the linear axis the gap keeps growing; divide it by the value and it stays near {sci(2 ** -st.m, 3)} for every normal number.</div>
+          <div className="hint">Drag the red probe. On the linear axis the gap keeps growing; divide it by the value and it stays near {sci(2 ** -st.m, 3)} for every normal number.</div>
         </>
       }
     >
@@ -546,6 +546,7 @@ export default function Floats() {
             <M>{'2^{24} = 16{,}777{,}216'}</M>. Type <b>16777217</b> (one more) into Figure 1. What does float32 store?
           </>
         }
+        answer={1}
         options={['16777217 exactly', '16777216', 'Infinity']}
         reveal="At this size the gap between float32 numbers is 2, so 16777217 sits exactly halfway and rounds to the neighbour with an even mantissa. Click the last mantissa bit to see the next float up."
       />

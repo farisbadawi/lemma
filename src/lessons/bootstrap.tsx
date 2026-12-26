@@ -754,6 +754,7 @@ export default function Bootstrap() {
 
       <Predict
         prompt={<>Ten data points. One resample makes 10 picks, and all 10 points are available on every pick. On average, how many of the original 10 are never picked?</>}
+        answer={2}
         options={['None: each point is picked once', 'About 1', 'About 3 or 4', 'About 7']}
         reveal="About 3.5. One pick misses a given point 9 times in 10, and ten misses in a row have chance 0.9¹⁰ ≈ 0.349. In Figure 1 the left-out points get a dashed violet ring: draw several resamples and count them."
       />

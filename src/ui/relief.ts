@@ -178,36 +178,65 @@ function sphere(U = 40, V = 24) {
   return { p: new Float32Array(p), ix: new Uint32Array(ix) }
 }
 
+// Where to look for hills that block the sky: eight directions, six distances (in grid cells).
+const LOOKS_AT = [[1, 0], [0.7, 0.7], [0, 1], [-0.7, 0.7], [-1, 0], [-0.7, -0.7], [0, -1], [0.7, -0.7]].map(([u, v]) => [1, 2, 4, 7, 12, 19].map((r) => [Math.round(u * r), Math.round(v * r)]))
+
 /** Height, slope in x and y, and how much open sky each point sees. */
 export function bake({ f, dom, nx, ny }: Field, zs: number) {
   const z = new Float32Array(nx * ny)
   const [dx, dy] = [(dom[1] - dom[0]) / (nx - 1), (dom[3] - dom[2]) / (ny - 1)]
   let [lo, hi] = [Infinity, -Infinity]
-  for (let j = 0; j < ny; j++)
-    for (let i = 0; i < nx; i++) {
+  for (let j = 0, k = 0; j < ny; j++)
+    for (let i = 0; i < nx; i++, k++) {
       const v = f(dom[0] + i * dx, dom[2] + j * dy) * zs
-      z[j * nx + i] = Number.isFinite(v) ? v : 0
-      lo = Math.min(lo, z[j * nx + i])
-      hi = Math.max(hi, z[j * nx + i])
+      z[k] = Number.isFinite(v) ? v : 0
+      if (z[k] < lo) lo = z[k]
+      if (z[k] > hi) hi = z[k]
     }
-  const at = (i: number, j: number) => z[Math.max(0, Math.min(ny - 1, j)) * nx + Math.max(0, Math.min(nx - 1, i))]
-  const out = new Float32Array(nx * ny * 4)
-  const reach = [1, 2, 4, 7, 12, 19]
-  const dirs = [[1, 0], [0.7, 0.7], [0, 1], [-0.7, 0.7], [-1, 0], [-0.7, -0.7], [0, -1], [0.7, -0.7]]
-  for (let j = 0; j < ny; j++)
-    for (let i = 0; i < nx; i++) {
+  // On a big landscape open sky changes gently, so it is worked out on a coarser grid and blended in between. Without this the page freezes while it loads.
+  const s = nx > 400 ? 4 : 1
+  const [mx, my] = [Math.ceil((nx - 1) / s) + 1, Math.ceil((ny - 1) / s) + 1]
+  const open = new Float32Array(mx * my)
+  const [ox, oy, near] = [new Int32Array(48), new Int32Array(48), new Float64Array(48)]
+  LOOKS_AT.flat().forEach(([a, b], q) => ((ox[q] = a), (oy[q] = b), (near[q] = 1 / Math.hypot(a * dx, b * dy))))
+  for (let m = 0; m < my; m++) {
+    const j = Math.min(ny - 1, m * s)
+    for (let l = 0; l < mx; l++) {
+      const i = Math.min(nx - 1, l * s)
       const h = z[j * nx + i]
-      let open = 0
-      for (const [u, v] of dirs) {
+      let sum = 0
+      for (let q = 0; q < 48; ) {
         let top = 0
-        for (const r of reach) {
-          const [a, b] = [Math.round(u * r), Math.round(v * r)]
-          top = Math.max(top, (at(i + a, j + b) - h) / Math.hypot(a * dx, b * dy))
+        for (const end = q + 6; q < end; q++) {
+          let [a, b] = [i + ox[q], j + oy[q]]
+          a = a < 0 ? 0 : a >= nx ? nx - 1 : a
+          b = b < 0 ? 0 : b >= ny ? ny - 1 : b
+          const g = (z[b * nx + a] - h) * near[q]
+          if (g > top) top = g
         }
-        open += 1 - top / Math.sqrt(1 + top * top)
+        sum += 1 - top / Math.sqrt(1 + top * top)
       }
-      out.set([h, (at(i + 1, j) - at(i - 1, j)) / ((Math.min(nx - 1, i + 1) - Math.max(0, i - 1)) * dx), (at(i, j + 1) - at(i, j - 1)) / ((Math.min(ny - 1, j + 1) - Math.max(0, j - 1)) * dy), open / dirs.length], (j * nx + i) * 4)
+      open[m * mx + l] = sum / 8
     }
+  }
+  const out = new Float32Array(nx * ny * 4)
+  for (let j = 0, k = 0; j < ny; j++) {
+    const [up, dn] = [j < ny - 1 ? j + 1 : j, j > 0 ? j - 1 : j]
+    const m = Math.min(my - 2, Math.floor(j / s))
+    const y0 = m * s
+    const v = (j - y0) / (Math.min(ny - 1, y0 + s) - y0)
+    for (let i = 0; i < nx; i++, k += 4) {
+      const [rt, lf] = [i < nx - 1 ? i + 1 : i, i > 0 ? i - 1 : i]
+      const l = Math.min(mx - 2, (i / s) | 0)
+      const x0 = l * s
+      const u = (i - x0) / (Math.min(nx - 1, x0 + s) - x0)
+      const c = m * mx + l
+      out[k] = z[j * nx + i]
+      out[k + 1] = (z[j * nx + rt] - z[j * nx + lf]) / ((rt - lf) * dx)
+      out[k + 2] = (z[up * nx + i] - z[dn * nx + i]) / ((up - dn) * dy)
+      out[k + 3] = (1 - v) * ((1 - u) * open[c] + u * open[c + 1]) + v * ((1 - u) * open[c + mx] + u * open[c + mx + 1])
+    }
+  }
   return { data: out, lo, hi }
 }
 

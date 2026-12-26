@@ -8,7 +8,7 @@ import { M, MB, fmt, tex } from '../ui/Tex'
 import { MatrixView } from '../ui/viz'
 import { useGlide } from '../ui/motion'
 
-/* Colours: vermilion = hyperparameters and x* (you control), blue = observations, green = posterior mean and band, violet = sample functions. */
+/* Colours: red = hyperparameters and x* (you control), blue = observations, green = posterior mean and band, violet = sample functions. */
 const N = 121
 const GRID = Array.from({ length: N }, (_, i) => -5 + (10 * i) / (N - 1))
 const NS = 3
@@ -164,7 +164,7 @@ function InsideFigure({ no }: { no?: string }) {
         <>
           <Seg value={st.three ? 3 : 2} label="Number of observations" options={[{ v: 2, l: '2 observations' }, { v: 3, l: '3 observations' }]} onChange={(k) => set((s) => ({ ...s, three: k === 3 }))} />
           <span>
-            σ_f² = 1, σ_n = 0.1. Drag the vermilion marker along the curve to move <M>{'x_*'}</M>.
+            σ_f² = 1, σ_n = 0.1. Drag the red marker along the curve to move <M>{'x_*'}</M>.
           </span>
         </>
       }
@@ -226,6 +226,7 @@ export default function Gp() {
             In Figure 1, the green band is the posterior mean ± 2 standard deviations. Drag <M>\ell</M> from 1 down to 0.3. What happens to the band in the gaps between points?
           </>
         }
+        answer={1}
         options={['It narrows everywhere', 'It balloons out between the points', 'Nothing changes']}
         reveal="With a short length-scale, each point only informs its immediate neighbourhood, so the gaps fall back to the prior. Then switch Prior ⇄ Posterior and watch the violet curves get pinned through the points."
       />

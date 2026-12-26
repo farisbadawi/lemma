@@ -277,6 +277,8 @@ export default function Embeddings() {
             In Figure 1, drag <b>apple</b> twice as far from the origin along its own ray. Do its nearest neighbours change?
           </>
         }
+        answer={1}
+        why="Nearest is judged here by the angle between arrows (cosine similarity), not by distance. Moving straight outward makes the arrow longer but does not change its angle."
         options={['Yes, it moves away from banana and cherry', 'No, nothing in the list changes']}
         reveal="Click apple first so it is the query, then drag it outward along the faint ray through it."
       />

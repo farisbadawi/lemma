@@ -28,8 +28,8 @@ import { Callout, Deeper, Figure, InML, Key, MCQ, Mistakes, NumQ, Predict, Quest
 import { Handle, Plot } from '../ui/Plot'
 import { M, MB, fmt, fmtPlain, tex } from '../ui/Tex'
 
-/* Colour key: blue = values you have, coral = what you control (fills, dragged averages, the outlier),
-   amber = the fragile choice (integer codes, mean and standard deviation), green = the result that holds up
+/* Colour key: blue = values you have, red = what you control (fills, dragged averages, the outlier),
+   gold = the fragile choice (integer codes, mean and standard deviation), green = the result that holds up
    (line after your strategy, indicators, median and IQR), violet = the "was missing" column. */
 const lbl = (fill: string, weight = 600, size = 11.5) => ({ font: `${weight} ${size}px var(--sans)`, fill })
 /** Text with a dark outline, so it stays readable where a line passes behind it. */
@@ -266,7 +266,7 @@ export function EncodeFigure({ no }: { no?: string }) {
             ]}
           />
           <div className="hint">
-            Error is the mean squared gap between a city's prediction and its average rent. Drag a coral dot to change an average, or swap two codes. The cities stay the same; only the
+            Error is the mean squared gap between a city's prediction and its average rent. Drag a red dot to change an average, or swap two codes. The cities stay the same; only the
             numbers standing for them change.
           </div>
         </>
@@ -527,8 +527,9 @@ export default function MessyData() {
 
       <Predict
         prompt={<>Figure 1 starts by dropping the rows with a blank. Suppose you switch to <strong>Mean</strong>: every blank income gets the average of the incomes you do have. What happens to the spread of the income column?</>}
+        answer={1}
         options={['It stays the same', 'It shrinks: the fills sit at the centre', 'It grows: rows were added']}
-        reveal="It shrinks. A filled row sits at distance zero from the mean, so it adds a row without adding any spread. With 30% missing, the variance falls to exactly 70% of the variance of the values you have. The green line flattens too, because the fills form a flat row that ignores experience."
+        reveal="A filled row sits at distance zero from the mean, so it adds a row without adding any spread. With 30% missing, the variance falls to exactly 70% of the variance of the values you have. The green line flattens too, because the fills form a flat row that ignores experience."
       />
       <GapsFigure no="1" />
 
@@ -600,6 +601,7 @@ export default function MessyData() {
         </p>
         <Predict
           prompt={<>In Figure 2 the cities are coded alphabetically. You swap the codes of Lima and Oslo. No rent changes. What happens to the error of the integer-code model?</>}
+          answer={1}
           options={['Nothing: same data, same error', 'It changes: the code order matters', 'It doubles']}
           reveal="It falls from 4.50 to 0. In the new order the three averages happen to lie on a straight line. The indicator model scores 0 under every order, because it never used an order in the first place."
         />
@@ -678,7 +680,7 @@ export default function MessyData() {
         <ScaleFigure no="3" />
         <p>Three things to try, in order.</p>
         <ul>
-          <li><strong>Drag the outlier.</strong> The amber mean and standard deviation chase it. The green median and IQR barely notice. Under standard scaling the ordinary points bunch together.</li>
+          <li><strong>Drag the outlier.</strong> The gold mean and standard deviation chase it. The green median and IQR barely notice. Under standard scaling the ordinary points bunch together.</li>
           <li><strong>Log transform.</strong> A logarithm turns “ten times bigger” into “plus one”, so the long tail folds in and the outlier lands a few steps from the bulk.</li>
           <li><strong>Clip.</strong> Values above a chosen percentile are pulled down to it. The outlier stays in the data but can no longer drag anything.</li>
         </ul>

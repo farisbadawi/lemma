@@ -276,7 +276,7 @@ export function LensFigure({ no }: { no?: string }) {
         ))}
       </div>
       <div className="hint" style={{ marginTop: 4 }}>
-        Inside the lens: level curves of the curvature term alone. Closed rings mean a bowl or dome; crossing curves mean a saddle. Axis lengths are proportional to |λ|. The ochre arrow
+        Inside the lens: level curves of the curvature term alone. Closed rings mean a bowl or dome; crossing curves mean a saddle. Axis lengths are proportional to |λ|. The gold arrow
         points downhill. Below: the surface sliced along each axis, with its parabola approximation dashed.
       </div>
     </Figure>
@@ -399,6 +399,8 @@ export default function Convexity() {
 
       <Predict
         prompt={<>On the Two wells function, put one end of the chord in each well. Where does the chord sit relative to the hump in the middle?</>}
+        answer={1}
+        why="The chord is a straight string between two low points, and the hump rises up between them. So the string runs below the graph there. One string like that is enough to show the function is not convex."
         options={['Above the graph everywhere', 'Below the graph around the hump', 'Exactly on the graph']}
         reveal="Then switch to the Parabola and try to make any chord fail."
       />
@@ -521,7 +523,7 @@ export default function Convexity() {
         </p>
         <ConditionFigure no="3" />
         <p>
-          The vermilion curve in the chart is close to a straight line: ten times the stretch, about ten times the steps. With the best fixed rate the path zig-zags across the valley; with{' '}
+          The red curve in the chart is close to a straight line: ten times the stretch, about ten times the steps. With the best fixed rate the path zig-zags across the valley; with{' '}
           <M>{'\\eta = 1/\\lambda_{\\max}'}</M> it drops into the valley at once and then crawls along it. Either way, the shallow direction sets the pace.
         </p>
         <Steps

@@ -42,7 +42,7 @@ export const GLOSSARY: Gloss[] = [
   { id: 'backprop', term: 'Backpropagation', def: 'Computing every gradient in a network by applying the chain rule from the loss backwards, reusing intermediate results.', lesson: 'backprop' },
   { id: 'epoch', term: 'Epoch', def: 'One full pass of training over the dataset.', lesson: 'backprop' },
   { id: 'covariance', term: 'Covariance', tex: '\\mathrm{Cov}(X,Y)', def: 'How two variables vary together: positive if they rise together, negative if one rises as the other falls.', lesson: 'pca' },
-  { id: 'eigenvector', term: 'Eigenvector', tex: 'A\\mathbf v=\\lambda\\mathbf v', def: 'A direction a matrix only stretches (by the eigenvalue λ) without rotating.', lesson: 'pca' },
+  { id: 'eigenvector', term: 'Eigenvector', tex: 'A\\mathbf v=\\lambda\\mathbf v', def: 'An arrow that a matrix does not turn. It only gets longer, shorter or flipped. The stretch number λ is its eigenvalue.', lesson: 'eigen' },
   { id: 'pc', term: 'Principal component', def: 'A direction of maximal variance in the data; an eigenvector of the covariance matrix.', lesson: 'pca' },
   { id: 'explained', term: 'Explained variance', def: 'The fraction of total variance captured by a principal component: its eigenvalue over the sum of eigenvalues.', lesson: 'pca' },
   { id: 'centroid', term: 'Centroid', def: 'The mean position of the points in a cluster.', lesson: 'kmeans' },

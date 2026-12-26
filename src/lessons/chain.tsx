@@ -127,7 +127,7 @@ export function ChainFigure({ no }: { no?: string }) {
       ? 'Stage 1 is flat here (g′ ≈ 0), so nudges die before they reach stage 2. The whole chain has slope about 0, whatever f does.'
       : Math.abs(n.fp) < 0.08
         ? 'Stage 2 is flat here (f′ ≈ 0): stage 1 passes the nudge on, but f swallows it. One flat stage is enough to kill the product.'
-        : 'Shrink Δx. Each ratio settles onto the slope of its ochre tangent, and their product settles onto the slope in panel 3.'
+        : 'Shrink Δx. Each ratio settles onto the slope of its gold tangent, and their product settles onto the slope in panel 3.'
   return (
     <Figure
       no={no}
@@ -229,7 +229,7 @@ export function PathFigure({ no }: { no?: string }) {
           />
           <div className="hint">
             {along
-              ? 'The violet velocity is perpendicular to the ochre gradient: the walk is running along a contour, so f is momentarily not changing. The green curve below is flat here.'
+              ? 'The violet velocity is perpendicular to the gold gradient: the walk is running along a contour, so f is momentarily not changing. The green curve below is flat here.'
               : 'Drag the point along the path. Each product is one route from t to f: x moving times how much f cares about x, plus the same for y. Arrows are scaled to fit.'}
           </div>
         </>
@@ -326,6 +326,8 @@ export default function ChainRule() {
 
       <Predict
         prompt="At the default point, stage 1 stretches small nudges by about 2.4 and stage 2 shrinks what it receives to about 0.13 of its size. After both stages, a small nudge to x is scaled by about…"
+        answer={1}
+        why="Effects along a chain multiply. Stage 1 makes the nudge 2.4 times bigger, then stage 2 keeps 0.13 of that."
         options={['2.4 + 0.13 ≈ 2.5', '2.4 × 0.13 ≈ 0.31', '0.13: the last stage decides']}
         reveal="Slide Δx down to 0.01 and read Δy/Δx at the top of panel 3."
       />
@@ -339,7 +341,7 @@ export default function ChainRule() {
         <MB>{'\\frac{\\cd{\\Delta y}}{\\ca{\\Delta x}} = \\frac{\\cd{\\Delta y}}{\\cb{\\Delta u}}\\cdot\\frac{\\cb{\\Delta u}}{\\ca{\\Delta x}}'}</MB>
         <p>
           In words: the stretch of the whole chain is the stretch of stage 2 times the stretch of stage 1. Now shrink the nudge. Each ratio turns into a <Term t="derivative">derivative</Term>, the
-          slope of a tangent line (ochre in the figure), and we get the chain rule:
+          slope of a tangent line (gold in the figure), and we get the chain rule:
         </p>
         <MB>{"\\frac{d\\cd{y}}{d\\ca{x}} = \\cc{f'}\\big(g(\\ca{x})\\big)\\cdot \\cc{g'}(\\ca{x}) \\qquad\\text{or}\\qquad \\frac{d\\cd{y}}{d\\ca{x}} = \\frac{d\\cd{y}}{d\\cb{u}}\\,\\frac{d\\cb{u}}{d\\ca{x}}"}</MB>
         <p>

@@ -397,7 +397,7 @@ export default function Broadcasting() {
         </p>
       </Section>
 
-      <Predict prompt={<>What is the shape of a <M>{'(3, 1)'}</M> tensor plus a <M>{'(1, 4)'}</M> tensor?</>} options={['(3, 4)', '(3, 1)', '(1, 4)', 'An error']} reveal="Each operand has a size-1 axis, and each is stretched along it. Press Replay stretch to watch the copies fan out." />
+      <Predict prompt={<>What is the shape of a <M>{'(3, 1)'}</M> tensor plus a <M>{'(1, 4)'}</M> tensor?</>} answer={0} options={['(3, 4)', '(3, 1)', '(1, 4)', 'An error']} reveal="Each operand has a size-1 axis, and each is stretched along it. Press Replay stretch to watch the copies fan out." />
       <BroadcastFigure no="1" />
 
       <Section id="rule" no="§2" title="The rule">

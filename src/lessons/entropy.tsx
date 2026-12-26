@@ -38,7 +38,7 @@ export function CoinFigure({ no }: { no?: string }) {
               [<Key c="cd" name="Entropy">{'H(p)'}</Key>, `${fmt(H, 3)} bits`],
             ]}
           />
-          <div className="hint">The green point is a probability-weighted average of the two ochre points, so it always sits between them. It peaks at p = 0.5, where the flip is least predictable.</div>
+          <div className="hint">The green point is a probability-weighted average of the two gold points, so it always sits between them. It peaks at p = 0.5, where the flip is least predictable.</div>
         </>
       }
     >
@@ -305,6 +305,8 @@ export default function Entropy() {
               readouts?
             </>
           }
+          answer={1}
+          why="Believing something is impossible when it does happen costs endless surprise. The first number, D(p‖q), averages with the true chances p, so it runs into that 10% case. The second, D(q‖p), averages with q, which never expects snow, so it never sees the problem."
           options={['Both become infinite', 'Only D(p‖q) is infinite', 'Only D(q‖p) is infinite']}
           reveal="D(p‖q) weights each log-ratio by p, so snow contributes 0.1 · log(0.1/0) = ∞. D(q‖p) weights by q, which is 0 on snow, so that term is 0 · log 0 = 0 by the convention of §2."
         />

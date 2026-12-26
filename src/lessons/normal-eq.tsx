@@ -9,7 +9,7 @@ import { Callout, Deeper, Figure, InML, Key, MCQ, Mistakes, NumQ, Predict, Quest
 import { useGlide } from '../ui/motion'
 import { Arrow, Handle, Plot, fnPath, pathOf, type Scale } from '../ui/Plot'
 import { MatrixView } from '../ui/viz'
-import { M, MB, fmt, tex } from '../ui/Tex'
+import { M, MB, clean, fmt, tex } from '../ui/Tex'
 
 const lab = (fill: string, size = 12.5, italic = false) => ({ font: `${italic ? 'italic ' : ''}600 ${size}px ${italic ? 'var(--serif)' : 'var(--sans)'}`, fill })
 const vecTex = (v: number[], c: string, d = 2) => `\\begin{pmatrix} ${v.map((x) => `\\${c}{${fmt(x, d)}}`).join(' \\\\ ')} \\end{pmatrix}`
@@ -52,7 +52,7 @@ export function NormalFigure({ no }: { no?: string }) {
             <Readout
               rows={[
                 ['MSE at θ̂', fmt(dot(r, r) / r.length, 3)],
-                ...names.map((_, k): [React.ReactNode, React.ReactNode] => [<M>{`\\text{column } ${COLS[k]}\\cdot\\ce{\\mathbf r}`}</M>, fmt(dot(transpose(X)[k], r), 4)]),
+                ...names.map((_, k): [React.ReactNode, React.ReactNode] => [<M>{`\\text{column } ${COLS[k]}\\cdot\\ce{\\mathbf r}`}</M>, fmt(clean(dot(transpose(X)[k], r)), 4)]),
               ]}
             />
           )}
@@ -164,8 +164,8 @@ export function GeometryFigure({ no }: { no?: string }) {
           <Slider label="\theta_1\ \text{(slope)}" value={st.th[1]} min={-1.5} max={2.5} step={0.01} color="var(--ca)" onChange={(v) => set((s) => ({ ...s, th: [s.th[0], v] }))} />
           <Readout
             rows={[
-              [<>Residuals added up <M>{'\\cb{\\mathbf 1}\\cdot\\ce{\\mathbf r}'}</M></>, fmt(dot(C1, r), 3)],
-              [<>Residuals weighted by x <M>{'\\cb{\\mathbf x}\\cdot\\ce{\\mathbf r}'}</M></>, fmt(dot(C2, r), 3)],
+              [<>Residuals added up <M>{'\\cb{\\mathbf 1}\\cdot\\ce{\\mathbf r}'}</M></>, fmt(clean(dot(C1, r)), 3)],
+              [<>Residuals weighted by x <M>{'\\cb{\\mathbf x}\\cdot\\ce{\\mathbf r}'}</M></>, fmt(clean(dot(C2, r)), 3)],
               [<>Squared error <M>{'\\|\\ce{\\mathbf r}\\|^2'}</M></>, fmt(dot(r, r), 3)],
               [<Key c="cd" name="Smallest possible error">{'\\|\\mathbf y - X\\hat\\theta\\|^2'}</Key>, fmt(dot(rh, rh), 3)],
             ]}
@@ -437,6 +437,8 @@ export default function NormalEq() {
             At the least-squares line, what is the dot product of the residual vector <M>{'\\ce{\\mathbf r}'}</M> with the column of x-values?
           </>
         }
+        answer={1}
+        why="If the misses still lined up with the x-values in any way, tilting the line would reduce the error. At the best line no such improvement is left, so the dot product is zero whatever the data."
         options={['Positive', 'Exactly zero', 'It depends on the data']}
         reveal="Drag the points around wildly. The 'column · r' readouts never leave zero."
       />

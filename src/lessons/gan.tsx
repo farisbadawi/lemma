@@ -258,19 +258,21 @@ export default function GAN() {
         </p>
         <p>
           Here the data are single numbers, so we can see everything. Real data are the <span className="c-b">blue</span> histogram. The generator takes{' '}
-          <M>{'z \\sim N(0,1)'}</M> and outputs <M>{'x = G(z)'}</M>; its samples make the <span className="c-a">vermilion</span> histogram. The <span className="c-e">violet</span> curve is{' '}
+          <M>{'z \\sim N(0,1)'}</M> and outputs <M>{'x = G(z)'}</M>; its samples make the <span className="c-a">red</span> histogram. The <span className="c-e">violet</span> curve is{' '}
           <M>{'D(x)'}</M>, the detective's verdict at every position.
         </p>
       </Section>
 
       <Predict
         prompt="Press Play. Once the generator matches the data, what does the violet D(x) curve look like?"
+        answer={1}
+        why="When fakes look exactly like real data, every point is equally likely to be either. The best the detective can do is say one half everywhere."
         options={['Close to 1 everywhere', 'Flat at ½', 'Close to 0 everywhere']}
-        reveal="Watch the ochre arrows too: each fake sample is pushed in the direction D rises."
+        reveal="Watch the gold arrows too: each fake sample is pushed in the direction D rises."
       />
       <GameFigure no="1" store="gan-fig1" init={{ real: 'one', kind: 'linear', seed: 1 }} title="A 1D GAN trained live: real vs generated, and the discriminator" />
       <p>
-        At the start the bumps sit apart, so <M>D</M> is high over the real bump and low over the fake one. The fakes slide uphill on <M>D</M> (the ochre arrows) until the two histograms
+        At the start the bumps sit apart, so <M>D</M> is high over the real bump and low over the fake one. The fakes slide uphill on <M>D</M> (the gold arrows) until the two histograms
         coincide. Then <M>D</M> has nothing to go on and flattens to <M>{'\\tfrac12'}</M>: a coin flip.
       </p>
 
@@ -289,7 +291,7 @@ export default function GAN() {
           rows={[
             ['\\text{D step: } \\phi \\leftarrow \\phi + \\eta_D\\,\\nabla_\\phi V', 'Gradient ascent for the discriminator on a fresh batch of real and fake samples (usually k of these per round).'],
             ['\\text{G step: } \\theta \\leftarrow \\theta - \\eta_G\\,\\nabla_\\theta \\big[-\\log D(G_\\theta(z))\\big]', 'Gradient descent for the generator. In practice it maximises log D(G(z)) rather than minimising log(1 − D(G(z))); see the box below.'],
-            ['\\nabla_\\theta = \\frac{\\partial(\\cdot)}{\\partial x}\\,\\frac{\\partial G}{\\partial \\theta}', 'Chain rule: the generator only learns through D\u2019s slope at its own samples. These are the ochre arrows.'],
+            ['\\nabla_\\theta = \\frac{\\partial(\\cdot)}{\\partial x}\\,\\frac{\\partial G}{\\partial \\theta}', 'Chain rule: the generator only learns through D\u2019s slope at its own samples. These are the gold arrows.'],
           ]}
         />
         <p>
@@ -335,7 +337,7 @@ export default function GAN() {
               Optimal verdict: <M>{'D^* = 0.665 / (0.665 + 0.166) = 0.800'}</M>. Four fifths of the probability at this point is real.
             </li>
           </ol>
-          <p style={{ margin: 0 }}>Now drag the vermilion handle onto the blue peak: <M>{'D^*'}</M> becomes 0.500 everywhere and JSD becomes 0.</p>
+          <p style={{ margin: 0 }}>Now drag the red handle onto the blue peak: <M>{'D^*'}</M> becomes 0.500 everywhere and JSD becomes 0.</p>
         </Worked>
       </Section>
 

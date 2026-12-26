@@ -1,0 +1,3912 @@
+{
+"notation": {
+"say": [
+"Maths writing is shorthand. One symbol stands for a whole sentence, so a page of it looks scary until someone reads it to you. This lesson reads it to you.",
+"The big one is the sum sign. It means \"do this for every item in the list, then add up the answers\". It is like adding the prices on a receipt."
+],
+"eg": "A receipt has the prices 3, 5 and 2. The sum sign over that list gives $3 + 5 + 2 = 10$.",
+"eq": [
+"\\sum_{i=1}^{3} x_i = x_1 + x_2 + x_3",
+"the sum, for i from 1 to 3, of x sub i"
+],
+"key": [
+[
+"\\sum",
+"sum (capital sigma)",
+"add up everything that follows"
+],
+[
+"\\prod",
+"product (capital pi)",
+"multiply everything that follows"
+],
+[
+"i",
+"i",
+"the counter: which item you are on"
+],
+[
+"x_i",
+"x sub i",
+"item number i in the list x"
+],
+[
+"n",
+"n",
+"how many items there are"
+],
+[
+"\\arg\\max_k p_k",
+"arg max over k of p k",
+"the position of the biggest value, not the value itself"
+]
+],
+"words": [
+[
+"Index",
+"the little number under a symbol that says which item you mean"
+]
+]
+},
+"functions": {
+"say": [
+"A function is a rule: put a number in, get one number out. The same input always gives the same output, like a vending machine where each button gives one snack.",
+"An equation is a balance. Whatever you do to one side you must do to the other, and you keep going until the unknown is alone."
+],
+"eg": "The rule \"double it and add 1\" turns 3 into $2 \\times 3 + 1 = 7$. To go back from 7, take away 1 to get 6, then halve it to get 3.",
+"eq": [
+"f(x) = 2x + 1",
+"f of x equals two x plus one"
+],
+"key": [
+[
+"x",
+"x",
+"the input: any number you choose to put in"
+],
+[
+"f",
+"f",
+"the name of the rule"
+],
+[
+"f(3)",
+"f of 3",
+"the output when the input is 3. It does not mean f times 3"
+],
+[
+"f: A \\to B",
+"f from A to B",
+"the rule takes things from set A and gives back things in set B"
+]
+],
+"words": [
+[
+"Variable",
+"a letter that stands for a number you can change or do not know yet"
+],
+[
+"Inequality",
+"a statement that one side is bigger or smaller, written with < or >"
+]
+]
+},
+"graphs": {
+"say": [
+"A graph is a picture of a rule. Each input gets a spot from left to right, and its output is how high you draw the dot. Join the dots and you see the whole rule at once.",
+"Slope is steepness: how far you go up for each step to the right. A steep hill has a big slope, flat ground has slope 0, and going downhill is negative."
+],
+"eg": "A line goes through $(1, 2)$ and $(3, 8)$. It climbs $8 - 2 = 6$ while moving right $3 - 1 = 2$, so its slope is $6 / 2 = 3$.",
+"eq": [
+"m = \\frac{\\text{rise}}{\\text{run}} = \\frac{y_2 - y_1}{x_2 - x_1}",
+"m equals rise over run: how far up, divided by how far right"
+],
+"key": [
+[
+"x",
+"x",
+"position from left to right: the input"
+],
+[
+"y",
+"y",
+"height: the output"
+],
+[
+"(x, y)",
+"the point x, y",
+"go x to the right, then y up"
+],
+[
+"m",
+"m",
+"the slope: how much y changes when x goes up by 1"
+],
+[
+"c",
+"c",
+"the height where a line crosses the upright axis"
+]
+],
+"words": [
+[
+"Transformation",
+"moving, stretching or flipping a whole graph by changing its rule"
+]
+]
+},
+"explog": {
+"say": [
+"An exponent counts how many copies of a number you multiply together. That grows shockingly fast: fold a sheet of paper 10 times and it would have over 1,000 layers.",
+"A logarithm runs it backwards. It asks \"how many copies did I multiply to get here?\" Logs turn huge numbers into small ones and multiplying into adding, which is why computers love them."
+],
+"eg": "$2^3 = 2 \\times 2 \\times 2 = 8$. So the log base 2 of 8 is 3.",
+"eq": [
+"\\log_2 8 = 3 \\quad\\text{because}\\quad 2^3 = 8",
+"log base two of eight is three, because two to the power three is eight"
+],
+"key": [
+[
+"b^x",
+"b to the power x",
+"x copies of b multiplied together"
+],
+[
+"\\log_b y",
+"log base b of y",
+"the power you must raise b to, to get y"
+],
+[
+"e",
+"e",
+"a special number, about 2.718, used as the natural base for growth"
+],
+[
+"\\ln",
+"natural log",
+"the logarithm with base e"
+]
+],
+"words": [
+[
+"Underflow",
+"a number so close to zero that the computer stores 0 instead"
+]
+]
+},
+"vectors": {
+"say": [
+"A vector is a list of numbers, and you can draw it as an arrow. \"3 right, 1 up\" is the list $(3, 1)$. Anything you can describe with numbers, like a house by its size and price, can be one of these arrows.",
+"The dot product is a score for how much two arrows agree. Pointing the same way: big and positive. At right angles: zero. Opposite ways: negative."
+],
+"eg": "For $(3, 1)$ and $(1, 2)$, multiply matching numbers and add: $3 \\times 1 + 1 \\times 2 = 5$. It is positive, so the arrows point roughly the same way.",
+"eq": [
+"\\mathbf u \\cdot \\mathbf v = u_1 v_1 + u_2 v_2",
+"u dot v equals u one times v one, plus u two times v two"
+],
+"key": [
+[
+"\\mathbf v",
+"v (bold)",
+"a vector: a list of numbers, drawn as an arrow"
+],
+[
+"v_i",
+"v sub i",
+"the number in position i of the list"
+],
+[
+"\\|\\mathbf v\\|",
+"the norm of v",
+"the length of the arrow"
+],
+[
+"\\theta",
+"theta",
+"the angle between two arrows"
+],
+[
+"\\R^n",
+"R n",
+"all lists of n ordinary numbers"
+]
+],
+"words": [
+[
+"Cosine similarity",
+"the agreement score with the arrow lengths taken out, from $-1$ to 1"
+],
+[
+"Projection",
+"the shadow one arrow casts on the line of another"
+]
+]
+},
+"matrices": {
+"say": [
+"A matrix is a grid of numbers that works as a machine for arrows. Put an arrow in and a new arrow comes out: turned, stretched, squashed or flipped.",
+"The columns tell you everything. The first column is where the arrow \"1 right\" lands, and the second is where \"1 up\" lands. Every other arrow is a mix of those two."
+],
+"eg": "Take $A = \\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}$ and the arrow $(1, 1)$. Go across each row: $2 \\times 1 + 1 \\times 1 = 3$ and $0 \\times 1 + 3 \\times 1 = 3$. The new arrow is $(3, 3)$.",
+"eq": [
+"A\\mathbf x = x_1\\,\\mathbf a_1 + x_2\\,\\mathbf a_2",
+"A times x equals x one copies of the first column, plus x two copies of the second column"
+],
+"key": [
+[
+"A",
+"A (a capital letter)",
+"a matrix: a grid of numbers"
+],
+[
+"\\mathbf x",
+"x (bold)",
+"the arrow you put in"
+],
+[
+"\\mathbf a_1",
+"a one",
+"the first column of the grid"
+],
+[
+"\\mathbf e_1",
+"e one",
+"the basic arrow \"1 right\", which is $(1, 0)$"
+],
+[
+"BA",
+"B A",
+"do A first, then B. Read it from right to left"
+],
+[
+"m \\times n",
+"m by n",
+"the size of the grid: m rows and n columns"
+]
+],
+"words": [
+[
+"Linear",
+"straight lines stay straight and evenly spaced, and the centre stays put"
+]
+]
+},
+"span": {
+"say": [
+"Imagine you may only walk along the directions of a few arrows, as far as you like, forwards or backwards. The span is every place you can reach.",
+"Two arrows in different directions reach the whole page. Two arrows on the same line only reach that line: the second adds nothing new. Rank counts how many arrows really add something new."
+],
+"eg": "With $(1, 0)$ and $(0, 1)$ you reach $(3, 2)$ by taking 3 of the first and 2 of the second. With $(1, 2)$ and $(2, 4)$ you never can, because the second is just double the first.",
+"eq": [
+"c_1\\mathbf v_1 + c_2\\mathbf v_2",
+"c one copies of arrow v one, plus c two copies of arrow v two"
+],
+"key": [
+[
+"\\mathbf v_1, \\mathbf v_2",
+"v one, v two",
+"the arrows you are allowed to use"
+],
+[
+"c_1, c_2",
+"c one, c two",
+"how much of each arrow you take"
+],
+[
+"r",
+"r",
+"the rank: how many arrows add a truly new direction"
+],
+[
+"A\\vx",
+"A times x",
+"what comes out when the matrix A acts on the input x"
+]
+],
+"words": [
+[
+"Span",
+"every place you can reach by mixing the arrows"
+],
+[
+"Basis",
+"the smallest set of arrows that still reaches everywhere in the space"
+],
+[
+"Null space",
+"all the inputs that a matrix squashes to zero"
+]
+]
+},
+"systems": {
+"say": [
+"A system of equations is several clues about the same unknown numbers. Each clue alone allows many answers. You want the numbers that fit all of them at once.",
+"Drawn on a page, each clue is a line, and the answer is where the lines cross. Parallel lines never cross, so there is no answer. If they are the same line, there are endless answers."
+],
+"eg": "Two numbers add to 10 and differ by 4. Adding $x + y = 10$ and $x - y = 4$ gives $2x = 14$, so $x = 7$ and $y = 3$.",
+"eq": [
+"A\\mathbf x = \\mathbf b",
+"A times x equals b"
+],
+"key": [
+[
+"A",
+"A",
+"the grid of known multipliers, one row per clue"
+],
+[
+"\\mathbf x",
+"x (bold)",
+"the unknown numbers you want"
+],
+[
+"\\mathbf b",
+"b (bold)",
+"the known totals, one per clue"
+],
+[
+"\\det A",
+"the determinant of A",
+"how much the matrix scales area. If it is 0, the clues do not pin down one answer"
+],
+[
+"A^{-1}",
+"A inverse",
+"the matrix that undoes A"
+]
+],
+"words": [
+[
+"Elimination",
+"combining clues to remove one unknown at a time"
+]
+]
+},
+"eigen": {
+"say": [
+"A matrix is a machine that changes arrows. Most arrows come out pointing a new way. A few special ones do not turn at all: they only get longer, get shorter, or flip backwards. Those are the eigenvectors.",
+"The number that says how much longer or shorter is the eigenvalue. \"Eigen\" is German for \"own\": these are the matrix's own directions. Along them, a whole grid of numbers acts like one single number."
+],
+"eg": "Take an arrow that goes $a$ to the right and $b$ up. The matrix in this lesson turns it into $(2a + b,\\ a + 2b)$. So $(1, 0)$ becomes $(2, 1)$. It got tilted, so it is not an eigenvector. But $(1, 1)$ becomes $(3, 3)$: same direction, 3 times longer. It is an eigenvector, and its eigenvalue is 3.",
+"eq": [
+"A\\mathbf v = \\lambda\\mathbf v",
+"A times v equals lambda times v. The machine does the same thing to this arrow as multiplying it by one number"
+],
+"key": [
+[
+"A",
+"A",
+"the matrix: the machine that changes arrows"
+],
+[
+"\\mathbf v",
+"v (bold)",
+"the arrow you put in"
+],
+[
+"A\\mathbf v",
+"A v",
+"the arrow that comes out"
+],
+[
+"\\lambda",
+"lambda",
+"the eigenvalue: the stretch number"
+],
+[
+"\\theta",
+"theta",
+"the direction an arrow points, in degrees"
+]
+],
+"words": [
+[
+"Eigenvector",
+"an arrow the matrix does not turn"
+],
+[
+"Symmetric",
+"a grid that stays the same when you swap its rows and columns"
+],
+[
+"PSD",
+"positive semidefinite: a symmetric matrix with no negative eigenvalues"
+]
+]
+},
+"svd": {
+"say": [
+"Any matrix, however messy, does just three simple things in a row: turn, stretch, turn again. The SVD finds those three steps for you.",
+"The stretch numbers show which parts matter. Keep the big ones, drop the tiny ones, and you have nearly the same thing with far fewer numbers. That is one way to shrink a picture."
+],
+"eg": "A picture of $100 \\times 100$ dots needs 10,000 numbers. Keeping only its 5 strongest layers needs $5 \\times (100 + 100 + 1) = 1005$.",
+"eq": [
+"A = U\\,\\Sigma\\,V^{\\top}",
+"A equals U times sigma times V transpose. Read it from right to left: turn, stretch, turn"
+],
+"key": [
+[
+"V^{\\top}",
+"V transpose",
+"the first turn (or flip)"
+],
+[
+"\\Sigma",
+"capital sigma",
+"the stretch. Here it is a grid of stretch numbers, not a sum sign"
+],
+[
+"U",
+"U",
+"the last turn (or flip)"
+],
+[
+"\\sigma_1",
+"sigma one",
+"the biggest stretch number, called a singular value"
+],
+[
+"k",
+"k",
+"how many layers you keep"
+]
+],
+"words": [
+[
+"SVD",
+"singular value decomposition: splitting a matrix into these three steps"
+],
+[
+"Rank-1 layer",
+"the simplest possible grid: one column pattern times one row pattern"
+]
+]
+},
+"pca": {
+"say": [
+"You have many measurements per item, and most of them move together. PCA finds the few directions where the data really spreads out, and lets you ignore the rest.",
+"Think of photographing a flat fish. From the edge you see a thin line. From above you see its whole shape. PCA finds the angle that shows the most."
+],
+"eg": "Points lie almost on the line \"up = right\". Instead of storing both numbers of $(2, 2.1)$, store one: how far along that line it is, about 2.9. You lose almost nothing.",
+"eq": [
+"C\\mathbf u = \\lambda\\mathbf u",
+"C times u equals lambda times u. The best directions are the arrows that C does not turn"
+],
+"key": [
+[
+"C",
+"C",
+"the covariance matrix: how each pair of measurements moves together"
+],
+[
+"\\mathbf u",
+"u (bold)",
+"a direction to look along: an arrow of length 1"
+],
+[
+"\\lambda_i",
+"lambda i",
+"how much the data spreads along direction number i"
+],
+[
+"d",
+"d",
+"how many measurements each item has"
+],
+[
+"k",
+"k",
+"how many directions you keep"
+]
+],
+"words": [
+[
+"Variance",
+"how spread out numbers are"
+],
+[
+"Principal component",
+"one of the directions PCA finds, widest spread first"
+]
+]
+},
+"derivatives": {
+"say": [
+"A derivative is a speedometer. It tells you how fast an output is changing right now when you move the input a tiny bit.",
+"With several inputs you get one speed for each. Put them together as an arrow, called the gradient, and it points in the direction that goes uphill fastest."
+],
+"eg": "For $f(x) = x^2$ at $x = 3$, nudge the input to 3.01. The output goes from 9 to 9.0601. That is a change of 0.0601 for a nudge of 0.01, so a speed of about 6.",
+"eq": [
+"f'(x) = \\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}",
+"f prime of x is the change in output, divided by the nudge h, as the nudge shrinks towards zero"
+],
+"key": [
+[
+"f'(x)",
+"f prime of x",
+"the derivative: the slope at x"
+],
+[
+"h",
+"h",
+"a tiny nudge to the input"
+],
+[
+"\\lim_{h\\to0}",
+"the limit as h goes to 0",
+"the value you close in on as h gets smaller and smaller"
+],
+[
+"\\partial f/\\partial x",
+"partial f by partial x",
+"the speed when only x moves and everything else is held still"
+],
+[
+"\\nabla f",
+"grad f",
+"the gradient: all those speeds in one list"
+]
+],
+"words": []
+},
+"chain": {
+"say": [
+"Often one thing changes a second, which changes a third. The chain rule says: to get the total effect, multiply the effects along the way.",
+"Think of gears. If gear A turns gear B twice as fast, and gear B turns gear C three times as fast, then A turns C six times as fast."
+],
+"eg": "Let $u = 3x$ and $y = u^2$. At $x = 2$ we have $u = 6$. Here u changes by 3 per step of x, and y changes by $2 \\times 6 = 12$ per step of u. Together: $3 \\times 12 = 36$.",
+"eq": [
+"\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}",
+"how y responds to x equals how y responds to u, times how u responds to x"
+],
+"key": [
+[
+"x",
+"x",
+"the first input, the one you nudge"
+],
+[
+"u = g(x)",
+"u equals g of x",
+"the middle value"
+],
+[
+"y = f(u)",
+"y equals f of u",
+"the final output"
+],
+[
+"\\Delta",
+"delta",
+"\"the change in\". So $\\Delta x$ is a small change in x"
+],
+[
+"\\frac{dy}{dx}",
+"d y by d x",
+"how much y changes per tiny change in x. Read it as one symbol"
+]
+],
+"words": []
+},
+"jacobian": {
+"say": [
+"When a rule has several inputs and several outputs, one slope is not enough. The Jacobian is a table with every slope: one row per output, one column per input.",
+"Zoom in far enough on a smooth bend and it looks flat. The Jacobian describes that zoomed-in view. The Hessian is a second table that says how the slopes themselves change: whether you stand in a bowl, on a hilltop or on a saddle."
+],
+"eg": "Take the outputs $xy$ and $x + y$ at $x = 2, y = 3$. Nudging x changes them by 3 and 1 per step. Nudging y changes them by 2 and 1. The table is $\\begin{pmatrix} 3 & 2 \\\\ 1 & 1 \\end{pmatrix}$.",
+"eq": [
+"J = \\begin{pmatrix} \\partial F_1/\\partial x & \\partial F_1/\\partial y \\\\ \\partial F_2/\\partial x & \\partial F_2/\\partial y \\end{pmatrix}",
+"J is the table that lists how much every output changes with every input"
+],
+"key": [
+[
+"J",
+"J",
+"the Jacobian: the table of slopes"
+],
+[
+"H",
+"H",
+"the Hessian: the table of how the slopes change"
+],
+[
+"\\partial F_1/\\partial x",
+"partial F one by partial x",
+"how much output 1 changes per tiny change in x alone"
+],
+[
+"\\det J",
+"the determinant of J",
+"how much a tiny patch of area grows or shrinks"
+]
+],
+"words": [
+[
+"Saddle",
+"a point that goes up one way and down the other, like a horse saddle"
+]
+]
+},
+"integrals": {
+"say": [
+"An integral adds up endlessly many tiny pieces to get a total. The picture is the area under a curve.",
+"Rectangles are easy to measure, so cover the area with thin strips and add them up. Thinner strips fit better. The integral is the number you close in on."
+],
+"eg": "You drive at 60 km an hour for 2 hours. On a speed graph that is a rectangle 2 wide and 60 high, with area $2 \\times 60 = 120$. That area is the distance: 120 km.",
+"eq": [
+"\\int_a^b f(x)\\,dx",
+"the integral from a to b of f of x, d x: the total area under f between a and b"
+],
+"key": [
+[
+"\\int",
+"integral",
+"a stretched S, for \"sum\": add up all the thin strips"
+],
+[
+"[a, b]",
+"from a to b",
+"where you start and stop"
+],
+[
+"f(x)",
+"f of x",
+"the height of the curve at x"
+],
+[
+"dx",
+"d x",
+"the width of one very thin strip"
+],
+[
+"F(x)",
+"capital F of x",
+"the running total of the area up to x"
+]
+],
+"words": []
+},
+"taylor": {
+"say": [
+"Some curves are hard to compute. Taylor's idea: stand at one point and build a copy from easy pieces. First match the height, then the slope, then the bend, and so on.",
+"Each extra piece usually keeps the copy good a little further from where you stand. Walk too far away and the copy goes wrong."
+],
+"eg": "Near 0, $e^x$ is about $1 + x + \\frac{x^2}{2}$. At $x = 0.1$ that gives $1 + 0.1 + 0.005 = 1.105$. The true value is about 1.10517.",
+"eq": [
+"P_n(x) = \\sum_{k=0}^{n}\\frac{f^{(k)}(a)}{k!}(x-a)^k",
+"the copy of order n: add up one piece for each k from 0 to n"
+],
+"key": [
+[
+"a",
+"a",
+"the point where you stand and build the copy"
+],
+[
+"P_n",
+"P n",
+"the copy that uses pieces up to power n"
+],
+[
+"f^{(k)}(a)",
+"the k-th derivative of f at a",
+"take the slope of the slope, k times over, then read it at a"
+],
+[
+"k!",
+"k factorial",
+"multiply all whole numbers from 1 to k. So $3! = 6$, and $0!$ counts as 1"
+],
+[
+"H",
+"H",
+"the Hessian: the bend in every direction, for functions of several inputs"
+]
+],
+"words": [
+[
+"Polynomial",
+"a sum of powers of x, such as $1 + 2x + 3x^2$"
+],
+[
+"Newton's method",
+"jump straight to the flat point of the simple bowl that best matches where you stand"
+]
+]
+},
+"bayes": {
+"say": [
+"Evidence should change your mind, but by the right amount. Bayes' rule tells you how much. It mixes what you believed before with how well the new evidence fits.",
+"People often forget the \"before\" part. If a disease is very rare, most positive tests are false alarms, even when the test is good."
+],
+"eg": "Of 1,000 people, 10 are ill and the test finds 9 of them. Of the 990 healthy people it wrongly flags 50. So 59 test positive but only 9 are ill: $9 / 59$ is about 15%.",
+"eq": [
+"P(A\\mid B) = \\frac{P(B\\mid A)\\,P(A)}{P(B)}",
+"the chance of A given B equals the chance of B given A, times the chance of A, divided by the chance of B"
+],
+"key": [
+[
+"P(A)",
+"P of A",
+"the chance that A is true, from 0 to 1"
+],
+[
+"P(A\\mid B)",
+"P of A given B",
+"the chance of A once you know that B happened"
+],
+[
+"D",
+"D",
+"having the disease"
+],
+[
+"\\neg D",
+"not D",
+"not having it"
+]
+],
+"words": [
+[
+"Prior",
+"what you believed before the evidence"
+],
+[
+"Posterior",
+"what you believe after it"
+]
+]
+},
+"randvars": {
+"say": [
+"A random variable is a number you do not know until something happens, like the roll of a die. A distribution is the full list of what could happen and how likely each result is.",
+"For counts you can list the chances. For things like height, any one exact value has chance zero, so you draw a curve instead. The chance of landing in a range is the area under the curve over that range."
+],
+"eg": "A fair die has 6 results, each with chance $1/6$. The chance of rolling a 5 or a 6 is $1/6 + 1/6 = 1/3$.",
+"eq": [
+"\\sum_x p(x) = 1",
+"the chances of all possible results add up to 1"
+],
+"key": [
+[
+"X",
+"capital X",
+"the random number, before you know it"
+],
+[
+"x",
+"small x",
+"one particular value it might take"
+],
+[
+"p(x)",
+"p of x",
+"the chance that X equals x"
+],
+[
+"f(x)",
+"f of x",
+"the height of the curve, called a density. It is not a chance by itself"
+],
+[
+"F(x)",
+"capital F of x",
+"the chance that X is at most x"
+]
+],
+"words": [
+[
+"Distribution",
+"all the possible values, with how likely each one is"
+]
+]
+},
+"joint": {
+"say": [
+"Two things can be random together, like the weather and whether you carry an umbrella. A joint table lists the chance of every pair.",
+"Look at one row only and you ask a new question: \"given that it rains, what about the umbrella?\" If every row gives the same answer, knowing one thing tells you nothing about the other. That is called independence."
+],
+"eg": "In 100 days: 30 rainy with an umbrella, 10 rainy without, 5 dry with, 55 dry without. Given rain (40 days), the chance of an umbrella is $30/40 = 75\\%$.",
+"eq": [
+"p(x, y) = p(x)\\,p(y\\mid x)",
+"the chance of x and y together equals the chance of x, times the chance of y given x"
+],
+"key": [
+[
+"X, Y",
+"capital X and capital Y",
+"the two random things"
+],
+[
+"p(x, y)",
+"p of x and y",
+"the chance that both happen together"
+],
+[
+"p(y\\mid x)",
+"p of y given x",
+"the chance of y once you know x"
+],
+[
+"\\rho",
+"rho",
+"correlation: how strongly two numbers move together, from $-1$ to 1"
+]
+],
+"words": [
+[
+"Marginal",
+"the chances for one thing alone: add up a whole row or column"
+],
+[
+"Independent",
+"knowing one tells you nothing about the other"
+]
+]
+},
+"expectation": {
+"say": [
+"The expected value is the average you would get if you repeated something forever. It is also the balance point: put the values as weights on a ruler and it is where your finger must go.",
+"Variance tells you how far values usually land from that balance point. Covariance tells you whether two things tend to go up together."
+],
+"eg": "A game pays 10 with chance 0.2 and nothing otherwise. The average per game is $0.2 \\times 10 + 0.8 \\times 0 = 2$. If a ticket costs 3, you lose 1 per game on average.",
+"eq": [
+"\\mu = \\E[X] = \\sum_i x_i\\,p_i",
+"mu, the expected value of X, is each value times its chance, all added up"
+],
+"key": [
+[
+"\\E[X]",
+"the expectation of X",
+"the long-run average of X"
+],
+[
+"\\mu",
+"mu",
+"a short name for that average"
+],
+[
+"p_i",
+"p i",
+"the chance of value number i"
+],
+[
+"\\text{Var}(X)",
+"the variance of X",
+"the average squared distance from $\\mu$. Also written $\\sigma^2$"
+],
+[
+"\\sigma",
+"sigma",
+"the standard deviation: a typical distance from $\\mu$"
+]
+],
+"words": [
+[
+"Covariance",
+"positive when two things rise together, negative when one rises as the other falls"
+]
+]
+},
+"mle": {
+"say": [
+"You see some data and want to know what produced it. Maximum likelihood picks the explanation that makes your data least surprising.",
+"If a coin lands heads 7 times in 10, \"it comes up heads 70% of the time\" explains that better than any other number."
+],
+"eg": "With a heads chance of 0.7, one exact run of 7 heads and 3 tails has chance $0.7^7 \\times 0.3^3 \\approx 0.0022$. With 0.5 it is $0.5^{10} \\approx 0.0010$. So 0.7 fits better.",
+"eq": [
+"\\ell(\\theta) = \\sum_{i=1}^{n}\\ln p(x_i\\mid\\theta)",
+"the log-likelihood of theta: add up the log of how likely each data point is if theta is true"
+],
+"key": [
+[
+"\\theta",
+"theta",
+"the setting you want to find, such as the chance of heads"
+],
+[
+"L(\\theta)",
+"L of theta",
+"the likelihood: how likely your data is if $\\theta$ is true"
+],
+[
+"\\ell",
+"script l",
+"the log of the likelihood. Logs turn multiplying into adding"
+],
+[
+"\\prod",
+"product",
+"multiply them all together"
+],
+[
+"n",
+"n",
+"how many data points you have"
+]
+],
+"words": [
+[
+"MLE",
+"maximum likelihood estimate: the $\\theta$ with the highest likelihood"
+]
+]
+},
+"clt": {
+"say": [
+"Take a sample, work out its average and write it down. Do that again and again. The averages pile up into a bell shape, even if the original data looks nothing like a bell.",
+"Bigger samples give averages that jump around less. But there is a catch: the jumping shrinks slowly, with the square root of the sample size."
+],
+"eg": "If single values typically vary by 10, the average of 25 of them varies by about $10 / \\sqrt{25} = 2$. The average of 100 varies by about $10 / \\sqrt{100} = 1$.",
+"eq": [
+"\\text{standard error} = \\frac{\\sigma}{\\sqrt n}",
+"the standard error is sigma divided by the square root of n"
+],
+"key": [
+[
+"\\bar x",
+"x bar",
+"the average of your sample"
+],
+[
+"\\mu",
+"mu",
+"the true average of everything, which you usually cannot see"
+],
+[
+"\\sigma",
+"sigma",
+"how spread out single values are"
+],
+[
+"n",
+"n",
+"how many values are in one sample"
+]
+],
+"words": [
+[
+"Standard error",
+"how much the average itself typically jumps around"
+],
+[
+"Central limit theorem",
+"averages of many independent values form a bell shape"
+]
+]
+},
+"testing": {
+"say": [
+"Your new version scored better. Was it really better, or just lucky? A test asks: if there were no real difference, how often would luck alone give a gap this big?",
+"If the answer is \"rarely\", you have good evidence. But run 20 tests on things that do nothing, and there is a good chance one of them looks good by luck."
+],
+"eg": "Each useless test has a 5% chance of a false alarm. Over 20 independent tests, the chance of at least one is $1 - 0.95^{20} \\approx 64\\%$.",
+"eq": [
+"z = \\frac{\\text{the gap you saw}}{\\text{the typical gap from luck}}",
+"z says how many \"typical lucky gaps\" your result is away from zero"
+],
+"key": [
+[
+"d",
+"d",
+"the gap between the new score and the old one"
+],
+[
+"z",
+"z",
+"that gap, counted in standard errors"
+],
+[
+"\\alpha",
+"alpha",
+"the false alarm rate you accept, often 0.05"
+],
+[
+"\\beta",
+"beta",
+"the chance of missing a real improvement"
+],
+[
+"n",
+"n",
+"how many examples you tested on"
+]
+],
+"words": [
+[
+"p-value",
+"how often luck alone would give a gap at least this big"
+],
+[
+"Power",
+"the chance of spotting a real gain, which is $1 - \\beta$"
+]
+]
+},
+"bootstrap": {
+"say": [
+"You have one sample and want to know how much to trust its average. You cannot go and collect a thousand more. So pretend: draw new samples from the one you have, putting each item back after you pick it.",
+"Each pretend sample gives a slightly different average. How much they differ shows how unsure you should be."
+],
+"eg": "Your data is 2, 4, 9. One pretend sample might be 4, 4, 9, with average $17/3 \\approx 5.7$. Another might be 2, 2, 4, with average $8/3 \\approx 2.7$. Do that 1,000 times and look at the spread.",
+"eq": [
+"x^*_1, \\dots, x^*_n \\ \\text{ picked from }\\ x_1, \\dots, x_n",
+"x star one to x star n is a pretend sample, picked from the real one"
+],
+"key": [
+[
+"\\hat\\theta",
+"theta hat",
+"the number you worked out from your real data, such as its average"
+],
+[
+"x^*_1",
+"x star one",
+"the first item of a pretend sample. The star means \"resampled\""
+],
+[
+"B",
+"B",
+"how many pretend samples you draw"
+],
+[
+"n",
+"n",
+"how many items are in your data, and in each pretend sample"
+]
+],
+"words": [
+[
+"With replacement",
+"put each item back after picking it, so it can come up again"
+],
+[
+"Confidence interval",
+"a range built so that it catches the true value most of the time"
+]
+]
+},
+"markov": {
+"say": [
+"Some things hop between states, and only the current state matters for the next hop. If it is sunny today, tomorrow is probably sunny, whatever last week was like. That is a Markov chain.",
+"Let it run long enough and it usually settles, spending a fixed share of its time in each state. MCMC turns this around. It builds a chain that settles to exactly the shares you want, then uses it to draw samples."
+],
+"eg": "Sunny stays sunny 80% of the time, and rain turns sunny 40% of the time. In the long run $2/3$ of days are sunny, and one more day keeps it there: $\\frac23 \\times 0.8 + \\frac13 \\times 0.4 = \\frac23$.",
+"eq": [
+"\\pi = \\pi P",
+"pi equals pi times P: one more hop leaves the shares unchanged"
+],
+"key": [
+[
+"P_{ij}",
+"P i j",
+"the chance of hopping from state i to state j"
+],
+[
+"p_t",
+"p t",
+"the chances of being in each state at step t"
+],
+[
+"\\pi",
+"pi",
+"the long-run shares. Here it is a name, not 3.14"
+],
+[
+"Z",
+"Z",
+"the total that makes chances add up to 1. It is often impossible to compute, and MCMC avoids it"
+]
+],
+"words": [
+[
+"MCMC",
+"Markov chain Monte Carlo: drawing samples by running a chain"
+]
+]
+},
+"causation": {
+"say": [
+"Two things can move together without one causing the other. Ice cream sales and drownings both rise in summer. The heat drives both. A hidden cause like that is called a confounder.",
+"To find real causes, compare like with like: hot days with hot days. Best of all, decide by coin flip who gets the treatment, so nothing hidden can differ on average."
+],
+"eg": "Treatment A cures 9 of 10 mild cases and 30 of 100 severe ones. B cures 80 of 100 mild and 2 of 10 severe. A wins in both groups, yet overall A cures 39 of 110 and B cures 82 of 110. A only looks worse because it got the hard cases.",
+"eq": [
+"r = \\frac{\\text{how much x and y move together}}{\\text{how much each one moves on its own}}",
+"r is the correlation. It is always between minus one and one"
+],
+"key": [
+[
+"r",
+"r",
+"correlation: 1 is a perfect rising line, $-1$ a perfect falling line, 0 no straight-line link"
+],
+[
+"T",
+"T",
+"the temperature: the hidden cause of both"
+],
+[
+"\\beta",
+"beta",
+"the true effect of ice cream on drownings"
+],
+[
+"\\bar x",
+"x bar",
+"the average of x"
+],
+[
+"n",
+"n",
+"how many pairs you measured"
+]
+],
+"words": [
+[
+"Confounder",
+"a hidden cause that drives both things"
+],
+[
+"Simpson's paradox",
+"a pattern that holds in every group but flips when you mix the groups"
+]
+]
+},
+"convexity": {
+"say": [
+"A convex function is shaped like a bowl. Wherever you drop a ball, downhill leads to the very bottom. It can never get stuck in the wrong dip.",
+"The test is simple. Pick two points on the curve and join them with a tight string. If the curve never rises above the string, for any two points, it is convex."
+],
+"eg": "For $f(x) = x^2$, join the points at 0 and 2, with heights 0 and 4. Halfway along, the string is at height 2. The curve there is at height 1, which is below it.",
+"eq": [
+"f\\big((1-t)a + tb\\big) \\le (1-t)f(a) + t f(b)",
+"between a and b, the curve is never higher than the straight string"
+],
+"key": [
+[
+"a",
+"a and b",
+"any two inputs you pick"
+],
+[
+"t",
+"t",
+"how far along from a to b you are: 0 is at a, 1 is at b"
+],
+[
+"f''(x)",
+"f double prime of x",
+"how fast the slope changes. Never negative means bowl-shaped"
+],
+[
+"\\kappa",
+"kappa",
+"how stretched the bowl is: its steepest bend divided by its flattest"
+],
+[
+"\\eta",
+"eta",
+"the step size when you walk downhill"
+]
+],
+"words": [
+[
+"Local minimum",
+"the lowest point nearby, but maybe not the lowest of all"
+]
+]
+},
+"lagrange": {
+"say": [
+"You want the best value, but you must stay on a fence. Walk along the fence. As long as the ground still slopes along it, you can do better by walking on.",
+"You stop where the slope points straight across the fence. There, the uphill arrow of the ground lines up with the arrow that points straight out from the fence. That is the whole trick."
+],
+"eg": "Get the largest $x \\times y$ with $x + y = 10$. Try some pairs: $4 \\times 6 = 24$, $5 \\times 5 = 25$, $6 \\times 4 = 24$. The best is $x = y = 5$.",
+"eq": [
+"\\nabla f = \\lambda\\,\\nabla g",
+"grad f equals lambda times grad g: the two arrows lie on the same line"
+],
+"key": [
+[
+"f",
+"f",
+"what you want to make as big (or as small) as possible"
+],
+[
+"g(x, y) = c",
+"g equals c",
+"the rule you must obey: the fence"
+],
+[
+"\\nabla f",
+"grad f",
+"the arrow pointing uphill on f"
+],
+[
+"\\lambda",
+"lambda",
+"how fast the best value changes when the number c in the rule changes"
+]
+],
+"words": [
+[
+"Constraint",
+"a rule your answer must obey"
+]
+]
+},
+"gradient-descent": {
+"say": [
+"You are on a hill in thick fog and want to reach the bottom. Feel which way the ground slopes, take a step downhill, and repeat. That is how most AI models learn.",
+"Step size matters most. Tiny steps take forever. Giant steps jump right over the valley and can throw you higher each time."
+],
+"eg": "Go down $f(x) = x^2$ from $x = 4$ with step size 0.1. The slope there is 8, so the next point is $4 - 0.1 \\times 8 = 3.2$. The slope there is 6.4, so the next is $3.2 - 0.1 \\times 6.4 = 2.56$.",
+"eq": [
+"\\theta_{t+1} = \\theta_t - \\eta\\,\\nabla L(\\theta_t)",
+"the new settings equal the old settings, minus the step size times the slope"
+],
+"key": [
+[
+"\\theta_t",
+"theta t",
+"the model's settings after t steps"
+],
+[
+"\\eta",
+"eta",
+"the step size, also called the learning rate"
+],
+[
+"\\nabla L",
+"grad L",
+"the slope of the loss: the arrow pointing uphill"
+],
+[
+"t",
+"t",
+"which step you are on"
+]
+],
+"words": [
+[
+"Loss",
+"a number for how wrong the model is. Lower is better"
+]
+]
+},
+"sgd": {
+"say": [
+"To know the exact downhill direction you would check every example, which is slow. Instead, check a small random handful. The direction is a bit off, but you can take many more steps.",
+"It is like asking 30 people instead of the whole country. You get a rough answer fast, and rough is good enough to walk downhill."
+],
+"eg": "With 10,000 examples and handfuls of 50, one pass over the data gives $10000 / 50 = 200$ steps instead of 1.",
+"eq": [
+"\\nabla L \\approx \\frac1B\\sum_{i\\in\\mathcal B}\\nabla\\ell_i",
+"the true slope is roughly the average slope over the examples in your handful"
+],
+"key": [
+[
+"N",
+"N",
+"how many examples you have in total"
+],
+[
+"B",
+"B",
+"the batch size: how many you check per step"
+],
+[
+"\\mathcal B",
+"script B",
+"the batch itself: which examples you picked"
+],
+[
+"\\ell_i",
+"script l i",
+"the loss on example i alone"
+],
+[
+"\\eta",
+"eta",
+"the step size"
+]
+],
+"words": [
+[
+"SGD",
+"stochastic gradient descent. \"Stochastic\" means random"
+],
+[
+"Epoch",
+"one full pass over the data"
+]
+]
+},
+"conditioning": {
+"say": [
+"Some problems are touchy: change the input by a hair and the answer jumps. The condition number says how touchy.",
+"Picture two lines that are almost parallel. Tilt one very slightly and the crossing point shoots far away. That answer was never reliable, even with perfect arithmetic."
+],
+"eg": "Solve $x + y = 2$ and $x + 1.001y = 2.001$. The answer is $x = 1, y = 1$. Change 2.001 to 2.002 and the answer becomes $x = 0, y = 2$.",
+"eq": [
+"\\frac{\\|\\delta\\mathbf x\\|}{\\|\\mathbf x\\|} \\le \\kappa\\,\\frac{\\|\\delta\\mathbf b\\|}{\\|\\mathbf b\\|}",
+"the relative change in the answer is at most kappa times the relative change in the data"
+],
+"key": [
+[
+"\\kappa",
+"kappa",
+"the condition number: the worst-case blow-up. 1 is perfect"
+],
+[
+"\\delta\\mathbf b",
+"delta b",
+"a small change in the data"
+],
+[
+"\\delta\\mathbf x",
+"delta x",
+"the change it causes in the answer"
+],
+[
+"\\sigma_{\\max}",
+"sigma max",
+"the largest stretch of the matrix. $\\kappa$ is the largest stretch divided by the smallest"
+]
+],
+"words": [
+[
+"Relative change",
+"the change compared to the size: 1 out of 100 is 1%"
+]
+]
+},
+"entropy": {
+"say": [
+"Information is surprise. \"The sun rose\" tells you nothing. \"It snowed in the desert\" tells you a lot. The rarer the event, the more you learn from it.",
+"Entropy is the average surprise: how hard a thing is to guess. Cross-entropy is your average surprise when you believed the wrong chances, which is why it is used to score AI predictions."
+],
+"eg": "A fair coin carries 1 bit of surprise per flip: $-\\log_2 0.5 = 1$. An event with chance $1/4$ carries $-\\log_2 \\frac14 = 2$ bits.",
+"eq": [
+"H(p) = -\\sum_i p_i\\log_2 p_i",
+"H of p is the average surprise: each chance times its surprise, all added up"
+],
+"key": [
+[
+"s(p)",
+"s of p",
+"the surprise of an event with chance p"
+],
+[
+"p",
+"p",
+"the true chances"
+],
+[
+"q",
+"q",
+"the chances the model believes"
+],
+[
+"H(p)",
+"H of p",
+"entropy: the average surprise"
+],
+[
+"D_{KL}(p\\|q)",
+"the K L divergence from p to q",
+"the extra surprise you pay for believing q when p is true"
+]
+],
+"words": [
+[
+"Bit",
+"the surprise of one fair coin flip"
+]
+]
+},
+"mutual-info": {
+"say": [
+"How much does knowing one thing tell you about another? If you see wet streets, you can guess the weather better. Mutual information measures exactly how much better.",
+"It is 0 when two things are unrelated. Unlike correlation, it catches any kind of link, not only straight lines."
+],
+"eg": "Flip a fair coin and let a friend tell you the result honestly. Before that you have 1 bit of doubt. After it you have 0. So the friend gave you $1 - 0 = 1$ bit.",
+"eq": [
+"I(X;Y) = H(X) - H(X\\mid Y)",
+"the information X and Y share is your doubt about X, minus the doubt left once you know Y"
+],
+"key": [
+[
+"H(X)",
+"H of X",
+"how unsure you are about X"
+],
+[
+"H(X\\mid Y)",
+"H of X given Y",
+"how unsure you still are after seeing Y"
+],
+[
+"H(X,Y)",
+"H of X and Y",
+"how unsure you are about the pair"
+],
+[
+"I(X;Y)",
+"I of X and Y",
+"what they share, in bits"
+]
+],
+"words": [
+[
+"Bit",
+"the doubt in one fair coin flip"
+]
+]
+},
+"linear-regression": {
+"say": [
+"You have dots on a graph and want the straight line that fits them best. Then you can use the line to guess new values, such as a price from a size.",
+"\"Best\" means the smallest total miss. For each dot, measure how far the line is above or below it, square that, and take the average. The line with the smallest average wins."
+],
+"eg": "A line predicts 5 and 9 for two homes. The true values are 6 and 7. The misses are $-1$ and 2, their squares are 1 and 4, and the average is $5/2 = 2.5$.",
+"eq": [
+"L = \\frac1n\\sum_{i=1}^{n}(\\hat y_i - y_i)^2",
+"L is the average of the squared misses over all n points"
+],
+"key": [
+[
+"\\hat y",
+"y hat",
+"the prediction. A hat means \"our guess\""
+],
+[
+"y_i",
+"y i",
+"the true value for example i"
+],
+[
+"w",
+"w",
+"the weight: the slope of the line"
+],
+[
+"b",
+"b",
+"the bias: the height of the line where x is 0"
+],
+[
+"L",
+"L",
+"the loss: how bad the fit is"
+]
+],
+"words": [
+[
+"Residual",
+"the gap between a true value and its prediction"
+]
+]
+},
+"normal-eq": {
+"say": [
+"Fitting a line usually means many small improving steps. For this one problem there is a shortcut: a formula that jumps straight to the best answer.",
+"Why it works: at the best fit, the leftover misses hold nothing the inputs could still explain. In pictures, the misses stand at a right angle to everything the model can reach."
+],
+"eg": "Fit one flat line to 2, 4 and 9. The best height is the average, $15/3 = 5$. The misses are $-3$, $-1$ and 4, and they add up to 0: moving the line up or down no longer helps.",
+"eq": [
+"X^{\\top}X\\,\\hat\\theta = X^{\\top}\\mathbf y",
+"X transpose X times theta hat equals X transpose y"
+],
+"key": [
+[
+"X",
+"capital X",
+"the data table: one row per example, one column per input"
+],
+[
+"\\mathbf y",
+"y (bold)",
+"the list of true values"
+],
+[
+"\\hat\\theta",
+"theta hat",
+"the best settings, which you solve for"
+],
+[
+"X^{\\top}",
+"X transpose",
+"the table with rows and columns swapped"
+],
+[
+"\\mathbf r",
+"r (bold)",
+"the leftover misses"
+]
+],
+"words": []
+},
+"data": {
+"say": [
+"Real data is messy. Some boxes are empty, some answers are words instead of numbers, and some values are absurd. A model only sees numbers, so how you fix these things changes what it learns.",
+"The main trap is telling the model something false by accident. Write red, green and blue as 1, 2 and 3, and you have claimed that blue is three times red."
+],
+"eg": "Four incomes are 30, 35, 40 and 1,000. The average is $1105/4 \\approx 276$, which describes nobody. The middle, $(35 + 40)/2 = 37.5$, is far more honest.",
+"eq": [
+"\\hat y = w\\cdot\\text{code} + b",
+"the prediction is the weight times the code, plus b. So going from code 1 to 2 must change it exactly as much as going from 2 to 3"
+],
+"key": [
+[
+"n",
+"n",
+"how many rows you have"
+],
+[
+"m",
+"m",
+"how many values are missing"
+],
+[
+"\\bar x",
+"x bar",
+"the average"
+],
+[
+"\\hat y",
+"y hat",
+"the prediction"
+]
+],
+"words": [
+[
+"Median",
+"the middle value once everything is sorted"
+],
+[
+"Indicator",
+"a yes-or-no column, one per category. Also called one-hot"
+],
+[
+"Impute",
+"fill in a missing value with a sensible guess"
+],
+[
+"Outlier",
+"a value far from all the others"
+]
+]
+},
+"scaling": {
+"say": [
+"Give a model the size of a house in square feet (about 2,000) and its number of rooms (about 3), and the big numbers drown out the small ones. Scaling puts every column on the same footing.",
+"It also makes learning faster. Unscaled, the loss is often a long thin valley and you zigzag. Scaled, it is closer to a round bowl and you walk almost straight down."
+],
+"eg": "Sizes average 2,000 with a typical spread of 500. A house of 3,000 becomes $(3000 - 2000)/500 = 2$: two typical steps above average.",
+"eq": [
+"z = \\frac{x - \\mu}{\\sigma}",
+"take the value, subtract the average, divide by the typical spread"
+],
+"key": [
+[
+"x",
+"x",
+"the raw value"
+],
+[
+"\\mu",
+"mu",
+"the average of that column"
+],
+[
+"\\sigma",
+"sigma",
+"the typical spread of that column"
+],
+[
+"z",
+"z",
+"the scaled value"
+],
+[
+"\\kappa",
+"kappa",
+"how stretched the loss valley is. 1 is perfectly round"
+]
+],
+"words": []
+},
+"logistic-regression": {
+"say": [
+"Sometimes the answer is yes or no: spam or not spam. Logistic regression adds up the clues into a score, then squeezes the score into a chance between 0 and 1.",
+"A big positive score means \"almost surely yes\". A big negative one means \"almost surely no\". Near 0, it cannot decide."
+],
+"eg": "A score of 2 becomes $\\frac{1}{1 + e^{-2}} \\approx 0.88$, so an 88% chance of yes. A score of $-2$ becomes about 0.12.",
+"eq": [
+"p = \\sigma(z) = \\frac{1}{1+e^{-z}}",
+"p equals sigma of z: the squeezed score"
+],
+"key": [
+[
+"z",
+"z",
+"the score, which can be any number. Also called the logit"
+],
+[
+"\\sigma",
+"sigma",
+"here, the S-shaped squeezing function (the sigmoid), not a spread"
+],
+[
+"\\mathbf w",
+"w (bold)",
+"the weights: how much each clue counts"
+],
+[
+"b",
+"b",
+"the bias: the score when all clues are 0"
+],
+[
+"p",
+"p",
+"the chance of \"yes\""
+]
+],
+"words": [
+[
+"Decision boundary",
+"the line where the answer switches from no to yes"
+],
+[
+"Softmax",
+"the same squeeze for more than two choices"
+]
+]
+},
+"regularization": {
+"say": [
+"A model with too much freedom memorizes the noise in its data, like a student who learns the answers by heart but not the subject. Regularization charges a fee for big weights, so the model only uses what it needs.",
+"Too small a fee and it still memorizes. Too big a fee and it learns almost nothing. You choose the fee by checking on data it has not trained on."
+],
+"eg": "Model A has error 1 and weights of size 50. Model B has error 3 and weights of size 2. With a fee of 0.1, A costs $1 + 0.1 \\times 50 = 6$ and B costs $3 + 0.1 \\times 2 = 3.2$. B wins.",
+"eq": [
+"J(\\theta) = \\text{error} + \\lambda \\cdot \\text{size of the weights}",
+"the total cost equals the error, plus lambda times the size of the weights"
+],
+"key": [
+[
+"J",
+"J",
+"the total cost you make small"
+],
+[
+"\\theta",
+"theta",
+"the model's weights"
+],
+[
+"\\lambda",
+"lambda",
+"the strength of the fee"
+],
+[
+"\\hat y",
+"y hat",
+"the prediction"
+]
+],
+"words": [
+[
+"Overfitting",
+"doing well on the data you trained on and badly on new data"
+],
+[
+"Validation data",
+"data kept aside to check the model while you tune it"
+],
+[
+"Early stopping",
+"stop training when the validation error starts to rise"
+]
+]
+},
+"l1l2": {
+"say": [
+"There are two common ways to charge for big weights. L1 charges by size: a weight of 3 costs 3. L2 charges by the square: a weight of 3 costs 9.",
+"The difference shows near zero. Under L2 a tiny weight is almost free, so weights shrink but rarely vanish. Under L1 every bit costs the same, so useless weights drop to exactly 0. L1 throws inputs away. L2 turns them down."
+],
+"eg": "Shrink a weight from 0.2 to 0.1. L1 saves $0.2 - 0.1 = 0.1$. L2 saves only $0.04 - 0.01 = 0.03$.",
+"eq": [
+"\\|\\mathbf w\\|_1 = |w_1| + |w_2|, \\qquad \\|\\mathbf w\\|_2^2 = w_1^2 + w_2^2",
+"the L1 cost adds up the sizes. The L2 cost adds up the squares"
+],
+"key": [
+[
+"|w_j|",
+"the absolute value of w j",
+"the size of the weight without its sign"
+],
+[
+"\\lambda",
+"lambda",
+"how strong the charge is"
+],
+[
+"\\hat{\\mathbf w}",
+"w hat",
+"the weights that fit best"
+],
+[
+"t",
+"t",
+"the budget: how big the weights may be in total"
+]
+],
+"words": [
+[
+"Lasso",
+"fitting with the L1 charge"
+],
+[
+"Ridge",
+"fitting with the L2 charge"
+],
+[
+"Sparse",
+"mostly zeros"
+]
+]
+},
+"bias-variance": {
+"say": [
+"A model can be wrong in two ways. It can be too simple and always miss in the same way (bias). Or it can be too jumpy and change wildly with each new data set (variance).",
+"Think of darts. Bias: all the darts land together but off target. Variance: they scatter everywhere. A more flexible model usually lowers the first and raises the second, so the best one is in between."
+],
+"eg": "The true value is 10. Trained on three different data sets, a model says 6, 7 and 8. The average is 7, so the bias is $-3$ and its square is 9. The spread around 7 is $(1 + 0 + 1)/3 \\approx 0.67$. Together that is about 9.67.",
+"eq": [
+"\\text{expected error} = \\text{bias}^2 + \\text{variance} + \\text{noise}",
+"the expected error equals bias squared, plus variance, plus noise"
+],
+"key": [
+[
+"f",
+"f",
+"the true rule, which you never get to see"
+],
+[
+"D",
+"D",
+"one data set you happened to collect"
+],
+[
+"\\hat f_D",
+"f hat D",
+"the model you get from data set D"
+],
+[
+"\\bar f",
+"f bar",
+"the average model over many data sets"
+],
+[
+"\\sigma^2",
+"sigma squared",
+"the noise that no model can remove"
+]
+],
+"words": [
+[
+"Bias",
+"how far off the average model is"
+],
+[
+"Variance",
+"how much the model changes from one data set to another"
+]
+]
+},
+"metrics": {
+"say": [
+"\"95% accurate\" can be useless. If only 5 in 100 patients are ill, a test that always says \"healthy\" is 95% accurate and finds nobody. You need sharper questions.",
+"Precision: when it raises the alarm, how often is it right? Recall: of all the real cases, how many did it catch? Catching more usually means more false alarms."
+],
+"eg": "A filter flags 10 emails and 8 of them are spam. There were 16 spam emails in all. Precision is $8/10 = 80\\%$ and recall is $8/16 = 50\\%$.",
+"eq": [
+"\\text{precision} = \\frac{TP}{TP + FP}, \\qquad \\text{recall} = \\frac{TP}{TP + FN}",
+"precision is the right alarms out of all alarms. Recall is the right alarms out of all real cases"
+],
+"key": [
+[
+"TP",
+"true positives",
+"alarms that were right"
+],
+[
+"FP",
+"false positives",
+"false alarms"
+],
+[
+"FN",
+"false negatives",
+"real cases it missed"
+],
+[
+"t",
+"t",
+"the threshold: the score needed to raise the alarm"
+],
+[
+"F_1",
+"F one",
+"one score that is high only when precision and recall are both high"
+]
+],
+"words": [
+[
+"ROC curve",
+"caught cases against false alarms, for every possible threshold"
+],
+[
+"Calibrated",
+"when it says 70%, it is right about 70% of the time"
+]
+]
+},
+"fairness": {
+"say": [
+"One rule for everyone can still treat groups differently. The question is which kind of \"equal\" you want: equal approval rates, equal chances for people who would repay, or a yes that means the same in both groups.",
+"Here is the hard fact. When groups differ in how many people repay, an imperfect rule cannot satisfy all of these at once. You have to choose, and say what the choice costs."
+],
+"eg": "In group A, 80 of 100 people would repay. In group B, 40 of 100. Approve exactly those who would repay and every deserving person gets a yes, yet the approval rates are 80% and 40%.",
+"eq": [
+"\\text{TPR} = \\frac{TP}{TP + FN}",
+"the true positive rate: of the people who would repay, the share who got a yes"
+],
+"key": [
+[
+"TP",
+"true positives",
+"people who got a yes and would repay"
+],
+[
+"FP",
+"false positives",
+"people who got a yes and would not repay"
+],
+[
+"FN",
+"false negatives",
+"people who got a no but would have repaid"
+],
+[
+"\\text{FPR}",
+"false positive rate",
+"of the people who would not repay, the share who got a yes"
+],
+[
+"\\pi",
+"pi",
+"the base rate: the share of a group that would repay"
+]
+],
+"words": [
+[
+"Threshold",
+"the score you need to get a yes"
+],
+[
+"Selection rate",
+"the share of a group that gets a yes"
+]
+]
+},
+"cv": {
+"say": [
+"To know how good a model is, test it on data it has not seen. But one test set can be lucky or unlucky. So split the data into 5 parts and take turns: train on 4, test on the 1 left out, 5 times.",
+"The average of those tests is usually steadier than any single one. One warning: anything you learn from the data, even an average used for scaling, must come from the training parts only. Otherwise the test leaks."
+],
+"eg": "Five rounds give errors of 3, 5, 4, 4 and 4. The average is $20/5 = 4$.",
+"eq": [
+"\\text{CV} = \\frac1k\\sum_{i=1}^{k}\\text{MSE}_i",
+"the cross-validation score is the average error over the k rounds"
+],
+"key": [
+[
+"k",
+"k",
+"how many parts, called folds"
+],
+[
+"F_i",
+"F i",
+"fold i: the part held out in round i"
+],
+[
+"\\hat f^{(-i)}",
+"f hat minus i",
+"the model trained without fold i"
+],
+[
+"\\text{MSE}_i",
+"M S E i",
+"mean squared error: the average squared miss on fold i"
+]
+],
+"words": [
+[
+"Leakage",
+"when information from the test data sneaks into training"
+]
+]
+},
+"knn": {
+"say": [
+"To guess something about a new item, look at the most similar items you already know and let them vote. There is no real training. The method just remembers.",
+"Two choices matter: how many neighbours vote, and what \"similar\" means. With one neighbour the answer is jumpy. With too many, the whole town votes on your street."
+],
+"eg": "The 5 nearest points are 3 blue and 2 red. Blue wins with $3/5 = 60\\%$ of the votes.",
+"eq": [
+"d_i = \\|\\mathbf q - \\mathbf x_i\\|",
+"the distance from your question q to known point i"
+],
+"key": [
+[
+"k",
+"k",
+"how many neighbours vote"
+],
+[
+"\\mathbf q",
+"q (bold)",
+"the new point you are asking about"
+],
+[
+"\\mathbf x_i",
+"x i (bold)",
+"known point number i"
+],
+[
+"L_1",
+"L one",
+"distance measured along the streets: across plus up"
+],
+[
+"L_2",
+"L two",
+"distance in a straight line"
+]
+],
+"words": [
+[
+"Curse of dimensionality",
+"with many measurements per item, everything becomes almost equally far away"
+]
+]
+},
+"naive-bayes": {
+"say": [
+"To decide whether an email is spam, let each word vote. \"Winner\" leans towards spam, \"meeting\" leans away. Combine the votes with how common spam is overall.",
+"It is called naive because it pretends the words have nothing to do with each other once you know the class. That is rarely true, but it often picks the right class anyway."
+],
+"eg": "Half of all mail is spam. \"Winner\" is in 20% of spam and 1% of normal mail. Seeing it gives $0.5 \\times 0.2 = 0.1$ against $0.5 \\times 0.01 = 0.005$. Spam is 20 times more likely.",
+"eq": [
+"P(c\\mid\\text{email}) \\propto P(c)\\prod_{i} P(w_i\\mid c)",
+"the score for class c is how common c is, times the chance of each word in class c"
+],
+"key": [
+[
+"c",
+"c",
+"the class, such as spam or normal"
+],
+[
+"w",
+"w",
+"a word in the email"
+],
+[
+"\\theta_{w,c}",
+"theta w c",
+"how often word w shows up in class c"
+],
+[
+"\\alpha",
+"alpha",
+"a small extra count, so that a never-seen word does not force the answer to 0"
+],
+[
+"\\propto",
+"is proportional to",
+"equal up to a scaling that is the same for every class"
+]
+],
+"words": []
+},
+"svm": {
+"say": [
+"You want a line that separates two groups. Many lines work. The safest one leaves the widest empty street between the groups.",
+"Only the points at the edge of the street matter. Move one of the others, without entering the street, and the line stays put. Those edge points are the support vectors: they hold the street up."
+],
+"eg": "On a number line, red sits at 1 and 2, and blue at 6 and 8. The widest gap is from 2 to 6, so cut in the middle, at $(2 + 6)/2 = 4$. The points 1 and 8 never mattered.",
+"eq": [
+"\\text{street width} = \\frac{2}{\\|\\mathbf w\\|}",
+"the width is 2 divided by the length of w, so a short w means a wide street"
+],
+"key": [
+[
+"\\mathbf w",
+"w (bold)",
+"the arrow at a right angle to the street"
+],
+[
+"b",
+"b",
+"shifts the line without turning it"
+],
+[
+"y_i",
+"y i",
+"the group of point i, written as $+1$ or $-1$"
+],
+[
+"\\xi_i",
+"xi i (say \"ksee\")",
+"how far point i breaks the street's rules"
+],
+[
+"C",
+"C",
+"how much breaking the rules costs"
+]
+],
+"words": [
+[
+"Kernel",
+"a trick that draws curved borders by comparing points as if they had extra dimensions"
+]
+]
+},
+"trees": {
+"say": [
+"A decision tree is a game of twenty questions. \"Is it taller than 2 metres? Then go left.\" Each question splits the data, until the groups are nearly all one kind.",
+"At each step it tries many questions and keeps the one that sorts best. Let it ask forever and it memorizes every single point, so you have to stop it in time."
+],
+"eg": "A room has 5 cats and 5 dogs: totally mixed. Asking \"does it bark?\" gives one group of 5 cats and one group of 5 dogs. Both are pure, so that is a perfect question.",
+"eq": [
+"\\text{gain} = \\text{mix before} - \\text{average mix after}",
+"the gain of a question is how much less mixed the groups are afterwards. Bigger groups count more in the average"
+],
+"key": [
+[
+"x_1",
+"x one",
+"the first measurement. A question looks like \"is $x_1 < 0.3$?\""
+],
+[
+"n",
+"n",
+"how many points are in a group. $n_L$ and $n_R$ are the left and right sides"
+],
+[
+"p",
+"p",
+"the share of a group that belongs to class 1"
+],
+[
+"I",
+"I",
+"impurity: how mixed a group is. 0 means all one kind"
+]
+],
+"words": [
+[
+"Leaf",
+"a final group, where the tree gives its answer"
+],
+[
+"Entropy, Gini",
+"two common ways to measure how mixed a group is"
+]
+]
+},
+"ensembles": {
+"say": [
+"Ask one person to guess the weight of a cow and they may be far off. Average a hundred guesses and you often get close. A random forest does this with decision trees.",
+"It only helps if the trees make different mistakes. So each tree gets its own random resample of the data and, at each question, may only choose from a few random measurements."
+],
+"eg": "Three trees say spam, spam, not spam. The forest says spam, with $2/3 \\approx 67\\%$ of the votes.",
+"eq": [
+"\\hat p(\\mathbf x) = \\frac1B\\sum_{b=1}^{B}h_b(\\mathbf x)",
+"the forest's answer is the average of the answers of its B trees"
+],
+"key": [
+[
+"B",
+"B",
+"how many trees"
+],
+[
+"h_b",
+"h b",
+"tree number b"
+],
+[
+"\\sigma^2",
+"sigma squared",
+"how jumpy one tree is"
+],
+[
+"\\rho",
+"rho",
+"how alike the trees' mistakes are"
+],
+[
+"m",
+"m",
+"how many measurements a tree may choose from at each question"
+]
+],
+"words": [
+[
+"Bagging",
+"training each model on its own random resample, then averaging"
+]
+]
+},
+"boosting": {
+"say": [
+"Build a team where each new member fixes what the team still gets wrong. The first guess is crude. The next small model learns only the leftover mistakes, and so on.",
+"Each fix is added in a small dose. Small doses need more rounds but usually work better on new data. Go on too long and you start fitting noise."
+],
+"eg": "The target is 10 and the first guess is 6, so 4 is left. A helper predicts 4, and you add half of it: $6 + 0.5 \\times 4 = 8$. Now only 2 is left.",
+"eq": [
+"F_{m+1}(x) = F_m(x) + \\eta\\,h_{m+1}(x)",
+"the new team equals the old team plus a small dose of the new helper"
+],
+"key": [
+[
+"F_m",
+"F m",
+"the team after m rounds"
+],
+[
+"h_{m+1}",
+"h m plus 1",
+"the new helper, trained on the leftovers"
+],
+[
+"\\eta",
+"eta",
+"the dose: how much of each helper you add"
+],
+[
+"m",
+"m",
+"how many rounds so far"
+]
+],
+"words": [
+[
+"Residual",
+"what is still missing: the true value minus the current guess"
+],
+[
+"Stump",
+"the smallest decision tree: one question, two answers"
+]
+]
+},
+"kmeans": {
+"say": [
+"Sort points into groups with nobody telling you the right answer. Drop a few flags. Each point joins its nearest flag. Each flag moves to the middle of its points. Repeat until nothing moves.",
+"It always settles, but where it settles depends on where the flags started. So run it several times and keep the best result."
+],
+"eg": "Points sit at 1, 2, 9 and 10, and flags at 0 and 5. Points 1 and 2 are nearer to 0, and 9 and 10 are nearer to 5. So the flags move to $(1 + 2)/2 = 1.5$ and $(9 + 10)/2 = 9.5$.",
+"eq": [
+"J = \\sum_{i=1}^{n}\\|\\mathbf x_i - \\boldsymbol\\mu_{c_i}\\|^2",
+"J is the total squared distance from each point to its own flag"
+],
+"key": [
+[
+"k",
+"k",
+"how many groups you ask for"
+],
+[
+"\\boldsymbol\\mu_j",
+"mu j",
+"the position of flag j, called a centroid"
+],
+[
+"c",
+"c",
+"which group each point is in"
+],
+[
+"J",
+"J",
+"the total distance. No step ever makes it bigger"
+]
+],
+"words": [
+[
+"Cluster",
+"a group of points that belong together"
+]
+]
+},
+"gmm": {
+"say": [
+"K-means puts each point in exactly one group. But a point halfway between two groups should be allowed to say \"60% this one, 40% that one\". A mixture model does that, with soft oval clouds instead of hard borders.",
+"It learns by guessing and fixing. Guess the clouds. Work out how much each point belongs to each. Move the clouds to fit. Repeat. That loop is called EM."
+],
+"eg": "At some point, cloud 1 has height 0.3 and cloud 2 has height 0.1, and both clouds are equally common. The point belongs $0.3/(0.3 + 0.1) = 75\\%$ to cloud 1.",
+"eq": [
+"r_{ik} = \\frac{\\text{height of cloud k at point i}}{\\text{total height of all clouds there}}",
+"the share of point i that belongs to cloud k, once each height is multiplied by how common that cloud is"
+],
+"key": [
+[
+"r_{ik}",
+"r i k",
+"how much point i belongs to cloud k, called its responsibility"
+],
+[
+"\\pi_k",
+"pi k",
+"how common cloud k is. Here pi is a share, not 3.14"
+],
+[
+"\\boldsymbol\\mu_k",
+"mu k",
+"the centre of cloud k"
+],
+[
+"\\boldsymbol\\Sigma_k",
+"capital sigma k",
+"the shape and tilt of cloud k. Here it is not a sum sign"
+],
+[
+"\\mathcal N",
+"the normal distribution",
+"a bell-shaped cloud"
+]
+],
+"words": [
+[
+"EM",
+"expectation maximization: work out the shares, move the clouds, repeat"
+]
+]
+},
+"gp": {
+"say": [
+"Instead of one curve, keep endlessly many smooth curves in play. Each time you see a data point, throw away the curves that miss it. What is left is your prediction, and where the leftover curves disagree, you know you are unsure.",
+"Close to data the curves agree. Far from data they fan out. So the method tells you its guess and how much to trust it."
+],
+"eg": "You measured 20 degrees at noon. For five minutes past noon you would guess about 20 with confidence. For midnight you still have a guess, but with a wide range around it.",
+"eq": [
+"k(x, x') = \\sigma_f^2\\exp\\!\\Big(-\\frac{(x - x')^2}{2\\ell^2}\\Big)",
+"how strongly the outputs at x and x prime are linked: strongly when they are close, fading as they move apart"
+],
+"key": [
+[
+"k(x, x')",
+"k of x and x prime",
+"the kernel: how strongly two inputs are linked"
+],
+[
+"\\ell",
+"script l",
+"how far you must move before things change much"
+],
+[
+"\\sigma_f^2",
+"sigma f squared",
+"how tall the swings of the curves are"
+],
+[
+"\\sigma_n",
+"sigma n",
+"how noisy the measurements are"
+],
+[
+"x_*",
+"x star",
+"the place where you want a prediction"
+]
+],
+"words": [
+[
+"Prior",
+"the curves in play before you see data"
+],
+[
+"Posterior",
+"the curves still in play after it"
+]
+]
+},
+"explain": {
+"say": [
+"A model says no. Why? Some methods ask which inputs matter overall: shuffle one column and see how much worse the model gets. Others explain one single decision by splitting it fairly among the inputs.",
+"Careful: these methods explain the model, not the world. An input can matter to the model without causing anything."
+],
+"eg": "The average prediction is 50 and this house gets 80. One split might be: size $+20$, garden $+15$, noise $-5$. The parts must add up: $50 + 20 + 15 - 5 = 80$.",
+"eq": [
+"f(\\mathbf x) = \\text{average} + \\phi_1 + \\phi_2 + \\dots",
+"the prediction is the average prediction plus one share for each input"
+],
+"key": [
+[
+"f(\\mathbf x)",
+"f of x",
+"the model's prediction for this case"
+],
+[
+"\\phi_1",
+"phi one",
+"the share of the first input, called its Shapley value"
+],
+[
+"j",
+"j",
+"which input you are looking at"
+],
+[
+"v(\\varnothing)",
+"v of nothing",
+"the prediction when you know none of the inputs"
+]
+],
+"words": [
+[
+"Permutation importance",
+"how much worse the model gets when you shuffle one input"
+],
+[
+"Shapley value",
+"an input's fair share: what it adds, averaged over every order of adding inputs"
+]
+]
+},
+"shift": {
+"say": [
+"A model learns from yesterday's world and is used in tomorrow's. If the world changes, it can be confidently wrong, and nothing tells you.",
+"Sometimes only the inputs change: more night photos than before. Sometimes only the mix of answers changes: more flu in winter. Each needs its own fix, and first you have to notice."
+],
+"eg": "In training, 10% of photos were taken at night. In use, 40% are. The error is 5% by day and 30% at night. So it was $0.9 \\times 5 + 0.1 \\times 30 = 7.5\\%$ and becomes $0.6 \\times 5 + 0.4 \\times 30 = 15\\%$.",
+"eq": [
+"w(x) = \\frac{p_{\\text{deploy}}(x)}{p_{\\text{train}}(x)}",
+"the weight of x is how common it is in use, divided by how common it was in training"
+],
+"key": [
+[
+"p_{\\text{train}}(x)",
+"p train of x",
+"how common input x was in training"
+],
+[
+"p_{\\text{deploy}}(x)",
+"p deploy of x",
+"how common it is in real use"
+],
+[
+"\\ell(x)",
+"script l of x",
+"the model's average error at input x"
+],
+[
+"w(x)",
+"w of x",
+"how much more an example should count"
+],
+[
+"\\pi",
+"pi",
+"the share of cases that are positive. Here it is not 3.14"
+]
+],
+"words": [
+[
+"Covariate shift",
+"the inputs change, but the right answer for each input does not"
+],
+[
+"Label shift",
+"the mix of answers changes"
+]
+]
+},
+"activations": {
+"say": [
+"Stack any number of straight-line layers and you still only get a straight line. An activation is a small bend after each layer. Bends are what let a network draw curves.",
+"The most common one, ReLU, is very simple: keep positive numbers and turn negative ones into 0."
+],
+"eg": "ReLU turns 3 into 3 and $-2$ into 0. The S-shaped sigmoid turns 10 into 0.99995. It is so flat there that learning almost stops.",
+"eq": [
+"a = f(z)",
+"a equals f of z: the score after the bend"
+],
+"key": [
+[
+"z",
+"z",
+"the score before the bend"
+],
+[
+"f",
+"f",
+"the activation: the bending function"
+],
+[
+"a",
+"a",
+"the output after the bend"
+],
+[
+"f'(z)",
+"f prime of z",
+"the slope of the bend, which decides how much learning signal gets through"
+]
+],
+"words": [
+[
+"Saturate",
+"sit on the flat part, where the slope is almost 0"
+],
+[
+"Dead unit",
+"a ReLU whose score is always negative, so it stops learning"
+]
+]
+},
+"backprop": {
+"say": [
+"A network makes a guess, and the guess is wrong. Who is to blame? Backprop passes the blame backwards, layer by layer, and tells every weight which way to change and how strongly.",
+"It is the chain rule, done in a smart order. Starting from the error, each piece of work is used again instead of being repeated."
+],
+"eg": "A tiny network has weight $w = 2$ and input 3, so its output is 6. The target is 5 and the loss is $(6 - 5)^2 = 1$. The output's blame is $2 \\times 1 = 2$. The weight's blame is $2 \\times 3 = 6$. It is positive, so make w smaller.",
+"eq": [
+"\\frac{\\partial L}{\\partial w} = \\frac{\\partial L}{\\partial z}\\cdot\\frac{\\partial z}{\\partial w}",
+"the blame of w equals the blame of z, times how much w affects z"
+],
+"key": [
+[
+"L",
+"L",
+"the loss: how wrong the guess is"
+],
+[
+"W_1",
+"capital W one",
+"the grid of weights in layer 1"
+],
+[
+"\\mathbf z_1",
+"z one (bold)",
+"the scores in layer 1 before the bend"
+],
+[
+"\\mathbf a_1",
+"a one (bold)",
+"the values after the bend"
+],
+[
+"\\varphi",
+"phi",
+"the activation: the bending function"
+],
+[
+"\\partial L/\\partial w",
+"partial L by partial w",
+"how much the loss changes if you nudge w"
+]
+],
+"words": [
+[
+"Forward pass",
+"computing the guess, from input to output"
+],
+[
+"Backward pass",
+"passing the blame, from output to input"
+]
+]
+},
+"autodiff": {
+"say": [
+"You write code that computes something. Autodiff gives you its slopes with no extra maths from you. It records every small step, then applies the chain rule to each one.",
+"Going backwards is the magic. One backward sweep gives the slope for every input at once, whether there are 3 or 3 billion."
+],
+"eg": "Let $f = x \\times y + x$ at $x = 2, y = 5$. The value is 12. Nudging x changes f by $y + 1 = 6$ per step. Nudging y changes it by $x = 2$ per step.",
+"eq": [
+"\\bar v = \\sum_{w\\ \\text{uses}\\ v}\\bar w\\,\\frac{\\partial w}{\\partial v}",
+"the slope for v adds up one part for every later step w that uses v"
+],
+"key": [
+[
+"v",
+"v",
+"any value along the way"
+],
+[
+"\\bar v",
+"v bar",
+"how much the final answer changes if v is nudged. Here the bar does not mean average"
+],
+[
+"\\frac{\\partial w}{\\partial v}",
+"partial w by partial v",
+"how much step w changes per nudge of v"
+],
+[
+"f",
+"f",
+"the final answer"
+]
+],
+"words": [
+[
+"Computational graph",
+"the recipe drawn as boxes and arrows"
+],
+[
+"Reverse mode",
+"sweeping from the answer back to the inputs"
+]
+]
+},
+"init": {
+"say": [
+"Before learning starts, every weight needs a starting number. Too big and the signal explodes as it passes through the layers. Too small and it fades to nothing.",
+"The right size keeps the signal about equally strong from layer to layer. And the numbers must be random: if all weights are equal, all units learn the same thing."
+],
+"eg": "If each layer multiplies the signal by 1.5, then after 20 layers it is $1.5^{20} \\approx 3325$ times bigger. With 0.5 it shrinks to about a millionth.",
+"eq": [
+"\\text{Var}(z) = n\\cdot\\text{Var}(w)\\cdot\\text{Var}(x)",
+"the spread of the score is the number of inputs, times the spread of the weights, times the spread of the inputs"
+],
+"key": [
+[
+"n",
+"n",
+"how many inputs feed one unit"
+],
+[
+"\\text{Var}(w)",
+"the variance of w",
+"how spread out the starting weights are"
+],
+[
+"g",
+"g",
+"the gain: an extra factor that makes up for the activation"
+],
+[
+"L",
+"L",
+"how many layers there are"
+]
+],
+"words": [
+[
+"Vanishing",
+"the signal fades towards 0"
+],
+[
+"Exploding",
+"the signal grows out of control"
+]
+]
+},
+"norm-dropout": {
+"say": [
+"Deep networks are hard to train, partly because the sizes of the numbers inside keep drifting. Normalization resets them at every layer: centre them on 0 and give them a standard spread.",
+"Dropout is a different help. During training, randomly switch off some units. The network cannot lean on any one of them, so it learns spare ways to get the answer."
+],
+"eg": "The values 2, 4 and 6 have average 4 and spread about 1.63. Normalized, they become about $-1.22$, 0 and 1.22.",
+"eq": [
+"y = \\gamma\\,\\frac{x - \\mu}{\\sigma} + \\beta",
+"subtract the average, divide by the spread, then let the network choose its own scale gamma and shift beta"
+],
+"key": [
+[
+"\\mu_j",
+"mu j",
+"the average of feature j"
+],
+[
+"\\sigma_j^2",
+"sigma j squared",
+"how spread out feature j is"
+],
+[
+"\\gamma",
+"gamma",
+"the scale the network learns"
+],
+[
+"\\beta",
+"beta",
+"the shift the network learns"
+],
+[
+"p",
+"p",
+"the chance that dropout switches a unit off"
+]
+],
+"words": [
+[
+"Batch norm",
+"takes its averages over the examples in a batch"
+],
+[
+"Layer norm",
+"takes its averages over the features of one example"
+]
+]
+},
+"conv": {
+"say": [
+"To find an edge or a corner in a picture, slide a small window across it and ask the same question at every spot. The numbers in that window are the kernel. The answers form a new picture that shows where the pattern is.",
+"Because the same few numbers are used everywhere, it needs far fewer weights, and it can find a pattern wherever it is."
+],
+"eg": "Slide $(1, -1)$ along the row 5, 5, 9. You get $5 - 5 = 0$, then $5 - 9 = -4$. Zero where nothing changes, and a big number at the edge.",
+"eq": [
+"y_i = k_1x_i + k_2x_{i+1} + k_3x_{i+2}",
+"output i is the three window numbers times the three values under them, added up"
+],
+"key": [
+[
+"x_i",
+"x i",
+"value number i of the input"
+],
+[
+"k_j",
+"k j",
+"number j in the sliding window"
+],
+[
+"K",
+"capital K",
+"the kernel: the window's grid of numbers"
+],
+[
+"s",
+"s",
+"the stride: how far the window moves each time"
+],
+[
+"p",
+"p",
+"padding: extra zeros around the border"
+]
+],
+"words": [
+[
+"Feature map",
+"the new picture made of answers"
+],
+[
+"Pooling",
+"shrinking a picture by keeping one number per small block"
+]
+]
+},
+"cnn": {
+"say": [
+"Stack convolutions and each layer looks at the one before. The first layers find small things like edges. Later ones combine them into corners, then into eyes, wheels and faces.",
+"Each layer sees a bigger part of the original picture without needing a bigger window. That part is called the receptive field."
+],
+"eg": "One layer with a $3 \\times 3$ window sees 3 pixels across. Stack a second one and it sees 5, because its window reaches 1 further on each side.",
+"eq": [
+"\\text{view of layer } l = \\text{view of the layer before} + \\text{extra reach of its window}",
+"each layer adds a little to how far the network can see"
+],
+"key": [
+[
+"l",
+"l",
+"which layer"
+],
+[
+"k_l",
+"k l",
+"the window size in layer l"
+],
+[
+"s_l",
+"s l",
+"the stride: how far the window moves each time"
+],
+[
+"r_l",
+"r l",
+"the receptive field: how many input pixels wide one unit sees"
+],
+[
+"C_{in}",
+"C in",
+"how many channels go in. $C_{out}$ is how many come out"
+]
+],
+"words": [
+[
+"Channel",
+"one picture of answers, for one pattern"
+]
+]
+},
+"resnet": {
+"say": [
+"Very deep networks used to get worse, not better: they became too hard to train. The fix is a shortcut. Each block adds its work to its input instead of replacing it.",
+"If a block has nothing useful to add, it can output zero and the input passes through unharmed. The learning signal also gets a clear road back."
+],
+"eg": "Suppose each plain layer keeps 90% of the learning signal. After 50 layers, $0.9^{50} \\approx 0.5\\%$ is left. A shortcut adds a path that does not shrink it.",
+"eq": [
+"y = x + F(x)",
+"the output is the input plus whatever the block adds"
+],
+"key": [
+[
+"x",
+"x",
+"what goes into the block"
+],
+[
+"F(x)",
+"F of x",
+"the change the block adds"
+],
+[
+"h_l",
+"h l",
+"the values after layer l"
+],
+[
+"g_l",
+"g l",
+"the learning signal that reaches layer l"
+],
+[
+"L",
+"L",
+"how many layers there are"
+]
+],
+"words": []
+},
+"rnn": {
+"say": [
+"To read a sentence you need memory. A recurrent network reads one item at a time and keeps a short summary. At each step it mixes the new item into the summary.",
+"The same small machine is used at every step. The weak spot: old memories get multiplied again and again, so they fade, and the network forgets the start of a long text."
+],
+"eg": "If each step keeps half of the memory, then after 10 steps $0.5^{10} \\approx 0.1\\%$ of the first word is left.",
+"eq": [
+"h_t = \\tanh(w\\,h_{t-1} + u\\,x_t + b)",
+"the new memory is a squeezed mix of the old memory and the new item"
+],
+"key": [
+[
+"h_t",
+"h t",
+"the memory after step t, called the hidden state"
+],
+[
+"x_t",
+"x t",
+"the item read at step t"
+],
+[
+"w",
+"w",
+"how strongly the old memory carries over"
+],
+[
+"u",
+"u",
+"how strongly the new item counts"
+],
+[
+"\\tanh",
+"tanh",
+"a function that squeezes any number to between $-1$ and 1"
+]
+],
+"words": [
+[
+"Unrolling",
+"drawing the same machine once for each step"
+]
+]
+},
+"lstm": {
+"say": [
+"A plain recurrent network forgets quickly. An LSTM adds a conveyor belt for memory, with three gates: one decides what to forget, one what to write and one what to show.",
+"Each gate is a dial from 0 (closed) to 1 (open). If the forget gate stays near 1, a memory can ride the belt for a very long time."
+],
+"eg": "The belt holds 10. The forget gate is 0.9, and the cell writes 2 with the write gate at 0.5. The belt now holds $0.9 \\times 10 + 0.5 \\times 2 = 10$.",
+"eq": [
+"c_t = f_t \\odot c_{t-1} + i_t \\odot g_t",
+"the new belt is the old belt times the forget gate, plus the new content times the write gate"
+],
+"key": [
+[
+"c_t",
+"c t",
+"the belt: the long memory"
+],
+[
+"h_t",
+"h t",
+"what the cell shows to the outside"
+],
+[
+"f_t",
+"f t",
+"the forget gate: 1 keeps the memory, 0 wipes it"
+],
+[
+"i_t",
+"i t",
+"the input gate: how much new content to write"
+],
+[
+"o_t",
+"o t",
+"the output gate: how much of the memory to show"
+],
+[
+"g_t",
+"g t",
+"the new content the cell could write"
+],
+[
+"\\odot",
+"times, item by item",
+"multiply matching positions"
+]
+],
+"words": [
+[
+"GRU",
+"a simpler cousin with two gates"
+]
+]
+},
+"seq2seq": {
+"say": [
+"To translate, read the whole sentence first, then write the new one. The first designs squeezed the whole sentence into one fixed list of numbers. Long sentences did not fit well.",
+"Attention fixes this. While writing each word, the model may look back at every input word and decide which ones matter now."
+],
+"eg": "Translating \"le chat noir\", while writing \"cat\" the model might give 0.8 of its attention to \"chat\", 0.1 to \"le\" and 0.1 to \"noir\". The shares add up to 1.",
+"eq": [
+"\\mathbf c_i = \\sum_j a_{ij}\\,\\mathbf h_j",
+"the context for output word i is a weighted mix of the notes on all the input words"
+],
+"key": [
+[
+"x_j",
+"x j",
+"input word j"
+],
+[
+"\\mathbf h_j",
+"h j",
+"the model's notes on input word j"
+],
+[
+"\\mathbf s_i",
+"s i",
+"the writer's memory at output word i"
+],
+[
+"a_{ij}",
+"a i j",
+"how much output word i looks at input word j"
+],
+[
+"\\mathbf c",
+"c (bold)",
+"the context: what the writer gets to see of the input"
+]
+],
+"words": [
+[
+"Encoder",
+"the part that reads"
+],
+[
+"Decoder",
+"the part that writes"
+]
+]
+},
+"attention": {
+"say": [
+"Take \"The animal did not cross the street because it was tired\". What is \"it\"? To know, that word must look at the others. Attention lets every word do that.",
+"Each word asks a question (query), shows a label (key) and holds some content (value). Where a question matches a label, that word's content flows in."
+],
+"eg": "A word's match scores turn into shares of 0.7, 0.2 and 0.1. If the contents are 10, 20 and 30, it receives $0.7 \\times 10 + 0.2 \\times 20 + 0.1 \\times 30 = 14$.",
+"eq": [
+"\\text{softmax}\\!\\Big(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\Big)V",
+"compare every question with every label, turn the scores into shares, and mix the contents by those shares"
+],
+"key": [
+[
+"Q",
+"Q",
+"queries: what each word is looking for"
+],
+[
+"K",
+"K",
+"keys: the label each word shows"
+],
+[
+"V",
+"V",
+"values: the content each word passes on"
+],
+[
+"A",
+"A",
+"the table of shares: who looks at whom"
+],
+[
+"d_k",
+"d k",
+"how many numbers are in each query and key"
+]
+],
+"words": [
+[
+"Softmax",
+"turns any scores into positive shares that add up to 1"
+],
+[
+"Head",
+"one such matching. Several can run side by side"
+]
+]
+},
+"embeddings": {
+"say": [
+"A computer cannot read words, only numbers. So give every word its own list of numbers, like coordinates on a map. Words used in similar ways end up close together.",
+"Order matters too: \"dog bites man\" is not \"man bites dog\". So each position in the sentence gets its own pattern of numbers, added to the word's numbers."
+],
+"eg": "On a tiny map, cat is $(1, 2)$, dog is $(1.2, 1.9)$ and car is $(5, 0)$. From cat to dog is about 0.22. From cat to car is about 4.5.",
+"eq": [
+"\\mathbf x E = E_{k,:}",
+"multiplying by E just picks out row k, the list of numbers for word k"
+],
+"key": [
+[
+"V",
+"V",
+"how many words the model knows"
+],
+[
+"E",
+"E",
+"the embedding table: one row per word"
+],
+[
+"E_{i,:}",
+"row i of E",
+"the list of numbers for word i"
+],
+[
+"d",
+"d",
+"how many numbers each word gets"
+],
+[
+"\\omega_k",
+"omega k",
+"how fast wave k wiggles as you move along the sentence"
+]
+],
+"words": [
+[
+"One-hot",
+"a list of zeros with a single 1 that marks the word"
+],
+[
+"Token",
+"a word, or a piece of a word"
+]
+]
+},
+"transformer": {
+"say": [
+"This is the engine inside today's chatbots. It repeats one kind of block many times. In each block the words first look at each other (attention), then each word is worked on alone by a small network.",
+"Each step adds to a running set of notes instead of replacing it. After the last block, the notes are turned into a guess for the next word."
+],
+"eg": "With lists of 768 numbers split over 12 attention heads, each head works with $768 / 12 = 64$ numbers.",
+"eq": [
+"X \\leftarrow X + \\text{what the block learned}",
+"the new notes are the old notes plus what this step worked out"
+],
+"key": [
+[
+"X",
+"X",
+"the running notes: one row per word"
+],
+[
+"P",
+"P",
+"position signals, so the model knows the word order"
+],
+[
+"n",
+"n",
+"how many words (tokens) are in the text"
+],
+[
+"d",
+"d",
+"how many numbers describe each word"
+],
+[
+"h",
+"h",
+"how many attention heads work side by side"
+]
+],
+"words": [
+[
+"MLP",
+"a small network used on each word separately"
+],
+[
+"Layer norm",
+"resets the size of the numbers before each step"
+],
+[
+"Residual stream",
+"the running notes that every block adds to"
+]
+]
+},
+"lm": {
+"say": [
+"A language model plays one game: guess what comes next. Add the guess to the text, then guess again. That is how it writes whole pages.",
+"It gives every possible next piece a chance. Then it rolls a loaded die. A \"temperature\" setting makes it more careful or more adventurous."
+],
+"eg": "After \"the cat sat on the\", it may say mat 50%, sofa 30%, moon 20%. At a low temperature it nearly always picks mat. At a high one, moon gets its turn more often.",
+"eq": [
+"P(x_1,\\dots,x_N) = \\prod_{t=1}^{N}P(x_t\\mid x_{<t})",
+"the chance of a whole text is the chance of each piece given everything before it, all multiplied together"
+],
+"key": [
+[
+"x_t",
+"x t",
+"the letter or word at position t"
+],
+[
+"x_{<t}",
+"x before t",
+"everything written so far"
+],
+[
+"P(a\\mid b)",
+"P of a given b",
+"the chance of a once you know b"
+],
+[
+"T",
+"T",
+"temperature: low is careful, high is adventurous"
+]
+],
+"words": [
+[
+"Top-k",
+"only the k likeliest pieces may be picked"
+],
+[
+"Top-p",
+"only the likeliest pieces that together reach a share p may be picked"
+],
+[
+"Perplexity",
+"roughly how many options the model is torn between. Lower is better"
+]
+]
+},
+"moe": {
+"say": [
+"Instead of one huge network that does everything, keep a team of experts and a receptionist. For each word, the receptionist sends it to only one or two experts.",
+"You get the knowledge of a big model for closer to the running cost of a small one. The catch: if everyone is sent to the same expert, that one is swamped and the rest sit idle."
+],
+"eg": "With 16 experts and 2 used per word, each word uses only $2/16 = 12.5\\%$ of the expert weights.",
+"eq": [
+"\\mathbf y = \\text{a weighted mix of the answers of the chosen experts}",
+"the receptionist's shares decide how much each chosen expert counts"
+],
+"key": [
+[
+"E",
+"capital E",
+"how many experts there are"
+],
+[
+"k",
+"k",
+"how many experts each word is sent to"
+],
+[
+"e",
+"e",
+"which expert. In $e^{z}$, though, it is the number 2.718"
+],
+[
+"p_e",
+"p e",
+"the share the receptionist gives to expert e"
+],
+[
+"c_f",
+"c f",
+"the capacity factor: how much spare room each expert gets"
+]
+],
+"words": [
+[
+"Router",
+"the receptionist: a small layer that scores the experts"
+]
+]
+},
+"gnn": {
+"say": [
+"Some data is a network: friends, roads, atoms in a molecule. A graph network lets every node learn from its neighbours. In each round, each node mixes its neighbours' numbers into its own.",
+"After one round you know about your friends. After two, about friends of friends. After too many, everyone sounds the same."
+],
+"eg": "You hold 2 and your two friends hold 4 and 6. After one round of plain averaging you hold $(2 + 4 + 6)/3 = 4$.",
+"eq": [
+"H^{(k+1)} = \\sigma\\big(\\hat A\\,H^{(k)}\\,W^{(k)}\\big)",
+"the new notes: mix the neighbours' notes, apply the weights, then bend"
+],
+"key": [
+[
+"H",
+"H",
+"the notes of all nodes. In $H^{(k)}$ the k is the round, not a power"
+],
+[
+"A",
+"A",
+"the table of who is linked to whom"
+],
+[
+"\\hat A",
+"A hat",
+"that table with each node also linked to itself, and balanced so busy nodes do not shout"
+],
+[
+"W",
+"W",
+"the weights the network learns"
+],
+[
+"\\mathcal N(i)",
+"the neighbours of i",
+"every node linked to node i"
+]
+],
+"words": [
+[
+"Node",
+"one dot in the network"
+],
+[
+"Edge",
+"a link between two dots"
+],
+[
+"Over-smoothing",
+"after too many rounds, all nodes look alike"
+]
+]
+},
+"autoencoder": {
+"say": [
+"Force a network to describe something in very few numbers and then rebuild it. To succeed it must learn what really matters and drop the rest.",
+"The first half squeezes (encoder), the middle holds the short description (code), and the second half rebuilds (decoder). Nobody has to label the data: the input is its own answer."
+],
+"eg": "The point $(3, 6)$ lies on the line \"up is twice right\". Keep only the 3. Rebuild it as $(3, 2 \\times 3) = (3, 6)$. One number was enough.",
+"eq": [
+"\\hat{\\mathbf x} = g(f(\\mathbf x))",
+"x hat is x squeezed by f, then rebuilt by g"
+],
+"key": [
+[
+"\\mathbf x",
+"x (bold)",
+"the original"
+],
+[
+"f",
+"f",
+"the encoder: squeezes"
+],
+[
+"z",
+"z",
+"the code: the short description"
+],
+[
+"g",
+"g",
+"the decoder: rebuilds"
+],
+[
+"\\hat{\\mathbf x}",
+"x hat",
+"the rebuilt copy"
+],
+[
+"L",
+"L",
+"the loss: how far the copy is from the original"
+]
+],
+"words": []
+},
+"vae": {
+"say": [
+"A plain autoencoder can rebuild what it has seen, but pick a random code and you often get rubbish. A VAE fixes that. It stores a small fuzzy cloud for each item instead of one exact point.",
+"All the clouds are pulled towards the same spot, so they overlap and leave few holes. Now pick a random point, decode it, and you get something new and believable."
+],
+"eg": "An item is stored as \"centre 1, fuzz 0.5\". Draw a random number, say 0.4. The code used is $1 + 0.5 \\times 0.4 = 1.2$.",
+"eq": [
+"z = \\mu + \\sigma\\,\\varepsilon",
+"the code is the centre plus some random fuzz"
+],
+"key": [
+[
+"z",
+"z",
+"the code: a short hidden description of the item"
+],
+[
+"\\mu",
+"mu",
+"the centre of the item's cloud"
+],
+[
+"\\sigma",
+"sigma",
+"how wide the cloud is"
+],
+[
+"\\varepsilon",
+"epsilon",
+"a random number from a bell curve"
+],
+[
+"\\beta",
+"beta",
+"how strongly the clouds are pulled together"
+],
+[
+"N(0, I)",
+"the standard normal",
+"a round bell-shaped cloud centred on 0"
+]
+],
+"words": [
+[
+"ELBO",
+"the score a VAE makes as big as it can: rebuild well and keep the clouds tidy"
+],
+[
+"KL",
+"how far a cloud is from the standard one"
+]
+]
+},
+"gan": {
+"say": [
+"Two networks play a game. One forges pictures. The other is a detective who tells real from fake. Each gets better because the other does.",
+"If it goes well, the forger ends up so good that the detective can only guess. It can go wrong too: the forger may find one fake that works and make only that one."
+],
+"eg": "At some spot, real data has height 0.4 and fakes have height 0.1. The best detective says \"real\" with chance $0.4/(0.4 + 0.1) = 80\\%$. Where the two heights match, it can only say 50%.",
+"eq": [
+"\\min_G\\;\\max_D\\; V(D, G)",
+"the detective D pushes the score V up while the forger G pushes it down"
+],
+"key": [
+[
+"G",
+"G",
+"the generator: the forger"
+],
+[
+"D",
+"D",
+"the discriminator: the detective"
+],
+[
+"z",
+"z",
+"the random noise the forger starts from"
+],
+[
+"D(x)",
+"D of x",
+"the detective's chance that x is real"
+],
+[
+"D^*",
+"D star",
+"the best possible detective for the current forger"
+]
+],
+"words": [
+[
+"Mode collapse",
+"the forger makes only one kind of thing"
+]
+]
+},
+"diffusion": {
+"say": [
+"Take a picture and add a little static, again and again, until only static is left. That direction is easy. Now train a network to undo one small step of static.",
+"To make a new picture, start from pure static and let the network clean it up, step by step. Something believable appears that never existed before."
+],
+"eg": "Keep 36% of the original's power and fill the rest with static. With original 5 and static 1, the noisy value is $\\sqrt{0.36} \\times 5 + \\sqrt{0.64} \\times 1 = 3 + 0.8 = 3.8$.",
+"eq": [
+"\\mathbf x_t = \\sqrt{\\bar\\alpha_t}\\,\\mathbf x_0 + \\sqrt{1 - \\bar\\alpha_t}\\,\\boldsymbol\\varepsilon",
+"the picture after t steps is a faded original plus static"
+],
+"key": [
+[
+"\\mathbf x_0",
+"x zero",
+"the clean picture"
+],
+[
+"x_t",
+"x t",
+"the picture after t steps of static"
+],
+[
+"\\beta_t",
+"beta t",
+"how much static is added in step t"
+],
+[
+"\\bar\\alpha_t",
+"alpha bar t",
+"how much of the original's power is left after t steps"
+],
+[
+"\\boldsymbol\\varepsilon",
+"epsilon",
+"the static: random noise. The network learns to guess it"
+]
+],
+"words": [
+[
+"Reverse process",
+"the cleaning direction, from static to picture"
+]
+]
+},
+"flows": {
+"say": [
+"Start with a simple shape, like a ball of clay. Push and stretch it, without tearing, until it has the shape of your data. Every step can be undone, so you can go both ways.",
+"Where you stretch the clay it gets thinner, and where you squeeze it gets thicker. Keep track of that and you know the exact density at any data point. That is the special power of flows."
+],
+"eg": "Spread the same butter over twice the length and it is half as thick. In the same way, if $x = 2z$, the height at x is the height at z divided by 2.",
+"eq": [
+"p_x(x) = \\frac{p_z(z)}{|f'(z)|}",
+"the height at x is the height at z, divided by how much f stretches there"
+],
+"key": [
+[
+"z",
+"z",
+"a point in the simple starting shape"
+],
+[
+"x = f(z)",
+"x equals f of z",
+"where that point ends up"
+],
+[
+"f",
+"f",
+"the stretching rule, which can be undone"
+],
+[
+"p_z",
+"p z",
+"the height of the simple shape"
+],
+[
+"p_x",
+"p x",
+"the height of the finished shape"
+]
+],
+"words": [
+[
+"Invertible",
+"can be undone exactly"
+],
+[
+"Density",
+"the height of a probability curve"
+]
+]
+},
+"contrastive": {
+"say": [
+"Learn without labels by playing \"same or different\". Take two views of one photo: they should land close together. Views of different photos should land far apart.",
+"After enough rounds, the network has learned a lot about what makes things alike, even though nobody told it any names."
+],
+"eg": "Scores for one photo: its twin 0.9, strangers 0.1 and 0.2. The twin scores highest, so this one is right. Training pushes the gap wider.",
+"eq": [
+"S_{ij} = \\mathbf a_i\\cdot\\mathbf b_j",
+"the score between view a of item i and view b of item j: how much they point the same way"
+],
+"key": [
+[
+"\\mathbf a_i",
+"a i",
+"the first view of item i, as an arrow"
+],
+[
+"\\mathbf b_i",
+"b i",
+"the second view of item i, as an arrow"
+],
+[
+"S_{ij}",
+"S i j",
+"how alike two views are"
+],
+[
+"\\tau",
+"tau",
+"temperature: when it is small, only the closest rivals matter"
+],
+[
+"N",
+"N",
+"how many items are compared at once"
+]
+],
+"words": [
+[
+"Positive",
+"another view of the same thing"
+],
+[
+"Negative",
+"a view of something else"
+],
+[
+"InfoNCE",
+"the loss that says \"pick your twin out of the crowd\""
+]
+]
+},
+"mdp": {
+"say": [
+"An agent is in some situation, chooses an action, gets a reward, and lands in a new situation. Over and over. That is a game, a robot or a delivery route. An MDP is the tidy way to write it down.",
+"Rewards soon count more than rewards later, like money today against money next year. The value of a place is all the reward you can expect from there on."
+],
+"eg": "Rewards of 1 now, 1 a step later and 1 after that, with a discount of 0.9, are worth $1 + 0.9 + 0.81 = 2.71$.",
+"eq": [
+"G = r_0 + \\gamma\\, r_1 + \\gamma^2 r_2 + \\dots",
+"the return: the first reward, plus the second shrunk once, plus the third shrunk twice, and so on"
+],
+"key": [
+[
+"s",
+"s",
+"the state: the situation the agent is in"
+],
+[
+"a",
+"a",
+"the action it takes"
+],
+[
+"P(s' \\mid s, a)",
+"P of s prime given s and a",
+"the chance of landing in $s'$. The small dash means \"next\""
+],
+[
+"\\gamma",
+"gamma",
+"the discount: how much a reward shrinks per step of waiting"
+],
+[
+"G",
+"G",
+"the return: all rewards added up, with the discount"
+],
+[
+"\\pi",
+"pi",
+"the policy: the rule for choosing actions. Here it is not 3.14"
+],
+[
+"V",
+"V",
+"the value: how much return you can expect from a state"
+]
+],
+"words": []
+},
+"value-iter": {
+"say": [
+"If you know the rules of the game, you can plan without playing. Give every square a value. Then update each square by looking one step ahead and taking the best option.",
+"At first only the squares next to the goal learn anything. With each sweep the good news spreads one step further, until the values settle. Then just walk to the best neighbour."
+],
+"eg": "Entering the goal pays 1, and waiting a step costs a factor of 0.9. The square beside the goal is worth 1, the one behind it 0.9, and the one behind that $0.9 \\times 0.9 = 0.81$.",
+"eq": [
+"V(s) = \\max_a Q(s, a)",
+"the value of a state is the value of its best action"
+],
+"key": [
+[
+"V^*",
+"V star",
+"the best possible value of each state"
+],
+[
+"Q(s, a)",
+"Q of s and a",
+"how good it is to take action a in state s"
+],
+[
+"\\max_a",
+"max over a",
+"try every action and keep the best result"
+],
+[
+"\\gamma",
+"gamma",
+"the discount for waiting one step"
+],
+[
+"k",
+"k",
+"how many sweeps you have done"
+],
+[
+"\\pi(s)",
+"pi of s",
+"the action the plan picks in state s"
+]
+],
+"words": [
+[
+"Bellman equation",
+"the rule that links the value of a state to the values of the states after it"
+]
+]
+},
+"qlearning": {
+"say": [
+"Now the rules are unknown. The agent has to try things and remember what worked. It keeps a score for every action in every place and nudges that score after each try.",
+"It must also explore. If it only repeats what worked once, it may never find a better road. So now and then it picks at random."
+],
+"eg": "A score is 2. You try the action and it turns out to be worth 4. Nudge by 30% of the gap: $2 + 0.3 \\times (4 - 2) = 2.6$.",
+"eq": [
+"Q(s,a) \\leftarrow Q(s,a) + \\alpha\\,\\delta",
+"the new score is the old score plus a small part of the surprise"
+],
+"key": [
+[
+"Q(s,a)",
+"Q of s and a",
+"the score for action a in state s"
+],
+[
+"\\alpha",
+"alpha",
+"how big a nudge you make"
+],
+[
+"\\delta",
+"delta",
+"the surprise: what you got minus what you expected"
+],
+[
+"s'",
+"s prime",
+"the state you land in"
+],
+[
+"\\varepsilon",
+"epsilon",
+"the chance of trying a random action"
+]
+],
+"words": [
+[
+"Replay buffer",
+"a memory of past tries to learn from again"
+]
+]
+},
+"policy-grad": {
+"say": [
+"Instead of scoring places, adjust the behaviour directly. Try an action. If it went better than usual, do it a bit more often. If it went worse, a bit less.",
+"\"Better than usual\" is the key. Without comparing to your average, every positive reward looks like praise and learning gets very jumpy."
+],
+"eg": "Your average reward is 5. One action pays 8, so it did $8 - 5 = +3$ better than usual: do it more. Another pays 4, which is $4 - 5 = -1$: do it less.",
+"eq": [
+"\\nabla J = \\E\\big[(r - b)\\,\\nabla\\log\\pi_\\theta(a)\\big]",
+"which way to change the settings: on average, push each action by how much better than usual it did"
+],
+"key": [
+[
+"\\theta",
+"theta",
+"the preferences: the numbers that decide how often each action is chosen"
+],
+[
+"\\pi_\\theta(a)",
+"pi theta of a",
+"the chance of choosing action a. Here pi is not 3.14"
+],
+[
+"r",
+"r",
+"the reward you got"
+],
+[
+"b",
+"b",
+"the baseline: your usual reward"
+],
+[
+"J",
+"J",
+"the average reward, which you want to make big"
+]
+],
+"words": [
+[
+"REINFORCE",
+"the name of this simple recipe"
+]
+]
+},
+"floats": {
+"say": [
+"A computer keeps each number in a fixed number of boxes, so it often has to round. It cannot store 0.1 exactly, just as you cannot write $1/3$ exactly with a few decimals.",
+"It works like scientific notation: a sign, a size and some digits. Near zero the steps between numbers are tiny. For huge numbers the steps are huge."
+],
+"eg": "With 64-bit numbers, $0.1 + 0.2$ gives 0.30000000000000004. With 32-bit numbers, $16777216 + 1$ gives 16777216: the 1 is lost.",
+"eq": [
+"x = (-1)^{s}\\times 2^{E-127}\\times\\Big(1 + \\frac{M}{2^{23}}\\Big)",
+"the number is its sign, times its size, times its digits"
+],
+"key": [
+[
+"s",
+"s",
+"the sign bit: 0 for plus, 1 for minus"
+],
+[
+"E",
+"E",
+"the exponent bits: how big the number is"
+],
+[
+"M",
+"M",
+"the digit bits, called the mantissa"
+],
+[
+"\\varepsilon",
+"epsilon",
+"the gap between 1 and the next number the computer can store"
+]
+],
+"words": [
+[
+"Bit",
+"one box that holds a 0 or a 1"
+],
+[
+"Overflow",
+"too big to store, so it becomes infinity"
+]
+]
+},
+"lse": {
+"say": [
+"Softmax turns scores into shares. To do that it raises the number e to the power of each score. With a score of 1,000 the result is too big for the computer, and you get garbage.",
+"The fix is free. Only the differences between scores matter, so subtract the biggest score from all of them first. The largest becomes 0, nothing blows up, and the shares are the same."
+],
+"eg": "Scores 1000 and 999 become 0 and $-1$. The shares are $\\frac{1}{1 + e^{-1}} \\approx 73\\%$ and 27%.",
+"eq": [
+"p_i = \\frac{e^{z_i - m}}{\\sum_j e^{z_j - m}}",
+"the share of choice i, with the biggest score m taken off every score first"
+],
+"key": [
+[
+"z_j",
+"z j",
+"the score for choice j, called a logit"
+],
+[
+"p_i",
+"p i",
+"the share (probability) of choice i"
+],
+[
+"m",
+"m",
+"the biggest score"
+],
+[
+"e^x",
+"e to the x",
+"the number 2.718 (roughly) raised to the power x"
+],
+[
+"\\infty",
+"infinity",
+"what the computer writes when a number is too big to store"
+]
+],
+"words": [
+[
+"Overflow",
+"a number grew too big to store"
+],
+[
+"Log-sum-exp",
+"the log of a sum of powers of e, computed safely"
+]
+]
+},
+"gradcheck": {
+"say": [
+"You wrote code for the slopes. Is it right? Check it the slow way: nudge one number a tiny bit, see how much the output really changes, and compare.",
+"Choosing the nudge is tricky. Too big and the curve bends in between. Too small and the computer's rounding swamps the change. The best nudge is somewhere in the middle."
+],
+"eg": "For $x^2$ at 5, nudge both ways by 0.1: $(5.1^2 - 4.9^2)/0.2 = (26.01 - 24.01)/0.2 = 10$. The formula $2x$ gives 10 too.",
+"eq": [
+"f'(x) \\approx \\frac{f(x+h) - f(x-h)}{2h}",
+"the slope is about the output a step ahead, minus the output a step behind, divided by the distance between them"
+],
+"key": [
+[
+"h",
+"h",
+"the size of the nudge"
+],
+[
+"w",
+"w",
+"the weight you are checking"
+],
+[
+"L",
+"L",
+"the loss: the output whose slope you want"
+],
+[
+"L(w+h)",
+"L of w plus h",
+"the loss after nudging w up by h"
+],
+[
+"\\varepsilon",
+"epsilon",
+"the computer's rounding error"
+]
+],
+"words": [
+[
+"Gradient check",
+"comparing your formula's slope with the nudged one"
+]
+]
+},
+"shapes": {
+"say": [
+"Every piece of data in a network is a grid with a size, such as \"32 pictures by 784 pixels\". Many of the errors you will meet are two sizes that do not fit.",
+"The rule for multiplying grids: the inside numbers must match, and the outside numbers are the size of the answer."
+],
+"eg": "A $32 \\times 784$ grid times a $784 \\times 10$ grid: the 784s match, so the answer is $32 \\times 10$. That is one row per picture, with 10 scores each.",
+"eq": [
+"(B\\times n)\\cdot(n\\times m) = B\\times m",
+"a B by n grid times an n by m grid gives a B by m grid. The matching n disappears"
+],
+"key": [
+[
+"B",
+"B",
+"the batch: how many examples at once"
+],
+[
+"n",
+"n",
+"how many numbers go into the layer"
+],
+[
+"m",
+"m",
+"how many numbers come out"
+],
+[
+"W",
+"W",
+"the grid of weights"
+],
+[
+"(B, T, d)",
+"B, T, d",
+"a stack of B texts, with T words each and d numbers per word"
+]
+],
+"words": [
+[
+"Tensor",
+"a grid with any number of directions: a list, a table, a stack of tables"
+]
+]
+},
+"broadcasting": {
+"say": [
+"You want to add one row to every row of a table. You should not have to copy it a thousand times. Broadcasting does it for you: any side of size 1 is stretched to fit.",
+"It is handy, and dangerous. If two sizes happen to fit when you did not mean them to, there is no error, just a wrong answer."
+],
+"eg": "A table with 3 rows and 4 columns plus a list of 4 works: the list is added to every row. The same table plus a list of 3 fails, because sizes are matched from the right and 4 does not match 3.",
+"eq": [
+"(2, 1, 3) + (4, 1) \\to (2, 4, 3)",
+"line up from the right: 3 with 1 gives 3, 1 with 4 gives 4, and 2 with nothing gives 2"
+],
+"key": [
+[
+"d_A",
+"d A",
+"the size of A in one position"
+],
+[
+"d_B",
+"d B",
+"the size of B in the same position"
+],
+[
+"d_{\\text{out}}",
+"d out",
+"the size of the result there"
+],
+[
+"(B, d)",
+"B by d",
+"a table of B examples with d numbers each"
+]
+],
+"words": [
+[
+"Axis",
+"one direction of a grid, such as rows or columns"
+]
+]
+}
+}

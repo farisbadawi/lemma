@@ -330,6 +330,8 @@ export default function Flows() {
 
       <Predict
         prompt="Choose the Split preset. Near the middle, the map is very steep (it stretches the line a lot). What happens to the density there?"
+        answer={1}
+        why="The same amount of probability is spread over a wider stretch, so it gets thinner there. What leaves the middle piles up on both sides."
         options={['It rises into a peak', 'It drops, leaving two humps', 'It stays the same']}
         reveal="Press Play to watch the flow grow from the identity map (λ = 0) to the full map (λ = 1), and follow one shaded strip."
       />
@@ -339,8 +341,8 @@ export default function Flows() {
         to a new interval, shown in green on the left edge.
       </p>
       <p>
-        Where the vermilion curve is steep, a slice becomes wide, so its strip in the density panel must be short to keep its area. The
-        ochre panel shows <M>{'|dz/dx|'}</M>, which is one divided by that stretch, so it dips wherever the map is steep.
+        Where the red curve is steep, a slice becomes wide, so its strip in the density panel must be short to keep its area. The
+        gold panel shows <M>{'|dz/dx|'}</M>, which is one divided by that stretch, so it dips wherever the map is steep.
       </p>
 
       <Section id="math" no="§2" title="The change-of-variables formula">
@@ -431,7 +433,7 @@ export default function Flows() {
             ['z_2 = \\big(x_2 - t(x_1)\\big)\\,e^{-s(x_1)}, \\quad z_1 = x_1', 'The inverse needs only s and t evaluated forward, never their inverses. Any network works.'],
           ]}
         />
-        <Predict prompt="In Figure 2, move the probe square to the right (z₁ > 0) with S > 0. Will its image be bigger or smaller than the original?" options={['Bigger', 'Smaller', 'Same size']} reveal="Compare the 'Measured area ratio' with e^Σ: the area really scales by |det J|." />
+        <Predict prompt="In Figure 2, move the probe square to the right (z₁ > 0) with S > 0. Will its image be bigger or smaller than the original?" answer={0} why="This layer stretches one side of the square by e to the power of a number called the log-scale. With S and z₁ both positive that number is above 0, so the stretch is more than 1." options={['Bigger', 'Smaller', 'Same size']} reveal="Compare the 'Measured area ratio' with e^Σ: the area really scales by |det J|." />
         <CouplingFigure no="2" />
         <p>
           The colours tag each sample by its original <M>{'z_1'}</M>, so you can see that vertical lines stay vertical: the layer only slides and stretches points up and down. With one

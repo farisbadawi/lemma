@@ -7,7 +7,7 @@ import { contours, segPath } from '../ui/contour'
 import { Callout, Deeper, Figure, InML, Key, MCQ, Mistakes, NumQ, Predict, Question, Section, Steps, Term, Worked } from '../ui/lesson'
 import { easeOut, useGlide } from '../ui/motion'
 import { Arrow, Handle, Plot, fnPath, pathOf, type Scale } from '../ui/Plot'
-import { M, MB, fmt, tex } from '../ui/Tex'
+import { M, MB, clean, fmt, tex } from '../ui/Tex'
 
 const DEG = Math.PI / 180
 const pm = (A: Mat, d = 2) => `\\begin{pmatrix} ${fmt(A[0][0], d)} & ${fmt(A[0][1], d)} \\\\ ${fmt(A[1][0], d)} & ${fmt(A[1][1], d)} \\end{pmatrix}`
@@ -75,7 +75,7 @@ export function EigenFigure({ no }: { no?: string }) {
   // Strip chart: the along and sideways parts of Av for every probe direction in [0°, 180°).
   const samples = Array.from({ length: 181 }, (_, i) => probe(A, i * DEG))
   const lo = Math.min(-0.5, ...samples.map((p) => Math.min(p.along, p.side))) - 0.4
-  const hi = Math.max(0.5, ...samples.map((p) => Math.max(p.along, p.side))) + 0.5
+  const hi = Math.max(0.5, ...samples.map((p) => Math.max(p.along, p.side))) + 1
   const iMax = samples.reduce((b, p, i) => (p.along > samples[b].along ? i : b), 0)
   const iMin = samples.reduce((b, p, i) => (p.side < samples[b].side ? i : b), 0)
   const eigInfo = !E.real
@@ -94,11 +94,11 @@ export function EigenFigure({ no }: { no?: string }) {
       }
       side={
         <>
-          <div className="live" dangerouslySetInnerHTML={{ __html: tex(`A\\ca{\\vv} = ${pm(A)}${col(v, 'ca')} = ${col(Av, 'cd')}`, true) }} />
+          <div className="live" dangerouslySetInnerHTML={{ __html: tex(`A\\ca{\\vv} = ${pm(A)}${col(v.map(clean), 'ca')} = ${col(Av.map(clean), 'cd')}`, true) }} />
           <Readout
             rows={[
-              [<Key c="cd">{'\\vv\\cdot A\\vv\\ \\text{(along)}'}</Key>, fmt(along)],
-              [<Key c="cc">{'\\vv^{\\perp}\\cdot A\\vv\\ \\text{(sideways)}'}</Key>, fmt(side)],
+              [<Key c="cd">{'\\vv\\cdot A\\vv\\ \\text{(along)}'}</Key>, fmt(clean(along))],
+              [<Key c="cc">{'\\vv^{\\perp}\\cdot A\\vv\\ \\text{(sideways)}'}</Key>, fmt(clean(side))],
               ['Angle between v and Av', `${fmt(ang, 1)}°`],
             ]}
           />
@@ -106,7 +106,8 @@ export function EigenFigure({ no }: { no?: string }) {
             {hit ? (
               <>
                 <span className="badge ok">Eigenvector</span> <M>{'A\\vv = \\ce{\\lambda}\\vv'}</M> with <M>{`\\ce{\\lambda} = ${fmt(along)}`}</M>.{' '}
-                {along < -0.03 ? 'Negative: A flips v to point backwards.' : Math.abs(along) <= 0.03 ? 'Zero: A flattens this direction to nothing.' : 'A only stretches this direction.'}
+                {along < -0.03 ? 'Negative: A flips v to point backwards.' : Math.abs(along) <= 0.03 ? 'Zero: A flattens this direction to nothing.' : Math.abs(along - 1) < 0.005 ? 'One: A leaves this direction as it is.' : along < 1 ? 'Below 1: A only shrinks this direction.' : 'A only stretches this direction.'}{' '}
+                The opposite arrow, at {fmt((st.th + 180) % 360, 1)}°, lies on the same line, so it counts as the same eigen-direction.
               </>
             ) : (
               <>A knocks v {fmt(ang, 1)}° off its own line. Keep turning v.</>
@@ -405,30 +406,31 @@ export default function Eigen() {
 
       <Section id="intuition" no="§1" title="Intuition">
         <p>
-          A 2×2 <Term t="matrix">matrix</Term> <M>A</M> moves every point of the plane: the grid tilts, stretches, maybe flips. Feed it an arrow <M>{'\\ca{\\vv}'}</M> and you get a new arrow{' '}
-          <M>{'\\cd{A\\vv}'}</M>, usually pointing somewhere else.
+          The figure below is that machine at work. The red arrow <M>{'\\ca{\\vv}'}</M> is what you put in. The green arrow <M>{'\\cd{A\\vv}'}</M> is what comes out of the{' '}
+          <Term t="matrix">matrix</Term> <M>A</M>. Turn the red one and watch the green one. Most of the time they point different ways.
         </p>
         <p>
-          A few special directions are different. Along them the matrix does not turn anything; it only stretches (or shrinks, or flips) the arrow along its own line. These are the{' '}
-          <Term t="eigenvector">eigenvectors</Term> of <M>A</M>, and the stretch factor is the eigenvalue. Find them and a complicated matrix becomes simple: along each eigenvector it is
-          just multiplication by a number.
+          In a few special directions they line up. There the matrix does not turn the arrow, it only changes its length. Those directions are the <Term t="eigenvector">eigenvectors</Term>, and the
+          number that says how much longer or shorter is the eigenvalue. This is why they matter: once you know them, a grid of numbers that seemed to twist everything is just a few plain stretches.
         </p>
       </Section>
 
       <Predict
         prompt={
           <>
-            The figure starts with <M>{'A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}'}</M>. As you turn <span className="c-a">v</span> through a half-turn, how many directions keep{' '}
-            <span className="c-d">Av</span> on <span className="c-a">v</span>'s own line?
+            The figure starts with <M>{'A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}'}</M>. Turn <span className="c-a">v</span> all the way around. How many different lines through the centre
+            keep <span className="c-d">Av</span> on <span className="c-a">v</span>'s own line? Two arrows pointing opposite ways lie on the same line, so they count once.
           </>
         }
-        options={['None', 'Exactly two', 'Every direction']}
-        reveal="Press 'Sweep v around' and watch for the moments the green arrow lands on the faint vermilion line. Then try the Rotation preset."
+        answer={1}
+        why="One line points at 45° and gets stretched 3 times. The other points at 135° and is left as it is. A full turn passes each line twice, once at each end, so you will see it happen at four angles: 45°, 135°, 225° and 315°. Four angles, but only two lines."
+        options={['No line', 'Exactly two lines', 'Every line']}
+        reveal="Press 'Sweep v around' and watch the green arrow land on the faint red line. Then try the Rotation preset, where it never happens."
       />
       <EigenFigure no="1" />
       <p>
         The strip under the plane splits <M>{'\\cd{A\\vv}'}</M> into two parts for every direction <M>\theta</M>: how much of it points along <M>{'\\ca{\\vv}'}</M> (green) and how hard it pushes
-        sideways (ochre). Eigenvectors are exactly where the sideways push is zero. Press <b>Apply A slowly</b> with the eigen-directions revealed: while the whole grid swings, arrows on the
+        sideways (gold). Eigenvectors are exactly where the sideways push is zero. Press <b>Apply A slowly</b> with the eigen-directions revealed: while the whole grid swings, arrows on the
         violet lines only slide in and out along them.
       </p>
 
@@ -590,7 +592,7 @@ export default function Eigen() {
         <Mistakes
           items={[
             <>
-              <strong>Expecting every matrix to have real eigenvectors.</strong> A rotation turns every direction (try the Rotation preset: the ochre curve never touches zero). Its eigenvalues are
+              <strong>Expecting every matrix to have real eigenvectors.</strong> A rotation turns every direction (try the Rotation preset: the gold curve never touches zero). Its eigenvalues are
               complex.
             </>,
             <>

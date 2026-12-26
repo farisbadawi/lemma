@@ -404,6 +404,7 @@ export default function Trees() {
 
       <Predict
         prompt="Drag the split line across the data. Where will the information gain be highest?"
+        answer={1}
         options={['Where both sides hold the same number of points', 'Where each side is as one-coloured as possible', 'At the edge, where one side is empty']}
         reveal="An empty side gives zero gain: nothing was learned. Equal counts do not matter by themselves; purity does. Watch the green curve under the plot."
       />

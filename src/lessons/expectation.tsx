@@ -255,8 +255,10 @@ export default function Expectation() {
 
       <Predict
         prompt={<>Five equal weights sit at 2, 3, 5, 6 and 9. Where must the fulcrum go so the beam balances?</>}
+        answer={1}
+        why="Balancing means the pulls on both sides cancel, and that happens at the average: (2 + 3 + 5 + 6 + 9) ÷ 5 = 5."
         options={['5.5, halfway between the ends', '5, the average', '6, nearer the far weight']}
-        reveal="Press “Balance it” or drag the vermilion fulcrum. Only at 5 do the pulls on each side cancel, and the green average square is smallest there too."
+        reveal="Press “Balance it” or drag the red fulcrum. Only at 5 do the pulls on each side cancel, and the green average square is smallest there too."
       />
       <BalanceFigure no="1" />
 
@@ -328,6 +330,7 @@ export default function Expectation() {
         <MB>{'\\mathrm{Var}(X + Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y) + 2\\,\\ce{\\mathrm{Cov}(X, Y)}'}</MB>
         <Predict
           prompt={<>Two dice: instead of rolling two, you read one die twice, so Y = X. What happens to the average of X + Y?</>}
+          answer={0}
           options={['Still 7', 'It doubles', 'It becomes random']}
           reveal="Means always add: 3.5 + 3.5 = 7. The spread is what changes, because the two readings now move together."
         />

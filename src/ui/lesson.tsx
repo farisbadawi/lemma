@@ -343,22 +343,32 @@ function Calculate({ id, prompt, answer, tol = 0.01, hint, solution, unit }: Num
 }
 
 /** Ask for a prediction before the learner touches the figure below it. Not graded; it primes attention. */
-export function Predict({ prompt, options, reveal }: { prompt: ReactNode; options: string[]; reveal: ReactNode }) {
+/** A question to guess at before the figure shows it. Any choice gets the answer and the reason, then what to try. */
+export function Predict({ prompt, options, answer, why, reveal }: { prompt: ReactNode; options: string[]; answer: number; why?: ReactNode; reveal: ReactNode }) {
   const [p, setP] = useState<number | null>(null)
+  const said = p !== null
   return (
     <div className="predict">
       <span className="eyebrow">Predict first</span>
       <div style={{ marginTop: 6 }}>{prompt}</div>
       <div className="opts">
         {options.map((o, i) => (
-          <button key={i} className="btn" aria-pressed={p === i} onClick={() => setP(i)}>
+          <button key={i} className={'btn' + (said && i === answer ? ' right' : said && i === p ? ' wrong' : '')} aria-pressed={p === i} disabled={said} onClick={() => (setP(i), i === answer && chime('ok'))}>
+            {said && i === answer && <Icon name="check" size={14} />}
             {o}
           </button>
         ))}
       </div>
-      {p !== null && (
-        <div className="feedback">
-          You said <b>{options[p]}</b>. Now test it in the figure below. {reveal}
+      {said && (
+        <div className={'feedback ' + (p === answer ? 'ok' : 'no')} role="status">
+          <p>
+            <b>{p === answer ? 'Right.' : <>Not this time. The answer is: {options[answer]}.</>}</b> {why ?? reveal}
+          </p>
+          {why && (
+            <p>
+              <b>See it in the figure.</b> {reveal}
+            </p>
+          )}
         </div>
       )}
     </div>

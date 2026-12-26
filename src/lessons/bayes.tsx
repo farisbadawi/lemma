@@ -217,6 +217,7 @@ export default function Bayes() {
       </Section>
       <Predict
         prompt="Pick the Rare disease preset: 1 in 1,000 people are sick, the test catches 99% of them, and only 5% of healthy people get a false alarm. What share of positives are really sick?"
+        answer={2}
         options={['About 95%', 'About 50%', 'Under 5%']}
         reveal="True positives cover 0.099% of the square, false positives 4.995%. So P(D | +) = 0.099 / (0.099 + 4.995) ≈ 1.9%. The red sliver is tiny next to the blue strip."
       />

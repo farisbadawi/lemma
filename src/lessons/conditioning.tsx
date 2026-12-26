@@ -86,7 +86,7 @@ export function SensitivityFigure({ no }: { no?: string }) {
           <button className="btn ghost" onClick={() => setSpin((q) => !q)}>
             <Icon name={spin ? 'pause' : 'play'} size={13} /> {spin ? 'Stop' : 'Spin the nudge'}
           </button>
-          <span>Drag the vermilion dot on the left. Its length is the size of the nudge.</span>
+          <span>Drag the red dot on the left. Its length is the size of the nudge.</span>
         </>
       }
     >
@@ -336,6 +336,8 @@ export default function Conditioning() {
             does the solution move, relative to its size?
           </>
         }
+        answer={2}
+        why="The two lines are almost parallel, so shifting one by a hair slides their crossing point a long way. A tiny change in the data becomes a change as big as the answer itself."
         options={['About 0.35%', 'About 10%', 'About 100%']}
         reveal="The default figure is exactly this case. Then press 'Spin the nudge' and watch the solution race around the long violet ellipse."
       />

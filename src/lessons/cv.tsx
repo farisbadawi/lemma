@@ -8,7 +8,7 @@ import { Plot, fnPath, pathOf, ticks } from '../ui/Plot'
 import { M, MB, fmt, tex } from '../ui/Tex'
 
 /* Colour key: blue = training data, violet = validation data, dark ink = test data and the truth,
-   green = cross-validation scores and fitted curves, vermilion = what you control, red = leaky estimates. */
+   green = cross-validation scores and fitted curves, red = what you control, red = leaky estimates. */
 const N = 40
 const SEED = 3
 const DEGS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
@@ -374,6 +374,7 @@ export default function CrossValidation() {
 
       <Predict
         prompt={<>Leave everything as it is and press Reshuffle a few times. Same data, same model type, same split sizes. How much will the violet validation error move?</>}
+        answer={1}
         options={['Barely at all', 'Noticeably: one small validation set gives a noisy score', 'It cannot change, the data are the same']}
         reveal="It jumps around a lot: the strip under the plot shows 30 different splits. With only 8 validation points, which 8 you happen to get matters. Raise the validation share and the dots draw together, but the training set shrinks. Cross-validation is the way out of this trade."
       />

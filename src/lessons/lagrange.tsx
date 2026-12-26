@@ -136,7 +136,7 @@ export function FenceFigure({ no }: { no?: string }) {
         )}
       </Plot>
       <div className="hint" style={{ marginTop: 6 }}>
-        Violet: the constraint curve <M>{`g(x,y) = ${con.tex(+st.c.toFixed(2)).split('=')[1].trim()}`}</M>, where <M>{`g = ${con.tex(0).split('=')[0].trim()}`}</M>. Ochre dashes: the contour of <M>{`f = ${obj.tex}`}</M> through the point. Vermilion: the way to slide along the curve to lower f.
+        Violet: the constraint curve <M>{`g(x,y) = ${con.tex(+st.c.toFixed(2)).split('=')[1].trim()}`}</M>, where <M>{`g = ${con.tex(0).split('=')[0].trim()}`}</M>. Gold dashes: the contour of <M>{`f = ${obj.tex}`}</M> through the point. Red: the way to slide along the curve to lower f.
       </div>
     </Figure>
   )
@@ -225,7 +225,7 @@ export function BallFigure({ no }: { no?: string }) {
         )}
       </Plot>
       <div className="hint" style={{ marginTop: 6 }}>
-        Grey ellipses: equal-loss contours. Ochre arrow: <M>{'-\\nabla L'}</M>, the way the loss wants to go. Violet arrow: the fence's outward normal. Green dashes: where w* travels as the
+        Grey ellipses: equal-loss contours. Gold arrow: <M>{'-\\nabla L'}</M>, the way the loss wants to go. Violet arrow: the fence's outward normal. Green dashes: where w* travels as the
         budget grows.
       </div>
     </Figure>
@@ -258,12 +258,14 @@ export default function Lagrange() {
       <Predict
         prompt={
           <>
-            Drag the point along the violet circle to where <M>f</M> is smallest (or press Play). At that point, how are the ochre arrow <M>{'\\nabla f'}</M> and the violet arrow{' '}
+            Drag the point along the violet circle to where <M>f</M> is smallest (or press Play). At that point, how are the gold arrow <M>{'\\nabla f'}</M> and the violet arrow{' '}
             <M>{'\\nabla g'}</M> arranged?
           </>
         }
+        answer={1}
+        why="If ∇f leaned even slightly along the circle, you could slide that way and get lower. At the lowest point there is no lean left, so ∇f points straight across the circle, on the same line as ∇g."
         options={['Perpendicular', 'Parallel (same or opposite direction)', 'No particular relation']}
-        reveal="Watch the vermilion 'downhill' arrow shrink to nothing as the angle readout approaches 0° or 180°."
+        reveal="Watch the red 'downhill' arrow shrink to nothing as the angle readout approaches 0° or 180°."
       />
       <FenceFigure no="1" />
 

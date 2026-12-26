@@ -317,6 +317,7 @@ export default function RNN() {
             Choose the <b>Pulse</b> preset (input 1 at step 1, then silence) and set <M>{'\\ca{w} = 0.5'}</M>. How much of the pulse is still in <M>{'\\cd{h_6}'}</M>?
           </>
         }
+        answer={2}
         options={['Most of it', 'About half', 'Almost none']}
         reveal="Each step multiplies the old memory by roughly w, so after five silent steps about 0.5⁵ ≈ 3% is left. Then try w = 1 and w = 1.5."
       />
@@ -390,7 +391,7 @@ export default function RNN() {
         </Worked>
         <HorizonFigure no="2" />
         <p>
-          On a log scale, multiplying by the same factor every step draws a straight line, so the dashed line is <M>{'|w|^n'}</M> exactly. The ochre curve can never rise above it. Long-range
+          On a log scale, multiplying by the same factor every step draws a straight line, so the dashed line is <M>{'|w|^n'}</M> exactly. The gold curve can never rise above it. Long-range
           patterns, like a verb agreeing with a subject twenty words back, sit far to the right of this plot, where almost no gradient arrives.
         </p>
         <Deeper title="The vector case: products of Jacobian matrices">

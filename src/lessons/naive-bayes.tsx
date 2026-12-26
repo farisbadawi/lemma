@@ -193,7 +193,7 @@ export function SpamFigure({ no }: { no?: string }) {
             ]}
           />
           <div className="hint">
-            Click a word (in the chips or the bar chart) to put it in or take it out of the email. Vermilion bars push toward spam, blue toward ham. The right-hand scale of the waterfall converts log-odds to probability.
+            Click a word (in the chips or the bar chart) to put it in or take it out of the email. Red bars push toward spam, blue toward ham. The right-hand scale of the waterfall converts log-odds to probability.
           </div>
         </>
       }
@@ -410,6 +410,7 @@ export default function NaiveBayes() {
             The email reads “free money meeting”. Two words lean spam, one leans ham. Before the email, 40% of mail is spam. What will the filter conclude?
           </>
         }
+        answer={1}
         options={['Spam, clearly (over 90%)', 'Leaning spam (between 50% and 90%)', 'Leaning ham (under 50%)']}
         reveal="Press Play to read it word by word. 'meeting' pulls hard toward ham, but not quite hard enough: the answer is exactly 2 in 3."
       />

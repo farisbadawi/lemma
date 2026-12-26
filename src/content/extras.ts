@@ -8,4 +8,8 @@ export type Extra = {
 }
 export const EXTRAS: Record<string, Extra | undefined> = {}
 let loading: Promise<void> | null = null
-export const loadExtras = () => (loading ??= import('./extras.json').then((m) => void Object.assign(EXTRAS, m.default)))
+export const loadExtras = () => 
+  (loading ??= import('./extras.json').then(
+    (m) => void Object.assign(EXTRAS, m.default),
+    (e) => ((loading = null), Promise.reject(e)),
+  ))

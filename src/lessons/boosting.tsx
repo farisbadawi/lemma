@@ -250,7 +250,8 @@ export default function Boosting() {
       </Section>
 
       <Predict
-        prompt="In Figure 1, press Add stump a few times, then Play. Watch the ochre residual bars in the lower panel. What happens to them?"
+        prompt="In Figure 1, press Add stump a few times, then Play. Watch the gold residual bars in the lower panel. What happens to them?"
+        answer={1}
         options={['They all shrink at the same rate', 'The biggest block of error is attacked first, and what remains looks more and more like noise', 'They grow, because each stump overshoots']}
         reveal="Each stump is the best single split of the current residuals, so it takes out the largest systematic block of error first. After many rounds the bars are small and patternless: the structure has moved into the green curve and only noise is left."
       />
@@ -314,7 +315,7 @@ export default function Boosting() {
         />
         <p>
           So boosting is <Term t="gradient">gradient</Term> descent where the thing being optimized is the prediction function itself, and each step direction is forced to be a simple tree.
-          The ochre bars in Figure 1 are the negative gradient; the violet stump is its best one-split approximation.
+          The gold bars in Figure 1 are the negative gradient; the violet stump is its best one-split approximation.
         </p>
         <Deeper title="Other losses: pseudo-residuals">
           <p>

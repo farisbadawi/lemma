@@ -304,6 +304,8 @@ export default function MutualInfo() {
 
       <Predict
         prompt="A line delivers A and B perfectly, but C and D come out as C or D at random. X is uniform, so H(X) = 2 bits. How many bits about X does seeing Y give you?"
+        answer={2}
+        why="Half the time you receive A or B and learn all 2 bits. The other half you receive C or D and learn only 1 bit, because a coin flip is left. The average is 0.5 × 2 + 0.5 × 1 = 1.5."
         options={['0 bits', '1 bit', '1.5 bits', '2 bits']}
         reveal="Load the Worked example preset. Receiving A or B pins down the symbol; receiving C or D still leaves a coin flip, and that happens half the time."
       />
