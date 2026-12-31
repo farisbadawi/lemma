@@ -3383,5 +3383,767 @@
     "url": "http://incompleteideas.net/book/the-book-2nd.html"
    }
   ]
+ },
+ "bits": {
+  "idea": "Everything in a computer is a pattern of switches. What a pattern means is an agreement between the programs that write it and read it.",
+  "answer": "Each switch is off or on, written 0 or 1. Eight in a row make 256 patterns, enough for a number from 0 to 255. By agreement the same patterns also stand for letters, and three bytes can set the colour of one dot in a photo. An AI model is a very long list of such numbers.",
+  "points": [
+   "A bit is one switch, and each extra bit doubles the number of patterns.",
+   "The same bits can be a number, a letter or a colour, depending on the reader.",
+   "Photos, sound, text and AI models are all stored as numbers."
+  ],
+  "mistake": {
+   "setup": "How long does it take to download a 500 megabyte file on a 100 megabit per second line?",
+   "lines": [
+    "The file is 500 megabytes.",
+    "The line moves 100 megabits each second.",
+    "One byte is 8 bits.",
+    "Divide the two numbers: $500 / 100 = 5$ seconds."
+   ],
+   "wrong": 3,
+   "why": "The file is in bytes and the line is in bits. Dividing them directly mixes units and gives an answer 8 times too small.",
+   "fix": "The file is $500 \\times 8 = 4000$ megabits. Then $4000 / 100 = 40$ seconds."
+  },
+  "sources": [
+   {
+    "title": "Dive Into Systems: Binary and Data Representation",
+    "by": "Suzanne J. Matthews, Tia Newhall and Kevin C. Webb",
+    "year": 2022,
+    "url": "https://diveintosystems.org/book/C4-Binary/bases.html"
+   }
+  ]
+ },
+ "gates": {
+  "idea": "Simple rules, wired together, can calculate. Adding needs only gates that say “exactly one” and “both”.",
+  "answer": "A transistor is a switch flipped by another signal, so switches can control switches. A few of them make a logic gate with a fixed rule. XOR gives the last digit when two bits are added, and AND gives the carry. Chain these gates column by column and they add whole numbers.",
+  "points": [
+   "Transistors are switches controlled by other signals.",
+   "A gate turns input bits into an output bit by a fixed rule.",
+   "XOR gives the digit and AND gives the carry, so gates can add."
+  ],
+  "mistake": {
+   "setup": "Add 3 and 1 in binary: 011 + 001.",
+   "lines": [
+    "Right column: 1 + 1 is 10 in binary, so write 0 and carry 1.",
+    "Middle column: 1 + 0 plus the carry 1 is 10 again, so write 0 and carry 1.",
+    "Left column: 0 + 0 plus the carry is 0.",
+    "The answer is 000."
+   ],
+   "wrong": 2,
+   "why": "The carry from the middle column is 1, so the left column is 0 + 0 + 1 = 1. The carry was dropped.",
+   "fix": "Left column: 0 + 0 + 1 = 1. The answer is 100, which is 4."
+  },
+  "sources": [
+   {
+    "title": "Dive Into Systems: Basic Logic Gates",
+    "by": "Suzanne J. Matthews, Tia Newhall and Kevin C. Webb",
+    "year": 2022,
+    "url": "https://diveintosystems.org/book/C5-Arch/gates.html"
+   },
+   {
+    "title": "Dive Into Systems: Circuits",
+    "by": "Suzanne J. Matthews, Tia Newhall and Kevin C. Webb",
+    "year": 2022,
+    "url": "https://diveintosystems.org/book/C5-Arch/circuits.html"
+   }
+  ]
+ },
+ "cpu": {
+  "idea": "A processor repeats four small steps, billions of times a second. Every program is a long list of tiny orders.",
+  "answer": "A processor fetches the next instruction from memory, decodes it, executes it with its gates, and writes the result back. A counter keeps track of which line is next. Because a jump can change that counter, the processor can repeat lines and make choices, so the same machine can run any program.",
+  "points": [
+   "It repeats fetch, decode, execute and write back.",
+   "A program is a list of simple instructions held in memory.",
+   "Jumps change which line comes next, which gives loops and decisions."
+  ],
+  "mistake": {
+   "setup": "A processor runs at 3 GHz and needs 4 ticks for each instruction, one after another. How long do 6 billion instructions take?",
+   "lines": [
+    "3 GHz means 3 billion ticks each second.",
+    "6 billion instructions need $6 \\times 4 = 24$ billion ticks.",
+    "Time is ticks divided by ticks per second.",
+    "So the time is $3 / 24 = 0.125$ seconds."
+   ],
+   "wrong": 3,
+   "why": "The division is upside down. More ticks must take more time, not less.",
+   "fix": "The time is $24 / 3 = 8$ seconds."
+  },
+  "sources": [
+   {
+    "title": "Dive Into Systems: The Processor’s Execution of Program Instructions",
+    "by": "Suzanne J. Matthews, Tia Newhall and Kevin C. Webb",
+    "year": 2022,
+    "url": "https://diveintosystems.org/book/C5-Arch/instrexec.html"
+   }
+  ]
+ },
+ "memory": {
+  "idea": "Fast memory is small and large memory is slow. Speed comes from keeping what you need close by.",
+  "answer": "No single kind of memory is fast, large and cheap at once. Registers and cache are tiny and very fast, RAM is larger and about a hundred times slower than a register, and disks are huge and much slower still. Computers keep copies of recently used data in the fast places, so most reads do not have to wait.",
+  "points": [
+   "Fast memory costs more and takes more room, so there is little of it.",
+   "Caches keep recently used data close to the processor.",
+   "The order in which data is read can matter more than the sums done on it."
+  ],
+  "mistake": {
+   "setup": "A program makes 1,000 reads. 95% are found in cache at 5 ns and the rest come from RAM at 100 ns. What is the average time for a read?",
+   "lines": [
+    "Hits: 950 reads at 5 ns take $950 \\times 5 = 4750$ ns.",
+    "Misses: 50 reads at 100 ns take $50 \\times 100 = 5000$ ns.",
+    "The average is halfway between the two speeds: $(5 + 100)/2 = 52.5$ ns."
+   ],
+   "wrong": 2,
+   "why": "Halfway would be right only if hits and misses were equally common. Hits are 19 times more common here.",
+   "fix": "Divide the total by the number of reads: $(4750 + 5000)/1000 = 9.75$ ns."
+  },
+  "sources": [
+   {
+    "title": "Dive Into Systems: Storage Devices",
+    "by": "Suzanne J. Matthews, Tia Newhall and Kevin C. Webb",
+    "year": 2022,
+    "url": "https://diveintosystems.org/book/C11-MemHierarchy/devices.html"
+   },
+   {
+    "title": "Dive Into Systems: The Memory Hierarchy",
+    "by": "Suzanne J. Matthews, Tia Newhall and Kevin C. Webb",
+    "year": 2022,
+    "url": "https://diveintosystems.org/book/C11-MemHierarchy/mem_hierarchy.html"
+   }
+  ]
+ },
+ "gpu": {
+  "idea": "Many slow workers beat a few fast ones, as long as the job splits into parts that do not wait for each other.",
+  "answer": "Drawing a game means doing the same step on millions of pixels, so graphics chips were built with thousands of simple workers. Neural networks need the same thing: a matrix multiplication is a huge number of independent sums. A CPU has faster workers but only a few, so it loses on this kind of job and wins on jobs that must be done in order.",
+  "points": [
+   "A GPU has thousands of simple workers, and a CPU has a few fast ones.",
+   "Matrix multiplication splits into independent sums.",
+   "Any part that must be done in order limits the speed-up."
+  ],
+  "mistake": {
+   "setup": "A job takes 60 seconds on one worker. 6 seconds must be done in order. How long does it take on 9 workers of the same speed?",
+   "lines": [
+    "The ordered part takes 6 seconds, whatever you do.",
+    "The part that can be shared is $60 - 6 = 54$ seconds.",
+    "Shared between 9 workers, it takes $54 / 9 = 6$ seconds.",
+    "So the job takes $60 / 9 = 6.7$ seconds."
+   ],
+   "wrong": 3,
+   "why": "This divides the whole job by 9, including the ordered part that only one worker can do.",
+   "fix": "Add the two parts: $6 + 6 = 12$ seconds. That is 5 times faster, not 9."
+  },
+  "sources": [
+   {
+    "title": "CUDA Programming Guide: Introduction",
+    "by": "NVIDIA",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html"
+   },
+   {
+    "title": "Dive Into Systems: Hardware Acceleration and CUDA",
+    "by": "Suzanne J. Matthews, Tia Newhall and Kevin C. Webb",
+    "year": 2022,
+    "url": "https://diveintosystems.org/book/C15-Parallel/gpu.html"
+   }
+  ]
+ },
+ "vram": {
+  "idea": "A model must fit in the chip’s memory, and how fast that memory can be read limits how fast it writes.",
+  "answer": "Multiply the parameters by the bytes for each. 70 billion parameters at 16 bits is 140 GB, which is too much for one chip. At 4 bits it is 35 GB, which needs a very large card or two ordinary ones. For speed, divide the memory speed by the size of the model: that is the most tokens it can write each second for one chat.",
+  "points": [
+   "Size is parameters times bits, divided by 8.",
+   "Fewer bits for each number make a model smaller and faster, with some loss of quality.",
+   "For one chat, writing speed is at most memory speed divided by model size."
+  ],
+  "mistake": {
+   "setup": "Will an 8 billion parameter model at 16 bits run on a card with 12 GB?",
+   "lines": [
+    "16 bits is 2 bytes.",
+    "The model needs $8 \\times 2 = 16$ GB, so it does not fit.",
+    "At 8 bits it would need half of that, 8 GB, and would fit.",
+    "At 4 bits it would need $8 \\times 4 = 32$ GB, so that is worse."
+   ],
+   "wrong": 3,
+   "why": "This multiplies by the number of bits without dividing by 8. Fewer bits can never need more memory.",
+   "fix": "At 4 bits it needs $8 \\times 4 / 8 = 4$ GB."
+  },
+  "sources": [
+   {
+    "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+    "by": "Tim Dettmers, Mike Lewis, Younes Belkada and Luke Zettlemoyer",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2208.07339"
+   },
+   {
+    "title": "LLM Inference Unveiled: Survey and Roofline Model Insights",
+    "by": "Zhihang Yuan and others",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2402.16363"
+   },
+   {
+    "title": "NVIDIA H100 Tensor Core GPU: product specifications",
+    "by": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/data-center/h100/"
+   }
+  ]
+ },
+ "datacentre": {
+  "idea": "Training work is about six sums for every parameter and every token. Everything else follows from dividing by how fast your chips are.",
+  "answer": "Multiply the parameters by the tokens and by 6 to get the number of sums. For a 70 billion parameter model and 1.4 trillion tokens that is about 6 with 23 zeros. A thousand modern chips, running at 40% of their peak, need about 17 days. The chips alone use around 286 megawatt-hours of electricity.",
+  "points": [
+   "Work grows with parameters times tokens.",
+   "Time is the work divided by the real speed of all the chips together.",
+   "Energy is power multiplied by time, and cooling comes on top."
+  ],
+  "mistake": {
+   "setup": "A run uses 2,000 chips at 700 watts each for 10 days. How much energy do the chips use?",
+   "lines": [
+    "Together they draw $2000 \\times 700 = 1{,}400{,}000$ watts, which is 1.4 megawatts.",
+    "Ten days is $10 \\times 24 = 240$ hours.",
+    "Energy is power times time.",
+    "So the energy is $1.4 / 240 = 0.0058$ megawatt-hours."
+   ],
+   "wrong": 3,
+   "why": "Energy is power multiplied by time. Dividing would mean that a longer run uses less energy.",
+   "fix": "The energy is $1.4 \\times 240 = 336$ megawatt-hours."
+  },
+  "sources": [
+   {
+    "title": "Training Compute-Optimal Large Language Models",
+    "by": "Jordan Hoffmann and others",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2203.15556"
+   },
+   {
+    "title": "Carbon Emissions and Large Neural Network Training",
+    "by": "David Patterson and others",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2104.10350"
+   },
+   {
+    "title": "NVIDIA H100 Tensor Core GPU: product specifications",
+    "by": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/data-center/h100/"
+   }
+  ]
+ },
+ "programs": {
+  "idea": "Code is text for people. A translator turns it into numbered steps, and the processor only ever sees the steps.",
+  "answer": "A compiler or an interpreter does the translating. A compiler turns the whole text into machine code before it runs. An interpreter reads the code and carries it out as it goes. Both are programs themselves. They work out the order of the steps, so the processor can follow a simple list.",
+  "points": [
+   "The processor only runs its own machine instructions.",
+   "A compiler translates everything first, and an interpreter works as it goes.",
+   "A program is stored as bytes, just like other data."
+  ],
+  "mistake": {
+   "setup": "Turn 10 - 4 - 3 into steps and find the result.",
+   "lines": [
+    "Put 10, then put 4. The pile is [10, 4].",
+    "Subtract the top from the one below: $10 - 4 = 6$.",
+    "Put 3. The pile is [6, 3].",
+    "Subtract: $3 - 6 = -3$."
+   ],
+   "wrong": 3,
+   "why": "The top number is taken away from the one below it, not the other way round.",
+   "fix": "Subtract the top from the one below: $6 - 3 = 3$."
+  },
+  "sources": [
+   {
+    "title": "Dive Into Systems: Assembly Basics",
+    "by": "Suzanne J. Matthews, Tia Newhall and Kevin C. Webb",
+    "year": 2022,
+    "url": "https://diveintosystems.org/book/C7-x86_64/basics.html"
+   },
+   {
+    "title": "dis: Disassembler for Python bytecode",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/library/dis.html"
+   }
+  ]
+ },
+ "os": {
+  "idea": "One program shares the machine out between all the others, in turns too short to notice.",
+  "answer": "The operating system gives each program a turn of a few milliseconds and then switches to the next. The gaps are too short to see or hear. It also gives each program its own private memory and controls access to files and devices, so one program cannot disturb the others.",
+  "points": [
+   "A core runs one program at a time and switches quickly.",
+   "Shorter turns feel smoother but waste more time on switching.",
+   "Each process has its own memory, so one crash does not bring down the rest."
+  ],
+  "mistake": {
+   "setup": "Turns last 5 ms and each switch costs 0.5 ms. With 4 busy programs, how long does a program wait between the end of one turn and the start of its next?",
+   "lines": [
+    "The 3 other programs each take a turn: $3 \\times 5 = 15$ ms.",
+    "Going round takes 4 switches: $4 \\times 0.5 = 2$ ms.",
+    "Switching happens at the same time as the turns, so it adds nothing.",
+    "The wait is 15 ms."
+   ],
+   "wrong": 2,
+   "why": "While the core is switching it cannot run any program, so the cost adds to the wait.",
+   "fix": "Add both: $15 + 2 = 17$ ms."
+  },
+  "sources": [
+   {
+    "title": "Dive Into Systems: Processes",
+    "by": "Suzanne J. Matthews, Tia Newhall and Kevin C. Webb",
+    "year": 2022,
+    "url": "https://diveintosystems.org/book/C13-OS/processes.html"
+   },
+   {
+    "title": "Operating Systems: Three Easy Pieces, chapter 7: Scheduling",
+    "by": "Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau",
+    "year": 2018,
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf"
+   },
+   {
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "by": "Woosuk Kwon and others",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2309.06180"
+   }
+  ]
+ },
+ "algorithms": {
+  "idea": "How the work grows with the size of the problem matters more than how fast the machine is.",
+  "answer": "They use different methods. Reading every item takes a million steps for a million items, while halving a sorted list takes about 20. Comparing every pair takes half a trillion. At a billion steps each second those differences turn into microseconds against minutes, and with more data they turn into years.",
+  "points": [
+   "An algorithm is an exact method, and methods differ in how many steps they need.",
+   "Halving needs only about 30 looks for a billion sorted items.",
+   "Work that grows with the square soon overwhelms any computer."
+  ],
+  "mistake": {
+   "setup": "A method compares every pair. For 1,000 items it takes 2 seconds. How long for 5,000 items?",
+   "lines": [
+    "There are 5 times as many items.",
+    "Pairs grow with the square of the number of items.",
+    "So there are about $5 \\times 2 = 10$ times as many pairs.",
+    "It takes about $10 \\times 2 = 20$ seconds."
+   ],
+   "wrong": 2,
+   "why": "Squaring 5 means 5 times 5, not 5 times 2.",
+   "fix": "There are about $5^2 = 25$ times as many pairs, so it takes about $25 \\times 2 = 50$ seconds."
+  },
+  "sources": [
+   {
+    "title": "bisect: Array bisection algorithm",
+    "by": "Python Software Foundation",
+    "url": "https://docs.python.org/3/library/bisect.html"
+   },
+   {
+    "title": "Algorithms, chapter 0: Introduction",
+    "by": "Jeff Erickson",
+    "year": 2019,
+    "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/00-intro.pdf"
+   }
+  ]
+ },
+ "internet": {
+  "idea": "Every wait has three parts: distance, size and work. A faster connection only helps with one of them.",
+  "answer": "Your app wraps the message in a request, encrypts it and cuts it into packets. Routers pass the packets on, hop by hop, to a server. The server checks who you are, does the work and sends a reply the same way. The wait is made of the distance there and back, the time to push the bytes, and the time the server needs.",
+  "points": [
+   "Messages travel as small addressed packets through many machines.",
+   "A server is a computer that waits for requests, and an API sets out what can be asked.",
+   "The wait is distance plus size over bandwidth plus work."
+  ],
+  "mistake": {
+   "setup": "How long does it take to send a 2 megabyte photo over a 16 megabit per second line to a server 4,000 km away and get a tiny reply?",
+   "lines": [
+    "The photo is $2 \\times 8 = 16$ megabits.",
+    "Pushing it out takes $16 / 16 = 1$ second.",
+    "The signal covers 8,000 km there and back at 200,000 km each second, which is $0.04$ seconds.",
+    "These happen together, so the total is the larger one: 1 second exactly."
+   ],
+   "wrong": 3,
+   "why": "The last bit leaves after 1 second and still has to make the trip, and then the reply has to come back. The times add up.",
+   "fix": "The total is $1 + 0.04 = 1.04$ seconds, plus the server’s own work."
+  },
+  "sources": [
+   {
+    "title": "High Performance Browser Networking: Primer on Latency and Bandwidth",
+    "by": "Ilya Grigorik",
+    "year": 2013,
+    "url": "https://hpbn.co/primer-on-latency-and-bandwidth/"
+   },
+   {
+    "title": "RFC 9110: HTTP Semantics",
+    "by": "Roy T. Fielding, Mark Nottingham and Julian Reschke",
+    "year": 2022,
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html"
+   },
+   {
+    "title": "RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format",
+    "by": "Tim Bray",
+    "year": 2017,
+    "url": "https://www.rfc-editor.org/rfc/rfc8259.html"
+   }
+  ]
+ },
+ "aistack": {
+  "idea": "One line of Python is a wish. Each layer below makes it more exact, until switches carry it out.",
+  "answer": "Python passes the line to PyTorch, which checks the shapes and picks a routine. The CUDA library splits the job into tiles and starts a small program on thousands of workers. The driver hands it to the card. The workers multiply and add, using circuits made of transistors. Python does almost none of the arithmetic.",
+  "points": [
+   "Python only gives the order.",
+   "Libraries choose the routine and split the work for the chip.",
+   "The GPU’s workers do nearly all the sums."
+  ],
+  "mistake": {
+   "setup": "You time a matrix multiplication on a GPU by reading the clock before and after the line c = a @ b. It says 0.02 ms. The tables are 8,192 by 8,192.",
+   "lines": [
+    "The number of sums is about $2 \\times 8192^3 \\approx 1.1 \\times 10^{12}$.",
+    "The clock shows 0.02 ms, so the GPU finished the job in 0.02 ms.",
+    "That would be $1.1 \\times 10^{12} / 0.00002 \\approx 5.5 \\times 10^{16}$ sums each second.",
+    "No single chip is that fast, so the timing must be wrong."
+   ],
+   "wrong": 1,
+   "why": "Python only put the job in the queue and moved on. The clock measured the queueing, not the work.",
+   "fix": "Wait for the GPU to finish before reading the clock the second time. PyTorch has a synchronize command for this."
+  },
+  "sources": [
+   {
+    "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+    "by": "Adam Paszke and others",
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1912.01703"
+   },
+   {
+    "title": "CUDA Programming Guide: Introduction",
+    "by": "NVIDIA",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html"
+   }
+  ]
+ },
+ "whatisai": {
+  "idea": "Machine learning means showing examples instead of writing the rule. The other terms name wider or narrower parts of that idea.",
+  "answer": "They sit inside each other. AI is any program that does something we would call intelligent. Machine learning is the part where the rule is found from examples. Deep learning is machine learning with many-layered networks. Generative AI is the use of such models to make new text, images or sound.",
+  "points": [
+   "AI is the widest word, and it includes rules written by hand.",
+   "Machine learning finds its rule from examples.",
+   "Deep learning uses many layers, and today’s generative AI is built on it."
+  ],
+  "mistake": {
+   "setup": "A filter is trained on 1,000 emails, of which 900 are normal and 100 are spam. It gets 90% right. Is it useful?",
+   "lines": [
+    "It gets $0.9 \\times 1000 = 900$ emails right.",
+    "A filter that calls everything normal gets all 900 normal emails right.",
+    "That is also $900 / 1000 = 90\\%$.",
+    "So 90% shows that the filter has learned to spot spam."
+   ],
+   "wrong": 3,
+   "why": "A filter that never finds any spam scores the same. The number alone proves nothing.",
+   "fix": "Look at the spam by itself: how many of the 100 did it catch, and how many normal emails did it block?"
+  },
+  "sources": [
+   {
+    "title": "Deep Learning, chapter 1: Introduction",
+    "by": "Ian Goodfellow, Yoshua Bengio and Aaron Courville",
+    "year": 2016,
+    "url": "https://www.deeplearningbook.org/contents/intro.html"
+   },
+   {
+    "title": "Artificial Intelligence Risk Management Framework: Generative AI Profile (NIST AI 600-1)",
+    "by": "National Institute of Standards and Technology",
+    "year": 2024,
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+   }
+  ]
+ },
+ "tokens": {
+  "idea": "A model reads pieces of words, and it can only see what fits in its window.",
+  "answer": "A token is a common piece of text: a short word, part of a long word or a punctuation mark. A tokenizer builds its list by gluing together the most frequent pairs again and again. In English, 4 tokens are about 3 words. Price, speed and memory are counted in tokens because that is the unit the model works in.",
+  "points": [
+   "Tokens are frequent pieces of text, not letters or whole words.",
+   "Three English words are about four tokens.",
+   "Everything in the chat must fit in the context window, or the model cannot see it."
+  ],
+  "mistake": {
+   "setup": "You send 10 messages of 100 tokens each. The whole chat is read again each time. How many tokens are read in total? Ignore the replies.",
+   "lines": [
+    "The first message makes the model read 100 tokens.",
+    "The second makes it read 200, the third 300, and so on.",
+    "The tenth makes it read 1,000.",
+    "In total it reads $10 \\times 100 = 1000$ tokens."
+   ],
+   "wrong": 3,
+   "why": "That counts each message once. Earlier messages are read again every time.",
+   "fix": "Add them up: $100 + 200 + \\dots + 1000 = 100 \\times 55 = 5500$ tokens."
+  },
+  "sources": [
+   {
+    "title": "Neural Machine Translation of Rare Words with Subword Units",
+    "by": "Rico Sennrich, Barry Haddow and Alexandra Birch",
+    "year": 2015,
+    "url": "https://arxiv.org/abs/1508.07909"
+   },
+   {
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "by": "Nelson F. Liu and others",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2307.03172"
+   }
+  ]
+ },
+ "chatbot": {
+  "idea": "Pretraining teaches a model to continue text. Two shorter stages teach it to answer, and to answer in the way people like.",
+  "answer": "First it learns to predict the next token on a huge amount of text, which gives it language and knowledge. Then it is trained a little more on examples of questions with good answers, so it learns to reply. Finally people compare replies, and it is trained towards the ones they prefer. None of the stages checks the truth directly.",
+  "points": [
+   "Pretraining on next-token prediction is the largest stage by far.",
+   "Instruction tuning uses example answers to teach it to reply.",
+   "Preference tuning rewards what raters like, which is not always what is true."
+  ],
+  "mistake": {
+   "setup": "Reply A has probability 0.2 and reply B has 0.8. Training multiplies A’s odds by 8. What is A’s new probability?",
+   "lines": [
+    "The weight of A becomes $0.2 \\times 8 = 1.6$.",
+    "The weight of B stays at 0.8.",
+    "So the probability of A is 1.6."
+   ],
+   "wrong": 2,
+   "why": "A probability cannot be above 1. After changing the weights, they must be scaled so that they add up to 1.",
+   "fix": "Divide by the total: $1.6 / (1.6 + 0.8) = 0.667$."
+  },
+  "sources": [
+   {
+    "title": "Training Language Models to Follow Instructions with Human Feedback",
+    "by": "Long Ouyang and others",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2203.02155"
+   },
+   {
+    "title": "Language Models are Few-Shot Learners",
+    "by": "Tom B. Brown and others",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2005.14165"
+   }
+  ]
+ },
+ "hallucination": {
+  "idea": "A model writes what is likely, not what it has checked. When it does not know, likely and true come apart.",
+  "answer": "It writes the most plausible continuation. A citation has a familiar shape, so it can fill in an author, a year and a page without any real source behind them. Training and tests have often rewarded a guess over an honest “I do not know”. The tone stays confident, because tone is learned separately from truth.",
+  "points": [
+   "It predicts likely text and does not compare it with the world.",
+   "Rare facts, recent events and exact details are the riskiest.",
+   "Scoring that never punishes wrong answers rewards guessing."
+  ],
+  "mistake": {
+   "setup": "A right answer earns 1 point, a wrong one costs 2, and “I do not know” earns 0. You are 60% sure. Should you answer?",
+   "lines": [
+    "The chance of being right is 0.6, and of being wrong 0.4.",
+    "On average, being right brings $0.6 \\times 1 = 0.6$ points.",
+    "On average, being wrong costs $0.4 \\times 2 = 0.8$ points.",
+    "You are more likely right than wrong, so answer."
+   ],
+   "wrong": 3,
+   "why": "Being more likely right is not enough when a mistake costs more than a right answer earns.",
+   "fix": "On average you would get $0.6 - 0.8 = -0.2$ points. Say that you do not know."
+  },
+  "sources": [
+   {
+    "title": "Why Language Models Hallucinate",
+    "by": "Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala and Edwin Zhang",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2509.04664"
+   },
+   {
+    "title": "Artificial Intelligence Risk Management Framework: Generative AI Profile (NIST AI 600-1)",
+    "by": "National Institute of Standards and Technology",
+    "year": 2024,
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+   }
+  ]
+ },
+ "prompting": {
+  "idea": "Every detail you leave out is a decision you hand to the model. Good prompts give facts, a reader, a form and an example.",
+  "answer": "The first person said what they wanted: who it was for, how long it should be, what facts to use, and perhaps an example. Each detail ruled out many replies that would not have suited them. The other person left those choices open, so the model had to guess, and it picked something average.",
+  "points": [
+   "Specific details rule out unwanted replies.",
+   "The model cannot see facts that you did not give it.",
+   "An example often works better than a description, and a first reply is a draft."
+  ],
+  "mistake": {
+   "setup": "A reply can have 5 lengths, 4 tones and 3 formats. You fix the length. How many kinds of reply still fit?",
+   "lines": [
+    "Without details there are $5 \\times 4 \\times 3 = 60$ kinds.",
+    "Fixing the length leaves 1 choice instead of 5.",
+    "That removes 5 kinds: $60 - 5 = 55$."
+   ],
+   "wrong": 2,
+   "why": "The choices multiply, so fixing one divides the total. It does not subtract from it.",
+   "fix": "It leaves $60 / 5 = 12$ kinds."
+  },
+  "sources": [
+   {
+    "title": "Language Models are Few-Shot Learners",
+    "by": "Tom B. Brown and others",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2005.14165"
+   },
+   {
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "by": "Jason Wei and others",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2201.11903"
+   }
+  ]
+ },
+ "rag": {
+  "idea": "Do not make the model remember your pages. Find the right one and let it read.",
+  "answer": "The system searches the handbook for the passages closest in meaning to the question, pastes them into the prompt and asks the model to answer from them. Because it knows which passages it used, it can show them. If the search brings back the wrong page, the answer will be wrong too.",
+  "points": [
+   "Search first, then answer from what was found.",
+   "Embeddings let the search match meaning and not only words.",
+   "Check which passages were found before blaming the model."
+  ],
+  "mistake": {
+   "setup": "Question $q = (1, 2)$ and page $d = (2, 1)$. How similar are they by cosine similarity?",
+   "lines": [
+    "The dot product is $1 \\times 2 + 2 \\times 1 = 4$.",
+    "The length of $q$ is $\\sqrt{1 + 4} = \\sqrt{5}$, and $d$ has the same length.",
+    "So the similarity is $4 / (\\sqrt{5} + \\sqrt{5}) \\approx 0.89$."
+   ],
+   "wrong": 2,
+   "why": "The lengths should be multiplied, not added.",
+   "fix": "The similarity is $4 / (\\sqrt{5} \\times \\sqrt{5}) = 4/5 = 0.8$."
+  },
+  "sources": [
+   {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "by": "Patrick Lewis and others",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2005.11401"
+   }
+  ]
+ },
+ "agents": {
+  "idea": "An agent is a model in a loop with tools. Small errors multiply over many steps, so checks matter more than cleverness.",
+  "answer": "The app lets the model ask for programs to be run, and it shows the model the results, again and again until the job is done. So its words now have effects. Long jobs fail because every step has to go right: at 95% for each step, 20 steps all succeed only about 36% of the time. Checking each step changes that completely.",
+  "points": [
+   "An agent loops: think, act, look, repeat.",
+   "The app runs the tools. The model only writes the request.",
+   "Success falls with every extra step unless mistakes are caught."
+  ],
+  "mistake": {
+   "setup": "Each step works 98% of the time. How likely is a 50-step job to finish without a mistake?",
+   "lines": [
+    "Each step fails 2% of the time.",
+    "There are 50 steps.",
+    "The chance that at least one fails is $50 \\times 0.02 = 1$, or 100%.",
+    "So the job never finishes."
+   ],
+   "wrong": 2,
+   "why": "Chances of separate events cannot simply be added. With 60 steps this would give 120%.",
+   "fix": "All 50 must work: $0.98^{50} \\approx 0.364$, about 36%."
+  },
+  "sources": [
+   {
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "by": "Shunyu Yao and others",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2210.03629"
+   }
+  ]
+ },
+ "evals": {
+  "idea": "A benchmark score is an estimate with luck in it. Small gaps, seen questions and unlike tasks can all mislead.",
+  "answer": "Not yet. Ask how many questions there were. On 100 questions, luck alone moves a score by about 8 points either way, so a gap of 2 points could easily be nothing. Ask as well whether the questions were in the training data, whether both models were run in the same way, and whether the test resembles your own work.",
+  "points": [
+   "A score has a margin of error that shrinks with more questions.",
+   "A model may have seen popular test questions before.",
+   "The most useful test is made of your own tasks."
+  ],
+  "mistake": {
+   "setup": "A model scores 90% on 100 questions. How many questions would make the margin of error half as wide?",
+   "lines": [
+    "The margin is $1.96 \\sqrt{0.9 \\times 0.1 / 100} = 0.059$.",
+    "Half of that is about 0.029.",
+    "Twice the questions give half the margin, so 200 are enough."
+   ],
+   "wrong": 2,
+   "why": "The number of questions is under a square root. Doubling it divides the margin by about 1.4.",
+   "fix": "It takes 4 times as many, so 400: $1.96 \\sqrt{0.9 \\times 0.1 / 400} = 0.029$."
+  },
+  "sources": [
+   {
+    "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+    "by": "Evan Miller",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2411.00640"
+   }
+  ]
+ },
+ "safety": {
+  "idea": "Assume that the model can be fooled, and limit what it is able to do. Check answers in proportion to the harm a mistake would cause.",
+  "answer": "Yes, they can try. The assistant reads the message as text in the same window as your own instructions, so an order hidden inside it may be followed. The attack needs three things: text from a stranger, access to something private, and a way to send it out. Remove any one of them, or require your approval, and it fails.",
+  "points": [
+   "Instructions hidden in emails or web pages can steer a model.",
+   "Limits on access protect you better than instructions do.",
+   "The higher the harm and the harder it is to undo, the more you check."
+  ],
+  "mistake": {
+   "setup": "A filter stops 95% of attacks. An attacker makes 20 attempts. What is the chance that at least one gets through?",
+   "lines": [
+    "Each attempt is stopped with probability 0.95.",
+    "All 20 are stopped with probability $0.95^{20} \\approx 0.358$.",
+    "So at least one gets through with probability 0.05."
+   ],
+   "wrong": 2,
+   "why": "0.05 is the chance for a single attempt. With 20 attempts it is much higher.",
+   "fix": "It is $1 - 0.358 = 0.642$, about 64%."
+  },
+  "sources": [
+   {
+    "title": "Not What You’ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+    "by": "Kai Greshake and others",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2302.12173"
+   },
+   {
+    "title": "LLM01: Prompt Injection",
+    "by": "OWASP Gen AI Security Project",
+    "year": 2025,
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+   },
+   {
+    "title": "Artificial Intelligence Risk Management Framework: Generative AI Profile (NIST AI 600-1)",
+    "by": "National Institute of Standards and Technology",
+    "year": 2024,
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+   }
+  ]
+ },
+ "journey": {
+  "idea": "A reply is one read of your prompt and then many reads of the whole model, one for each token.",
+  "answer": "The app sends the message through the internet to a server. A tokenizer turns the whole chat into numbers. GPUs run all of those tokens through the model at once, which gives a probability for each possible next token. One is chosen and added, and the model runs again for the next. Each token is sent back as soon as it is ready.",
+  "points": [
+   "The whole chat is turned into tokens and read in one go.",
+   "The answer is written one token at a time, limited by memory speed.",
+   "Network time is usually small, and nothing in the chain checks for truth."
+  ],
+  "mistake": {
+   "setup": "A 140 GB model runs on 4 chips that each read 3,350 GB per second. How long does a 200 token answer take at best?",
+   "lines": [
+    "Together the chips read $4 \\times 3350 = 13{,}400$ GB each second.",
+    "One token needs one full read: $140 / 13400 \\approx 0.0104$ seconds.",
+    "All 200 tokens are written at the same time, so the answer also takes 0.0104 seconds."
+   ],
+   "wrong": 2,
+   "why": "Each token depends on the one before it, so they cannot be written at the same time.",
+   "fix": "They come one after another: $200 \\times 0.0104 \\approx 2.1$ seconds."
+  },
+  "sources": [
+   {
+    "title": "LLM Inference Unveiled: Survey and Roofline Model Insights",
+    "by": "Zhihang Yuan and others",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2402.16363"
+   },
+   {
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "by": "Woosuk Kwon and others",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2309.06180"
+   },
+   {
+    "title": "NVIDIA H100 Tensor Core GPU: product specifications",
+    "by": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/data-center/h100/"
+   }
+  ]
  }
 }

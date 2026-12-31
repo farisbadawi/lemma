@@ -4,7 +4,9 @@ import { MASTERY_REVIEWS, masteryOf, type Progress, type Task } from './store'
 
 /** Lessons with a Python task. Kept here so that pages can count steps without loading the tasks; a test compares it with content/code.ts. */
 export const CODED = new Set('vectors matrices derivatives bayes linear-regression gradient-descent logistic-regression entropy backprop attention kmeans pca conv lm qlearning diffusion'.split(' '))
-export const tasksFor = (id: string): Task[] => (CODED.has(id) ? ['explain', 'derive', 'mistake', 'code'] : ['explain', 'derive', 'mistake'])
+/** Subjects about how things work rather than about maths. They have no derivation to rebuild; each lesson has a game to win instead. */
+export const NO_PROOF = new Set(['ai', 'hw', 'sw'])
+export const tasksFor = (id: string): Task[] => (NO_PROOF.has(byId[id]?.track) ? ['explain', 'mistake'] : CODED.has(id) ? ['explain', 'derive', 'mistake', 'code'] : ['explain', 'derive', 'mistake'])
 export const TASKS: Record<Task, { name: string; line: string }> = {
   explain: { name: 'Explain it', line: 'Answer the opening question in your own words' },
   derive: { name: 'Rebuild the derivation', line: 'Put the argument back together, line by line' },

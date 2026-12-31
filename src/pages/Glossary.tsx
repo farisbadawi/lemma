@@ -16,7 +16,7 @@ export default function Glossary() {
     <main className="page">
       <div className="section-head" style={{ marginTop: 56, flexWrap: 'wrap' }}>
         <h2 style={{ fontSize: 40 }}>Glossary</h2>
-        <p>{GLOSSARY.length} terms with notation, each linked to the lesson where it is built from scratch.</p>
+        <p>{GLOSSARY.length} terms from maths, computers and AI, each linked to the lesson that explains it. To practise them, play <Link viewTransition to="/quizzes">Match up</Link>.</p>
       </div>
       <input className="filter" placeholder="Filter terms" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter glossary" style={{ marginBottom: 28 }} />
       {items.length === 0 && <div className="empty-state">Nothing matches “{q}”.</div>}

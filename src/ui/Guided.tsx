@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { investigate, type Problem } from '../content/depth'
 import { byId } from '../content/curriculum'
 import { isAnswer } from '../lib/grade'
+import { NO_PROOF } from '../lib/mastery'
 import { Icon } from './controls'
 import { Section } from './lesson'
 import { Proof } from './Proof'
@@ -58,7 +59,7 @@ export function Guided({ id }: { id: string }) {
   const prereqs = byId[id].prereqs
   return (
     <Section id="guided-practice" no="+" title="Go deeper">
-      <Proof id={id} />
+      {!NO_PROOF.has(byId[id].track) && <Proof id={id} />}
       <div className="guided-head">
         <h3>{title}</h3>
         <button className="btn ghost" onClick={() => change((seed + 9) % 56)}>

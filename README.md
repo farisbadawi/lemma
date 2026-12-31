@@ -11,7 +11,7 @@ Drag the vector. Shrink the step. Watch the gradient. Then read the equation tha
 
 ## What it is
 
-Lemma is an interactive textbook for the maths behind machine learning and deep learning. Every lesson follows the same loop:
+Lemma is an interactive textbook for the maths behind machine learning and deep learning, and for what lies on either side of it: how a computer works, how AI runs on one, and how to use AI well. Every lesson follows the same loop:
 
 **Understand → interact → connect to the maths → apply → check understanding.**
 
@@ -20,6 +20,7 @@ Lemma is an interactive textbook for the maths behind machine learning and deep 
 - **Equations that match the picture.** Colours are shared between diagrams and formulas, so the vermilion arrow is the vermilion symbol.
 - **Derivations with reasons.** Each step of a derivation sits next to the sentence explaining why it follows. No “it can be shown”.
 - **Checks that teach.** Numeric and multiple-choice questions with hints, worked solutions and an explanation for every wrong answer. A lesson is finished when every question is right.
+- **Quizzes that are games.** Fifty quizzes of ten kinds: name them all against the clock, four groups, put in order, true or trap, guess the number, translate the jargon, find what went wrong, match up, build a circuit and flip the switches.
 - **Mastery tasks.** Each lesson ends with an explanation to write in your own words, a wrong argument to find the bad line in, and fresh problems. Sixteen lessons also have Python to write, run in the page and test.
 - **One road to mastery.** The Practise page shows every step of every lesson on your path, and the one thing to do next. A lesson is mastered after its questions, its tasks and three spaced reviews.
 - **Sources you can open.** Each lesson lists where its claims come from.
@@ -44,28 +45,31 @@ Every instrument is also available full width in the **Lab**, with settings save
 
 <p align="center"><img src="docs/map.png" alt="Prerequisite map" width="100%" /></p>
 
-**87 interactive lessons**, across 12 tracks connected by explicit prerequisites and laid out as a map you can hover to trace what each idea depends on and unlocks. Essential lessons are distinguished from optional depth, and six lessons form the **core path**: from a vector to a trained neural network.
+**109 interactive lessons**, across 15 tracks connected by explicit prerequisites and laid out as a map you can hover to trace what each idea depends on and unlocks. Essential lessons are distinguished from optional depth, and six lessons form the **core path**: from a vector to a trained neural network.
 
 | # | Track | Lessons |
 |---|---|---|
-| 01 | **Foundations** | Notation, indices, sums and products, Variables, equations and functions, Graphs, slope and transformations, Exponents and logarithms |
-| 02 | **Linear algebra** | Vectors, norms and the dot product, Matrices as transformations, Span, basis, rank and null space, Linear systems, inverses and determinants, Eigenvectors and PSD matrices, Singular value decomposition |
-| 03 | **Calculus** | Derivatives and gradients, The chain rule in many dimensions, Jacobians and Hessians, Taylor approximations and curvature, Integrals and probability, Computational graphs and autodiff |
-| 04 | **Probability and statistics** | Conditional probability and Bayes' theorem, Random variables and distributions, Joint, marginal and conditional distributions, Expectation, variance and covariance, Sampling and the central limit theorem, Likelihood, MLE and MAP, Markov chains and MCMC, Uncertainty, correlation and causation, Hypothesis tests and power, Bootstrap confidence intervals |
-| 05 | **Optimization** | Gradient descent, Batch, stochastic and mini-batch, Convexity, saddles and conditioning, Feature scaling, Constraints and Lagrange multipliers, Regularization and early stopping |
-| 06 | **Information theory** | Entropy, cross-entropy and KL divergence, Mutual information |
-| 07 | **Core machine learning** | Linear regression and loss, Least squares and the normal equation, Logistic regression and softmax, k-nearest neighbours, k-means clustering, Principal component analysis, Naive Bayes, Bagging and random forests, Gradient boosting, Train, validation, test and cross-validation, Gaussian processes, Gaussian mixtures and EM, Support vector machines, Decision trees and information gain, Bias, variance and generalization, L1 and L2 regularization, Metrics, thresholds, ROC and calibration, Preparing messy data, Distribution shift, Fairness and group errors, Interpreting predictions |
-| 08 | **Deep learning** | Neural networks and backpropagation, Activation functions, Tensor shapes in networks, Initialization and vanishing gradients, Normalization, dropout and residuals, Convolution, padding, stride and pooling, Embeddings and position, Scaled dot-product attention, The transformer block |
-| 09 | **Network architectures** | Convolutional networks, Residual networks, Recurrent networks, LSTMs and GRUs, Sequence-to-sequence models, Autoencoders, Graph neural networks, Mixture of experts, Contrastive and self-supervised learning |
-| 10 | **Generative models** | Variational autoencoders, Generative adversarial networks, Normalizing flows, Diffusion models, Autoregressive language models |
-| 11 | **Reinforcement learning** | Markov decision processes, Value and policy iteration, Q-learning and deep Q-networks, Policy gradients and actor-critic |
-| 12 | **Numerical foundations** | Floating-point numbers, Stability and the log-sum-exp trick, Conditioning and sensitivity, Broadcasting and tensor dimensions, Finite-difference gradient checking |
+| 01 | **AI literacy** | AI, machine learning and deep learning, Tokens and context windows, How a chatbot is made, Why AI makes things up, Prompts that work, Giving AI your documents, Tools and agents, Judging AI claims, Using AI safely, From pressing send to reading the answer |
+| 02 | **Inside the computer** | Bits, bytes and binary, Transistors and logic gates, How a processor runs a program, Memory from registers to disk, Why AI runs on GPUs, Fitting a model on a chip, Training runs, data centres and power |
+| 03 | **Software** | What a program really is, The operating system, Algorithms and speed, The internet, servers and APIs, The AI software stack |
+| 04 | **Foundations** | Notation, indices, sums and products, Variables, equations and functions, Graphs, slope and transformations, Exponents and logarithms |
+| 05 | **Linear algebra** | Vectors, norms and the dot product, Matrices as transformations, Span, basis, rank and null space, Linear systems, inverses and determinants, Eigenvectors and PSD matrices, Singular value decomposition |
+| 06 | **Calculus** | Derivatives and gradients, The chain rule in many dimensions, Jacobians and Hessians, Taylor approximations and curvature, Integrals and probability, Computational graphs and autodiff |
+| 07 | **Probability and statistics** | Conditional probability and Bayes' theorem, Random variables and distributions, Joint, marginal and conditional distributions, Expectation, variance and covariance, Sampling and the central limit theorem, Likelihood, MLE and MAP, Markov chains and MCMC, Uncertainty, correlation and causation, Hypothesis tests and power, Bootstrap confidence intervals |
+| 08 | **Optimization** | Gradient descent, Batch, stochastic and mini-batch, Convexity, saddles and conditioning, Feature scaling, Constraints and Lagrange multipliers, Regularization and early stopping |
+| 09 | **Information theory** | Entropy, cross-entropy and KL divergence, Mutual information |
+| 10 | **Core machine learning** | Linear regression and loss, Least squares and the normal equation, Logistic regression and softmax, k-nearest neighbours, k-means clustering, Principal component analysis, Naive Bayes, Bagging and random forests, Gradient boosting, Train, validation, test and cross-validation, Gaussian processes, Gaussian mixtures and EM, Support vector machines, Decision trees and information gain, Bias, variance and generalization, L1 and L2 regularization, Metrics, thresholds, ROC and calibration, Preparing messy data, Distribution shift, Fairness and group errors, Interpreting predictions |
+| 11 | **Deep learning** | Neural networks and backpropagation, Activation functions, Tensor shapes in networks, Initialization and vanishing gradients, Normalization, dropout and residuals, Convolution, padding, stride and pooling, Embeddings and position, Scaled dot-product attention, The transformer block |
+| 12 | **Network architectures** | Convolutional networks, Residual networks, Recurrent networks, LSTMs and GRUs, Sequence-to-sequence models, Autoencoders, Graph neural networks, Mixture of experts, Contrastive and self-supervised learning |
+| 13 | **Generative models** | Variational autoencoders, Generative adversarial networks, Normalizing flows, Diffusion models, Autoregressive language models |
+| 14 | **Reinforcement learning** | Markov decision processes, Value and policy iteration, Q-learning and deep Q-networks, Policy gradients and actor-critic |
+| 15 | **Numerical foundations** | Floating-point numbers, Stability and the log-sum-exp trick, Conditioning and sensitivity, Broadcasting and tensor dimensions, Finite-difference gradient checking |
 
 Lessons pair interactive instruments with derivations, worked examples and graded checks.
 
 ## Make it yours
 
-- **Ten paths**, plus one you build yourself: from zero to a neural network, the short version, language models, computer vision, image generators, practical data science, a university course, reinforcement learning, just the maths, or the whole book. Each path puts prerequisites first and ends with a twelve-question final test.
+- **Thirteen paths**, plus one you build yourself: complete AI literacy, understand and use AI, how computers run AI, from zero to a neural network, the short version, language models, computer vision, image generators, practical data science, a university course, reinforcement learning, just the maths, or the whole book. Each path puts prerequisites first and ends with a twelve-question final test.
 - **Three levels**, changeable at any time. Intuition shows figures and plain words. Working adds formulas, worked examples and calculations. Rigorous opens every optional proof.
 - **A placement check** finds a starting point from a few questions.
 - **Settings** for theme, text size, motion, daily goal and whether you try the figure before reading the explanation.
@@ -73,6 +77,12 @@ Lessons pair interactive instruments with derivations, worked examples and grade
 ## Live models
 
 Three small models run in the page with no server. A word-level transformer trained on TinyStories writes one word at a time and shows its probabilities. A convolutional network trained on MNIST reads digits you draw. A small network trains from scratch while you watch.
+
+## Quizzes
+
+<p align="center"><img src="docs/quizzes.png" alt="The Quizzes page" width="100%" /></p>
+
+AI literacy, Inside the computer and Software have 34 quizzes between them, and the older subjects share 16. Each of the 22 newer lessons ends with one, and the Quizzes page holds them all, with a quiz of the day. Matching decks are made from the glossary, so new terms join by themselves. The quizzes live in `src/content/games.ts`; tests check that each one has a single right answer.
 
 ## Study
 
@@ -83,7 +93,7 @@ Three projects include editable NumPy notebooks for use with Jupyter. Notes, pro
 ## Also included
 
 - **Search** across lessons, planned topics and notation (<kbd>⌘K</kbd> or <kbd>/</kbd>).
-- **Glossary** of 54 terms with notation, linked from dotted-underlined terms in every lesson.
+- **Glossary** of 139 terms, from everyday AI jargon to notation, linked from dotted-underlined terms in every lesson.
 - **Progress tracking** for lesson completion and independent review, plus bookmarks and saved reading position.
 - **A habit loop that serves learning**: a daily ring (answer 5 questions to close it, or set your own goal), a streak counter, a soft chime and confetti for real progress, and **Play**, a vertical one-per-screen feed of every instrument, shuffled fresh each visit.
 - **3D where it helps**: every loss landscape and probability field turns into a sunlit 3D block you can rotate, with real shadows, contour lines, and the optimizer's path lying on it. The renderer is hand-written WebGL2 (`src/ui/relief.ts`), with no 3D library; without WebGL the flat map stays.

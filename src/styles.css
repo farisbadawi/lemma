@@ -2784,3 +2784,170 @@ details.studybox.fold[open] { padding-bottom: 30px; }
   .symdock { right: 16px; bottom: calc(66px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .symdock, .sympanel, .predict .opts .btn.right { transition: none; animation: none; } }
+
+/* ================= Quizzes: ten kinds of game on one card ================= */
+.quizbox { padding-bottom: 30px; }
+.quizbox .prompt { margin-bottom: 6px; font-size: 26px; line-height: 1.15; font-weight: 600; letter-spacing: -0.035em; }
+.quizbox .g-how { margin: 0 0 24px; max-width: 62ch; font: 15.5px/1.5 var(--sans); color: var(--ink-3); text-wrap: pretty; }
+.quizbox :is(button, input) { font-family: var(--sans); }
+.quizbox .btn { height: auto; min-height: 44px; padding: 10px 20px; white-space: normal; line-height: 1.3; }
+.quizbox .feedback { margin: 16px 0; }
+.g-q { margin: 6px 0 18px; font: 600 20px/1.35 var(--sans); letter-spacing: -0.02em; color: var(--ink); text-wrap: pretty; }
+.g-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 20px; font: 15px/1.4 var(--sans); color: var(--ink-2); }
+.g-how + .g-bar { margin: 0 0 20px; }
+.g-bar > b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.g-bar input { flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 18px; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); font-size: 17px; font-weight: 500; }
+.g-bar input:focus { outline: none; box-shadow: 0 0 0 2px var(--ink); }
+.g-clock { font: 600 22px/1 var(--sans); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.g-clock.low { color: var(--neg); }
+.g-dots { display: flex; gap: 6px; margin: 0 0 20px; }
+.g-dots i { flex: 1; max-width: 44px; height: 6px; border-radius: 6px; background: var(--paper-3); transition: background 0.3s var(--ease); }
+.g-dots .ok { background: var(--pos); } .g-dots .no { background: var(--neg); } .g-dots .now { background: var(--ink); }
+
+.g-names.g-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; font: 14.5px/1.4 var(--sans); }
+.g-names li { margin: 0; display: grid; align-content: space-between; gap: 8px; min-height: 82px; padding: 13px 15px; border-radius: 16px; background: var(--paper); color: var(--ink-2); transition: background 0.3s var(--ease); }
+.g-names b { min-height: 1.3em; font-weight: 600; font-size: 15.5px; letter-spacing: -0.015em; color: var(--ink); }
+.g-names .ok { background: color-mix(in oklab, var(--pos) 16%, var(--paper-2)); animation: settle 420ms var(--spring); }
+.g-names .no { background: color-mix(in oklab, var(--neg) 11%, var(--paper-2)); }
+
+.g-match { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 8px 14px; margin-top: 16px; }
+.g-match > div { display: grid; gap: 8px; grid-auto-rows: 1fr; }
+.g-card, .g-tiles button { border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); cursor: pointer; transition: background 0.2s var(--ease), transform 0.3s var(--out), opacity 0.3s; }
+.g-card { padding: 13px 16px; text-align: left; font-size: 14.5px; line-height: 1.42; } .g-card b { font-weight: 600; font-size: 15.5px; }
+.g-card:disabled { cursor: default; }
+.g-card[aria-pressed='true'], .g-tiles [aria-pressed='true'] { background: var(--ink); color: var(--paper-2); }
+.g-card.ok { background: color-mix(in oklab, var(--pos) 16%, var(--paper-2)); opacity: 0.62; }
+.g-card.no { background: color-mix(in oklab, var(--neg) 18%, var(--paper-2)); animation: nudge 380ms var(--ease); }
+@keyframes nudge { 25% { transform: translateX(-6px); } 60% { transform: translateX(5px); } }
+.g-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.g-tiles button { min-height: 76px; padding: 8px; font-size: 15px; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.g-tiles button:hover:not(:disabled, [aria-pressed='true']) { background: var(--paper-3); } .g-tiles button:active { transform: scale(0.97); }
+.g-found { display: grid; gap: 3px; margin-bottom: 8px; padding: 16px 18px; border-radius: 16px; background: color-mix(in oklab, var(--g) 20%, var(--paper-2)); text-align: center; font: 15px/1.4 var(--sans); color: var(--ink-2); animation: settle 480ms var(--spring); }
+.g-found b { color: var(--ink); font-weight: 600; font-size: 16px; } .g-found.missed { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--g) 45%, transparent); }
+
+.g-ends { display: flex; justify-content: space-between; gap: 16px; margin: 0 2px 8px; font: 500 13.5px/1.4 var(--sans); color: var(--ink-3); }
+.g-ends.foot { margin: 8px 2px 0; }
+.g-order.g-order { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.g-order li { margin: 0; padding: 0; min-height: 50px; border-radius: 14px; background: var(--paper); font: 15.5px/1.4 var(--sans); }
+.g-order .empty { display: flex; align-items: center; padding: 0 18px; background: none; box-shadow: inset 0 0 0 1.5px var(--rule); color: var(--ink-4); font-weight: 600; }
+.g-order button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; width: 100%; min-height: 50px; padding: 13px 18px; border: 0; background: none; color: var(--ink); font-size: 15.5px; text-align: left; cursor: pointer; } .g-order button:disabled { cursor: default; }
+.g-order b { font-weight: 600; } .g-order small { font-size: 14px; color: var(--ink-3); }
+.g-order .ok { background: color-mix(in oklab, var(--pos) 16%, var(--paper-2)); }
+.g-pool { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; margin-top: 18px; }
+.quizbox :is(.g-pool, .g-opts, .g-two) .btn { background: var(--paper); border-radius: 16px; } .quizbox :is(.g-pool, .g-opts, .g-two) .btn:hover:not(:disabled) { background: var(--paper-3); }
+
+.g-claim { display: grid; place-items: center; min-height: 170px; padding: 26px 30px; border-radius: 22px; background: var(--paper); text-align: center; text-wrap: balance; font: 600 22px/1.32 var(--sans); letter-spacing: -0.03em; color: var(--ink); animation: symin 360ms var(--out); transition: background 0.3s var(--ease); }
+.g-claim.ok { background: color-mix(in oklab, var(--pos) 15%, var(--paper-2)); } .g-claim.no { background: color-mix(in oklab, var(--neg) 12%, var(--paper-2)); }
+.g-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; } .g-two .btn { justify-content: center; }
+
+.g-guess { margin: 4px 0 20px; padding: 26px 26px 18px; border-radius: 22px; background: var(--paper); }
+.g-guess output { display: block; margin-bottom: 18px; font: 600 34px/1.05 var(--sans); letter-spacing: -0.045em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.g-guess .g-ends { margin: 8px 0 0; } .g-track { position: relative; } .g-track input { display: block; width: 100%; }
+.g-track i { position: absolute; top: -9px; width: 4px; height: 44px; margin-left: -2px; border-radius: 4px; background: var(--pos); box-shadow: 0 0 0 3px var(--paper); animation: symin 400ms var(--out); }
+
+.lesson .g-text, .g-text { margin: 0 0 22px; padding: 24px 26px; border-radius: 22px; background: var(--paper); font: 500 18px/1.75 var(--sans); letter-spacing: -0.012em; color: var(--ink); }
+:is(.g-text, .g-dots, .cells) .now { border: 0; grid-template-columns: none; }
+.g-text mark { display: inline; padding: 2px 7px; border-radius: 8px; background: var(--paper-3); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.g-text .now { background: var(--ink); color: var(--paper-2); } .g-text .ok { background: color-mix(in oklab, var(--pos) 18%, var(--paper-2)); } .g-text s { color: var(--ink-3); }
+.g-opts { display: grid; gap: 8px; } .g-opts .field-label { margin: 0 0 4px; line-height: 1.4; }
+.quizbox .g-opts .btn { justify-content: flex-start; padding: 13px 18px; text-align: left; font-size: 15.5px; opacity: 1; }
+.quizbox .g-opts .btn.right { background: color-mix(in oklab, var(--pos) 18%, var(--paper-2)); color: var(--ink); } .quizbox .g-opts .btn.wrong { background: color-mix(in oklab, var(--neg) 11%, var(--paper-2)); color: var(--ink-3); text-decoration: line-through; }
+.lesson .g-story, .g-story { margin: 0 0 22px; padding: 2px 0 2px 18px; border-left: 3px solid var(--ink); max-width: 62ch; font: 500 18px/1.5 var(--sans); letter-spacing: -0.015em; color: var(--ink); }
+
+.g-circuit { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: center; padding: 18px; border-radius: 22px; background: var(--paper); }
+.g-circuit [role='button'] { cursor: pointer; } .g-circuit [role='button'] rect { transition: stroke-width 0.2s; } .g-circuit [role='button']:is(:hover, :focus-visible) rect { stroke-width: 3; } .g-circuit [role='button']:focus { outline: none; }
+.lesson .g-circuit table, .g-circuit table { display: table; width: 100%; margin: 0; border-collapse: collapse; font: 500 15px/1 var(--sans); text-align: center; font-variant-numeric: tabular-nums; }
+.g-circuit :is(th, td) { padding: 10px 4px; border: 0; border-bottom: 1px solid var(--rule-2); text-align: center; background: none; } .g-circuit th { font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.g-circuit .ok td:last-child { color: var(--pos); font-weight: 700; } .g-circuit .no td:last-child { color: var(--neg); font-weight: 700; }
+.g-goal { font-size: 17px; } .g-goal b { margin-left: 4px; font: 600 34px/1 var(--sans); letter-spacing: -0.045em; color: var(--ink); }
+.g-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--rule); font: 16px/1.4 var(--sans); color: var(--ink-2); }
+.g-end b { font: 600 22px/1.2 var(--sans); letter-spacing: -0.035em; color: var(--ink); } .g-end .btn { margin-left: auto; }
+
+/* The page of quizzes */
+.quizpage .quizbox { max-width: 860px; margin-inline: auto; padding: 36px 38px 38px; }
+.quizpage .quizbox .prompt { font-size: 38px; letter-spacing: -0.05em; } .quizpage .g-how { font-size: 17px; }
+.quizpage .studyrow { max-width: 860px; margin: 22px auto 0; justify-content: flex-end; }
+.g-back { max-width: 860px; margin: 36px auto 20px; font: 500 15px/1 var(--sans); } .g-back a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); text-decoration: none; } .g-back a:hover { color: var(--ink); }
+.g-today { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; margin: 0 0 40px; padding: 30px 34px; border-radius: 28px; background: var(--paper-2); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
+.g-today > span:first-child { display: grid; gap: 6px; font: 16px/1.5 var(--sans); color: var(--ink-2); } .g-today small { font-size: 14px; color: var(--ink-3); } .g-today b { font: 600 32px/1.05 var(--sans); letter-spacing: -0.045em; color: var(--ink); } .g-today .btn { flex: none; }
+.g-kind { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
+.quizpage .seg-wrap { margin-bottom: 24px; }
+
+/* ================= Figures for the computer, software and AI literacy lessons ================= */
+.switches { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.switches button { display: grid; justify-items: center; gap: 10px; padding: 12px 0; border: 0; border-radius: 16px; background: var(--paper-3); color: var(--ink-3); cursor: pointer; transition: background 0.25s var(--ease), color 0.25s; } .switches button:disabled { cursor: default; }
+.quizbox .switches button { background: var(--paper); }
+.switches small { font: 500 12.5px/1 var(--sans); font-variant-numeric: tabular-nums; } .switches b { font: 600 19px/1 var(--sans); }
+.switches i { position: relative; width: 26px; height: 50px; border-radius: 26px; background: color-mix(in oklab, var(--ink) 14%, transparent); transition: background 0.25s var(--ease); }
+.switches i::after { content: ''; position: absolute; left: 3px; top: 27px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); transition: transform 0.3s var(--spring); }
+.switches [aria-checked='true'] { color: var(--ink); } .switches [aria-checked='true'] i { background: var(--cc); } .switches [aria-checked='true'] i::after { transform: translateY(-24px); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.trio > div { display: grid; place-items: center; align-content: center; gap: 9px; min-height: 112px; padding: 14px 8px; border-radius: 16px; background: var(--paper-2); text-align: center; }
+.trio b { font: 600 38px/1 var(--sans); letter-spacing: -0.04em; color: var(--ink); } .trio small { font: 13px/1.3 var(--sans); color: var(--ink-3); } .trio .shade { width: 38px; height: 38px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--rule); }
+
+.adder { display: grid; gap: 8px; font: 14px/1.2 var(--sans); } .shift { display: grid; gap: 8px; }
+.addrow { display: grid; grid-template-columns: 62px repeat(5, minmax(0, 1fr)) 40px; gap: 8px; align-items: center; color: var(--ink-3); }
+.addrow :is(i, button) { display: grid; place-items: center; height: 48px; border: 0; border-radius: 14px; background: var(--paper-2); color: var(--ink-3); font: 600 19px/1 var(--sans); transition: background 0.25s var(--ease), color 0.25s; } .addrow button { cursor: pointer; background: var(--paper-3); }
+.addrow .on { background: color-mix(in oklab, var(--c) 30%, var(--paper-2)); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--c); } .addrow > b { text-align: right; font: 600 19px/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.shift .addrow > :nth-child(2) { grid-column: 3; } .carry i { height: 30px; font-size: 14px; }
+
+.flow.flow { display: flex; margin: 0; padding: 0; list-style: none; gap: 24px; font: 14px/1.35 var(--sans); }
+.flow li { position: relative; flex: 1 1 0; min-width: 0; margin: 0; padding: 0; }
+.flow li + li::before { content: ''; position: absolute; left: -17px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border: solid var(--ink-4); border-width: 1.5px 1.5px 0 0; rotate: 45deg; }
+.flow li > :is(div, button) { display: grid; align-content: center; gap: 3px; width: 100%; height: 100%; min-height: 62px; padding: 11px 12px; border: 0; border-radius: 14px; background: color-mix(in oklab, var(--paper-3) 60%, var(--paper-2)); color: var(--ink-2); text-align: center; font: inherit; transition: background 0.3s var(--ease), color 0.3s, opacity 0.3s; } .flow button { cursor: pointer; } .flow button:hover { background: var(--paper-3); }
+.flow b { font-weight: 600; letter-spacing: -0.01em; color: inherit; overflow-wrap: anywhere; } .flow small { font-size: 12.5px; color: var(--ink-3); }
+.flow .past > * { color: var(--ink); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--cb) 45%, transparent); } .flow .on > * { background: color-mix(in oklab, var(--cb) 26%, var(--paper-2)); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--cb); } .flow .on small { color: var(--ink-2); }
+.flow .bad > * { background: color-mix(in oklab, var(--ca) 24%, var(--paper-2)); box-shadow: inset 0 0 0 1.5px var(--ca); color: var(--ink); } .flow .off > * { opacity: 0.4; box-shadow: none; }
+
+.hbars.hbars { display: grid; gap: 13px; margin: 18px 0 4px; padding: 0; list-style: none; font: 14px/1.3 var(--sans); }
+.hbars li { display: grid; grid-template-columns: minmax(90px, 26%) minmax(0, 1fr) minmax(76px, auto); align-items: center; gap: 14px; margin: 0; padding: 0; color: var(--ink-2); } .hbars li::before { display: none; }
+.hbars i { height: 16px; border-radius: 8px; background: var(--paper-2); overflow: hidden; } .hbars em { display: block; height: 100%; border-radius: 8px; transition: width 0.45s var(--ease); } .hbars b { text-align: right; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; width: 100%; max-width: calc(var(--n) * 54px); margin-inline: auto; }
+.cells i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 22%; background: var(--paper-3); font: 600 11px/1 var(--sans); color: #17171b; transition: background 0.25s var(--ease); }
+.cells .ok { background: var(--cd); } .cells .no { background: var(--ca); } .cells .ord { background: var(--cc); } .cells .now { box-shadow: 0 0 0 2px var(--ink); } .cells .dim { background: var(--paper-2); }
+.cells + .hint, .toks + .hint, .replies + .hint, .hbars + .hint, .flow + .hint { margin: 16px 0 0; } .fig-stage > .hint:last-child { margin-bottom: 0; }
+
+.cpu { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 18px 24px; align-items: start; margin-top: 16px; }
+.cpu:first-child { margin-top: 0; }
+.prog.prog { margin: 0; padding: 0; list-style: none; counter-reset: p; font: 500 14px/1.35 var(--sans); }
+.prog li { counter-increment: p; display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; min-height: 36px; margin: 0; padding: 6px 12px; border-radius: 10px; color: var(--ink-2); transition: background 0.2s var(--ease); } .prog li::before { content: counter(p); position: static; color: var(--ink-3); font-size: 12.5px; }
+.prog .on { background: color-mix(in oklab, var(--cb) 28%, var(--paper-2)); color: var(--ink); } .prog .past { color: var(--ink-3); }
+.slots small, .pile small, .duo small { display: block; margin: 0 0 8px; font: 13px/1.35 var(--sans); color: var(--ink-3); } .slots > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 8px; margin-bottom: 18px; }
+.slots i { display: grid; justify-items: center; gap: 7px; padding: 11px 6px 13px; border-radius: 14px; background: color-mix(in oklab, var(--cb) 17%, var(--paper-2)); font-style: normal; } .slots .mem { background: var(--paper-2); } .slots span { font: 500 12.5px/1 var(--sans); color: var(--ink-3); } .slots b { font: 600 22px/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+.pile { display: grid; gap: 6px; } .pile b { display: grid; place-items: center; height: 46px; border-radius: 12px; background: color-mix(in oklab, var(--cd) 24%, var(--paper-2)); color: var(--ink); font: 600 19px/1 var(--sans); animation: drop 340ms var(--out); } .pile u { height: 5px; border-radius: 5px; background: var(--ink-4); }
+@keyframes drop { from { transform: translateY(-18px); opacity: 0; } }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; align-items: start; } .duo :is(p, h4) { margin: 0 0 10px; font: 600 15px/1.3 var(--sans); color: var(--ink); }
+.srcline { display: grid; gap: 8px; } .srcline span { font: 500 13.5px/1.3 var(--sans); color: var(--ink-2); }
+.srcline :is(input, textarea) { width: 100%; min-width: 0; padding: 12px 14px; border: 0; border-radius: 14px; background: var(--paper); color: var(--ink); font: 500 16px/1.45 var(--sans); resize: vertical; } .srcline :is(input, textarea):focus { outline: none; box-shadow: 0 0 0 2px var(--ink); }
+.code { margin: 0; padding: 16px 18px; border-radius: 14px; background: var(--paper-2); color: var(--ink); font: 13.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.stack { display: grid; grid-template-columns: minmax(150px, 4fr) minmax(0, 7fr); gap: 18px 22px; align-items: start; }
+.stack ol { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; } .stack li { margin: 0; padding: 0; } .stack li::before { display: none; }
+.stack button { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; min-height: 46px; padding: 13px 16px; border: 0; border-radius: 14px; background: color-mix(in oklab, var(--paper-3) 60%, var(--paper-2)); color: var(--ink-2); font: 14.5px/1.35 var(--sans); text-align: left; cursor: pointer; transition: background 0.25s var(--ease), color 0.25s; } .stack button:hover { background: var(--paper-3); } .stack button b { font-weight: 600; } .stack button small { font-size: 13px; color: var(--ink-3); } .stack button[aria-pressed='true'] { background: color-mix(in oklab, var(--cb) 26%, var(--paper-2)); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--cb); } .stackview > p { margin: 14px 0 0; font: 15px/1.55 var(--sans); color: var(--ink-2); }
+
+.toks { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px 4px; min-height: 180px; }
+.toks span { min-width: 1.4em; padding: 7px 8px; border-radius: 9px; background: color-mix(in oklab, var(--c) 26%, var(--paper-2)); color: var(--ink); text-align: center; font: 500 17px/1.2 var(--sans); }
+.lesson .promptbox, .promptbox { margin: 0 0 18px; padding: 16px 18px; border: 0; border-radius: 14px; background: var(--paper-2); color: var(--ink); font: 500 15.5px/1.6 var(--sans); }
+.promptbox mark { padding: 2px 3px; border-radius: 5px; background: color-mix(in oklab, var(--cc) 26%, transparent); color: inherit; }
+.toggles { display: grid; gap: 14px; }
+.replies.replies, .pages.pages { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; font: 14px/1.4 var(--sans); } .pages.pages { margin: 0; }
+.replies li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(50px, 3fr) 40px auto; align-items: center; gap: 14px; margin: 0; padding: 11px 14px; border-radius: 14px; background: var(--paper-2); } :is(.replies, .pages) li::before { display: none; }
+.replies div { display: grid; gap: 2px; color: var(--ink); } .replies small { font-size: 12.5px; color: var(--ink-3); } :is(.replies, .pages) i { height: 8px; border-radius: 8px; background: var(--paper-3); overflow: hidden; } :is(.replies, .pages) em { display: block; height: 100%; border-radius: 8px; background: var(--cb); transition: width 0.45s var(--ease); }
+.replies b { text-align: right; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; } .thumbs { display: flex; gap: 6px; } .thumbs .iconbtn { width: 34px; height: 34px; } .thumbs [aria-pressed='true']:first-child { background: var(--cd); color: #0c1f17; } .thumbs [aria-pressed='true']:last-child { background: var(--ca); color: #2a0d06; }
+.pages li { display: grid; grid-template-columns: minmax(0, 1fr) 38px; gap: 4px 14px; align-items: center; margin: 0; padding: 12px 15px; border-radius: 14px; background: var(--paper-2); opacity: 0.78; transition: opacity 0.3s, box-shadow 0.3s; } .pages .on { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--cd); }
+.pages b { grid-column: 1 / -1; font-weight: 600; font-size: 15px; color: var(--ink); } .pages span { grid-column: 1 / -1; color: var(--ink-2); } .pages small { text-align: right; font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; } .pages .on em { background: var(--cd); }
+
+@media (max-width: 767px) {
+  .quizpage .quizbox, .quizbox { padding: 22px 18px 24px; } .quizpage .quizbox .prompt { font-size: 30px; }
+  .g-names.g-names { grid-template-columns: 1fr 1fr; gap: 6px; } .g-names li { padding: 11px 12px; font-size: 13.5px; }
+  .g-match { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px; } .g-match > div { gap: 6px; } .g-card { padding: 10px 11px; font-size: 13px; } .g-card b { font-size: 13.5px; overflow-wrap: anywhere; }
+  .g-tiles { gap: 5px; } .g-tiles button { min-height: 64px; padding: 5px 3px; font-size: 12.5px; border-radius: 13px; }
+  .g-claim { min-height: 150px; padding: 20px; font-size: 19px; } .g-guess { padding: 20px 18px 14px; } .g-guess output { font-size: 28px; } .g-circuit { grid-template-columns: minmax(0, 1fr); padding: 14px; } .lesson .g-text, .g-text { padding: 18px; font-size: 16.5px; }
+  .g-today { flex-direction: column; align-items: flex-start; padding: 24px 22px; } .g-today b { font-size: 27px; }
+  .switches { gap: 4px; } .switches button { border-radius: 12px; } .trio b { font-size: 30px; } .addrow { grid-template-columns: 44px repeat(5, minmax(0, 1fr)) 26px; gap: 5px; font-size: 12.5px; }
+  .flow.flow { flex-direction: column; gap: 8px; } .flow li + li::before { display: none; } .flow li > :is(div, button) { min-height: 46px; padding: 9px 12px; }
+  .cpu, .stack, .duo { grid-template-columns: minmax(0, 1fr); } .cells { gap: 3px; } .cells i { font-size: 8.5px; }
+  .hbars li { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; } .hbars i { grid-column: 1 / -1; grid-row: 2; }
+  .replies li { grid-template-columns: minmax(0, 1fr) 40px; gap: 8px 12px; } .replies i { grid-column: 1; } .replies .thumbs { grid-row: 1; grid-column: 2; flex-direction: column; } .replies div { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .quizbox *, .pile b, .switches i::after, .hbars em { animation: none !important; transition: none !important; } }

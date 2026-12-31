@@ -101,6 +101,7 @@ export function Slider({ label, tex = true, value, min, max, step = 0.01, digits
           className="numin"
           aria-label={typeof label === 'string' ? `${label} value` : 'value'}
           value={draft ?? value.toFixed(digits)}
+          style={value.toFixed(digits).length > 6 ? { width: `${value.toFixed(digits).length + 2}ch` } : undefined}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => e.key === 'Enter' && commit()}

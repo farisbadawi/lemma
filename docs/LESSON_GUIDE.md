@@ -13,6 +13,8 @@ Visual learner, rusty on algebra. Learns from **explanation + visual + maths + i
 ## Lesson skeleton (default export)
 `Question` → §1 Intuition → `Predict` + main `Figure` → §2 The mathematics (symbols defined) → worked example (`Worked`) → derivation (`Steps`, optional depth in `Deeper`) → second figure where it helps → §N "Where this appears in ML" (`InML`) → "Common mistakes" (`Mistakes`, 3–4) → "Check your understanding" (2 `NumQ` + 2 `MCQ`, every wrong choice explains why) → `Callout label="Where this leads"`. Sections: `<Section id="kebab" no="§1" title="...">`. Figures numbered locally: `no="1"`, `no="2"`. Also `export const Lab = () => <MainFigure />` (may render several figures). Aim for ~350–450 lines.
 
+**AI literacy, Inside the computer and Software use a shorter skeleton.** Call `guide({...})` from `src/ui/guide.tsx`: question, the idea, predict, figure, how it works, worked example, an optional extra section, why it matters for AI, mistakes, checks, and one quiz from `src/content/games.ts`. These three tracks have no derivations, so `NO_PROOF` in `src/lib/mastery.ts` leaves the proof task out. The same file has `Flow` (boxes and arrows), `HBars` (labelled bars, optionally in steps of ten) and `Cells` (a block of squares). `mcq`, `num` and the quiz are the lesson's three checks.
+
 ## Meta file
 ```ts
 export default { minutes: 25, keywords: 'search words synonyms', lab: { title: 'Short instrument name', desc: 'One sentence on what you can do in it.' }, thumb: 'M10 50 C 40 50, 60 10, 110 10' }
@@ -64,3 +66,7 @@ A figure must be readable by someone who has not read the prose yet.
 ## Layout: what fits itself
 
 `src/ui/fit.ts` shrinks wide equations, scales diagrams on phones and moves free labels apart. Short wide figures put their controls underneath. Check a new lesson at 390 px and 1280 px anyway: a label can only move so far.
+
+## Quizzes
+
+Add a quiz as one entry in `src/content/games.ts`. Every wrong option needs a reason a learner can use, group words must fit one group only, and a name quiz needs the other spellings people will type. `npm test` checks the shape, and `npm run e2e` wins one quiz of every kind.

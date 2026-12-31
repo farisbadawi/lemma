@@ -18,8 +18,7 @@ try {
         for (let id; (id = queue.shift()); ) {
           await q.goto(url + '/learn/' + id)
           const area = q.locator('#guided-practice')
-          await area.locator('summary').click()
-          await area.getByText('Show all steps').click()
+          await area.locator('.prompt').first().waitFor()
           assert.equal(await area.locator('.katex-error').count(), 0, id)
           assert.equal(await area.locator('input').count(), 2, id)
           const before = await area.locator('.prompt').allTextContents()

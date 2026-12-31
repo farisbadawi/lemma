@@ -71,10 +71,14 @@ const arm = Array.from({ length: 110 }, (_, i) => {
 })
 /** Read a square grid as flat-topped blocks, first row at the back. */
 const blocks = (g: ArrayLike<number>, n: number, x: number, y: number) => g[Math.min(n - 1, Math.floor(((1 - y) / 2) * n)) * n + Math.min(n - 1, Math.floor(((x + 1) / 2) * n))]
+const both = Array.from({ length: 256 }, (_, k) => (k % 16) & (15 - Math.floor(k / 16)))
 const three = Float32Array.from(THREE, (c) => parseInt(c, 36) / 35)
 
 /** One landscape for each path, over the square from -1 to 1, what it shows, and the side it is best seen from. */
 export const SCAPES: Record<string, { f: (x: number, y: number) => number; what: string; yaw?: number; tilt?: number }> = {
+  zero: { f: (x, y) => blocks(both, 16, x, y), what: 'Two numbers from 0 to 15 passed through AND gates, bit by bit. The height is the answer. The same pattern repeats inside itself.', yaw: 0.5, tilt: 0.84 },
+  literacy: { f: (x, y) => (0.9 + 0.05 * x) ** (1 + 14.5 * (y + 1)), what: 'The chance that an AI agent finishes its job. Steps get more reliable from left to right, and jobs get longer from front to back.', yaw: 0.6 },
+  computer: { f: (x, y) => ((s, n) => Math.log2(1 / (s + (1 - s) / n)) / 10)(((1 - x) / 2) ** 3, 2 ** (5 * (y + 1))), what: 'How much faster a job gets with more workers, from front to back. It only climbs on the right, where nearly all of the job can be shared out.', yaw: -0.5 },
   start: { f: (x, y) => forward(trained(), [x * 2.1, y * 2.1]).p, what: 'What a small trained network believes. High ground is where it says yes, the green lowland is where it says no.', tilt: 0.7 },
   quick: { f: (a, b) => line().reduce((s, [x, y]) => s + ((0.7 + 1.5 * a) * x + (0.1 + 1.1 * b) - y) ** 2, 0) / 24, what: 'The error of a straight line, for every slope and every height you could give it. The best line is at the bottom.' },
   lm: { f: (x, y) => 0.5 + 0.5 * Math.sin(((x + 1) * 20) / 10000 ** ((y + 1) * 0.26)), what: 'How a transformer marks word order. Each row is a wave, and the waves get longer from front to back.' },

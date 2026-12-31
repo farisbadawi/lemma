@@ -155,6 +155,48 @@ const flows = [
 ]
 await Promise.all(flows.map((f) => f().catch((e) => ok(false, e.message.split('\n')[0]))))
 
+// 5b. One quiz of every kind can be won, and the win is kept. The answers come from the quiz data itself.
+{
+  const page = await fresh('/quizzes')
+  const { kinds, total, picks } = await page.evaluate(async () => {
+    const { GAMES, KINDS } = await import('/src/content/games.ts')
+    const { GLOSSARY } = await import('/src/content/glossary.ts')
+    const picks = Object.keys(KINDS).map((k) => GAMES.find((g) => g.kind === k))
+    return { kinds: Object.keys(KINDS).length, total: GAMES.length, picks: picks.map((g) => (g.kind === 'match' ? { ...g, defs: Object.fromEntries(GLOSSARY.map((x) => [x.term, x.def])) } : g)) }
+  })
+  await page.locator('.plate a').first().waitFor()
+  ok((await page.locator('.plate a').count()) === total, `quizzes page lists all ${total} quizzes`)
+  const box = page.locator('.quizbox')
+  const press = (name) => box.getByRole('button', { name, exact: true }).click()
+  const play = {
+    async name(g) { await press('Start the clock'); for (const it of g.items) await box.locator('input').fill(it[1]) },
+    async match(g) { for (const t of await box.locator('.g-match > div:first-child b').allTextContents()) { await press(t); await press(g.defs[t]) } },
+    async groups(g) { for (const [, words] of g.groups) { for (const w of words) await press(w); await press('Check group') } },
+    async order(g) { for (const it of g.items) await box.locator('.g-pool').getByRole('button', { name: it[0], exact: true }).click(); await press('Check the order') },
+    async truth(g) { for (let i = 0; i < g.items.length; i++) { const said = await box.locator('.g-claim').textContent(); await box.locator('.g-two .btn').nth(g.items.find((x) => x[0] === said)[1] ? 0 : 1).click(); await press(i + 1 === g.items.length ? 'See your score' : 'Next') } },
+    async guess(g) { for (const [i, [, a, , min, max]] of g.items.entries()) { await box.locator('input[type=range]').fill(String(Math.round((1000 * Math.log(a / min)) / Math.log(max / min)))); await press('That is my guess'); await press(i + 1 === g.items.length ? 'See your score' : 'Next') } },
+    async decode(g) { for (const it of g.items) await press(it[0]) },
+    async fix(g) { for (const [i, s] of g.steps.entries()) { await press(s.options.find((o) => o[1])[0]); await press(i + 1 === g.steps.length ? 'Close the case' : 'Next') } },
+    async gates() {
+      const goals = [['AND', 'AND', 'AND'], ['NOR', 'NOR', 'AND'], ['OR', 'OR', 'AND'], ['OR', 'NAND', 'AND'], ['AND', 'NOR', 'OR']]
+      for (const [n, want] of goals.entries()) {
+        for (let i = 0; i < 3; i++) for (let t = 0; t < 4 && (await box.locator('svg [role=button] text').nth(i).textContent()) !== want[i]; t++) await box.locator('svg [role=button]').nth(i).click()
+        await press(n + 1 === goals.length ? 'Finish' : 'Next table')
+      }
+    },
+    async bits() { await press('Start the clock'); for (let k = 0; k < 6; k++) { const n = +(await box.locator('.g-goal b').textContent()); for (let i = 0; i < 8; i++) if ((n >> (7 - i)) & 1) await box.locator('.switches button').nth(i).click() } },
+  }
+  for (const g of picks) {
+    await page.goto(base + '/quizzes/' + g.id)
+    await box.waitFor()
+    page.setDefaultTimeout(4000)
+    const won = await play[g.kind](g).then(() => box.locator('.g-end b').textContent(), (e) => e.message.split('\n')[0])
+    ok(won === 'Perfect.', `quiz “${g.title}” (${g.kind}) can be won: ${won}`)
+  }
+  await page.goto(base + '/quizzes')
+  ok((await page.locator('.home-head p').textContent()).includes(`won ${kinds} of ${total}`), 'quiz wins are counted')
+}
+
 // 6. Every lesson and lab renders without runtime errors. Six pages share the work.
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',')
 const queue = process.argv.includes('--quick') ? [] : (only ?? [...IDS]) // --quick skips the sweep, --only=svd,pca limits it

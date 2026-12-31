@@ -20,7 +20,7 @@ export default function Home() {
     <main className="home">
       <Hero>
         <h1>Learn the maths behind AI by moving it.</h1>
-        <p>Every point on this land is one possible model, and its height is how wrong that model is, called its loss. Training means finding the way down. {TOPICS.length} lessons take you from arithmetic to transformers.</p>
+        <p>Every point on this land is one possible model, and its height is how wrong that model is, called its loss. Training means finding the way down. {TOPICS.length} lessons take you from a single switch to a transformer.</p>
         <div className="hero-go">
           <Link viewTransition className="btn primary lg" to={fresh ? '/start' : go ? `/learn/${go}` : '/study'}>
             {fresh ? 'Choose your path' : go ? `${last ? 'Continue' : 'Next'}: ${byId[go].title}` : 'Review what you know'}

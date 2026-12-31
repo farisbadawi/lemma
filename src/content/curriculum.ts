@@ -1,22 +1,25 @@
 // The curriculum graph. Lessons marked `ready` have full content; the rest are planned and shown honestly as such.
 import { LESSONS, META } from '../lessons'
 
-export type TrackId = 'found' | 'linalg' | 'calc' | 'prob' | 'opt' | 'info' | 'ml' | 'dl' | 'arch' | 'gen' | 'rl' | 'num'
+export type TrackId = 'ai' | 'hw' | 'sw' | 'found' | 'linalg' | 'calc' | 'prob' | 'opt' | 'info' | 'ml' | 'dl' | 'arch' | 'gen' | 'rl' | 'num'
 export type Topic = { id: string; title: string; track: TrackId; summary: string; prereqs: string[]; essential: boolean; ready?: boolean; minutes?: number; keywords?: string }
 
 export const TRACKS: { id: TrackId; no: string; title: string; blurb: string }[] = [
-  { id: 'found', no: '01', title: 'Foundations', blurb: 'The language everything else is written in: notation, functions, graphs, exponents and logs.' },
-  { id: 'linalg', no: '02', title: 'Linear algebra', blurb: 'Data as vectors, models as matrices. How similarity, projection and transformation are computed.' },
-  { id: 'calc', no: '03', title: 'Calculus', blurb: 'How outputs respond to inputs. The machinery behind every gradient a network computes.' },
-  { id: 'prob', no: '04', title: 'Probability and statistics', blurb: 'Reasoning under uncertainty, and the likelihoods that loss functions are secretly built from.' },
-  { id: 'opt', no: '05', title: 'Optimization', blurb: 'Turning "make the loss small" into an algorithm, and understanding when it struggles.' },
-  { id: 'info', no: '06', title: 'Information theory', blurb: 'Measuring surprise. Why cross-entropy is the loss for classification.' },
-  { id: 'ml', no: '07', title: 'Core machine learning', blurb: 'Classical models where each piece of maths above shows up in a working algorithm.' },
-  { id: 'dl', no: '08', title: 'Deep learning', blurb: 'Stacked differentiable layers, trained end to end, up to the transformer block.' },
-  { id: 'arch', no: '09', title: 'Network architectures', blurb: 'The major families of networks, each a different answer to what structure the data has.' },
-  { id: 'gen', no: '10', title: 'Generative models', blurb: 'Models that learn a distribution well enough to sample new data from it.' },
-  { id: 'rl', no: '11', title: 'Reinforcement learning', blurb: 'Learning from reward instead of labels: values, policies and the Bellman equation.' },
-  { id: 'num', no: '12', title: 'Numerical foundations', blurb: 'What changes when real numbers become 32-bit floats on a GPU.' },
+  { id: 'ai', no: '01', title: 'AI literacy', blurb: 'What AI is, how a chatbot is made, how to get good work out of it, and when not to trust it.' },
+  { id: 'hw', no: '02', title: 'Inside the computer', blurb: 'From one switch to a building full of chips: how a machine calculates, remembers and runs AI.' },
+  { id: 'sw', no: '03', title: 'Software', blurb: 'What a program is, who shares out the machine, and every layer between your words and the chip.' },
+  { id: 'found', no: '04', title: 'Foundations', blurb: 'The language everything else is written in: notation, functions, graphs, exponents and logs.' },
+  { id: 'linalg', no: '05', title: 'Linear algebra', blurb: 'Data as vectors, models as matrices. How similarity, projection and transformation are computed.' },
+  { id: 'calc', no: '06', title: 'Calculus', blurb: 'How outputs respond to inputs. The machinery behind every gradient a network computes.' },
+  { id: 'prob', no: '07', title: 'Probability and statistics', blurb: 'Reasoning under uncertainty, and the likelihoods that loss functions are secretly built from.' },
+  { id: 'opt', no: '08', title: 'Optimization', blurb: 'Turning "make the loss small" into an algorithm, and understanding when it struggles.' },
+  { id: 'info', no: '09', title: 'Information theory', blurb: 'Measuring surprise. Why cross-entropy is the loss for classification.' },
+  { id: 'ml', no: '10', title: 'Core machine learning', blurb: 'Classical models where each piece of maths above shows up in a working algorithm.' },
+  { id: 'dl', no: '11', title: 'Deep learning', blurb: 'Stacked differentiable layers, trained end to end, up to the transformer block.' },
+  { id: 'arch', no: '12', title: 'Network architectures', blurb: 'The major families of networks, each a different answer to what structure the data has.' },
+  { id: 'gen', no: '13', title: 'Generative models', blurb: 'Models that learn a distribution well enough to sample new data from it.' },
+  { id: 'rl', no: '14', title: 'Reinforcement learning', blurb: 'Learning from reward instead of labels: values, policies and the Bellman equation.' },
+  { id: 'num', no: '15', title: 'Numerical foundations', blurb: 'What changes when real numbers become 32-bit floats on a GPU.' },
 ]
 
 const T = (id: string, title: string, track: TrackId, summary: string, prereqs: string[], essential = true, extra: Partial<Topic> = {}): Topic => ({ id, title, track, summary, prereqs, essential, ...extra })
@@ -120,6 +123,31 @@ export const TOPICS: Topic[] = [
   T('conditioning', 'Conditioning and sensitivity', 'num', 'When small input errors become large output errors.', ['systems'], false),
   T('broadcasting', 'Broadcasting and tensor dimensions', 'num', 'Implicit shape expansion and its traps.', ['shapes']),
   T('gradcheck', 'Finite-difference gradient checking', 'num', 'Verifying backprop numerically.', ['derivatives', 'backprop']),
+
+  T('bits', 'Bits, bytes and binary', 'hw', 'How switches that are only on or off hold numbers, letters and pictures.', []),
+  T('gates', 'Transistors and logic gates', 'hw', 'How switches controlling switches can decide, and then add.', ['bits']),
+  T('cpu', 'How a processor runs a program', 'hw', 'Fetch, decode, execute, write back, billions of times a second.', ['gates']),
+  T('memory', 'Memory, from registers to disk', 'hw', 'Why small memory is fast, big memory is slow, and waiting is the real cost.', ['cpu']),
+  T('gpu', 'Why AI runs on GPUs', 'hw', 'Thousands of slow workers against a few fast ones.', ['memory']),
+  T('vram', 'Fitting a model on a chip', 'hw', 'Parameters, precision, memory and why they set how fast a model writes.', ['gpu']),
+  T('datacentre', 'Training runs, data centres and power', 'hw', 'How much arithmetic, time and electricity it takes to make a large model.', ['vram'], false),
+
+  T('programs', 'What a program really is', 'sw', 'How a line of code becomes steps a machine can follow.', ['cpu']),
+  T('os', 'The operating system', 'sw', 'How dozens of programs share one machine without noticing each other.', ['programs', 'memory']),
+  T('algorithms', 'Algorithms and speed', 'sw', 'Why a better method beats a faster computer.', ['programs']),
+  T('internet', 'The internet, servers and APIs', 'sw', 'What happens between pressing send and getting a reply.', ['os']),
+  T('aistack', 'The AI software stack', 'sw', 'From one line of Python down to the chip, layer by layer.', ['programs', 'gpu']),
+
+  T('whatisai', 'AI, machine learning and deep learning', 'ai', 'What the words mean, and the one idea they share: learning a rule from examples.', []),
+  T('tokens', 'Tokens and context windows', 'ai', 'The pieces a language model reads, and how much it can hold at once.', ['whatisai']),
+  T('chatbot', 'How a chatbot is made', 'ai', 'Pretraining, instruction tuning and learning from people’s preferences.', ['tokens']),
+  T('hallucination', 'Why AI makes things up', 'ai', 'Confident mistakes, where they come from, and how to catch them.', ['chatbot']),
+  T('prompting', 'Prompts that work', 'ai', 'Every detail you leave out is a decision you hand over.', ['tokens']),
+  T('rag', 'Giving AI your documents', 'ai', 'Search, embeddings and retrieval, so that answers come from your pages.', ['prompting']),
+  T('agents', 'Tools and agents', 'ai', 'Models that act in a loop, and why long jobs go wrong.', ['prompting']),
+  T('evals', 'Judging AI claims', 'ai', 'Benchmarks, error bars, and what “beats every other model” really says.', ['hallucination']),
+  T('safety', 'Using AI safely', 'ai', 'Private data, planted instructions and deciding what to check.', ['agents', 'hallucination']),
+  T('journey', 'From pressing send to reading the answer', 'ai', 'The whole machine at once: network, tokens, chips and memory in one reply.', ['internet', 'vram', 'aistack', 'chatbot']),
 ]
 
 export const byId = Object.fromEntries(TOPICS.map((t) => [t.id, t])) as Record<string, Topic>

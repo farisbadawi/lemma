@@ -30,6 +30,7 @@ const jobs = [
   () => shot('fig-pca', '/lab/pca', { sel: '.figure' }),
   () => shot('fig-attention', '/lab/attention', { sel: '.figure' }),
   () => shot('map', '/map', { theme: 'dark' }),
+  () => shot('quizzes', '/quizzes'),
   () => shot('lesson-dark', '/learn/derivatives', { theme: 'dark', sel: '#gradient' }),
   () => shot('mobile', '/learn/logistic-regression', { w: 390, h: 844, mobile: true, sel: '.figure' }),
 ]

@@ -6,6 +6,9 @@ export type Path = { id: string; title: string; goal: string; goals: string[]; e
 const inTracks = (...tracks: string[]) => TOPICS.filter((t) => tracks.includes(t.track)).map((t) => t.id)
 
 export const PATHS: Path[] = [
+  { id: 'zero', title: 'Complete AI literacy', goal: 'From a light switch to a chatbot. How computers work, how AI runs on them, what the jargon means and how to use it well.', goals: inTracks('hw', 'sw', 'ai') },
+  { id: 'literacy', title: 'Understand and use AI', goal: 'What a chatbot is, why it makes things up, how to ask well, and what to check before you trust it. No maths needed.', goals: ['whatisai', 'tokens', 'chatbot', 'hallucination', 'prompting', 'rag', 'agents', 'evals', 'safety'] },
+  { id: 'computer', title: 'How computers run AI', goal: 'Switches, processors, memory, GPUs and the software that ties them together.', goals: ['aistack', 'os', 'algorithms', 'internet', 'datacentre'] },
   { id: 'start', title: 'From zero to a neural network', goal: 'Start at arithmetic. Finish able to train a small network and explain every number in it.', goals: ['backprop'] },
   { id: 'quick', title: 'The short version', goal: 'Six lessons, straight to the point. Best if algebra and graphs already feel easy.', goals: ['vectors', 'derivatives', 'linear-regression', 'gradient-descent', 'logistic-regression', 'backprop'], exact: true },
   { id: 'lm', title: 'How language models work', goal: 'Follow a sentence through embeddings, attention and a transformer until it predicts the next word.', goals: ['lm'] },

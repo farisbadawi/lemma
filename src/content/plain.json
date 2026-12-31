@@ -3908,5 +3908,1078 @@
 "one direction of a grid, such as rows or columns"
 ]
 ]
+},
+"bits": {
+"say": [
+"A light switch can only be off or on. A computer is billions of tiny switches like that.",
+"Put several switches in a row and you can agree on a secret code: this pattern means 5, that pattern means the letter B. That is all a computer ever stores."
+],
+"eg": "Two switches make 4 patterns: 00, 01, 10 and 11. Three make $2 \\times 2 \\times 2 = 8$.",
+"eq": [
+"2^{8} = 256",
+"two to the power of eight equals two hundred and fifty six"
+],
+"key": [
+[
+"0",
+"zero",
+"a switch that is off"
+],
+[
+"1",
+"one",
+"a switch that is on"
+],
+[
+"2^{n}",
+"two to the n",
+"how many patterns n switches can make"
+],
+[
+"101_2",
+"one zero one, base two",
+"a number written in binary. The small 2 says so"
+]
+],
+"words": [
+[
+"Bit",
+"one switch, off or on"
+],
+[
+"Byte",
+"eight bits in a row"
+],
+[
+"Binary",
+"counting with only 0 and 1"
+]
+]
+},
+"gates": {
+"say": [
+"Imagine a lamp that lights only if two people both press their button. That is a rule made of wires, with no thinking in it.",
+"Chips are built from billions of small rules like this. Put enough of them together in the right way and they can do sums."
+],
+"eg": "In binary, $1 + 1$ is written 10, because it is one 2 and no 1s. You write the 0 and carry the 1.",
+"eq": [
+"1_2 + 1_2 = 10_2",
+"one plus one equals one zero, in binary"
+],
+"key": [
+[
+"A",
+"A",
+"the first input: 0 or 1"
+],
+[
+"B",
+"B",
+"the second input: 0 or 1"
+],
+[
+"\\text{AND}",
+"and",
+"gives 1 only when both inputs are 1"
+],
+[
+"\\text{OR}",
+"or",
+"gives 1 when at least one input is 1"
+],
+[
+"\\text{XOR}",
+"ex or",
+"gives 1 when exactly one input is 1"
+]
+],
+"words": [
+[
+"Transistor",
+"a switch that another electric signal can flip"
+],
+[
+"Logic gate",
+"a few transistors that follow one fixed rule"
+],
+[
+"Carry",
+"the 1 that moves to the next column when you add"
+]
+]
+},
+"cpu": {
+"say": [
+"Think of someone following a recipe card, one line at a time, very fast and with no idea what dish it is. That is a processor.",
+"Each line is tiny, like “add these two numbers” or “go back to line 4”. Billions of lines each second add up to everything you see on the screen."
+],
+"eg": "A chip that ticks 2 billion times a second does 6 billion ticks in $6 / 2 = 3$ seconds.",
+"eq": [
+"\\text{time} = \\frac{\\text{ticks}}{\\text{ticks per second}}",
+"time equals ticks, divided by ticks per second"
+],
+"key": [
+[
+"\\text{GHz}",
+"gigahertz",
+"billions of ticks each second"
+],
+[
+"\\text{ns}",
+"nanosecond",
+"a billionth of a second"
+],
+[
+"A, B, C",
+"A, B and C",
+"the three registers in the figure"
+],
+[
+"\\times",
+"times",
+"multiply"
+]
+],
+"words": [
+[
+"Instruction",
+"one small order that the processor can follow"
+],
+[
+"Register",
+"a slot inside the processor for one number"
+],
+[
+"Program counter",
+"the number of the line to run next"
+]
+]
+},
+"memory": {
+"say": [
+"Your desk is small but everything on it is within reach. The cupboard holds more, and you have to get up. The shop has everything, and it takes an hour.",
+"A computer has the same problem. So it keeps what it is using on the desk, and a good deal of its speed comes from guessing well what to keep there."
+],
+"eg": "Four reads at 5 ns and one at 100 ns take $4 \\times 5 + 100 = 120$ ns. The single slow one is most of it.",
+"eq": [
+"\\text{time} = \\text{hits} \\times 5 + \\text{misses} \\times 100",
+"time equals hits times five, plus misses times one hundred"
+],
+"key": [
+[
+"\\text{ns}",
+"nanosecond",
+"a billionth of a second"
+],
+[
+"\\text{ms}",
+"millisecond",
+"a thousandth of a second, which is a million ns"
+],
+[
+"\\text{hits}",
+"hits",
+"reads that were found close by"
+],
+[
+"\\text{misses}",
+"misses",
+"reads that had to go to slower memory"
+]
+],
+"words": [
+[
+"RAM",
+"the large working memory of a running computer"
+],
+[
+"Cache",
+"small fast memory next to the processor"
+],
+[
+"Latency",
+"how long you wait before anything arrives"
+],
+[
+"Bandwidth",
+"how much arrives each second after that"
+]
+]
+},
+"gpu": {
+"say": [
+"Ten thousand envelopes need stamps. One very fast person takes all day. Five hundred slower people are done before lunch.",
+"That works because no envelope has to wait for another. Some jobs are not like that, and then extra people just stand around."
+],
+"eg": "A job of 100 minutes, shared perfectly between 20 people, takes $100 / 20 = 5$ minutes.",
+"eq": [
+"\\text{time} = \\frac{s\\,W}{v} + \\frac{(1 - s)\\,W}{n\\,v}",
+"time equals the ordered work over v, plus the shared work over n times v"
+],
+"key": [
+[
+"s",
+"s",
+"the share of the job that must be done in order"
+],
+[
+"W",
+"W",
+"how many sums the whole job has"
+],
+[
+"v",
+"v",
+"how many sums one worker does each tick"
+],
+[
+"n",
+"n",
+"how many workers there are"
+],
+[
+"1 - s",
+"one minus s",
+"the share that can be split up"
+]
+],
+"words": [
+[
+"CPU",
+"a chip with a few fast workers"
+],
+[
+"GPU",
+"a chip with thousands of slower workers"
+],
+[
+"Parallel",
+"many workers going at the same time"
+]
+]
+},
+"vram": {
+"say": [
+"An AI model is a big file of numbers. To use it, the whole file has to sit in the fast memory beside the chip.",
+"So the first question is like packing a car: will it fit? If it does not, you can take a smaller model or squeeze the numbers into less space."
+],
+"eg": "1 billion numbers at 2 bytes each take 2 GB. At 1 byte each they take $2 / 2 = 1$ GB.",
+"eq": [
+"\\text{GB} = \\text{billions} \\times \\frac{\\text{bits}}{8}",
+"gigabytes equal billions of parameters, times bits over eight"
+],
+"key": [
+[
+"\\text{GB}",
+"gigabyte",
+"a billion bytes"
+],
+[
+"\\text{GB/s}",
+"gigabytes per second",
+"how fast memory can be read"
+],
+[
+"8",
+"eight",
+"the number of bits in one byte"
+],
+[
+"\\le",
+"is at most",
+"the left side can be smaller, but never bigger"
+]
+],
+"words": [
+[
+"Parameter",
+"one adjustable number in a model"
+],
+[
+"VRAM",
+"the memory on a graphics card"
+],
+[
+"Quantization",
+"storing each number with fewer bits"
+],
+[
+"Token",
+"a piece of a word. Models write one at a time"
+]
+]
+},
+"datacentre": {
+"say": [
+"Making a large AI model is mostly one enormous pile of multiplications. The pile is so big that thousands of chips work on it for weeks.",
+"You can estimate it on the back of an envelope. You need the size of the model, the amount of text, and the speed of the chips."
+],
+"eg": "A model with 10 parameters that reads 5 tokens needs about $6 \\times 10 \\times 5 = 300$ sums.",
+"eq": [
+"\\text{sums} \\approx 6 \\times N \\times D",
+"the number of sums is about six times N times D"
+],
+"key": [
+[
+"N",
+"N",
+"the number of parameters in the model"
+],
+[
+"D",
+"D",
+"the number of tokens it is trained on"
+],
+[
+"\\approx",
+"is about",
+"close to, not exactly"
+],
+[
+"10^{15}",
+"ten to the fifteen",
+"a 1 with 15 zeros: a million billion"
+],
+[
+"\\text{MWh}",
+"megawatt-hour",
+"a million watts running for one hour"
+]
+],
+"words": [
+[
+"Cluster",
+"many computers working as one"
+],
+[
+"Data centre",
+"a building full of computers, power and cooling"
+],
+[
+"Watt",
+"how fast electricity is being used"
+]
+]
+},
+"programs": {
+"say": [
+"A recipe in French is no use to a cook who reads only Japanese. Someone has to translate it. The dish comes out the same.",
+"You write code in a language made for people. A translating program turns it into the bare orders that the chip can follow."
+],
+"eg": "The line $6 / 2 + 1$ becomes: put 6, put 2, divide, put 1, add. The answer is $3 + 1 = 4$.",
+"eq": [
+"6 / 2 + 1 = 4",
+"six divided by two, plus one, equals four"
+],
+"key": [
+[
+"+",
+"plus",
+"add"
+],
+[
+"\\times",
+"times",
+"multiply. Programmers type a star"
+],
+[
+"/",
+"divided by",
+"programmers use a slash"
+],
+[
+"(\\ )",
+"brackets",
+"do this part first"
+]
+],
+"words": [
+[
+"Compiler",
+"translates the whole program before it runs"
+],
+[
+"Interpreter",
+"translates and runs as it goes"
+],
+[
+"Machine code",
+"the numbered orders that a processor follows"
+],
+[
+"Stack",
+"a pile where you only touch the top"
+]
+]
+},
+"os": {
+"say": [
+"A chess master plays twenty people at once by walking from board to board. Each player thinks they have an opponent all the time.",
+"A computer does that with programs. The one doing the walking is the operating system."
+],
+"eg": "If each move takes 5 seconds and there are 20 boards, each player waits $19 \\times 5 = 95$ seconds between moves.",
+"eq": [
+"\\text{lost} = \\frac{c}{q + c}",
+"the share lost equals c over q plus c"
+],
+"key": [
+[
+"q",
+"q",
+"how long each program may run before the next one"
+],
+[
+"c",
+"c",
+"the time it costs to switch"
+],
+[
+"\\text{ms}",
+"millisecond",
+"a thousandth of a second"
+],
+[
+"\\frac{c}{q + c}",
+"c over q plus c",
+"switching time as a share of all the time"
+]
+],
+"words": [
+[
+"Operating system",
+"the program in charge of all the others"
+],
+[
+"Process",
+"a program that is running"
+],
+[
+"Driver",
+"the piece that talks to one device"
+]
+]
+},
+"algorithms": {
+"say": [
+"There is a slow way and a quick way to find a page in a book. You could turn every page. Or you could open it halfway and see whether you went too far.",
+"A program has the same choice, with millions of pages. A good method can save more time than a computer that costs ten times as much."
+],
+"eg": "Halve 16 again and again: 8, 4, 2, 1. That is 4 halvings, because $2^4 = 16$.",
+"eq": [
+"\\log_2 16 = 4",
+"log base two of sixteen equals four"
+],
+"key": [
+[
+"n",
+"n",
+"how many items there are"
+],
+[
+"n^2",
+"n squared",
+"n times n"
+],
+[
+"\\log_2 n",
+"log base two of n",
+"how many times you can halve n before 1 is left"
+],
+[
+"\\Rightarrow",
+"so",
+"this leads to that"
+]
+],
+"words": [
+[
+"Algorithm",
+"an exact step by step method"
+],
+[
+"Sorted",
+"put in order, such as A to Z"
+],
+[
+"Big O",
+"a short way to say how the work grows"
+]
+]
+},
+"internet": {
+"say": [
+"Sending a message is like posting a letter written on many small cards. Each has the address on it. They travel by themselves and are put back in order at the other end.",
+"The far end is a computer in a building somewhere. It reads the request, does the work and posts the answer back."
+],
+"eg": "Light in a glass cable covers 200 km in 1 ms. A server 1,000 km away is at least $2 \\times 1000 / 200 = 10$ ms away and back.",
+"eq": [
+"\\text{wait} = \\text{distance} + \\text{size} + \\text{work}",
+"the wait equals the time for distance, plus the time for size, plus the time for work"
+],
+"key": [
+[
+"\\text{ms}",
+"millisecond",
+"a thousandth of a second"
+],
+[
+"\\text{km/s}",
+"kilometres per second",
+"how fast the signal travels"
+],
+[
+"\\text{KB}",
+"kilobyte",
+"a thousand bytes, about a third of a page of text"
+],
+[
+"\\frac{\\text{size}}{\\text{bandwidth}}",
+"size over bandwidth",
+"how long it takes to push the bytes out"
+]
+],
+"words": [
+[
+"Server",
+"a computer that waits for requests and answers them"
+],
+[
+"Packet",
+"one small piece of a message"
+],
+[
+"API",
+"a menu of what one program may ask of another"
+]
+]
+},
+"aistack": {
+"say": [
+"When you order at a restaurant, you do not light the stove. The order passes from waiter to chef to cook, and each adds detail.",
+"AI code works the same way. You write one short line, and layers of ready-made software turn it into billions of small sums."
+],
+"eg": "Two tables of 10 by 10 need about $2 \\times 10 \\times 10 \\times 10 = 2000$ sums.",
+"eq": [
+"\\text{sums} \\approx 2 n^3",
+"the number of sums is about two times n cubed"
+],
+"key": [
+[
+"n",
+"n",
+"the number of rows and columns in each table"
+],
+[
+"n^3",
+"n cubed",
+"n times n times n"
+],
+[
+"a\\ @\\ b",
+"a at b",
+"how Python writes “multiply these two tables”"
+],
+[
+"\\approx",
+"is about",
+"close to, not exactly"
+]
+],
+"words": [
+[
+"PyTorch",
+"the Python library behind most AI research"
+],
+[
+"CUDA",
+"NVIDIA’s software for running sums on its cards"
+],
+[
+"Kernel",
+"a small program that every worker on the chip runs"
+],
+[
+"Driver",
+"the piece that talks to the card"
+]
+]
+},
+"whatisai": {
+"say": [
+"You did not learn to recognize cats from a list of rules. Someone pointed at cats until you got it.",
+"Machine learning works like that. You show a program many examples with the right answers, and it adjusts itself until its answers match."
+],
+"eg": "Score an email with 3 links and 2 words in capitals by $2 \\times 3 + 1 \\times 2 = 8$. A higher score means more like spam.",
+"eq": [
+"\\text{score} = a \\times \\text{links} + b \\times \\text{capitals} + c",
+"the score equals a times links, plus b times capitals, plus c"
+],
+"key": [
+[
+"a",
+"a",
+"how much each link counts"
+],
+[
+"b",
+"b",
+"how much each word in capitals counts"
+],
+[
+"c",
+"c",
+"a fixed amount added at the end"
+],
+[
+">0",
+"greater than zero",
+"above the line, so call it spam"
+]
+],
+"words": [
+[
+"AI",
+"any program that does something we would call clever"
+],
+[
+"Machine learning",
+"finding the rule from examples"
+],
+[
+"Deep learning",
+"machine learning with many layers"
+],
+[
+"Model",
+"the formula together with its numbers"
+]
+]
+},
+"tokens": {
+"say": [
+"Imagine building sentences from fridge magnets. You have common words as whole magnets, and small pieces for everything else.",
+"A language model works with magnets like that. It reads them, writes them, and its owner charges you by the magnet."
+],
+"eg": "30 English words are about $30 \\times 4 / 3 = 40$ tokens.",
+"eq": [
+"\\text{tokens} \\approx \\frac{4}{3} \\times \\text{words}",
+"tokens are about four thirds of the number of words"
+],
+"key": [
+[
+"\\approx",
+"is about",
+"close to, not exactly"
+],
+[
+"\\frac{4}{3}",
+"four thirds",
+"one and a third"
+],
+[
+"␣",
+"space",
+"a mark that makes a space visible"
+],
+[
+"\\$",
+"dollars",
+"what the reading costs"
+]
+],
+"words": [
+[
+"Token",
+"a common piece of text"
+],
+[
+"Tokenizer",
+"the program that cuts text into tokens"
+],
+[
+"Context window",
+"the most tokens a model can see at once"
+]
+]
+},
+"chatbot": {
+"say": [
+"A parrot that had read every book could finish your sentences. That does not mean it would answer your questions.",
+"To make an assistant, people first let a model read a great deal. Then they show it good answers, and then they tell it which of its own answers they prefer."
+],
+"eg": "Two replies have odds of 1 and 3. Double the first: 2 and 3. Its share is now $2 / (2 + 3) = 0.4$.",
+"eq": [
+"\\text{share} = \\frac{\\text{its odds}}{\\text{all odds added up}}",
+"the share equals its odds, divided by all the odds added up"
+],
+"key": [
+[
+"e^{x}",
+"e to the x",
+"a number that grows quickly as x grows, and is 1 when x is 0"
+],
+[
+"r",
+"r",
+"the rating: 1 for liked, −1 for disliked"
+],
+[
+"k",
+"k",
+"how strongly ratings count"
+],
+[
+"\\propto",
+"is proportional to",
+"equal, once everything is scaled to add up to 100%"
+]
+],
+"words": [
+[
+"Pretraining",
+"the long first stage: guess the next piece of text"
+],
+[
+"Fine-tuning",
+"a short extra stage of training"
+],
+[
+"RLHF",
+"training towards the replies that people prefer"
+]
+]
+},
+"hallucination": {
+"say": [
+"Ask a confident friend for directions in a town they do not know. Some will still point down a street.",
+"A chatbot can be like that friend. It always has a next word, whether or not it has a fact."
+],
+"eg": "You are right 7 times out of 10, and each mistake costs 1 point. Over 10 questions you get $7 - 3 = 4$ points.",
+"eq": [
+"p - w\\,(1 - p)",
+"p minus w times one minus p"
+],
+"key": [
+[
+"p",
+"p",
+"the chance that you are right"
+],
+[
+"1 - p",
+"one minus p",
+"the chance that you are wrong"
+],
+[
+"w",
+"w",
+"the points lost for a wrong answer"
+],
+[
+">",
+"is greater than",
+"the left side is bigger"
+]
+],
+"words": [
+[
+"Hallucination",
+"a fluent statement that is not true"
+],
+[
+"Knowledge cutoff",
+"the date after which the model has read nothing"
+],
+[
+"Grounding",
+"giving the model a source to answer from"
+]
+]
+},
+"prompting": {
+"say": [
+"Tell a taxi driver “somewhere nice” and you will end up somewhere. Give an address and you will end up where you wanted.",
+"An AI is the same. It cannot see what is in your head, so it fills in whatever you do not say."
+],
+"eg": "With 3 colours and 2 sizes there are $3 \\times 2 = 6$ kinds of shirt. Say the colour and 2 are left.",
+"eq": [
+"4 \\times 4 \\times 3 \\times 2 = 96",
+"four times four times three times two equals ninety six"
+],
+"key": [
+[
+"\\times",
+"times",
+"choices multiply when you can combine them"
+],
+[
+"\\div",
+"divided by",
+"what fixing a choice does to the number left"
+],
+[
+"96",
+"ninety six",
+"every kind of reply in the figure"
+],
+[
+"1",
+"one",
+"the reply that you have in mind"
+]
+],
+"words": [
+[
+"Prompt",
+"everything that you give the model to work from"
+],
+[
+"Few-shot",
+"including a few examples in the prompt"
+],
+[
+"Chain of thought",
+"writing out the steps before the answer"
+]
+]
+},
+"rag": {
+"say": [
+"You do not need to memorize a cookbook to cook from it. You look up the page and read.",
+"A chatbot can do the same with your documents. A search finds the right page, and the chatbot reads it before it answers."
+],
+"eg": "Arrows $(1, 0)$ and $(0, 1)$ point in unrelated directions. Their dot product is $1 \\times 0 + 0 \\times 1 = 0$, so there is no match.",
+"eq": [
+"\\text{match} = \\frac{q \\cdot d}{\\|q\\|\\,\\|d\\|}",
+"the match equals q dot d, over the length of q times the length of d"
+],
+"key": [
+[
+"q",
+"q",
+"the question, as a list of numbers"
+],
+[
+"d",
+"d",
+"a page, as a list of numbers"
+],
+[
+"q \\cdot d",
+"q dot d",
+"multiply matching numbers, then add"
+],
+[
+"\\|q\\|",
+"the length of q",
+"how long the arrow is"
+]
+],
+"words": [
+[
+"RAG",
+"search first, then answer from what was found"
+],
+[
+"Embedding",
+"a list of numbers that stands for a meaning"
+],
+[
+"Index",
+"the stored copy of the pages that gets searched"
+]
+]
+},
+"agents": {
+"say": [
+"A chatbot is like someone on the phone who can only talk. An agent is that person with keys, a computer and your calendar.",
+"It can do more for you, and it can also do more damage. The longer the job, the more chances there are for something to go wrong."
+],
+"eg": "Two steps that each work 9 times in 10 both work $0.9 \\times 0.9 = 0.81$ of the time.",
+"eq": [
+"\\text{success} = p^{n}",
+"the chance of success equals p to the power n"
+],
+"key": [
+[
+"p",
+"p",
+"the chance that one step goes right"
+],
+[
+"n",
+"n",
+"the number of steps"
+],
+[
+"p^{n}",
+"p to the n",
+"p multiplied by itself n times"
+],
+[
+"(1 - p)^2",
+"one minus p, squared",
+"the chance that two tries both fail"
+]
+],
+"words": [
+[
+"Agent",
+"a model in a loop that can use tools"
+],
+[
+"Tool",
+"a program that the model may ask to have run"
+],
+[
+"MCP",
+"a shared standard for describing tools to models"
+]
+]
+},
+"evals": {
+"say": [
+"Flip a fair coin ten times and you might get seven heads. That does not make it a special coin.",
+"Test scores for AI models have the same kind of luck in them. The fewer the questions, the more luck there is."
+],
+"eg": "A model gets 45 of 50 questions right. Its score is $45 / 50 = 0.9$, which is 90%.",
+"eq": [
+"\\text{margin} \\approx 1.96 \\sqrt{\\frac{p(1 - p)}{n}}",
+"the margin is about one point nine six times the square root of p times one minus p over n"
+],
+"key": [
+[
+"p",
+"p",
+"the score, as a number from 0 to 1"
+],
+[
+"n",
+"n",
+"the number of questions"
+],
+[
+"\\sqrt{x}",
+"the square root of x",
+"the number that gives x when multiplied by itself"
+],
+[
+"\\pm",
+"plus or minus",
+"this much either way"
+]
+],
+"words": [
+[
+"Benchmark",
+"a fixed test used to compare models"
+],
+[
+"Margin of error",
+"how far luck alone could move a score"
+],
+[
+"Contamination",
+"when the model has already seen the questions"
+]
+]
+},
+"safety": {
+"say": [
+"Imagine a helpful new assistant who does whatever any note on the desk says, even a note left by a stranger.",
+"An AI that reads your mail can be like that. So you decide what it is allowed to touch, and you check its work when a mistake would hurt."
+],
+"eg": "A lock that holds 9 times out of 10 holds twice in a row with chance $0.9 \\times 0.9 = 0.81$.",
+"eq": [
+"1 - (1 - p)^{n}",
+"one minus, one minus p, to the power n"
+],
+"key": [
+[
+"p",
+"p",
+"the chance that a single attempt works"
+],
+[
+"n",
+"n",
+"the number of attempts"
+],
+[
+"(1 - p)^{n}",
+"one minus p, to the n",
+"the chance that every attempt fails"
+],
+[
+"1 - (1 - p)^{n}",
+"one minus that",
+"the chance that at least one works"
+]
+],
+"words": [
+[
+"Prompt injection",
+"orders hidden in something the AI reads"
+],
+[
+"Permission",
+"what an app is allowed to do"
+],
+[
+"Bias",
+"a pattern of unfair mistakes picked up from examples"
+],
+[
+"Deepfake",
+"a fake face or voice made by AI"
+]
+]
+},
+"journey": {
+"say": [
+"You have seen the parts of the machine one at a time. Now watch one message pass through all of them.",
+"It crosses the sea, is chopped into pieces, meets thousands of chips and comes back as words. Some parts are almost instant and one part is slow."
+],
+"eg": "A model of 10 GB on a chip that reads 1,000 GB each second needs $10 / 1000 = 0.01$ seconds for each token.",
+"eq": [
+"\\text{total} = \\text{network} + \\text{reading} + \\text{writing}",
+"the total equals network time, plus reading time, plus writing time"
+],
+"key": [
+[
+"\\text{GB}",
+"gigabyte",
+"a billion bytes"
+],
+[
+"\\text{GB/s}",
+"gigabytes per second",
+"how fast the chips can read their memory"
+],
+[
+"\\approx",
+"is about",
+"close to, not exactly"
+],
+[
+"\\text{ms}",
+"millisecond",
+"a thousandth of a second"
+]
+],
+"words": [
+[
+"Token",
+"a piece of a word"
+],
+[
+"Prefill",
+"reading the whole prompt before the first word"
+],
+[
+"Streaming",
+"showing the reply while it is being written"
+]
+]
 }
 }

@@ -4,6 +4,7 @@ import { Icon } from './ui/controls'
 import { setTheme, useTheme } from './lib/theme'
 import { TOPICS, TRACKS, byId } from './content/curriculum'
 import { GLOSSARY } from './content/glossary'
+import { GAMES, KINDS } from './content/games'
 import { dayKey, streakOf, useProgress } from './lib/store'
 import { useFit } from './ui/fit'
 import { Settings, usePrefs } from './ui/Settings'
@@ -23,6 +24,7 @@ const load = {
   lab: () => import('./pages/Lab'),
   glossary: () => import('./pages/Glossary'),
   test: () => import('./pages/Test'),
+  quizzes: () => import('./pages/Quizzes'),
 }
 const Home = lazy(load[''])
 const LessonPage = lazy(load.learn)
@@ -35,6 +37,7 @@ const LabIndex = lazy(() => load.lab().then((m) => ({ default: m.LabIndex })))
 const Lab = lazy(() => load.lab().then((m) => ({ default: m.Lab })))
 const Glossary = lazy(load.glossary)
 const Test = lazy(load.test)
+const Quizzes = lazy(load.quizzes)
 
 /** Shown only on a first visit, while the page's own file arrives. A lesson already shows its title, in its final place. */
 function Waiting() {
@@ -72,7 +75,7 @@ const warmAll = () => {
 }
 warm(location.hash)
 
-const PAGES = [['/', 'Learn', 'Your path and every lesson'], ['/study', 'Practise', 'What to do next, reviews, and your road to mastery'], ['/live', 'Live AI', 'Three small AI models running on your device'], ['/play', 'Play', 'Every interactive figure, one after another'], ['/map', 'Map', 'How the lessons depend on each other']]
+const PAGES = [['/', 'Learn', 'Your path and every lesson'], ['/study', 'Practise', 'What to do next, reviews, and your road to mastery'], ['/live', 'Live AI', 'Three small AI models running on your device'], ['/play', 'Play', 'Every interactive figure, one after another'], ['/quizzes', 'Quizzes', 'Ten kinds of quiz game across every subject'], ['/map', 'Map', 'How the lessons depend on each other']]
 
 /** Streak and daily ring: solve your daily goal of checks to close the ring; consecutive days build the streak. */
 function Daily() {
@@ -177,7 +180,7 @@ export default function App() {
   useEffect(() => {
     if (!loc.pathname.startsWith('/learn/')) window.scrollTo(0, 0)
     const [, page, id] = loc.pathname.split('/')
-    const name = page === 'learn' || page === 'lab' ? TOPICS.find((t) => t.id === id)?.title : ({ study: 'Practise', live: 'Live AI', play: 'Play', map: 'Map', glossary: 'Glossary', start: 'Choose your path', test: 'Final test', lab: 'Lab' } as Record<string, string>)[page]
+    const name = page === 'learn' || page === 'lab' ? TOPICS.find((t) => t.id === id)?.title : ({ study: 'Practise', live: 'Live AI', play: 'Play', quizzes: 'Quizzes', map: 'Map', glossary: 'Glossary', start: 'Choose your path', test: 'Final test', lab: 'Lab' } as Record<string, string>)[page]
     document.title = name ? `${name} · Lemma` : 'Lemma · The mathematics of machine learning'
   }, [loc.pathname])
   return (
@@ -228,6 +231,8 @@ export default function App() {
         <Route path="/play" element={<Play />} />
         <Route path="/start" element={<Start />} />
         <Route path="/test/:path" element={<Test />} />
+        <Route path="/quizzes" element={<Quizzes />} />
+        <Route path="/quizzes/:id" element={<Quizzes />} />
         <Route path="/live" element={<Live />} />
         <Route path="/live/:id" element={<Live />} />
         <Route path="*" element={<Home />} />
@@ -270,6 +275,7 @@ function Search({ onClose }: { onClose: () => void }) {
         score: score(t.title, `${t.summary} ${t.keywords ?? ''} ${t.track}`) + (t.ready ? 4 : 0),
       })),
       ...GLOSSARY.map((g) => ({ kind: 'Term', title: g.term, sub: g.def, to: `/glossary#${g.id}`, score: score(g.term, g.def) })),
+      ...GAMES.map((g) => ({ kind: 'Quiz', title: g.title, sub: `${KINDS[g.kind].name}. ${g.line}`, to: `/quizzes/${g.id}`, score: score(g.title, `${g.line} ${KINDS[g.kind].name} quiz game`) })),
     ]
     if (!words.length) return all.filter((h) => h.kind === 'Lesson').slice(0, 8)
     return all.filter((h) => h.score >= 0).sort((a, b) => b.score - a.score).slice(0, 12)

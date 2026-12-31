@@ -21,12 +21,13 @@ export type Progress = {
   prefs: { first: 'try' | 'read'; figures: 'dark' | 'light'; text: 0 | 1 | 2; calm: boolean }
   mastery: Record<string, Partial<Record<Task, number>>> // lessonId → mastery task → when it was passed
   exams: Record<string, { score: number; of: number; at: number }> // path id → best final test
+  games: Record<string, { best: number; of: number; won: boolean; at: number }> // game id → best result
   set: boolean // the learner has chosen a path
 }
 export type Task = 'explain' | 'derive' | 'mistake' | 'code'
 
 const KEY = 'lemma:progress:v1'
-const empty: Progress = { reviews: {}, assisted: {}, notes: {}, snapshots: {}, path: 'start', passed: {}, done: {}, bookmarks: [], scroll: {}, days: {}, custom: [], level: 1, known: {}, goal: 5, prefs: { first: 'read', figures: 'dark', text: 1, calm: false }, mastery: {}, exams: {}, set: false }
+const empty: Progress = { reviews: {}, assisted: {}, notes: {}, snapshots: {}, path: 'start', passed: {}, done: {}, bookmarks: [], scroll: {}, days: {}, custom: [], level: 1, known: {}, goal: 5, prefs: { first: 'read', figures: 'dark', text: 1, calm: false }, mastery: {}, exams: {}, games: {}, set: false }
 
 export const dayKey = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 /** Consecutive active days ending today (or yesterday, so a streak survives until midnight). */
@@ -147,6 +148,16 @@ export const progress = {
   exam(path: string, score: number, of: number) {
     const best = state.exams[path]
     if (!best || score / of >= best.score / best.of) set({ exams: { ...state.exams, [path]: { score, of, at: Date.now() } } })
+  },
+  /** Keep the best result. The first win of the day counts towards the daily goal. */
+  game(id: string, best: number, of: number, won: boolean) {
+    const was = state.games[id]
+    const k = dayKey()
+    const fresh = won && !(was?.won && dayKey(new Date(was.at)) === k)
+    set({
+      games: { ...state.games, [id]: { best: Math.max(best, was?.best ?? 0), of, won: won || !!was?.won, at: won || !was ? Date.now() : was.at } },
+      days: fresh ? { ...state.days, [k]: (state.days[k] ?? 0) + 1 } : state.days,
+    })
   },
   toggleBookmark(id: string) {
     set({ bookmarks: state.bookmarks.includes(id) ? state.bookmarks.filter((b) => b !== id) : [...state.bookmarks, id] })

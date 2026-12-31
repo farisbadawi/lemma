@@ -341,7 +341,7 @@ function Road({ ids, p }: { ids: string[]; p: Progress }) {
                 <th scope="row"><Link viewTransition to={`/learn/${id}`}>{byId[id].title}</Link></th>
                 <td data-l="Questions"><Mark ok={s.learned} to={`/learn/${id}`} name="Its questions" /></td>
                 {(['explain', 'derive', 'mistake', 'code'] as const).map((t) => (
-                  <td key={t} data-l={TASKS[t].name}>{s.tasks.includes(t) ? <Mark ok={s.passed.includes(t)} to={`/learn/${id}?do=${t}`} name={TASKS[t].name} /> : <span className="none" title="This lesson has no code task">none</span>}</td>
+                  <td key={t} data-l={TASKS[t].name}>{s.tasks.includes(t) ? <Mark ok={s.passed.includes(t)} to={`/learn/${id}?do=${t}`} name={TASKS[t].name} /> : <span className="none" title="Not part of this lesson">none</span>}</td>
                 ))}
                 <td data-l="Reviews">
                   <span className="pips" aria-label={`${s.reviews} of 3 reviews`}>{[0, 1, 2].map((k) => <i key={k} className={k < s.reviews ? 'ok' : ''} />)}</span>
